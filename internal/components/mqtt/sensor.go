@@ -143,7 +143,7 @@ func newSensor(m *MQTT, conf *pyval.Dict, entry *configentries.Entry, disc *disc
 // setupFromConfig is MqttSensor._setup_from_config.
 func (s *mqttSensor) setupFromConfig(conf *pyval.Dict) {
 	s.Attr.DeviceClass = entity.Set(optStr(conf, "device_class"))
-	s.Attr.ForceUpdate = entity.Set(boolOr(conf, "force_update", false))
+	s.Attr.ForceUpdate = entity.Set(conf.BoolOr("force_update", false))
 	var prec *int
 	if v, ok := conf.GetStr("suggested_display_precision"); ok {
 		n := int(v.(int64))

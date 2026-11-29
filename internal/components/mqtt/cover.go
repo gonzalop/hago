@@ -139,10 +139,10 @@ func (c *mqttCover) setupFromConfig(conf *pyval.Dict) {
 	noPosition, optimisticPosition := !set && !get, set && !get
 	noState, optimisticState := !cmd && !state, cmd && !state
 	noTilt, optimisticTilt := !tiltCmd && !tiltStatus, tiltCmd && !tiltStatus
-	c.optimistic = boolOr(conf, "optimistic", false) ||
+	c.optimistic = conf.BoolOr("optimistic", false) ||
 		((noPosition || optimisticPosition) && (noState || optimisticState) && (noTilt || optimisticTilt))
 	c.Attr.AssumedState = c.optimistic
-	c.tiltOptimistic = boolOr(conf, "tilt_optimistic", false) || !tiltStatus
+	c.tiltOptimistic = conf.BoolOr("tilt_optimistic", false) || !tiltStatus
 
 	attrs := map[string]any{
 		"position_open":   must(conf.GetStr("position_open")),
@@ -291,7 +291,7 @@ func (c *mqttCover) positionReceived(msg receiveMessage) error {
 				return nil
 			}
 			if tilt, ok := d.GetStr("tilt_position"); ok {
-				if !boolOr(c.conf, "tilt_optimistic", false) {
+				if !c.conf.BoolOr("tilt_optimistic", false) {
 					c.tiltOptimistic = false
 				}
 				if err := c.tiltPayloadReceived(tilt); err != nil {

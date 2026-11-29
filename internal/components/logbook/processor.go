@@ -380,7 +380,7 @@ func (p *processor) humanify(rows []*row, parents map[string][]byte) *pyval.List
 			if !ok {
 				sd = pyval.NewDict()
 			}
-			data = pyval.DictOf("domain", get(ed, "domain"), "service", get(ed, "service"), "service_data", sd,
+			data = pyval.DictOf("domain", ed.Value("domain"), "service", ed.Value("service"), "service_data", sd,
 				"context_id", bytesToULID(r.ctxID))
 		case r.eventType == nil:
 			entityID := ""
@@ -418,12 +418,12 @@ func (p *processor) humanify(rows []*row, parents map[string][]byte) *pyval.List
 			if ed.Len() == 0 {
 				continue
 			}
-			domain := get(ed, "domain")
-			entityID := get(ed, "entity_id")
+			domain := ed.Value("domain")
+			entityID := ed.Value("entity_id")
 			if domain == nil && entityID != nil {
 				domain = domainOf(pyval.Str(entityID))
 			}
-			data = pyval.DictOf("name", get(ed, "name"), "message", get(ed, "message"), "domain", domain, "entity_id", entityID)
+			data = pyval.DictOf("name", ed.Value("name"), "message", ed.Value("message"), "domain", domain, "entity_id", entityID)
 		}
 		tf := ts(time.Now())
 		if r.timeFired != nil {
@@ -485,8 +485,8 @@ func (p *processor) augment(data *pyval.Dict, c *row) {
 	}
 	if *c.eventType == core.EventCallService {
 		ed := p.eventData(c)
-		_ = data.Set("context_domain", get(ed, "domain"))
-		_ = data.Set("context_service", get(ed, "service"))
+		_ = data.Set("context_domain", ed.Value("domain"))
+		_ = data.Set("context_service", ed.Value("service"))
 		_ = data.Set("context_event_type", *c.eventType)
 		return
 	}
@@ -497,16 +497,16 @@ func (p *processor) augment(data *pyval.Dict, c *row) {
 	_ = data.Set("context_event_type", *c.eventType)
 	_ = data.Set("context_domain", x.domain)
 	d := x.fn(p.lazy(c))
-	if v := get(d, "name"); pyval.Truthy(v) {
+	if v := d.Value("name"); pyval.Truthy(v) {
 		_ = data.Set("context_name", v)
 	}
-	if v := get(d, "message"); pyval.Truthy(v) {
+	if v := d.Value("message"); pyval.Truthy(v) {
 		_ = data.Set("context_message", v)
 	}
-	if v := get(d, "source"); pyval.Truthy(v) {
+	if v := d.Value("source"); pyval.Truthy(v) {
 		_ = data.Set("context_source", v)
 	}
-	e := get(d, "entity_id")
+	e := d.Value("entity_id")
 	if !pyval.Truthy(e) {
 		return
 	}
@@ -514,11 +514,6 @@ func (p *processor) augment(data *pyval.Dict, c *row) {
 	if p.includeName {
 		_ = data.Set("context_entity_id_name", p.entityName(pyval.Str(e)))
 	}
-}
-
-func get(d *pyval.Dict, k string) any {
-	v, _ := d.GetStr(k)
-	return v
 }
 
 func domainOf(entityID string) string {

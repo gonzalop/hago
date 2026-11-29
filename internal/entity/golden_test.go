@@ -318,7 +318,7 @@ func TestGoldenEntityPlatform(t *testing.T) {
 					t.Fatal(err)
 				}
 				step := sv.(*pyval.Dict)
-				op := str(step, "op")
+				op := step.Str("op")
 				p := platforms[0]
 				idx := func() int {
 					v, _ := step.GetStr("entity")
@@ -377,7 +377,7 @@ func TestGoldenEntityPlatform(t *testing.T) {
 				for _, ev := range rec.events {
 					data := ev.Data
 					if ev.Type == core.EventStateChanged || ev.Type == core.EventStateReported {
-						nd := pyval.DictOf("entity_id", str(data, "entity_id"))
+						nd := pyval.DictOf("entity_id", data.Str("entity_id"))
 						for _, k := range []string{"old_state", "new_state"} {
 							if v, ok := data.GetStr(k); ok {
 								_ = nd.Set(k, stateJSON(v))

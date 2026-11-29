@@ -138,7 +138,7 @@ func (e *mqttEntity) publishWithConfig(ctx context.Context, topic string, payloa
 	var conf *pyval.Dict
 	e.pe.EntityBase().Mutate(func() { conf = e.conf })
 	qos, enc := e.qosEncoding(conf)
-	retain := boolOr(conf, "retain", false)
+	retain := conf.BoolOr("retain", false)
 	var expiry *uint32
 	if v, ok := conf.GetStr("message_expiry_interval"); ok {
 		expiry = new(uint32(v.(int64)))

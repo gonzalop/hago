@@ -82,7 +82,7 @@ func (s *Sidecar) ListDeviceAutomations(ctx context.Context, kind, hagoDeviceID 
 		if !ok || d == nil {
 			continue
 		}
-		if eid := strFromDict(d, "entity_id"); eid != "" && !rt.isSidecarEntityAllowed(eid) {
+		if eid := d.Str("entity_id"); eid != "" && !rt.isSidecarEntityAllowed(eid) {
 			continue
 		}
 		rewritten := rt.rewriteEventDictSidecarToHago(d)
@@ -118,7 +118,7 @@ func (rt *EntryRuntime) sidecarToHagoID(sidecarID string) (string, bool) {
 
 // DeviceAutomationCapabilities forwards device_automation/<kind>/capabilities for a sidecar-owned device.
 func (s *Sidecar) DeviceAutomationCapabilities(ctx context.Context, kind string, cfg *pyval.Dict) (*pyval.Dict, bool, error) {
-	devID := strFromDict(cfg, "device_id")
+	devID := cfg.Str("device_id")
 	rt, _, ok := s.runtimeForDevice(devID)
 	if !ok {
 		return nil, false, nil
@@ -151,7 +151,7 @@ func (s *Sidecar) DeviceAutomationCapabilities(ctx context.Context, kind string,
 
 // ValidateDeviceAction validates a non-native device action targeting a sidecar device.
 func (s *Sidecar) ValidateDeviceAction(ctx context.Context, cfg *pyval.Dict) (*pyval.Dict, bool, error) {
-	devID := strFromDict(cfg, "device_id")
+	devID := cfg.Str("device_id")
 	rt, _, ok := s.runtimeForDevice(devID)
 	if !ok {
 		return nil, false, nil
@@ -193,7 +193,7 @@ func (s *Sidecar) ValidateDeviceAction(ctx context.Context, cfg *pyval.Dict) (*p
 
 // CallDeviceAction executes a sidecar device action via execute_script.
 func (s *Sidecar) CallDeviceAction(ctx context.Context, cfg *pyval.Dict, vars map[string]any, _ *core.Context) (bool, error) {
-	devID := strFromDict(cfg, "device_id")
+	devID := cfg.Str("device_id")
 	rt, _, ok := s.runtimeForDevice(devID)
 	if !ok {
 		return false, nil

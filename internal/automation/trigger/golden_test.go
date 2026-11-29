@@ -308,26 +308,26 @@ func replayTrigger(t *testing.T, c triggerCase) {
 		calls = nil
 		mu.Unlock()
 		switch {
-		case has(step, "set"):
-			setAll(get(step, "set"), ctx)
-		case has(step, "delete"):
-			h.States.Remove(get(step, "delete").(string), ctx)
-		case has(step, "event"):
-			ev := get(step, "event").(*pyval.List).Items
+		case step.HasStr("set"):
+			setAll(step.Value("set"), ctx)
+		case step.HasStr("delete"):
+			h.States.Remove(step.Value("delete").(string), ctx)
+		case step.HasStr("event"):
+			ev := step.Value("event").(*pyval.List).Items
 			if err := h.Bus.Fire(ev[0].(string), ev[1].(*pyval.Dict), core.OriginLocal, ctx); err != nil {
 				t.Fatal(err)
 			}
-		case has(step, "advance"):
-			f, _ := pyval.AsFloat(get(step, "advance"))
+		case step.HasStr("advance"):
+			f, _ := pyval.AsFloat(step.Value("advance"))
 			haNow = haNow.Add(time.Duration(f * float64(time.Second)))
 			clock.Jump(haNow.Add(500 * time.Millisecond).Sub(clock.Now()))
-		case has(step, "remove"):
+		case step.HasStr("remove"):
 			if remove != nil {
 				remove()
 				remove = nil
 			}
-		case has(step, "location"):
-			loc := get(step, "location").(*pyval.List).Items
+		case step.HasStr("location"):
+			loc := step.Value("location").(*pyval.List).Items
 			lat, _ := pyval.AsFloat(loc[0])
 			lon, _ := pyval.AsFloat(loc[1])
 			config.mu.Lock()
@@ -336,8 +336,8 @@ func replayTrigger(t *testing.T, c triggerCase) {
 			if err := h.Bus.Fire(core.EventCoreConfigUpdate, pyval.DictOf("latitude", lat, "longitude", lon), core.OriginLocal, nil); err != nil {
 				t.Fatal(err)
 			}
-		case has(step, "notify"):
-			args := get(step, "notify").(*pyval.List).Items
+		case step.HasStr("notify"):
+			args := step.Value("notify").(*pyval.List).Items
 			if args[0] == "create" {
 				var title *string
 				if s, ok := args[2].(string); ok {
@@ -347,8 +347,8 @@ func replayTrigger(t *testing.T, c triggerCase) {
 			} else {
 				notifications.Dismiss(args[1].(string))
 			}
-		case has(step, "webhook"):
-			args := get(step, "webhook").(*pyval.List).Items
+		case step.HasStr("webhook"):
+			args := step.Value("webhook").(*pyval.List).Items
 			target := "/api/webhook/" + args[0].(string)
 			if q := args[4].(string); q != "" {
 				target += "?" + q

@@ -260,8 +260,8 @@ func (e *mqttEntity) initRegistry() {
 		id := b.EntityID()
 		e.updateRegistryEntityID = &id
 	}
-	enabledDef := boolOr(e.conf, "enabled_by_default", true)
-	visibleDef := boolOr(e.conf, "visible_by_default", true)
+	enabledDef := e.conf.BoolOr("enabled_by_default", true)
+	visibleDef := e.conf.BoolOr("visible_by_default", true)
 	reenable := del != nil && enabledDef && del.DisabledBy != nil && *del.DisabledBy == registry.EntityDisabledIntegration
 	unhide := del != nil && visibleDef && del.HiddenBy != nil
 	if reenable || unhide {
@@ -313,8 +313,8 @@ func (e *mqttEntity) generateEntityID(objectID string) string {
 func (e *mqttEntity) setupCommonAttributes(conf *pyval.Dict) {
 	b := e.pe.EntityBase()
 	b.Attr.EntityCategory = entity.Set(optStr(conf, "entity_category"))
-	b.Attr.RegistryEnabledDefault = entity.Set(boolOr(conf, "enabled_by_default", true))
-	b.Attr.RegistryVisibleDefault = entity.Set(boolOr(conf, "visible_by_default", true))
+	b.Attr.RegistryEnabledDefault = entity.Set(conf.BoolOr("enabled_by_default", true))
+	b.Attr.RegistryVisibleDefault = entity.Set(conf.BoolOr("visible_by_default", true))
 	b.Attr.Icon = entity.Set(optStr(conf, "icon"))
 	b.Attr.EntityPicture = optStr(conf, "entity_picture")
 	e.setName(conf)
@@ -1263,15 +1263,6 @@ func nilStr(v any) *string {
 	}
 	s := pyval.Str(v)
 	return &s
-}
-
-func boolOr(d *pyval.Dict, key string, def bool) bool {
-	if v, ok := d.GetStr(key); ok {
-		if b, ok := v.(bool); ok {
-			return b
-		}
-	}
-	return def
 }
 
 // platformHelper is async_setup_entity_entry_helper for one platform: the

@@ -11,16 +11,16 @@ func ExtractDevices(cfg *pyval.Dict) []string {
 	if cfg == nil {
 		return nil
 	}
-	plat, _ := strField(cfg, "platform")
+	plat, _ := cfg.StrOK("platform")
 	switch plat {
 	case "device":
-		if id, ok := strField(cfg, "device_id"); ok && id != "" {
+		if id, ok := cfg.StrOK("device_id"); ok && id != "" {
 			return []string{id}
 		}
 		return nil
 	case "event":
-		if ed, ok := dictField(cfg, "event_data"); ok {
-			if id, ok := strField(ed, "device_id"); ok && id != "" {
+		if ed, ok := cfg.DictOK("event_data"); ok {
+			if id, ok := ed.StrOK("device_id"); ok && id != "" {
 				return []string{id}
 			}
 		}
@@ -40,7 +40,7 @@ func ExtractEntities(cfg *pyval.Dict) []string {
 	if cfg == nil {
 		return nil
 	}
-	plat, _ := strField(cfg, "platform")
+	plat, _ := cfg.StrOK("platform")
 	switch plat {
 	case "state", "numeric_state":
 		v, _ := cfg.GetStr("entity_id")
@@ -59,30 +59,30 @@ func ExtractEntities(cfg *pyval.Dict) []string {
 					out = append(out, x)
 				}
 			case *pyval.Dict:
-				if id, ok := strField(x, "entity_id"); ok && id != "" {
+				if id, ok := x.StrOK("entity_id"); ok && id != "" {
 					out = append(out, id)
 				}
 			}
 		}
 		return out
 	case "device":
-		if id, ok := strField(cfg, "entity_id"); ok && core.ValidEntityID(id) {
+		if id, ok := cfg.StrOK("entity_id"); ok && core.ValidEntityID(id) {
 			return []string{id}
 		}
 		return nil
 	case "calendar":
-		if opts, ok := dictField(cfg, "options"); ok {
-			if id, ok := strField(opts, "entity_id"); ok && id != "" {
+		if opts, ok := cfg.DictOK("options"); ok {
+			if id, ok := opts.StrOK("entity_id"); ok && id != "" {
 				return []string{id}
 			}
 		}
 		return nil
 	case "zone":
-		if opts, ok := dictField(cfg, "options"); ok {
+		if opts, ok := cfg.DictOK("options"); ok {
 			var out []string
 			v, _ := opts.GetStr("entity_id")
 			out = appendStrings(out, v)
-			if z, ok := strField(opts, "zone"); ok && z != "" {
+			if z, ok := opts.StrOK("zone"); ok && z != "" {
 				out = append(out, z)
 			}
 			return out
@@ -90,22 +90,22 @@ func ExtractEntities(cfg *pyval.Dict) []string {
 		return nil
 	case "zone.entered", "zone.left":
 		out := ExtractTargets(cfg, "entity_id")
-		if opts, ok := dictField(cfg, "options"); ok {
-			if z, ok := strField(opts, "zone"); ok && z != "" {
+		if opts, ok := cfg.DictOK("options"); ok {
+			if z, ok := opts.StrOK("zone"); ok && z != "" {
 				out = append(out, z)
 			}
 		}
 		return out
 	case "geo_location":
-		if z, ok := strField(cfg, "zone"); ok && z != "" {
+		if z, ok := cfg.StrOK("zone"); ok && z != "" {
 			return []string{z}
 		}
 		return nil
 	case "sun":
 		return []string{"sun.sun"}
 	case "event":
-		if ed, ok := dictField(cfg, "event_data"); ok {
-			if id, ok := strField(ed, "entity_id"); ok && core.ValidEntityID(id) {
+		if ed, ok := cfg.DictOK("event_data"); ok {
+			if id, ok := ed.StrOK("entity_id"); ok && core.ValidEntityID(id) {
 				return []string{id}
 			}
 		}
@@ -121,7 +121,7 @@ func ExtractTargets(cfg *pyval.Dict, key string) []string {
 	if cfg == nil {
 		return nil
 	}
-	target, ok := dictField(cfg, "target")
+	target, ok := cfg.DictOK("target")
 	if !ok {
 		return nil
 	}
@@ -129,30 +129,12 @@ func ExtractTargets(cfg *pyval.Dict, key string) []string {
 	if v, ok := target.GetStr(key); ok {
 		out = appendStrings(out, v)
 	}
-	if excl, ok := dictField(target, "exclude"); ok {
+	if excl, ok := target.DictOK("exclude"); ok {
 		if v, ok := excl.GetStr(key); ok {
 			out = appendStrings(out, v)
 		}
 	}
 	return out
-}
-
-func strField(d *pyval.Dict, k string) (string, bool) {
-	v, ok := d.GetStr(k)
-	if !ok {
-		return "", false
-	}
-	s, ok := v.(string)
-	return s, ok
-}
-
-func dictField(d *pyval.Dict, k string) (*pyval.Dict, bool) {
-	v, ok := d.GetStr(k)
-	if !ok {
-		return nil, false
-	}
-	sub, ok := v.(*pyval.Dict)
-	return sub, ok
 }
 
 func appendStrings(dst []string, v any) []string {

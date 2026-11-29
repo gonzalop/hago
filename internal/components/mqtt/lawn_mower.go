@@ -86,7 +86,7 @@ func newLawnMower(m *MQTT, conf *pyval.Dict, entry *configentries.Entry, disc *d
 
 // setupFromConfig is MqttLawnMower._setup_from_config.
 func (l *mqttLawnMower) setupFromConfig(conf *pyval.Dict) {
-	l.Attr.AssumedState = boolOr(conf, "optimistic", false)
+	l.Attr.AssumedState = conf.BoolOr("optimistic", false)
 	l.tpl = l.newValueTemplate(conf, "activity_value_template", nil)
 
 	var sf int64

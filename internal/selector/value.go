@@ -66,10 +66,6 @@ func (s *Selector) Serialize() *pyval.Dict {
 	return pyval.DictOf("selector", pyval.DictOf(s.Type, s.Config))
 }
 
-func get(d *pyval.Dict, k string) any { v, _ := d.GetStr(k); return v }
-
-func flag(d *pyval.Dict, k string) bool { return get(d, k) == true }
-
 // single applies item to a selection, or to each item of a list when
 // multiple is set (a comprehension: errors carry no index).
 func single(multiple bool, item schema.Validator) schema.Validator {
@@ -201,7 +197,7 @@ var values = map[string]func(cfg *pyval.Dict) schema.Validator{
 	"action": func(*pyval.Dict) schema.Validator { return func(v any) (any, error) { return v, nil } },
 	"automation_behavior": func(cfg *pyval.Dict) schema.Validator {
 		allowed := []any{"all", "any"}
-		if mode, _ := get(cfg, "mode").(string); mode == "trigger" {
+		if mode, _ := cfg.Value("mode").(string); mode == "trigger" {
 			allowed = []any{"first", "all", "each"}
 		}
 		return schema.All(schema.Str, schema.In(allowed...))
@@ -210,7 +206,7 @@ var values = map[string]func(cfg *pyval.Dict) schema.Validator{
 		return func(v any) (any, error) { return pyval.Truthy(v), nil }
 	},
 	"constant": func(cfg *pyval.Dict) schema.Validator {
-		want := get(cfg, "value")
+		want := cfg.Value("value")
 		lit := schema.Literal(want)
 		return func(v any) (any, error) {
 			if _, err := lit(v); err != nil {
@@ -219,14 +215,14 @@ var values = map[string]func(cfg *pyval.Dict) schema.Validator{
 			return want, nil
 		}
 	},
-	"device": func(cfg *pyval.Dict) schema.Validator { return single(flag(cfg, "multiple"), schema.Str) },
+	"device": func(cfg *pyval.Dict) schema.Validator { return single(cfg.BoolOr("multiple", false), schema.Str) },
 	"device_class": func(cfg *pyval.Dict) schema.Validator {
-		in := schema.In(strings2any(deviceClasses[get(cfg, "domain").(string)])...)
-		return single(flag(cfg, "multiple"), schema.All(schema.Str, in))
+		in := schema.In(strings2any(deviceClasses[cfg.Value("domain").(string)])...)
+		return single(cfg.BoolOr("multiple", false), schema.All(schema.Str, in))
 	},
 	"duration": func(cfg *pyval.Dict) schema.Validator {
-		mode, ok := get(cfg, "mode").(string)
-		negative := (ok && mode != "positive") || flag(cfg, "allow_negative")
+		mode, ok := cfg.Value("mode").(string)
+		negative := (ok && mode != "positive") || cfg.BoolOr("allow_negative", false)
 		return func(v any) (any, error) {
 			td, err := schema.TimePeriodDict(v)
 			if err != nil {
@@ -239,12 +235,12 @@ var values = map[string]func(cfg *pyval.Dict) schema.Validator{
 		}
 	},
 	"entity": func(cfg *pyval.Dict) schema.Validator {
-		domains := listStrings(get(cfg, "domain"))
+		domains := listStrings(cfg.Value("domain"))
 		var include, exclude schema.Validator
-		if l := listStrings(get(cfg, "include_entities")); len(l) > 0 {
+		if l := listStrings(cfg.Value("include_entities")); len(l) > 0 {
 			include = schema.In(l...)
 		}
-		if l := listStrings(get(cfg, "exclude_entities")); len(l) > 0 {
+		if l := listStrings(cfg.Value("exclude_entities")); len(l) > 0 {
 			exclude = schema.NotIn(l...)
 		}
 		validate := func(v any) (any, error) {
@@ -275,7 +271,7 @@ var values = map[string]func(cfg *pyval.Dict) schema.Validator{
 			}
 			return id, nil
 		}
-		if !flag(cfg, "multiple") {
+		if !cfg.BoolOr("multiple", false) {
 			return validate
 		}
 		list := schema.ListOf(validate)
@@ -318,17 +314,17 @@ var values = map[string]func(cfg *pyval.Dict) schema.Validator{
 	"numeric_threshold": NumericThreshold,
 	"select": func(cfg *pyval.Dict) schema.Validator {
 		var options []any
-		for _, o := range listStrings(get(cfg, "options")) {
+		for _, o := range listStrings(cfg.Value("options")) {
 			if d, ok := o.(*pyval.Dict); ok {
-				o = get(d, "value")
+				o = d.Value("value")
 			}
 			options = append(options, o)
 		}
 		parent := schema.In(options...)
-		if flag(cfg, "custom_value") {
+		if cfg.BoolOr("custom_value", false) {
 			parent = schema.Any(parent, schema.Str)
 		}
-		return single(flag(cfg, "multiple"), schema.All(schema.Str, parent))
+		return single(cfg.BoolOr("multiple", false), schema.All(schema.Str, parent))
 	},
 	"state_class": func(cfg *pyval.Dict) schema.Validator {
 		filter, has := cfg.GetStr("state_classes")
@@ -338,7 +334,7 @@ var values = map[string]func(cfg *pyval.Dict) schema.Validator{
 				valid = append(valid, sc)
 			}
 		}
-		return single(flag(cfg, "multiple"), schema.All(schema.Str, schema.In(valid...)))
+		return single(cfg.BoolOr("multiple", false), schema.All(schema.Str, schema.In(valid...)))
 	},
 	"template": func(*pyval.Dict) schema.Validator {
 		return func(v any) (any, error) { // cv.template
@@ -357,7 +353,7 @@ var values = map[string]func(cfg *pyval.Dict) schema.Validator{
 			return src, nil
 		}
 	},
-	"text": func(cfg *pyval.Dict) schema.Validator { return single(flag(cfg, "multiple"), schema.Str) },
+	"text": func(cfg *pyval.Dict) schema.Validator { return single(cfg.BoolOr("multiple", false), schema.Str) },
 	"location": func(*pyval.Dict) schema.Validator {
 		return schema.NewDict(schema.PreventExtra,
 			schema.F(schema.Required("latitude"), schema.CoerceFloat),
@@ -368,10 +364,10 @@ var values = map[string]func(cfg *pyval.Dict) schema.Validator{
 	"unit_of_measurement": func(cfg *pyval.Dict) schema.Validator {
 		var valid []any
 		limited := false
-		if dcs := listStrings(get(cfg, "device_classes")); len(dcs) > 0 {
+		if dcs := listStrings(cfg.Value("device_classes")); len(dcs) > 0 {
 			valid, limited = unitsSet(sensor.DeviceClassUnits, dcs)
 		}
-		if scs := listStrings(get(cfg, "state_classes")); len(scs) > 0 {
+		if scs := listStrings(cfg.Value("state_classes")); len(scs) > 0 {
 			if us, ok := unitsSet(sensor.StateClassUnits, scs); ok {
 				if limited {
 					valid = intersect(valid, us)

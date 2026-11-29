@@ -69,7 +69,7 @@ func (s *mqttSwitch) setupFromConfig(conf *pyval.Dict) {
 	s.isOnMap[off] = new(false)
 	s.isOnMap[payloadNone] = nil
 	_, hasState := conf.GetStr("state_topic")
-	s.optimistic = boolOr(conf, "optimistic", false) || !hasState
+	s.optimistic = conf.BoolOr("optimistic", false) || !hasState
 	s.Attr.AssumedState = s.optimistic
 	s.cmd = s.newCommandTemplate(conf, "command_template")
 	s.tpl = s.newValueTemplate(conf, "value_template", nil)

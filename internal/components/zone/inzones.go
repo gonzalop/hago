@@ -28,8 +28,8 @@ func num(v any) (float64, bool) {
 // distance is util.location.distance in meters; false when it cannot be
 // calculated.
 func distance(lat1, lon1 float64, attrs *pyval.Dict) (float64, bool) {
-	lat2, ok1 := num(get(attrs, "latitude"))
-	lon2, ok2 := num(get(attrs, "longitude"))
+	lat2, ok1 := num(attrs.Value("latitude"))
+	lon2, ok2 := num(attrs.Value("longitude"))
 	if !ok1 || !ok2 {
 		return 0, false
 	}
@@ -76,12 +76,12 @@ func InZones(h *core.Hass, lat, lon, radius float64) (*core.State, []string) {
 		if !ok {
 			continue
 		}
-		r, _ := num(get(z.Attributes, "radius"))
+		r, _ := num(z.Attributes.Value("radius"))
 		if !(d-r < radius) {
 			continue
 		}
 		zones = append(zones, found{z.EntityID, d, r})
-		if pyval.Truthy(get(z.Attributes, "passive")) {
+		if pyval.Truthy(z.Attributes.Value("passive")) {
 			continue
 		}
 		if active != nil && !(r < minRadius || (r == minRadius && d < minDist)) {
@@ -99,9 +99,9 @@ func EnclosingZones(h *core.Hass, zoneID string) []string {
 	if in == nil || in.State == entity.StateUnavailable {
 		return []string{}
 	}
-	lat, _ := num(get(in.Attributes, "latitude"))
-	lon, _ := num(get(in.Attributes, "longitude"))
-	ir, _ := num(get(in.Attributes, "radius"))
+	lat, _ := num(in.Attributes.Value("latitude"))
+	lon, _ := num(in.Attributes.Value("longitude"))
+	ir, _ := num(in.Attributes.Value("radius"))
 	zones := []found{}
 	for _, z := range zoneStates(h) {
 		if z.EntityID == zoneID {
@@ -111,7 +111,7 @@ func EnclosingZones(h *core.Hass, zoneID string) []string {
 		if !ok {
 			continue
 		}
-		r, _ := num(get(z.Attributes, "radius"))
+		r, _ := num(z.Attributes.Value("radius"))
 		if !(d+ir <= r) {
 			continue
 		}

@@ -80,7 +80,7 @@ func (t *mqttText) setupFromConfig(conf *pyval.Dict) {
 	t.cmd = t.newCommandTemplate(conf, "command_template")
 	t.tpl = t.newValueTemplate(conf, "value_template", nil)
 	_, hasState := conf.GetStr("state_topic")
-	t.optimistic = boolOr(conf, "optimistic", false) || !hasState
+	t.optimistic = conf.BoolOr("optimistic", false) || !hasState
 	t.Attr.AssumedState = t.optimistic
 }
 

@@ -13,8 +13,8 @@ import (
 // attachTemplate is the template platform's async_attach_trigger.
 func attachTemplate(e *Env, config *pyval.Dict, action Action, info *Info) (func(), error) {
 	h := e.Hass
-	tpl := get(config, "value_template").(*cv.Template)
-	timeDelta := get(config, "for")
+	tpl := config.Value("value_template").(*cv.Template)
+	timeDelta := config.Value("for")
 	vars := info.variables()
 	var mu sync.Mutex
 	var delayCancel func()
@@ -49,7 +49,7 @@ func attachTemplate(e *Env, config *pyval.Dict, action Action, info *Info) (func
 		var ctx *core.Context
 		description := "time change or manual update via template"
 		if ev != nil {
-			entityID = get(ev.Data, "entity_id")
+			entityID = ev.Data.Value("entity_id")
 			from = stateValue(stateOf(ev.Data, "old_state"))
 			if st := stateOf(ev.Data, "new_state"); st != nil {
 				to, ctx = st, st.Context
@@ -122,7 +122,7 @@ func trackSameState(h *core.Hass, period pyval.TimeDelta, action func(), check f
 		action()
 	})
 	removeListen = h.TrackStateChangeEvent(entityIDs, func(ev *core.Event) {
-		if !check(pyval.Str(get(ev.Data, "entity_id")), stateOf(ev.Data, "old_state"), stateOf(ev.Data, "new_state")) {
+		if !check(pyval.Str(ev.Data.Value("entity_id")), stateOf(ev.Data, "old_state"), stateOf(ev.Data, "new_state")) {
 			clearAll()
 		}
 	})

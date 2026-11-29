@@ -151,7 +151,7 @@ func (rt *EntryRuntime) desiredForwardedEvents() map[string]bool {
 
 	rt.cfgMu.RLock()
 	for _, entry := range rt.sidecarEntries {
-		dom := strFromDict(entry, "domain")
+		dom := entry.Str("domain")
 		if dom != "" && rt.filter.AllowDomain(dom) {
 			proxiedDomains[dom] = true
 		}

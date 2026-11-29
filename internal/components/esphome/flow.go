@@ -117,7 +117,7 @@ func (f *configFlow) stepUser(in *pyval.Dict) (*flow.Result, error) {
 
 func (f *configFlow) stepUserBase(in *pyval.Dict, errCode string) (*flow.Result, error) {
 	if in != nil {
-		f.host = strFromDict(in, ConfHost)
+		f.host = in.Str(ConfHost)
 		f.port = intFromDict(in, ConfPort, DefaultPort)
 		return f.tryFetchDeviceInfo()
 	}
@@ -156,27 +156,27 @@ func (f *configFlow) stepZeroconf(in *pyval.Dict) (*flow.Result, error) {
 	}
 	mac := ""
 	if props != nil {
-		mac = strFromDict(props, "mac")
+		mac = props.Str("mac")
 	}
 	if mac == "" {
 		return f.cf.Abort("mdns_missing_mac", nil, nil), nil
 	}
 	mac = FormatMAC(mac)
-	hostname := strFromDict(in, "hostname")
+	hostname := in.Str("hostname")
 	deviceName := strings.TrimSuffix(hostname, ".local.")
 	friendly := ""
 	if props != nil {
-		friendly = strFromDict(props, "friendly_name")
+		friendly = props.Str("friendly_name")
 	}
 	if friendly == "" {
 		friendly = deviceName
 	}
 	f.deviceName = deviceName
 	f.setName(friendly)
-	f.host = strFromDict(in, "host")
+	f.host = in.Str("host")
 	f.port = intFromDict(in, "port", DefaultPort)
 	f.deviceMAC = mac
-	if props != nil && strFromDict(props, "api_encryption") != "" {
+	if props != nil && props.Str("api_encryption") != "" {
 		f.noiseRequired = true
 	}
 
@@ -194,7 +194,7 @@ func (f *configFlow) stepMQTT(in *pyval.Dict) (*flow.Result, error) {
 	if in == nil {
 		return f.cf.Abort("mqtt_missing_payload", nil, nil), nil
 	}
-	payload := strFromDict(in, "payload")
+	payload := in.Str("payload")
 	if payload == "" {
 		return f.cf.Abort("mqtt_missing_payload", nil, nil), nil
 	}
@@ -253,7 +253,7 @@ func (f *configFlow) validateMACAbortConfigured(formattedMAC, host string, port 
 	if entry.Source() == configentries.SourceIgnore {
 		return &flow.AbortFlow{Reason: "already_configured"}
 	}
-	cfgHost := strFromDict(entry.Data(), ConfHost)
+	cfgHost := entry.Data().Str(ConfHost)
 	cfgPort := intFromDict(entry.Data(), ConfPort, DefaultPort)
 	if cfgHost == host && (port == 0 || cfgPort == port) {
 		return &flow.AbortFlow{Reason: "already_configured"}
@@ -261,7 +261,7 @@ func (f *configFlow) validateMACAbortConfigured(formattedMAC, host string, port 
 	if st, _ := entry.State(); st == configentries.Loaded && f.e.isEntryAvailable(entry.EntryID) {
 		return &flow.AbortFlow{Reason: "already_configured"}
 	}
-	cfgPSK := strFromDict(entry.Data(), ConfNoisePSK)
+	cfgPSK := entry.Data().Str(ConfNoisePSK)
 	usePort := port
 	if usePort == 0 {
 		usePort = cfgPort
@@ -295,7 +295,7 @@ func (f *configFlow) abortUniqueIDConfiguredWithDetails(updates *pyval.Dict) err
 	if err := f.cf.AbortIfUniqueIDConfigured(updates, false); err != nil {
 		if af, ok := errors.AsType[*flow.AbortFlow](err); ok {
 			cUID := strAny(conflict.UniqueID())
-			devName := strFromDict(conflict.Data(), ConfDeviceName)
+			devName := conflict.Data().Str(ConfDeviceName)
 			if devName == "" {
 				devName = "unknown"
 			}
@@ -318,10 +318,10 @@ func (f *configFlow) stepReauth(_ *pyval.Dict) (*flow.Result, error) {
 	}
 	f.reauthEntry = entry
 	data := entry.Data()
-	f.host = strFromDict(data, ConfHost)
+	f.host = data.Str(ConfHost)
 	f.port = intFromDict(data, ConfPort, DefaultPort)
-	f.password = strFromDict(data, ConfPassword)
-	f.deviceName = strFromDict(data, ConfDeviceName)
+	f.password = data.Str(ConfPassword)
+	f.deviceName = data.Str(ConfDeviceName)
 	f.setName(entry.Title())
 
 	errCode, err := f.fetchDeviceInfo()
@@ -337,7 +337,7 @@ func (f *configFlow) stepReauth(_ *pyval.Dict) (*flow.Result, error) {
 	if errCode == errInvalidPasswordAuth || (errCode == "" && f.deviceInfo != nil && f.deviceInfo.UsesPassword) {
 		return f.stepAuthenticate(nil, "")
 	}
-	if errCode == "" && strFromDict(data, ConfNoisePSK) != "" {
+	if errCode == "" && data.Str(ConfNoisePSK) != "" {
 		if uid := strAny(entry.UniqueID()); uid != "" && f.deviceMAC != "" {
 			expectedMAC := FormatMAC(uid)
 			actualMAC := FormatMAC(f.deviceMAC)
@@ -381,7 +381,7 @@ func (f *configFlow) stepReauthConfirm(in *pyval.Dict) (*flow.Result, error) {
 		}
 		f.noisePSK = ""
 	} else {
-		f.noisePSK = strFromDict(in, ConfNoisePSK)
+		f.noisePSK = in.Str(ConfNoisePSK)
 		errCode, err := f.fetchDeviceInfo()
 		if err != nil {
 			return nil, err
@@ -407,10 +407,10 @@ func (f *configFlow) stepReconfigure(_ *pyval.Dict) (*flow.Result, error) {
 	}
 	f.reconfigEntry = entry
 	data := entry.Data()
-	f.host = strFromDict(data, ConfHost)
+	f.host = data.Str(ConfHost)
 	f.port = intFromDict(data, ConfPort, DefaultPort)
-	f.noisePSK = strFromDict(data, ConfNoisePSK)
-	f.deviceName = strFromDict(data, ConfDeviceName)
+	f.noisePSK = data.Str(ConfNoisePSK)
+	f.deviceName = data.Str(ConfDeviceName)
 	return f.stepUserBase(nil, "")
 }
 
@@ -468,7 +468,7 @@ func (f *configFlow) tryFetchDeviceInfo() (*flow.Result, error) {
 func (f *configFlow) stepEncryptionKey(in *pyval.Dict) (*flow.Result, error) {
 	errs := pyval.NewDict()
 	if in != nil {
-		f.noisePSK = strFromDict(in, ConfNoisePSK)
+		f.noisePSK = in.Str(ConfNoisePSK)
 		errCode, err := f.fetchDeviceInfo()
 		if err != nil {
 			return nil, err
@@ -498,7 +498,7 @@ func (f *configFlow) authenticateOrAdd() (*flow.Result, error) {
 
 func (f *configFlow) stepAuthenticate(in *pyval.Dict, errCode string) (*flow.Result, error) {
 	if in != nil {
-		f.password = strFromDict(in, ConfPassword)
+		f.password = in.Str(ConfPassword)
 		if err := f.tryLogin(); err != "" {
 			return f.stepAuthenticate(nil, err)
 		}
@@ -525,7 +525,7 @@ func (f *configFlow) validatedConnection() (*flow.Result, error) {
 	}
 	includeIgnore := false
 	for _, entry := range f.cf.CurrentEntries(&includeIgnore) {
-		if strFromDict(entry.Data(), ConfDeviceName) == f.deviceName {
+		if entry.Data().Str(ConfDeviceName) == f.deviceName {
 			f.conflictEntry = entry
 			return f.stepNameConflict(nil)
 		}
@@ -566,9 +566,9 @@ func (f *configFlow) reconfigValidatedConnection() (*flow.Result, error) {
 	}
 	includeIgnore := false
 	for _, entry := range f.cf.CurrentEntries(&includeIgnore) {
-		if entry.EntryID != f.reconfigEntry.EntryID && strFromDict(entry.Data(), ConfDeviceName) == f.deviceName {
+		if entry.EntryID != f.reconfigEntry.EntryID && entry.Data().Str(ConfDeviceName) == f.deviceName {
 			return f.cf.Abort("reconfigure_name_conflict", pyval.DictOf(
-				"name", strFromDict(f.reconfigEntry.Data(), ConfDeviceName),
+				"name", f.reconfigEntry.Data().Str(ConfDeviceName),
 				"host", f.host,
 				"expected_mac", FormatMAC(uid),
 				"existing_title", entry.Title(),
@@ -580,7 +580,7 @@ func (f *configFlow) reconfigValidatedConnection() (*flow.Result, error) {
 			Data: mergeDict(f.reconfigEntry.Data(), f.makeConfigData()),
 		}, false)
 	}
-	if strFromDict(f.reconfigEntry.Data(), ConfDeviceName) == f.deviceName {
+	if f.reconfigEntry.Data().Str(ConfDeviceName) == f.deviceName {
 		f.conflictEntry = f.reconfigEntry
 		return f.stepNameConflict(nil)
 	}
@@ -675,7 +675,7 @@ func (f *configFlow) abortWrongDevice(entry *configentries.Entry, expectedMAC, a
 	if f.cf.Source() == configentries.SourceReconfigure {
 		reason = "reconfigure_unique_id_changed"
 	}
-	devName := strFromDict(entry.Data(), ConfDeviceName)
+	devName := entry.Data().Str(ConfDeviceName)
 	if devName == "" {
 		devName = entry.Title()
 	}
@@ -853,8 +853,8 @@ func (o *optionsFlow) stepInit(in *pyval.Dict) (*flow.Result, error) {
 		return nil, err
 	}
 	opts := entry.Options()
-	allowCalls := boolFromDict(opts, ConfAllowServiceCalls, DefaultAllowServiceCalls)
-	subLogs := boolFromDict(opts, ConfSubscribeLogs, false)
+	allowCalls := opts.BoolOr(ConfAllowServiceCalls, DefaultAllowServiceCalls)
+	subLogs := opts.BoolOr(ConfSubscribeLogs, false)
 
 	// shortcut: bluetooth_scanning_mode option omitted until bluetooth proxy is implemented.
 	s := form.New(
@@ -884,18 +884,6 @@ func hostPort(host string, port int) string {
 	return net.JoinHostPort(host, strconv.Itoa(port))
 }
 
-func strFromDict(d *pyval.Dict, key string) string {
-	if d == nil {
-		return ""
-	}
-	v, ok := d.GetStr(key)
-	if !ok || v == nil {
-		return ""
-	}
-	s, _ := v.(string)
-	return s
-}
-
 func intFromDict(d *pyval.Dict, key string, def int) int {
 	if d == nil {
 		return def
@@ -914,21 +902,6 @@ func intFromDict(d *pyval.Dict, key string, def int) int {
 	default:
 		return def
 	}
-}
-
-func boolFromDict(d *pyval.Dict, key string, def bool) bool {
-	if d == nil {
-		return def
-	}
-	v, ok := d.GetStr(key)
-	if !ok || v == nil {
-		return def
-	}
-	b, ok := v.(bool)
-	if !ok {
-		return def
-	}
-	return b
 }
 
 func mergeDict(base, overlay *pyval.Dict) *pyval.Dict {

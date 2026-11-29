@@ -34,12 +34,12 @@ var thresholdEntry = schema.All(
 		d := v.(*pyval.Dict)
 		choice, hasChoice := d.GetStr("active_choice")
 		if !hasChoice {
-			if has(d, "number") && has(d, "entity") {
+			if d.HasStr("number") && d.HasStr("entity") {
 				return nil, schema.Errorf("Value entry contains both 'number' and 'entity'; set 'active_choice' to disambiguate")
 			}
 			return d, nil
 		}
-		if c := pyval.Str(choice); !has(d, c) {
+		if c := pyval.Str(choice); !d.HasStr(c) {
 			return nil, schema.Errorf("active_choice is '" + c + "' but '" + c + "' key is missing")
 		}
 		return d, nil
@@ -51,9 +51,9 @@ var thresholdEntry = schema.All(
 			return d, nil
 		}
 		if choice == "entity" {
-			return pyval.DictOf("entity", get(d, "entity")), nil
+			return pyval.DictOf("entity", d.Value("entity")), nil
 		}
-		out := pyval.DictOf("number", get(d, "number"))
+		out := pyval.DictOf("number", d.Value("number"))
 		if u, ok := d.GetStr("unit_of_measurement"); ok {
 			_ = out.Set("unit_of_measurement", u)
 		}
@@ -64,12 +64,12 @@ var thresholdEntry = schema.All(
 // thresholdEntries are the threshold's value entries for its type.
 func thresholdEntries(d *pyval.Dict) []*pyval.Dict {
 	keys := []string{"value_min", "value_max"}
-	if t := get(d, "type"); pyval.Equal(t, "above") || pyval.Equal(t, "below") {
+	if t := d.Value("type"); pyval.Equal(t, "above") || pyval.Equal(t, "below") {
 		keys = []string{"value"}
 	}
 	var out []*pyval.Dict
 	for _, k := range keys {
-		e, _ := get(d, k).(*pyval.Dict)
+		e, _ := d.Value(k).(*pyval.Dict)
 		if e == nil {
 			e = pyval.NewDict()
 		}
@@ -93,7 +93,7 @@ var thresholdValue = schema.All(
 	),
 	func(v any) (any, error) { // _validate_numeric_threshold_range
 		d := v.(*pyval.Dict)
-		if t := get(d, "type"); !pyval.Equal(t, "between") && !pyval.Equal(t, "outside") {
+		if t := d.Value("type"); !pyval.Equal(t, "between") && !pyval.Equal(t, "outside") {
 			return d, nil
 		}
 		e := thresholdEntries(d)
@@ -111,18 +111,18 @@ var thresholdValue = schema.All(
 // config); the config is not validated.
 func NumericThreshold(cfg *pyval.Dict) schema.Validator {
 	vs := []schema.Validator{thresholdValue}
-	if get(cfg, "mode") != "changed" {
+	if cfg.Value("mode") != "changed" {
 		vs = append(vs, func(v any) (any, error) { // _validate_numeric_threshold_not_any
-			if pyval.Equal(get(v.(*pyval.Dict), "type"), "any") {
+			if pyval.Equal(v.(*pyval.Dict).Value("type"), "any") {
 				return nil, schema.Errorf("Threshold type 'any' is only allowed when mode is 'changed'")
 			}
 			return v, nil
 		})
 	}
-	if allowed, _ := get(cfg, "unit_of_measurement").(*pyval.List); allowed != nil && len(allowed.Items) > 0 {
+	if allowed, _ := cfg.Value("unit_of_measurement").(*pyval.List); allowed != nil && len(allowed.Items) > 0 {
 		vs = append(vs, func(v any) (any, error) { // _validate_numeric_threshold_unit
 			for _, e := range thresholdEntries(v.(*pyval.Dict)) {
-				if !has(e, "number") {
+				if !e.HasStr("number") {
 					continue
 				}
 				u, ok := e.GetStr("unit_of_measurement")
@@ -136,7 +136,7 @@ func NumericThreshold(cfg *pyval.Dict) schema.Validator {
 			return v, nil
 		})
 	}
-	if number, _ := get(cfg, "number").(*pyval.Dict); number != nil {
+	if number, _ := cfg.Value("number").(*pyval.Dict); number != nil {
 		lo, hasLo := number.GetStr("min")
 		hi, hasHi := number.GetStr("max")
 		vs = append(vs, func(v any) (any, error) { // _validate_numeric_threshold_number_range
@@ -157,8 +157,6 @@ func NumericThreshold(cfg *pyval.Dict) schema.Validator {
 	}
 	return schema.All(vs...)
 }
-
-func has(d *pyval.Dict, k string) bool { _, ok := d.GetStr(k); return ok }
 
 // strOrNone is probatio's Any(str, None): "expected str or None".
 func strOrNone(v any) (any, error) {

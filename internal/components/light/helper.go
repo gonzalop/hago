@@ -138,13 +138,8 @@ func pop(d *pyval.Dict, key string) (any, bool) {
 	return v, ok
 }
 
-func has(d *pyval.Dict, key string) bool {
-	_, ok := d.GetStr(key)
-	return ok
-}
-
 func setDefault(d *pyval.Dict, key string, v any) {
-	if !has(d, key) {
+	if !d.HasStr(key) {
 		_ = d.Set(key, v)
 	}
 }
@@ -179,7 +174,7 @@ func toInt(v any) int64 {
 // (preprocess_turn_on_alternatives). It does nothing while a brightness
 // step is pending.
 func PreprocessTurnOnAlternatives(p *Profiles, params *pyval.Dict) {
-	if has(params, AttrBrightnessStep) || has(params, AttrBrightnessStepPct) {
+	if params.HasStr(AttrBrightnessStep) || params.HasStr(AttrBrightnessStepPct) {
 		return
 	}
 	if name, ok := pop(params, AttrProfile); ok && p != nil {
@@ -227,7 +222,7 @@ func FilterTurnOffParams(l Light, params *pyval.Dict) *pyval.Dict {
 // (process_turn_off_params).
 func ProcessTurnOffParams(p *Profiles, l Light, params *pyval.Dict) *pyval.Dict {
 	params = params.Copy()
-	if !has(params, AttrTransition) && p != nil {
+	if !params.HasStr(AttrTransition) && p != nil {
 		p.ApplyDefault(l.EntityBase().EntityID(), true, params)
 	}
 	return params
@@ -298,7 +293,7 @@ func ProcessTurnOnParams(p *Profiles, l Light, params *pyval.Dict) (*pyval.Dict,
 func processTurnOn(p *Profiles, s *lightState, params *pyval.Dict) (*pyval.Dict, error) {
 	params = params.Copy()
 
-	if params.Len() > 0 && (has(params, AttrBrightnessStep) || has(params, AttrBrightnessStepPct)) {
+	if params.Len() > 0 && (params.HasStr(AttrBrightnessStep) || params.HasStr(AttrBrightnessStepPct)) {
 		var b int64
 		if s.on && s.brightness != nil && *s.brightness != 0 {
 			b = *s.brightness
@@ -315,7 +310,7 @@ func processTurnOn(p *Profiles, s *lightState, params *pyval.Dict) (*pyval.Dict,
 		PreprocessTurnOnAlternatives(p, params)
 	}
 
-	if params.Len() == 0 || !s.on || !has(params, AttrTransition) {
+	if params.Len() == 0 || !s.on || !params.HasStr(AttrTransition) {
 		if p != nil {
 			p.ApplyDefault(s.id, s.on, params)
 		}
@@ -329,7 +324,7 @@ func processTurnOn(p *Profiles, s *lightState, params *pyval.Dict) (*pyval.Dict,
 	minK, maxK := float64(s.minK), float64(s.maxK)
 
 	// Emulate a colour temperature the light does not support.
-	if has(params, AttrColorTempKelvin) {
+	if params.HasStr(AttrColorTempKelvin) {
 		if !supported(ColorModeColorTemp) && supported(ColorModeRGBWW) {
 			ct, _ := pop(params, AttrColorTempKelvin)
 			bv, ok := params.GetStr(AttrBrightness)
@@ -360,25 +355,25 @@ func processTurnOn(p *Profiles, s *lightState, params *pyval.Dict) (*pyval.Dict,
 	// Convert a colour to the colour space the light supports.
 	var err error
 	switch {
-	case has(params, AttrHSColor) && !supported(ColorModeHS):
+	case params.HasStr(AttrHSColor) && !supported(ColorModeHS):
 		v, _ := pop(params, AttrHSColor)
 		hs := floats(v)
 		err = fromRGB(s, params, modes, func() [3]int { return color.HSToRGB(hs[0], hs[1]) }, ColorModeHS,
 			func() [2]float64 { return color.HSToXY(hs[0], hs[1]) })
-	case has(params, AttrRGBColor) && !supported(ColorModeRGB):
+	case params.HasStr(AttrRGBColor) && !supported(ColorModeRGB):
 		v, _ := pop(params, AttrRGBColor)
 		c := floats(v)
 		err = fromRGB(s, params, modes, func() [3]int { return [3]int{int(c[0]), int(c[1]), int(c[2])} }, ColorModeRGB, nil)
-	case has(params, AttrXYColor) && !supported(ColorModeXY):
+	case params.HasStr(AttrXYColor) && !supported(ColorModeXY):
 		v, _ := pop(params, AttrXYColor)
 		xy := floats(v)
 		err = fromXY(s, params, modes, xy)
-	case has(params, AttrRGBWColor) && !supported(ColorModeRGBW):
+	case params.HasStr(AttrRGBWColor) && !supported(ColorModeRGBW):
 		v, _ := pop(params, AttrRGBWColor)
 		c := floats(v)
 		rgb := color.RGBWToRGB(c[0], c[1], c[2], c[3])
 		err = fromRGB(s, params, modes, func() [3]int { return rgb }, ColorModeRGBW, nil)
-	case has(params, AttrRGBWWColor) && !supported(ColorModeRGBWW):
+	case params.HasStr(AttrRGBWWColor) && !supported(ColorModeRGBWW):
 		v, _ := pop(params, AttrRGBWWColor)
 		c := floats(v)
 		rgb, cerr := color.RGBWWToRGB(c[0], c[1], c[2], c[3], c[4], minK, maxK)

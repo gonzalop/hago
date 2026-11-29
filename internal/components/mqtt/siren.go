@@ -75,7 +75,7 @@ func (s *mqttSiren) setupFromConfig(conf *pyval.Dict) {
 	}
 	s.extra = pyval.NewDict()
 	features := siren.FeatureTurnOff | siren.FeatureTurnOn
-	if boolOr(conf, "support_duration", true) {
+	if conf.BoolOr("support_duration", true) {
 		features |= siren.FeatureDuration
 		_ = s.extra.Set(siren.AttrDuration, nil)
 	}
@@ -85,13 +85,13 @@ func (s *mqttSiren) setupFromConfig(conf *pyval.Dict) {
 		s.AttrAvailableTones = entity.Set(tones)
 		_ = s.extra.Set(siren.AttrTone, nil)
 	}
-	if boolOr(conf, "support_volume_set", true) {
+	if conf.BoolOr("support_volume_set", true) {
 		features |= siren.FeatureVolumeSet
 		_ = s.extra.Set(siren.AttrVolumeLevel, nil)
 	}
 	s.Attr.SupportedFeatures = &features
 	_, hasState := conf.GetStr("state_topic")
-	s.optimistic = boolOr(conf, "optimistic", false) || !hasState
+	s.optimistic = conf.BoolOr("optimistic", false) || !hasState
 	s.Attr.AssumedState = s.optimistic
 	if s.optimistic {
 		s.AttrIsOn = new(false)

@@ -50,7 +50,7 @@ func applyCommonBaseAttrs(b *entity.Base, cfg *pyval.Dict, entry *configentries.
 	b.Attr.Name = entity.Set(optStrField(cfg, attrSensorName))
 	b.Attr.DeviceInfo = deviceInfoFromRegistration(entry.Data())
 	b.Attr.ShouldPoll = entity.Set(false)
-	b.Attr.RegistryEnabledDefault = entity.Set(!boolField(cfg, attrSensorDisabled))
+	b.Attr.RegistryEnabledDefault = entity.Set(!cfg.BoolOr(attrSensorDisabled, false))
 	updateCommonDynamicAttrs(b, cfg)
 }
 

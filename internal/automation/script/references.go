@@ -44,7 +44,7 @@ func (r *References) walkSequence(seq []*pyval.Dict) {
 		case cv.ActionCallService:
 			extractTargetKey(step, "entity_id", r.Entities)
 			for _, key := range []string{"target", "data", "data_template"} {
-				if sub, ok := dictField(step, key); ok {
+				if sub, ok := step.DictOK(key); ok {
 					extractTargetKey(sub, "entity_id", r.Entities)
 					extractTargetKey(sub, "device_id", r.Devices)
 					extractTargetKey(sub, "area_id", r.Areas)
@@ -68,24 +68,24 @@ func (r *References) walkSequence(seq []*pyval.Dict) {
 			}
 
 		case cv.ActionDevice:
-			if id, ok := strField(step, "device_id"); ok && id != "" {
+			if id, ok := step.StrOK("device_id"); ok && id != "" {
 				r.Devices[id] = struct{}{}
 			}
-			if id, ok := strField(step, "entity_id"); ok && core.ValidEntityID(id) {
+			if id, ok := step.StrOK("entity_id"); ok && core.ValidEntityID(id) {
 				r.Entities[id] = struct{}{}
 			}
 
 		case cv.ActionScene:
-			if id, ok := strField(step, "scene"); ok && id != "" {
+			if id, ok := step.StrOK("scene"); ok && id != "" {
 				r.Entities[id] = struct{}{}
 			}
 
 		case cv.ActionEvent:
-			if ed, ok := dictField(step, "event_data"); ok {
-				if id, ok := strField(ed, "device_id"); ok && id != "" {
+			if ed, ok := step.DictOK("event_data"); ok {
+				if id, ok := ed.StrOK("device_id"); ok && id != "" {
 					r.Devices[id] = struct{}{}
 				}
-				if id, ok := strField(ed, "entity_id"); ok && core.ValidEntityID(id) {
+				if id, ok := ed.StrOK("entity_id"); ok && core.ValidEntityID(id) {
 					r.Entities[id] = struct{}{}
 				}
 			}
@@ -111,7 +111,7 @@ func (r *References) walkSequence(seq []*pyval.Dict) {
 			r.walkListField(step, "else")
 
 		case cv.ActionRepeat:
-			if rep, ok := dictField(step, "repeat"); ok {
+			if rep, ok := step.DictOK("repeat"); ok {
 				r.addConditionList(rep, "while")
 				r.addConditionList(rep, "until")
 				r.walkListField(rep, "sequence")
@@ -207,22 +207,4 @@ func addAll(dst map[string]struct{}, ids []string) {
 			dst[id] = struct{}{}
 		}
 	}
-}
-
-func strField(d *pyval.Dict, k string) (string, bool) {
-	v, ok := d.GetStr(k)
-	if !ok {
-		return "", false
-	}
-	s, ok := v.(string)
-	return s, ok
-}
-
-func dictField(d *pyval.Dict, k string) (*pyval.Dict, bool) {
-	v, ok := d.GetStr(k)
-	if !ok {
-		return nil, false
-	}
-	sub, ok := v.(*pyval.Dict)
-	return sub, ok
 }

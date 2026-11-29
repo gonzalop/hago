@@ -117,16 +117,16 @@ func (c *Component) loginFlowCreate(w http.ResponseWriter, r *http.Request) erro
 }
 
 func (c *Component) createFlow(w http.ResponseWriter, r *http.Request, data *pyval.Dict) error {
-	clientID, _ := dictStr(data, "client_id")
-	redirectURI, _ := dictStr(data, "redirect_uri")
+	clientID, _ := data.StrOK("client_id")
+	redirectURI, _ := data.StrOK("redirect_uri")
 	if !VerifyClientID(clientID, reqScheme(r), reqHost(r)) {
 		return httpapi.JSONMessage(w, r, http.StatusBadRequest, "Invalid client id", "")
 	}
-	if rt, ok := dictStr(data, "response_type"); ok && rt != "code" {
+	if rt, ok := data.StrOK("response_type"); ok && rt != "code" {
 		return httpapi.JSONMessage(w, r, http.StatusBadRequest, "Response type not supported", "")
 	}
-	challenge, hasChallenge := dictStr(data, "code_challenge")
-	method, hasMethod := dictStr(data, "code_challenge_method")
+	challenge, hasChallenge := data.StrOK("code_challenge")
+	method, hasMethod := data.StrOK("code_challenge_method")
 	if hasMethod && challenge == "" {
 		return httpapi.JSONMessage(w, r, http.StatusBadRequest, "code_challenge required when code_challenge_method is provided", "")
 	}
@@ -199,7 +199,7 @@ func (c *Component) loginFlowStep(w http.ResponseWriter, r *http.Request) error 
 }
 
 func (c *Component) stepFlow(w http.ResponseWriter, r *http.Request, id string, data *pyval.Dict) error {
-	clientID, _ := dictStr(data, "client_id")
+	clientID, _ := data.StrOK("client_id")
 	data.Delete("client_id")
 	if !VerifyClientID(clientID, reqScheme(r), reqHost(r)) {
 		return httpapi.JSONMessage(w, r, http.StatusBadRequest, "Invalid client id", "")

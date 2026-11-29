@@ -120,9 +120,9 @@ func (s *Sidecar) SetupYAML(yamlCfg *config.Config, notifyError func(component, 
 	}
 
 	data := buildEntryData(
-		strFromDict(sec, ConfURL),
-		strFromDict(sec, ConfToken),
-		boolFromDict(sec, ConfVerifySSL, true),
+		sec.Str(ConfURL),
+		sec.Str(ConfToken),
+		sec.BoolOr(ConfVerifySSL, true),
 		strSliceFromDict(sec, ConfIncludeDomains),
 		strSliceFromDict(sec, ConfExcludeDomains),
 		strSliceFromDict(sec, ConfForwardEvents),

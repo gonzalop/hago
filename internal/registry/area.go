@@ -347,12 +347,12 @@ func (ar *AreaRegistry) Reorder(ids []string) error {
 // setupListeners is _async_setup_cleanup.
 func (ar *AreaRegistry) setupListeners() {
 	ar.r.listen(EventFloorRegistryUpdated, func(d *pyval.Dict) {
-		for _, a := range ar.ForFloor(dataStr(d, "floor_id")) {
+		for _, a := range ar.ForFloor(d.Str("floor_id")) {
 			_, _ = ar.Update(a.ID, AreaUpdate{FloorID: Null()})
 		}
 	}, "remove")
 	ar.r.listen(EventLabelRegistryUpdated, func(d *pyval.Dict) {
-		label := dataStr(d, "label_id")
+		label := d.Str("label_id")
 		for _, a := range ar.ForLabel(label) {
 			_, _ = ar.Update(a.ID, AreaUpdate{Labels: Set(without(a.Labels, label))})
 		}
@@ -362,7 +362,7 @@ func (ar *AreaRegistry) setupListeners() {
 		if oldID == nil {
 			return
 		}
-		newID := dataStr(d, "entity_id")
+		newID := d.Str("entity_id")
 		for _, a := range ar.List() {
 			hum := strEq(a.HumidityEntityID, oldID)
 			temp := strEq(a.TemperatureEntityID, oldID)

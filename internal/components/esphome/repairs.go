@@ -25,9 +25,9 @@ func (e *ESPHome) RegisterRepairs(r *repairs.Repairs) {
 }
 
 func (e *ESPHome) deviceConflictRepairFlow(f *flow.Flow, data *pyval.Dict) flow.Handler {
-	entryID := strFromDict(data, "entry_id")
-	mac := strFromDict(data, "mac")
-	storedMAC := strFromDict(data, "stored_mac")
+	entryID := data.Str("entry_id")
+	mac := data.Str("mac")
+	storedMAC := data.Str("stored_mac")
 
 	return flow.Steps{
 		"init": func(_ *pyval.Dict) (*flow.Result, error) {

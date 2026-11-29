@@ -131,7 +131,7 @@ func newYAMLDashboard(h *core.Hass, urlPath any, conf *pyval.Dict) *dashboard {
 	file := configFile
 	d := &dashboard{hass: h, urlPath: urlPath}
 	if conf != nil {
-		file = pyval.Str(get(conf, "filename"))
+		file = pyval.Str(conf.Value("filename"))
 		d.item = withURL(conf, urlPath.(string))
 	}
 	d.yamlPath = filepath.Join(h.ConfigDir, file)

@@ -118,7 +118,7 @@ func (l *lightBase) discoverySchema() schema.Validator { return l.discovery }
 
 // setupCommon is the start of the classes' _setup_from_config.
 func (l *lightBase) setupCommon(conf *pyval.Dict) {
-	l.ctKelvin = boolOr(conf, "color_temp_kelvin", false)
+	l.ctKelvin = conf.BoolOr("color_temp_kelvin", false)
 	l.AttrMinColorTempKelvin = new(int64(light.DefaultMinKelvin))
 	if m := getInt(conf, "max_mireds", 0); m != 0 {
 		k, _ := color.MiredToKelvin(float64(m))

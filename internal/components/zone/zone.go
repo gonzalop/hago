@@ -105,11 +105,6 @@ type Zone struct {
 	trackers map[string]bool
 }
 
-func get(d *pyval.Dict, k string) any {
-	v, _ := d.GetStr(k)
-	return v
-}
-
 func newZone(config *pyval.Dict, editable bool) *Zone {
 	z := &Zone{editable: editable, persons: map[string]bool{}, trackers: map[string]bool{}}
 	z.applyConfig(config)
@@ -120,7 +115,7 @@ func newZone(config *pyval.Dict, editable bool) *Zone {
 // the entity's attribute lock once the entity is added.
 func (z *Zone) applyConfig(config *pyval.Dict) {
 	z.config = config
-	name := pyval.Str(get(config, "name"))
+	name := pyval.Str(config.Value("name"))
 	z.Attr.Name = entity.Set(&name)
 	z.Attr.ShouldPoll = entity.Set(false)
 	if id, ok := config.GetStr("id"); ok {
@@ -153,8 +148,8 @@ func (z *Zone) generateAttrs() {
 	z.mu.Lock()
 	defer z.mu.Unlock()
 	z.Attr.ExtraStateAttributes = entity.Set(pyval.DictOf(
-		"latitude", get(z.config, "latitude"), "longitude", get(z.config, "longitude"),
-		"radius", get(z.config, "radius"), "passive", get(z.config, "passive"),
+		"latitude", z.config.Value("latitude"), "longitude", z.config.Value("longitude"),
+		"radius", z.config.Value("radius"), "passive", z.config.Value("passive"),
 		"persons", sortedKeys(z.persons), "device_trackers", sortedKeys(z.trackers), "editable", z.editable,
 	))
 }
@@ -205,8 +200,8 @@ func (z *Zone) AddedToHass(context.Context) error {
 	entity.Apply(z, z.generateAttrs)
 	track := func(set map[string]bool) func(ev *core.Event) {
 		return func(ev *core.Event) {
-			id := pyval.Str(get(ev.Data, "entity_id"))
-			s, _ := get(ev.Data, "new_state").(*core.State)
+			id := pyval.Str(ev.Data.Value("entity_id"))
+			s, _ := ev.Data.Value("new_state").(*core.State)
 			z.mu.Lock()
 			before := len(set)
 			if z.inZone(s) {
@@ -264,7 +259,7 @@ func Setup(o Options) (*collection.Collection, error) {
 			}
 			return v.(*pyval.Dict), nil
 		},
-		SuggestedID: func(d *pyval.Dict) string { return pyval.Str(get(d, "name")) },
+		SuggestedID: func(d *pyval.Dict) string { return pyval.Str(d.Value("name")) },
 		Update: func(item, d *pyval.Dict) (*pyval.Dict, error) {
 			v, err := updateSchema.Validate(d)
 			if err != nil {

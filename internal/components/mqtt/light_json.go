@@ -52,14 +52,14 @@ type mqttLightJSON struct {
 func (l *mqttLightJSON) setupFromConfig(conf *pyval.Dict) {
 	l.conf = conf
 	l.setupCommon(conf)
-	l.optimistic = boolOr(conf, "optimistic", false) || !hasKey(conf, "state_topic")
+	l.optimistic = conf.BoolOr("optimistic", false) || !hasKey(conf, "state_topic")
 	l.Attr.AssumedState = l.optimistic
 	var sf int64
 	if p := l.Attr.SupportedFeatures; p != nil {
 		sf = *p
 	}
 	for k, bit := range map[string]int64{"effect": light.FeatureEffect, "flash": light.FeatureFlash, "transition": light.FeatureTransition} {
-		if boolOr(conf, k, false) {
+		if conf.BoolOr(k, false) {
 			sf |= bit
 		}
 	}
@@ -74,7 +74,7 @@ func (l *mqttLightJSON) setupFromConfig(conf *pyval.Dict) {
 		if len(l.AttrSupportedColorModes) == 1 {
 			l.AttrColorMode = new(l.AttrSupportedColorModes[0])
 		}
-	case boolOr(conf, "brightness", false):
+	case conf.BoolOr("brightness", false):
 		l.AttrSupportedColorModes = []string{light.ColorModeBrightness}
 		l.AttrColorMode = new(light.ColorModeBrightness)
 	default:
@@ -360,7 +360,7 @@ func (l *mqttLightJSON) TurnOn(ctx context.Context, params *pyval.Dict) error {
 	// scale is _scale_rgbxx, which pops the brightness.
 	scale := func(c []int64) []int64 {
 		b := int64(255)
-		if !boolOr(conf, "brightness", false) && hasBri {
+		if !conf.BoolOr("brightness", false) && hasBri {
 			b, hasBri = bri, false
 		}
 		out := make([]int64, len(c))

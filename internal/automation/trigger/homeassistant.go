@@ -83,19 +83,9 @@ func validateNumericState(e *Env, s *schemas, config *pyval.Dict) (*pyval.Dict, 
 	return e.resolveEntityIDs(out.(*pyval.Dict))
 }
 
-func get(d *pyval.Dict, key string) any {
-	v, _ := d.GetStr(key)
-	return v
-}
-
-func has(d *pyval.Dict, key string) bool {
-	_, ok := d.GetStr(key)
-	return ok
-}
-
 func attachHomeAssistant(e *Env, config *pyval.Dict, action Action, info *Info) (func(), error) {
 	h := e.Hass
-	event := get(config, "event")
+	event := config.Value("event")
 	if event == "shutdown" {
 		return h.AddShutdownJob(func(context.Context) {
 			action(info.payload("platform", "homeassistant", "event", event, "description", "Home Assistant stopping"), nil)
@@ -167,7 +157,7 @@ func homeassistantClasses() map[string]*class {
 // attachEvent is the event platform's async_attach_trigger.
 func attachEvent(e *Env, config *pyval.Dict, action Action, info *Info) (func(), error) {
 	vars := info.variables()
-	rendered, err := cv.RenderComplex(get(config, "event_type"), vars, true)
+	rendered, err := cv.RenderComplex(config.Value("event_type"), vars, true)
 	if err != nil {
 		return nil, err
 	}
@@ -180,8 +170,8 @@ func attachEvent(e *Env, config *pyval.Dict, action Action, info *Info) (func(),
 		types = append(types, s)
 	}
 	var dataMatch func(*pyval.Dict) bool
-	if has(config, "event_data") {
-		want, err := cv.RenderComplex(get(config, "event_data"), vars, true)
+	if config.HasStr("event_data") {
+		want, err := cv.RenderComplex(config.Value("event_data"), vars, true)
 		if err != nil {
 			return nil, err
 		}
@@ -190,8 +180,8 @@ func attachEvent(e *Env, config *pyval.Dict, action Action, info *Info) (func(),
 		}
 	}
 	var ctxMatch func(*pyval.Dict) bool
-	if has(config, "context") {
-		want, err := cv.RenderComplex(get(config, "context"), vars, true)
+	if config.HasStr("context") {
+		want, err := cv.RenderComplex(config.Value("context"), vars, true)
 		if err != nil {
 			return nil, err
 		}
@@ -325,10 +315,10 @@ func stateMatch(param any, invert bool) func(any) bool {
 }
 
 func matcher(config *pyval.Dict, key, notKey string) func(any) bool {
-	if v := get(config, key); v != nil {
+	if v := config.Value(key); v != nil {
 		return stateMatch(v, false)
 	}
-	if v := get(config, notKey); v != nil {
+	if v := config.Value(notKey); v != nil {
 		return stateMatch(v, true)
 	}
 	return stateMatch(nil, false)
@@ -367,17 +357,17 @@ func withTrigger(vars map[string]any, trig *pyval.Dict) map[string]any {
 // attachState is the state platform's async_attach_trigger.
 func attachState(e *Env, config *pyval.Dict, action Action, info *Info) (func(), error) {
 	h := e.Hass
-	ids := pyval.Strings(get(config, "entity_id"))
+	ids := pyval.Strings(config.Value("entity_id"))
 	matchFrom := matcher(config, "from", "not_from")
 	matchTo := matcher(config, "to", "not_to")
-	timeDelta := get(config, "for")
-	matchAll := !has(config, "from") && !has(config, "not_from") && !has(config, "not_to") && !has(config, "to")
-	attribute := get(config, "attribute")
+	timeDelta := config.Value("for")
+	matchAll := !config.HasStr("from") && !config.HasStr("not_from") && !config.HasStr("not_to") && !config.HasStr("to")
+	attribute := config.Value("attribute")
 	var mu sync.Mutex
 	unsubSame := map[string]func(){}
 	period := map[string]pyval.TimeDelta{}
 	listener := func(ev *core.Event) {
-		entity := pyval.Str(get(ev.Data, "entity_id"))
+		entity := pyval.Str(ev.Data.Value("entity_id"))
 		from, to := stateOf(ev.Data, "old_state"), stateOf(ev.Data, "new_state")
 		oldValue, newValue := valueOf(from, attribute), valueOf(to, attribute)
 		if attribute != nil && pyval.Equal(oldValue, newValue) {
@@ -408,7 +398,7 @@ func attachState(e *Env, config *pyval.Dict, action Action, info *Info) (func(),
 			h.Log.Error("Error rendering '"+info.Name+"' for template: "+err.Error(), "logger", loggerState)
 			return
 		}
-		fromOnly := has(config, "from") && !has(config, "to")
+		fromOnly := config.HasStr("from") && !config.HasStr("to")
 		check := func(_ string, _, st *core.State) bool {
 			if st == nil {
 				return false
@@ -451,11 +441,11 @@ func attributeKey(attribute any) *string {
 // attachNumericState is the numeric_state platform's async_attach_trigger.
 func attachNumericState(e *Env, config *pyval.Dict, action Action, info *Info) (func(), error) {
 	h := e.Hass
-	ids := pyval.Strings(get(config, "entity_id"))
-	below, above := get(config, "below"), get(config, "above")
-	timeDelta := get(config, "for")
-	tpl, _ := get(config, "value_template").(*cv.Template)
-	attribute := get(config, "attribute")
+	ids := pyval.Strings(config.Value("entity_id"))
+	below, above := config.Value("below"), config.Value("above")
+	timeDelta := config.Value("for")
+	tpl, _ := config.Value("value_template").(*cv.Template)
+	attribute := config.Value("attribute")
 	attr := attributeKey(attribute)
 	var mu sync.Mutex
 	unsubSame := map[string]func(){}
@@ -479,7 +469,7 @@ func attachNumericState(e *Env, config *pyval.Dict, action Action, info *Info) (
 		}
 	}
 	listener := func(ev *core.Event) {
-		entity := pyval.Str(get(ev.Data, "entity_id"))
+		entity := pyval.Str(ev.Data.Value("entity_id"))
 		from, to := stateOf(ev.Data, "old_state"), stateOf(ev.Data, "new_state")
 		if to == nil {
 			return
@@ -551,7 +541,7 @@ func attachNumericState(e *Env, config *pyval.Dict, action Action, info *Info) (
 
 // attachTimePattern is the time_pattern platform's async_attach_trigger.
 func attachTimePattern(e *Env, config *pyval.Dict, action Action, info *Info) (func(), error) {
-	hours, minutes, seconds := get(config, "hours"), get(config, "minutes"), get(config, "seconds")
+	hours, minutes, seconds := config.Value("hours"), config.Value("minutes"), config.Value("seconds")
 	if minutes == nil && hours != nil {
 		minutes = int64(0)
 	}

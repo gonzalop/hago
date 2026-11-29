@@ -73,34 +73,34 @@ func TestEnergyStorageMinorMigration(t *testing.T) {
 	if data == nil {
 		t.Fatal("expected migrated data, got nil")
 	}
-	if !has(data, "device_consumption_water") {
+	if !data.HasStr("device_consumption_water") {
 		t.Error("missing device_consumption_water after migration")
 	}
-	if !has(data, "device_consumption_gas") {
+	if !data.HasStr("device_consumption_gas") {
 		t.Error("missing device_consumption_gas after migration")
 	}
-	srcs := list(get(data, "energy_sources"))
+	srcs := list(data.Value("energy_sources"))
 	if srcs == nil || len(srcs.Items) != 2 {
 		t.Fatalf("energy_sources = %v, want 2 items", srcs)
 	}
 	grid := dict(srcs.Items[0])
-	if has(grid, "flow_from") || has(grid, "flow_to") || has(grid, "cost_adjustment_day") {
+	if grid.HasStr("flow_from") || grid.HasStr("flow_to") || grid.HasStr("cost_adjustment_day") {
 		t.Errorf("grid still has legacy fields: %v", grid)
 	}
-	if got, _ := str(grid, "stat_energy_from"); got != "sensor.grid_import" {
+	if got, _ := grid.StrOK("stat_energy_from"); got != "sensor.grid_import" {
 		t.Errorf("stat_energy_from = %q, want sensor.grid_import", got)
 	}
-	if got, _ := str(grid, "stat_energy_to"); got != "sensor.grid_export" {
+	if got, _ := grid.StrOK("stat_energy_to"); got != "sensor.grid_export" {
 		t.Errorf("stat_energy_to = %q, want sensor.grid_export", got)
 	}
-	if got := get(grid, "number_energy_price_export"); got != 0.12 {
+	if got := grid.Value("number_energy_price_export"); got != 0.12 {
 		t.Errorf("number_energy_price_export = %v, want 0.12", got)
 	}
-	if got, _ := str(grid, "stat_rate"); got != "sensor.grid_power" {
+	if got, _ := grid.StrOK("stat_rate"); got != "sensor.grid_power" {
 		t.Errorf("stat_rate = %q, want sensor.grid_power", got)
 	}
 	solar := dict(srcs.Items[1])
-	if has(solar, "cost_adjustment_day") {
+	if solar.HasStr("cost_adjustment_day") {
 		t.Errorf("solar still has cost_adjustment_day: %v", solar)
 	}
 

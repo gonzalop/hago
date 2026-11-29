@@ -80,9 +80,9 @@ func initToggleAndSimple() {
 			return validateEntitySchema(e, config, lightActSch)
 		},
 		call: func(ctx context.Context, e *Env, config *pyval.Dict, _ map[string]any, hctx *core.Context) error {
-			t := pyval.Str(mustGet(config, "type"))
+			t := pyval.Str(config.Value("type"))
 			if t == "turn_off" || t == "toggle" {
-				return callEntityService(ctx, e, light.Domain, t, mustGet(config, "entity_id"), nil, hctx)
+				return callEntityService(ctx, e, light.Domain, t, config.Value("entity_id"), nil, hctx)
 			}
 			extra := map[string]any{}
 			switch t {
@@ -101,7 +101,7 @@ func initToggleAndSimple() {
 					extra[light.AttrBrightnessPct] = pct
 				}
 			}
-			return callEntityService(ctx, e, light.Domain, "turn_on", mustGet(config, "entity_id"), extra, hctx)
+			return callEntityService(ctx, e, light.Domain, "turn_on", config.Value("entity_id"), extra, hctx)
 		},
 		list: func(e *Env, deviceID string) []*pyval.Dict {
 			baseAct, _ := toggleActionValidate(e, light.Domain)
@@ -123,14 +123,14 @@ func initToggleAndSimple() {
 			return actions
 		},
 		capabilities: func(e *Env, config *pyval.Dict) (*form.Schema, error) {
-			if pyval.Str(mustGet(config, "type")) != "turn_on" {
+			if pyval.Str(config.Value("type")) != "turn_on" {
 				return nil, nil
 			}
 			var modes []string
 			var features int64
 			reg := e.entities()
 			if reg != nil {
-				if entry := reg.Get(pyval.Str(mustGet(config, "entity_id"))); entry != nil {
+				if entry := reg.Get(pyval.Str(config.Value("entity_id"))); entry != nil {
 					modes, _, _ = light.GetSupportedColorModes(e.Hass, reg, entry.EntityID)
 					features = entitySupportedFeatures(e, entry.EntityID)
 				}
@@ -177,7 +177,7 @@ func initToggleAndSimple() {
 			return validateEntitySchema(e, config, btnActSch)
 		},
 		call: func(ctx context.Context, e *Env, config *pyval.Dict, _ map[string]any, hctx *core.Context) error {
-			return callEntityService(ctx, e, button.Domain, button.ServicePress, mustGet(config, "entity_id"), nil, hctx)
+			return callEntityService(ctx, e, button.Domain, button.ServicePress, config.Value("entity_id"), nil, hctx)
 		},
 		list: func(e *Env, deviceID string) []*pyval.Dict {
 			return listForEntities(e, deviceID, button.Domain, func(entryID, _ string) []*pyval.Dict {
@@ -199,8 +199,8 @@ func initToggleAndSimple() {
 			return validateEntitySchema(e, config, numActSch)
 		},
 		call: func(ctx context.Context, e *Env, config *pyval.Dict, _ map[string]any, hctx *core.Context) error {
-			return callEntityService(ctx, e, number.Domain, number.ServiceSetValue, mustGet(config, "entity_id"),
-				map[string]any{number.AttrValue: mustGet(config, "value")}, hctx)
+			return callEntityService(ctx, e, number.Domain, number.ServiceSetValue, config.Value("entity_id"),
+				map[string]any{number.AttrValue: config.Value("value")}, hctx)
 		},
 		list: func(e *Env, deviceID string) []*pyval.Dict {
 			return listForEntities(e, deviceID, number.Domain, func(entryID, _ string) []*pyval.Dict {
@@ -225,8 +225,8 @@ func initToggleAndSimple() {
 			return validateEntitySchema(e, config, textActSch)
 		},
 		call: func(ctx context.Context, e *Env, config *pyval.Dict, _ map[string]any, hctx *core.Context) error {
-			return callEntityService(ctx, e, text.Domain, text.ServiceSetValue, mustGet(config, "entity_id"),
-				map[string]any{text.AttrValue: mustGet(config, "value")}, hctx)
+			return callEntityService(ctx, e, text.Domain, text.ServiceSetValue, config.Value("entity_id"),
+				map[string]any{text.AttrValue: config.Value("value")}, hctx)
 		},
 		list: func(e *Env, deviceID string) []*pyval.Dict {
 			return listForEntities(e, deviceID, text.Domain, func(entryID, _ string) []*pyval.Dict {
@@ -251,10 +251,10 @@ func initToggleAndSimple() {
 		},
 		call: func(ctx context.Context, e *Env, config *pyval.Dict, _ map[string]any, hctx *core.Context) error {
 			svc := "turn_off"
-			if pyval.Str(mustGet(config, "type")) == "turn_on" {
+			if pyval.Str(config.Value("type")) == "turn_on" {
 				svc = "turn_on"
 			}
-			return callEntityService(ctx, e, waterheater.Domain, svc, mustGet(config, "entity_id"), nil, hctx)
+			return callEntityService(ctx, e, waterheater.Domain, svc, config.Value("entity_id"), nil, hctx)
 		},
 		list: func(e *Env, deviceID string) []*pyval.Dict {
 			return listForEntities(e, deviceID, waterheater.Domain, func(entryID, _ string) []*pyval.Dict {
@@ -292,7 +292,7 @@ func initToggleAndSimple() {
 			return validateEntitySchema(e, config, lockActSch)
 		},
 		call: func(ctx context.Context, e *Env, config *pyval.Dict, _ map[string]any, hctx *core.Context) error {
-			return callEntityService(ctx, e, lock.Domain, pyval.Str(mustGet(config, "type")), mustGet(config, "entity_id"), nil, hctx)
+			return callEntityService(ctx, e, lock.Domain, pyval.Str(config.Value("type")), config.Value("entity_id"), nil, hctx)
 		},
 		list: func(e *Env, deviceID string) []*pyval.Dict {
 			return listForEntities(e, deviceID, lock.Domain, func(entryID, entityID string) []*pyval.Dict {
@@ -319,9 +319,9 @@ func initToggleAndSimple() {
 			f(req("type"), schema.In("is_cleaning", "is_docked")),
 		),
 		fromConfig: func(e *Env, ce *condition.Env, config *pyval.Dict) (condition.Checker, error) {
-			eid := resolveEntityID(e.entities(), pyval.Str(mustGet(config, "entity_id")))
+			eid := resolveEntityID(e.entities(), pyval.Str(config.Value("entity_id")))
 			want := []string{vacuum.ActivityCleaning, vacuum.ActivityReturning}
-			if pyval.Str(mustGet(config, "type")) == "is_docked" {
+			if pyval.Str(config.Value("type")) == "is_docked" {
 				want = []string{vacuum.ActivityDocked}
 			}
 			return condition.CheckerFunc(func(_ context.Context, _ map[string]any) (condition.Result, error) {
@@ -350,10 +350,10 @@ func initToggleAndSimple() {
 		},
 		call: func(ctx context.Context, e *Env, config *pyval.Dict, _ map[string]any, hctx *core.Context) error {
 			svc := vacuum.ServiceStart
-			if pyval.Str(mustGet(config, "type")) == "dock" {
+			if pyval.Str(config.Value("type")) == "dock" {
 				svc = vacuum.ServiceReturnToBase
 			}
-			return callEntityService(ctx, e, vacuum.Domain, svc, mustGet(config, "entity_id"), nil, hctx)
+			return callEntityService(ctx, e, vacuum.Domain, svc, config.Value("entity_id"), nil, hctx)
 		},
 		list: func(e *Env, deviceID string) []*pyval.Dict {
 			return listForEntities(e, deviceID, vacuum.Domain, func(entryID, _ string) []*pyval.Dict {
@@ -379,7 +379,7 @@ func initSelect() {
 			)
 		},
 		attach: func(_ *Env, te *trigger.Env, config *pyval.Dict, action trigger.Action, info *trigger.Info) (func(), error) {
-			sc := pyval.DictOf("platform", "state", "entity_id", mustGet(config, "entity_id"))
+			sc := pyval.DictOf("platform", "state", "entity_id", config.Value("entity_id"))
 			for _, k := range []string{"to", "from", "for"} {
 				if v, ok := config.GetStr(k); ok {
 					_ = sc.Set(k, v)
@@ -397,7 +397,7 @@ func initSelect() {
 			})
 		},
 		capabilities: func(e *Env, config *pyval.Dict) (*form.Schema, error) {
-			opts := capabilityStrings(e, pyval.Str(mustGet(config, "entity_id")), selectcomp.AttrOptions)
+			opts := capabilityStrings(e, pyval.Str(config.Value("entity_id")), selectcomp.AttrOptions)
 			return form.New(
 				form.F(opt("from"), form.In(opts...)),
 				form.F(opt("to"), form.In(opts...)),
@@ -414,8 +414,8 @@ func initSelect() {
 			f(opt("for"), cv.PositiveTimePeriodDict),
 		),
 		fromConfig: func(e *Env, ce *condition.Env, config *pyval.Dict) (condition.Checker, error) {
-			eid := resolveEntityID(e.entities(), pyval.Str(mustGet(config, "entity_id")))
-			option := mustGet(config, "option")
+			eid := resolveEntityID(e.entities(), pyval.Str(config.Value("entity_id")))
+			option := config.Value("option")
 			forVal, _ := config.GetStr("for")
 			return condition.CheckerFunc(func(ctx context.Context, vars map[string]any) (condition.Result, error) {
 				if eid == "" || ce.Hass.States.Get(eid) == nil {
@@ -439,7 +439,7 @@ func initSelect() {
 			})
 		},
 		capabilities: func(e *Env, config *pyval.Dict) (*form.Schema, error) {
-			opts := capabilityStrings(e, pyval.Str(mustGet(config, "entity_id")), selectcomp.AttrOptions)
+			opts := capabilityStrings(e, pyval.Str(config.Value("entity_id")), selectcomp.AttrOptions)
 			return form.New(
 				form.F(req("option"), form.In(opts...)),
 				positiveTimePeriodField,
@@ -471,15 +471,15 @@ func initSelect() {
 			return validateEntitySchema(e, config, selectActSch)
 		},
 		call: func(ctx context.Context, e *Env, config *pyval.Dict, _ map[string]any, hctx *core.Context) error {
-			t := pyval.Str(mustGet(config, "type"))
+			t := pyval.Str(config.Value("type"))
 			extra := map[string]any{}
 			switch t {
 			case selectcomp.ServiceSelectOption:
-				extra[selectcomp.AttrOption] = mustGet(config, selectcomp.AttrOption)
+				extra[selectcomp.AttrOption] = config.Value(selectcomp.AttrOption)
 			case selectcomp.ServiceSelectNext, selectcomp.ServiceSelectPrevious:
-				extra[selectcomp.AttrCycle] = mustGet(config, selectcomp.AttrCycle)
+				extra[selectcomp.AttrCycle] = config.Value(selectcomp.AttrCycle)
 			}
-			return callEntityService(ctx, e, dom, t, mustGet(config, "entity_id"), extra, hctx)
+			return callEntityService(ctx, e, dom, t, config.Value("entity_id"), extra, hctx)
 		},
 		list: func(e *Env, deviceID string) []*pyval.Dict {
 			services := []string{
@@ -500,11 +500,11 @@ func initSelect() {
 			return out
 		},
 		capabilities: func(e *Env, config *pyval.Dict) (*form.Schema, error) {
-			switch pyval.Str(mustGet(config, "type")) {
+			switch pyval.Str(config.Value("type")) {
 			case selectcomp.ServiceSelectNext, selectcomp.ServiceSelectPrevious:
 				return form.New(form.F(schema.Default(selectcomp.AttrCycle, true), form.Boolean)), nil
 			case selectcomp.ServiceSelectOption:
-				opts := capabilityStrings(e, pyval.Str(mustGet(config, "entity_id")), selectcomp.AttrOptions)
+				opts := capabilityStrings(e, pyval.Str(config.Value("entity_id")), selectcomp.AttrOptions)
 				return form.New(form.F(req(selectcomp.AttrOption), form.In(opts...))), nil
 			}
 			return nil, nil
@@ -593,8 +593,8 @@ func initAlarmControlPanel() {
 			if code, ok := config.GetStr("code"); ok {
 				extra = map[string]any{alarmcontrolpanel.AttrCode: code}
 			}
-			svc := acpServices[pyval.Str(mustGet(config, "type"))]
-			return callEntityService(ctx, e, dom, svc, mustGet(config, "entity_id"), extra, hctx)
+			svc := acpServices[pyval.Str(config.Value("type"))]
+			return callEntityService(ctx, e, dom, svc, config.Value("entity_id"), extra, hctx)
 		},
 		list: func(e *Env, deviceID string) []*pyval.Dict {
 			return listForEntities(e, deviceID, dom, func(entryID, entityID string) []*pyval.Dict {
@@ -623,7 +623,7 @@ func initAlarmControlPanel() {
 			})
 		},
 		capabilities: func(e *Env, config *pyval.Dict) (*form.Schema, error) {
-			eid := resolveEntityID(e.entities(), pyval.Str(mustGet(config, "entity_id")))
+			eid := resolveEntityID(e.entities(), pyval.Str(config.Value("entity_id")))
 			codeReq := false
 			if eid != "" {
 				if st := e.Hass.States.Get(eid); st != nil {
@@ -631,7 +631,7 @@ func initAlarmControlPanel() {
 					codeReq = pyval.Truthy(v)
 				}
 			}
-			t := pyval.Str(mustGet(config, "type"))
+			t := pyval.Str(config.Value("type"))
 			if t == "trigger" || (t != "disarm" && !codeReq) {
 				return nil, nil
 			}
@@ -669,9 +669,9 @@ func initClimate() {
 			}, nil)
 		},
 		attach: func(_ *Env, te *trigger.Env, config *pyval.Dict, action trigger.Action, info *trigger.Info) (func(), error) {
-			t := pyval.Str(mustGet(config, "type"))
+			t := pyval.Str(config.Value("type"))
 			if t == "hvac_mode_changed" {
-				toMode := pyval.Str(mustGet(config, "to"))
+				toMode := pyval.Str(config.Value("to"))
 				var fromModes []any
 				for _, m := range climate.HVACModes {
 					if m != toMode {
@@ -703,7 +703,7 @@ func initClimate() {
 			})
 		},
 		capabilities: func(e *Env, config *pyval.Dict) (*form.Schema, error) {
-			t := pyval.Str(mustGet(config, "type"))
+			t := pyval.Str(config.Value("type"))
 			switch t {
 			case "hvac_action_changed":
 				return nil, nil
@@ -715,7 +715,7 @@ func initClimate() {
 			}
 			var unit *string
 			if t == "current_temperature_changed" {
-				v, err := entityCapability(e, pyval.Str(mustGet(config, "entity_id")), climate.AttrTemperatureUnit)
+				v, err := entityCapability(e, pyval.Str(config.Value("entity_id")), climate.AttrTemperatureUnit)
 				if err == nil && v != nil {
 					s := pyval.Str(v)
 					unit = &s
@@ -747,8 +747,8 @@ func initClimate() {
 			),
 		}, nil),
 		fromConfig: func(e *Env, ce *condition.Env, config *pyval.Dict) (condition.Checker, error) {
-			eid := resolveEntityID(e.entities(), pyval.Str(mustGet(config, "entity_id")))
-			t := pyval.Str(mustGet(config, "type"))
+			eid := resolveEntityID(e.entities(), pyval.Str(config.Value("entity_id")))
+			t := pyval.Str(config.Value("type"))
 			return condition.CheckerFunc(func(_ context.Context, _ map[string]any) (condition.Result, error) {
 				if eid == "" {
 					return condition.False, nil
@@ -758,13 +758,13 @@ func initClimate() {
 					return condition.False, nil
 				}
 				if t == "is_hvac_mode" {
-					if st.State == pyval.Str(mustGet(config, climate.AttrHVACMode)) {
+					if st.State == pyval.Str(config.Value(climate.AttrHVACMode)) {
 						return condition.True, nil
 					}
 					return condition.False, nil
 				}
 				v, _ := st.Attributes.GetStr(climate.AttrPresetMode)
-				if pyval.Equal(v, mustGet(config, climate.AttrPresetMode)) {
+				if pyval.Equal(v, config.Value(climate.AttrPresetMode)) {
 					return condition.True, nil
 				}
 				return condition.False, nil
@@ -782,8 +782,8 @@ func initClimate() {
 			})
 		},
 		capabilities: func(e *Env, config *pyval.Dict) (*form.Schema, error) {
-			eid := pyval.Str(mustGet(config, "entity_id"))
-			switch pyval.Str(mustGet(config, "type")) {
+			eid := pyval.Str(config.Value("entity_id"))
+			switch pyval.Str(config.Value("type")) {
 			case "is_hvac_mode":
 				return form.New(form.F(req(climate.AttrHVACMode), form.In(capabilityStrings(e, eid, climate.AttrHVACModes)...))), nil
 			case "is_preset_mode":
@@ -810,12 +810,12 @@ func initClimate() {
 			return validateEntitySchema(e, config, climActSch)
 		},
 		call: func(ctx context.Context, e *Env, config *pyval.Dict, _ map[string]any, hctx *core.Context) error {
-			if pyval.Str(mustGet(config, "type")) == "set_hvac_mode" {
-				return callEntityService(ctx, e, dom, climate.ServiceSetHVACMode, mustGet(config, "entity_id"),
-					map[string]any{climate.AttrHVACMode: mustGet(config, climate.AttrHVACMode)}, hctx)
+			if pyval.Str(config.Value("type")) == "set_hvac_mode" {
+				return callEntityService(ctx, e, dom, climate.ServiceSetHVACMode, config.Value("entity_id"),
+					map[string]any{climate.AttrHVACMode: config.Value(climate.AttrHVACMode)}, hctx)
 			}
-			return callEntityService(ctx, e, dom, climate.ServiceSetPresetMode, mustGet(config, "entity_id"),
-				map[string]any{climate.AttrPresetMode: mustGet(config, climate.AttrPresetMode)}, hctx)
+			return callEntityService(ctx, e, dom, climate.ServiceSetPresetMode, config.Value("entity_id"),
+				map[string]any{climate.AttrPresetMode: config.Value(climate.AttrPresetMode)}, hctx)
 		},
 		list: func(e *Env, deviceID string) []*pyval.Dict {
 			return listForEntities(e, deviceID, dom, func(entryID, entityID string) []*pyval.Dict {
@@ -829,8 +829,8 @@ func initClimate() {
 			})
 		},
 		capabilities: func(e *Env, config *pyval.Dict) (*form.Schema, error) {
-			eid := pyval.Str(mustGet(config, "entity_id"))
-			switch pyval.Str(mustGet(config, "type")) {
+			eid := pyval.Str(config.Value("entity_id"))
+			switch pyval.Str(config.Value("type")) {
 			case "set_hvac_mode":
 				return form.New(form.F(req(climate.AttrHVACMode), form.In(capabilityStrings(e, eid, climate.AttrHVACModes)...))), nil
 			case "set_preset_mode":
@@ -866,7 +866,7 @@ func initCover() {
 			}, nil)
 		},
 		attach: func(_ *Env, te *trigger.Env, config *pyval.Dict, action trigger.Action, info *trigger.Info) (func(), error) {
-			t := pyval.Str(mustGet(config, "type"))
+			t := pyval.Str(config.Value("type"))
 			if to, ok := coverStates[t]; ok {
 				return attachStateTrigger(te, config, action, info, to, nil)
 			}
@@ -895,7 +895,7 @@ func initCover() {
 			})
 		},
 		capabilities: func(_ *Env, config *pyval.Dict) (*form.Schema, error) {
-			t := pyval.Str(mustGet(config, "type"))
+			t := pyval.Str(config.Value("type"))
 			if t != "position" && t != "tilt_position" {
 				return forCapabilitiesSchema, nil
 			}
@@ -927,8 +927,8 @@ func initCover() {
 			"is_opening": coverCondStateSch, "is_closing": coverCondStateSch,
 		}, nil),
 		fromConfig: func(e *Env, ce *condition.Env, config *pyval.Dict) (condition.Checker, error) {
-			t := pyval.Str(mustGet(config, "type"))
-			eid := resolveEntityID(e.entities(), pyval.Str(mustGet(config, "entity_id")))
+			t := pyval.Str(config.Value("type"))
+			eid := resolveEntityID(e.entities(), pyval.Str(config.Value("entity_id")))
 			if want, ok := coverCondStates[t]; ok {
 				return condition.CheckerFunc(func(_ context.Context, _ map[string]any) (condition.Result, error) {
 					if eid != "" {
@@ -964,7 +964,7 @@ func initCover() {
 			})
 		},
 		capabilities: func(_ *Env, config *pyval.Dict) (*form.Schema, error) {
-			t := pyval.Str(mustGet(config, "type"))
+			t := pyval.Str(config.Value("type"))
 			if t != "is_position" && t != "is_tilt_position" {
 				return nil, nil
 			}
@@ -1003,15 +1003,15 @@ func initCover() {
 			return validateEntitySchema(e, config, coverActSch)
 		},
 		call: func(ctx context.Context, e *Env, config *pyval.Dict, _ map[string]any, hctx *core.Context) error {
-			t := pyval.Str(mustGet(config, "type"))
+			t := pyval.Str(config.Value("type"))
 			var extra map[string]any
 			switch t {
 			case "set_position":
-				extra = map[string]any{cover.AttrPosition: mustGet(config, "position")}
+				extra = map[string]any{cover.AttrPosition: config.Value("position")}
 			case "set_tilt_position":
-				extra = map[string]any{cover.AttrTiltPosition: mustGet(config, "position")}
+				extra = map[string]any{cover.AttrTiltPosition: config.Value("position")}
 			}
-			return callEntityService(ctx, e, dom, coverServices[t], mustGet(config, "entity_id"), extra, hctx)
+			return callEntityService(ctx, e, dom, coverServices[t], config.Value("entity_id"), extra, hctx)
 		},
 		list: func(e *Env, deviceID string) []*pyval.Dict {
 			return listForEntities(e, deviceID, dom, func(entryID, entityID string) []*pyval.Dict {
@@ -1045,7 +1045,7 @@ func initCover() {
 			})
 		},
 		capabilities: func(_ *Env, config *pyval.Dict) (*form.Schema, error) {
-			t := pyval.Str(mustGet(config, "type"))
+			t := pyval.Str(config.Value("type"))
 			if t != "set_position" && t != "set_tilt_position" {
 				return nil, nil
 			}
@@ -1079,7 +1079,7 @@ func initHumidifier() {
 			}, toggleTriggerSchema(dom)(v))
 		},
 		attach: func(_ *Env, te *trigger.Env, config *pyval.Dict, action trigger.Action, info *trigger.Info) (func(), error) {
-			switch pyval.Str(mustGet(config, "type")) {
+			switch pyval.Str(config.Value("type")) {
 			case "target_humidity_changed":
 				return attachNumericTrigger(te, config, action, info, "{{ state.attributes.humidity }}", nil, nil)
 			case "current_humidity_changed":
@@ -1103,7 +1103,7 @@ func initHumidifier() {
 			return out
 		},
 		capabilities: func(_ *Env, config *pyval.Dict) (*form.Schema, error) {
-			t := pyval.Str(mustGet(config, "type"))
+			t := pyval.Str(config.Value("type"))
 			if t == "current_humidity_changed" || t == "target_humidity_changed" {
 				return form.New(
 					form.Field{Key: opt("above"), Value: form.CoerceInt, Description: pctDesc},
@@ -1127,11 +1127,11 @@ func initHumidifier() {
 			),
 		}, nil),
 		fromConfig: func(e *Env, ce *condition.Env, config *pyval.Dict) (condition.Checker, error) {
-			if pyval.Str(mustGet(config, "type")) != "is_mode" {
+			if pyval.Str(config.Value("type")) != "is_mode" {
 				return humToggleCond.fromConfig(e, ce, config)
 			}
-			eid := resolveEntityID(e.entities(), pyval.Str(mustGet(config, "entity_id")))
-			want := mustGet(config, humidifier.AttrMode)
+			eid := resolveEntityID(e.entities(), pyval.Str(config.Value("entity_id")))
+			want := config.Value(humidifier.AttrMode)
 			return condition.CheckerFunc(func(_ context.Context, _ map[string]any) (condition.Result, error) {
 				if eid != "" {
 					if st := ce.Hass.States.Get(eid); st != nil {
@@ -1157,8 +1157,8 @@ func initHumidifier() {
 			return out
 		},
 		capabilities: func(e *Env, config *pyval.Dict) (*form.Schema, error) {
-			if pyval.Str(mustGet(config, "type")) == "is_mode" {
-				modes := capabilityStrings(e, pyval.Str(mustGet(config, "entity_id")), humidifier.AttrAvailableModes)
+			if pyval.Str(config.Value("type")) == "is_mode" {
+				modes := capabilityStrings(e, pyval.Str(config.Value("entity_id")), humidifier.AttrAvailableModes)
 				return form.New(form.F(req(humidifier.AttrMode), form.In(modes...))), nil
 			}
 			return forCapabilitiesSchema, nil
@@ -1186,13 +1186,13 @@ func initHumidifier() {
 			return validateEntitySchema(e, config, humActSch)
 		},
 		call: func(ctx context.Context, e *Env, config *pyval.Dict, vars map[string]any, hctx *core.Context) error {
-			switch pyval.Str(mustGet(config, "type")) {
+			switch pyval.Str(config.Value("type")) {
 			case "set_humidity":
-				return callEntityService(ctx, e, dom, humidifier.ServiceSetHumidity, mustGet(config, "entity_id"),
-					map[string]any{humidifier.AttrHumidity: mustGet(config, humidifier.AttrHumidity)}, hctx)
+				return callEntityService(ctx, e, dom, humidifier.ServiceSetHumidity, config.Value("entity_id"),
+					map[string]any{humidifier.AttrHumidity: config.Value(humidifier.AttrHumidity)}, hctx)
 			case "set_mode":
-				return callEntityService(ctx, e, dom, humidifier.ServiceSetMode, mustGet(config, "entity_id"),
-					map[string]any{humidifier.AttrMode: mustGet(config, humidifier.AttrMode)}, hctx)
+				return callEntityService(ctx, e, dom, humidifier.ServiceSetMode, config.Value("entity_id"),
+					map[string]any{humidifier.AttrMode: config.Value(humidifier.AttrMode)}, hctx)
 			}
 			return humToggleAct.call(ctx, e, config, vars, hctx)
 		},
@@ -1210,11 +1210,11 @@ func initHumidifier() {
 			return out
 		},
 		capabilities: func(e *Env, config *pyval.Dict) (*form.Schema, error) {
-			switch pyval.Str(mustGet(config, "type")) {
+			switch pyval.Str(config.Value("type")) {
 			case "set_humidity":
 				return form.New(form.F(req(humidifier.AttrHumidity), form.CoerceInt)), nil
 			case "set_mode":
-				modes := capabilityStrings(e, pyval.Str(mustGet(config, "entity_id")), humidifier.AttrAvailableModes)
+				modes := capabilityStrings(e, pyval.Str(config.Value("entity_id")), humidifier.AttrAvailableModes)
 				return form.New(form.F(req(humidifier.AttrMode), form.In(modes...))), nil
 			}
 			return nil, nil
@@ -1234,13 +1234,13 @@ func initDeviceTracker() {
 		},
 		attach: func(_ *Env, te *trigger.Env, config *pyval.Dict, action trigger.Action, info *trigger.Info) (func(), error) {
 			event := "enter"
-			if pyval.Str(mustGet(config, "type")) == "leaves" {
+			if pyval.Str(config.Value("type")) == "leaves" {
 				event = "leave"
 			}
 			zc := pyval.DictOf(
 				"platform", "zone",
-				"entity_id", pyval.NewList(mustGet(config, "entity_id")),
-				"zone", mustGet(config, "zone"),
+				"entity_id", pyval.NewList(config.Value("entity_id")),
+				"zone", config.Value("zone"),
 				"event", event,
 			)
 			devInfo := *info
@@ -1272,8 +1272,8 @@ func initDeviceTracker() {
 			f(req("type"), schema.In("is_home", "is_not_home")),
 		),
 		fromConfig: func(e *Env, ce *condition.Env, config *pyval.Dict) (condition.Checker, error) {
-			eid := resolveEntityID(e.entities(), pyval.Str(mustGet(config, "entity_id")))
-			reverse := pyval.Str(mustGet(config, "type")) == "is_not_home"
+			eid := resolveEntityID(e.entities(), pyval.Str(config.Value("entity_id")))
+			reverse := pyval.Str(config.Value("type")) == "is_not_home"
 			return condition.CheckerFunc(func(_ context.Context, _ map[string]any) (condition.Result, error) {
 				st := ce.Hass.States.Get(eid)
 				res := st != nil && st.State == "home"
@@ -1361,7 +1361,7 @@ func initBinarySensor() {
 			)
 		},
 		attach: func(_ *Env, te *trigger.Env, config *pyval.Dict, action trigger.Action, info *trigger.Info) (func(), error) {
-			toState := trigState[pyval.Str(mustGet(config, "type"))]
+			toState := trigState[pyval.Str(config.Value("type"))]
 			return attachStateTrigger(te, config, action, info, toState, nil)
 		},
 		list: func(e *Env, deviceID string) []*pyval.Dict {
@@ -1388,7 +1388,7 @@ func initBinarySensor() {
 			f(opt("for"), cv.PositiveTimePeriodDict),
 		),
 		fromConfig: func(e *Env, ce *condition.Env, config *pyval.Dict) (condition.Checker, error) {
-			wanted := condState[pyval.Str(mustGet(config, "type"))]
+			wanted := condState[pyval.Str(config.Value("type"))]
 			return checkStateCondition(e, ce, config, wanted, true)
 		},
 		list: func(e *Env, deviceID string) []*pyval.Dict {
@@ -1481,7 +1481,7 @@ func initSensor() {
 			})
 		},
 		capabilities: func(e *Env, config *pyval.Dict) (*form.Schema, error) {
-			eid := pyval.Str(mustGet(config, "entity_id"))
+			eid := pyval.Str(config.Value("entity_id"))
 			unit, err := entityUnitOfMeasurement(e, eid)
 			if err != nil || unit == nil || *unit == "" {
 				return nil, &core.InvalidDeviceAutomationConfig{Msg: "No unit of measurement found for trigger entity " + eid}
@@ -1516,7 +1516,7 @@ func initSensor() {
 			})
 		},
 		capabilities: func(e *Env, config *pyval.Dict) (*form.Schema, error) {
-			eid := pyval.Str(mustGet(config, "entity_id"))
+			eid := pyval.Str(config.Value("entity_id"))
 			unit, err := entityUnitOfMeasurement(e, eid)
 			if err != nil || unit == nil || *unit == "" {
 				return nil, &core.InvalidDeviceAutomationConfig{Msg: "No unit of measurement found for condition entity " + eid}

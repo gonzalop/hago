@@ -161,7 +161,7 @@ func decodeMsg(v any) (proto.Message, error) {
 	case float64:
 		id = uint16(n)
 	}
-	dataStr := strFromDict(d, "data")
+	dataStr := d.Str("data")
 	payload, err := base64.StdEncoding.DecodeString(dataStr)
 	if err != nil {
 		return nil, err

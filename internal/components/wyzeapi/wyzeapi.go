@@ -657,7 +657,7 @@ func Register(o Options) {
 				return &core.ConfigEntryNotReady{Err: fmt.Errorf("wyzeapi: unable to connect: %w", err)}
 			}
 
-			cli.SetLocalBulbControl(dataBool(entry.Options(), ConfBulbLocalControl, DefaultBulbLocalControl))
+			cli.SetLocalBulbControl(entry.Options().BoolOr(ConfBulbLocalControl, DefaultBulbLocalControl))
 
 			h := newHub(o, entry, cli)
 			if err := h.loadInitialDevices(ctx); err != nil {
@@ -746,20 +746,6 @@ func dataString(d *pyval.Dict, key string) string {
 		return strings.TrimSpace(s)
 	}
 	return strings.TrimSpace(fmt.Sprint(v))
-}
-
-func dataBool(d *pyval.Dict, key string, def bool) bool {
-	if d == nil {
-		return def
-	}
-	v, ok := d.GetStr(key)
-	if !ok || v == nil {
-		return def
-	}
-	if b, ok := v.(bool); ok {
-		return b
-	}
-	return def
 }
 
 func standardDeviceInfo(mac, name, model string, withMACConn bool) *registry.DeviceInfo {

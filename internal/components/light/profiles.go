@@ -6,6 +6,7 @@ import (
 	"log/slog"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"sync"
 
@@ -193,14 +194,8 @@ func (p *Profiles) ApplyProfile(name string, params *pyval.Dict) {
 		return
 	}
 	if prof.HSColor != nil {
-		colored := false
-		for _, k := range []string{AttrColorName, AttrColorTempKelvin, AttrHSColor, AttrRGBColor,
-			AttrRGBWColor, AttrRGBWWColor, AttrXYColor, AttrWhite} {
-			if has(params, k) {
-				colored = true
-				break
-			}
-		}
+		colored := slices.ContainsFunc([]string{AttrColorName, AttrColorTempKelvin, AttrHSColor, AttrRGBColor,
+			AttrRGBWColor, AttrRGBWWColor, AttrXYColor, AttrWhite}, params.HasStr)
 		if !colored {
 			_ = params.Set(AttrHSColor, floatTuple(prof.HSColor[:]...))
 		}

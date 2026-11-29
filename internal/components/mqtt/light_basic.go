@@ -93,7 +93,7 @@ func (l *mqttLight) setupFromConfig(conf *pyval.Dict) {
 	for _, k := range basicCommandTemplates {
 		l.cmd[k] = l.newCommandTemplate(conf, k)
 	}
-	optimistic := boolOr(conf, "optimistic", false)
+	optimistic := conf.BoolOr("optimistic", false)
 	noState := func(k string) bool { return optimistic || !l.has(k) }
 	l.optimistic = noState("state_topic")
 	l.Attr.AssumedState = l.optimistic

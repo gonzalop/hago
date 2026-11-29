@@ -123,7 +123,7 @@ func (d *mqttDate) setupFromConfig(conf *pyval.Dict) {
 	d.cmd = d.newCommandTemplate(conf, "command_template")
 	d.tpl = d.newValueTemplate(conf, "value_template", nil)
 	_, hasState := conf.GetStr("state_topic")
-	d.optimistic = boolOr(conf, "optimistic", false) || !hasState
+	d.optimistic = conf.BoolOr("optimistic", false) || !hasState
 	d.Attr.AssumedState = d.optimistic
 }
 

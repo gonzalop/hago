@@ -42,9 +42,9 @@ func (f *configFlow) stepUser(in *pyval.Dict) (*flow.Result, error) {
 		return f.showForm("user", pyval.NewDict(), true, ""), nil
 	}
 
-	rawURL := strings.TrimSpace(strFromDict(in, ConfURL))
-	token := strings.TrimSpace(strFromDict(in, ConfToken))
-	verifySSL := boolFromDict(in, ConfVerifySSL, true)
+	rawURL := strings.TrimSpace(in.Str(ConfURL))
+	token := strings.TrimSpace(in.Str(ConfToken))
+	verifySSL := in.BoolOr(ConfVerifySSL, true)
 	inc := strSliceFromDict(in, ConfIncludeDomains)
 	exc := strSliceFromDict(in, ConfExcludeDomains)
 	fwd := strSliceFromDict(in, ConfForwardEvents)
@@ -83,12 +83,12 @@ func (f *configFlow) stepReconfigure(in *pyval.Dict) (*flow.Result, error) {
 		return f.showForm("reconfigure", cur, false, ""), nil
 	}
 
-	rawURL := strings.TrimSpace(strFromDict(in, ConfURL))
-	token := strings.TrimSpace(strFromDict(in, ConfToken))
+	rawURL := strings.TrimSpace(in.Str(ConfURL))
+	token := strings.TrimSpace(in.Str(ConfToken))
 	if token == "" {
-		token = strings.TrimSpace(strFromDict(cur, ConfToken))
+		token = strings.TrimSpace(cur.Str(ConfToken))
 	}
-	verifySSL := boolFromDict(in, ConfVerifySSL, boolFromDict(cur, ConfVerifySSL, true))
+	verifySSL := in.BoolOr(ConfVerifySSL, cur.BoolOr(ConfVerifySSL, true))
 	inc := strSliceFromDict(in, ConfIncludeDomains)
 	exc := strSliceFromDict(in, ConfExcludeDomains)
 	fwd := strSliceFromDict(in, ConfForwardEvents)
@@ -105,8 +105,8 @@ func (f *configFlow) stepReconfigure(in *pyval.Dict) (*flow.Result, error) {
 }
 
 func (f *configFlow) showForm(stepID string, defaults *pyval.Dict, requireToken bool, errCode string) *flow.Result {
-	defURL := strFromDict(defaults, ConfURL)
-	defVerify := boolFromDict(defaults, ConfVerifySSL, true)
+	defURL := defaults.Str(ConfURL)
+	defVerify := defaults.BoolOr(ConfVerifySSL, true)
 	defInc := pyval.StrList(strSliceFromDict(defaults, ConfIncludeDomains))
 	defExc := pyval.StrList(strSliceFromDict(defaults, ConfExcludeDomains))
 	defFwd := pyval.StrList(strSliceFromDict(defaults, ConfForwardEvents))
@@ -177,33 +177,6 @@ func buildEntryData(url, token string, verifySSL bool, inc, exc, fwd []string) *
 	_ = d.Set(ConfExcludeDomains, pyval.StrList(exc))
 	_ = d.Set(ConfForwardEvents, pyval.StrList(fwd))
 	return d
-}
-
-func strFromDict(d *pyval.Dict, key string) string {
-	if d == nil {
-		return ""
-	}
-	v, ok := d.GetStr(key)
-	if !ok || v == nil {
-		return ""
-	}
-	s, _ := v.(string)
-	return s
-}
-
-func boolFromDict(d *pyval.Dict, key string, def bool) bool {
-	if d == nil {
-		return def
-	}
-	v, ok := d.GetStr(key)
-	if !ok || v == nil {
-		return def
-	}
-	b, ok := v.(bool)
-	if !ok {
-		return def
-	}
-	return b
 }
 
 func strSliceFromDict(d *pyval.Dict, key string) []string {

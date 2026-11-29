@@ -302,12 +302,12 @@ func (a *automAuditor) walkTriggers(loc string, raw any) {
 				_ = norm.Set("platform", tv)
 			}
 		}
-		if isInputRef(firstStrVal(norm, "platform")) {
+		if isInputRef(norm.Value("platform")) {
 			continue
 		}
-		plat := pyval.Str(firstStrVal(norm, "platform"))
+		plat := pyval.Str(norm.Value("platform"))
 		if plat == "device" {
-			dom := pyval.Str(firstStrVal(norm, "domain"))
+			dom := pyval.Str(norm.Value("domain"))
 			if dom != "" && !isRuntimeHookedDeviceDomain(dom) {
 				if reason := deviceAutomationUnsupportedReason(a.daEnv, dom, "trigger"); reason != "" {
 					a.addTriggerIssue(tLoc, "device:"+dom, reason)
@@ -328,7 +328,7 @@ func (a *automAuditor) walkConditions(loc string, raw any) {
 		cLoc := fmt.Sprintf("%s[%d]", loc, idx)
 		// Recurse composite conditions first.
 		if sub, ok := item.GetStr("conditions"); ok {
-			condName := pyval.Str(firstStrVal(item, "condition"))
+			condName := pyval.Str(item.Value("condition"))
 			if condName == "and" || condName == "or" || condName == "not" || condName == "" {
 				a.walkConditions(cLoc+".conditions", sub)
 				if condName != "" {
@@ -336,12 +336,12 @@ func (a *automAuditor) walkConditions(loc string, raw any) {
 				}
 			}
 		}
-		if isInputRef(firstStrVal(item, "condition")) {
+		if isInputRef(item.Value("condition")) {
 			continue
 		}
-		condName := pyval.Str(firstStrVal(item, "condition"))
+		condName := pyval.Str(item.Value("condition"))
 		if condName == "device" {
-			dom := pyval.Str(firstStrVal(item, "domain"))
+			dom := pyval.Str(item.Value("domain"))
 			if dom != "" && !isRuntimeHookedDeviceDomain(dom) {
 				if reason := deviceAutomationUnsupportedReason(a.daEnv, dom, "condition"); reason != "" {
 					a.addConditionIssue(cLoc, "device:"+dom, reason)
@@ -362,7 +362,7 @@ func (a *automAuditor) walkActions(loc string, raw any) {
 		aLoc := fmt.Sprintf("%s[%d]", loc, idx)
 		switch acv.DetermineAction(item) {
 		case acv.ActionDevice:
-			dom := pyval.Str(firstStrVal(item, "domain"))
+			dom := pyval.Str(item.Value("domain"))
 			if dom != "" && !isRuntimeHookedDeviceDomain(dom) {
 				if reason := deviceAutomationUnsupportedReason(a.daEnv, dom, "action"); reason != "" {
 					a.addActionIssue(aLoc, "device:"+dom, reason)
@@ -540,11 +540,6 @@ func asDictList(v any) []*pyval.Dict {
 		return out
 	}
 	return nil
-}
-
-func firstStrVal(d *pyval.Dict, key string) any {
-	v, _ := d.GetStr(key)
-	return v
 }
 
 func isInputRef(v any) bool {

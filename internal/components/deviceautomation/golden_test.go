@@ -506,10 +506,10 @@ func TestDeviceAutomationGolden(t *testing.T) {
 			td := trig.(*pyval.Dict)
 			mu.Lock()
 			fired = append(fired, pyval.DictOf(
-				"id", mustGet(td, "id"),
-				"platform", mustGet(td, "platform"),
-				"entity_id", mustGet(td, "entity_id"),
-				"event", mustGet(td, "event"),
+				"id", td.Value("id"),
+				"platform", td.Value("platform"),
+				"entity_id", td.Value("entity_id"),
+				"event", td.Value("event"),
 			))
 			mu.Unlock()
 		}, "automation", "test", func(_ slog.Level, msg string) {

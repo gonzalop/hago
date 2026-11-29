@@ -190,7 +190,7 @@ func TestReentrantWrite(t *testing.T) {
 	ent.Attr.State = "a"
 	_ = p.AddEntities(context.Background(), []Entity{ent}, false, nil)
 	_, _ = e.hass.Bus.Listen(core.EventStateChanged, func(ev *core.Event) {
-		if str(ev.Data, "entity_id") == "sensor.echo" && state(t, e.hass, "sensor.echo") == "b" {
+		if ev.Data.Str("entity_id") == "sensor.echo" && state(t, e.hass, "sensor.echo") == "b" {
 			Apply(ent, func() { ent.Attr.State = "c" })
 		}
 	}, nil)

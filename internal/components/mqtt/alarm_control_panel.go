@@ -106,7 +106,7 @@ func (a *mqttAlarm) setupFromConfig(conf *pyval.Dict) {
 		cf := alarmcontrolpanel.CodeFormatText
 		a.AttrCodeFormat = &cf
 	}
-	a.AttrCodeArmRequired = entity.Set(boolOr(conf, "code_arm_required", true))
+	a.AttrCodeArmRequired = entity.Set(conf.BoolOr("code_arm_required", true))
 }
 
 // shortcut: unicode.IsDigit matches category Nd only; Python's str.isdigit also accepts superscripts and other Unicode digits.
@@ -182,7 +182,7 @@ func (a *mqttAlarm) command(ctx context.Context, reqKey, payloadKey, state strin
 	var conf *pyval.Dict
 	var cmd *commandTemplate
 	a.Mutate(func() { conf, cmd = a.conf, a.cmd })
-	if boolOr(conf, reqKey, true) && !a.validateCode(conf, code, state) {
+	if conf.BoolOr(reqKey, true) && !a.validateCode(conf, code, state) {
 		return nil
 	}
 	action := getStr(conf, payloadKey, "")

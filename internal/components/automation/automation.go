@@ -297,20 +297,15 @@ func (a *Automations) create(configs []numbered) []entity.Entity {
 	return out
 }
 
-func get(d *pyval.Dict, k string) any {
-	v, _ := d.GetStr(k)
-	return v
-}
-
 // newEntity makes an AutomationEntity; nil when its conditions cannot be
 // made (_async_process_if).
 func (a *Automations) newEntity(ic *itemConfig, name string) *Entity {
 	c := ic.conf
 	e := &Entity{a: a, id: ic.id(), nm: name, raw: ic.raw, blueprintInputs: ic.blueprintInputs, logger: logger}
-	maxRuns, _ := pyval.AsIndex(get(c, "max"))
-	e.script = a.engine.New(get(c, "actions").(*pyval.List), name, Domain, script.Options{
+	maxRuns, _ := pyval.AsIndex(c.Value("max"))
+	e.script = a.engine.New(c.Value("actions").(*pyval.List), name, Domain, script.Options{
 		Logger: logger, RunningDescription: "automation actions", ChangeListener: func() { entity.WriteState(e) },
-		Mode: pyval.Str(get(c, "mode")), Max: maxRuns, MaxExceeded: pyval.Str(get(c, "max_exceeded")),
+		Mode: pyval.Str(c.Value("mode")), Max: maxRuns, MaxExceeded: pyval.Str(c.Value("max_exceeded")),
 	})
 	if conds, ok := c.GetStr("conditions"); ok {
 		condList := conds.(*pyval.List)
@@ -325,8 +320,8 @@ func (a *Automations) newEntity(ic *itemConfig, name string) *Entity {
 		e.conditions = condList
 		e.cond = cc
 	}
-	vars, _ := get(c, "variables").(*acv.ScriptVariables)
-	tvars, _ := get(c, "trigger_variables").(*acv.ScriptVariables)
+	vars, _ := c.Value("variables").(*acv.ScriptVariables)
+	tvars, _ := c.Value("trigger_variables").(*acv.ScriptVariables)
 	switch {
 	case vars != nil && tvars != nil:
 		merged := tvars.Vars.Copy()
@@ -345,10 +340,10 @@ func (a *Automations) newEntity(ic *itemConfig, name string) *Entity {
 		b := pyval.Truthy(v)
 		e.initialState = &b
 	}
-	e.triggers = get(c, "triggers").(*pyval.List)
+	e.triggers = c.Value("triggers").(*pyval.List)
 	e.storedTraces = tracecomp.DefaultStoredTraces
-	if tc, ok := get(c, "trace").(*pyval.Dict); ok {
-		if n, ok := pyval.AsIndex(get(tc, "stored_traces")); ok {
+	if tc, ok := c.Value("trace").(*pyval.Dict); ok {
+		if n, ok := pyval.AsIndex(tc.Value("stored_traces")); ok {
 			e.storedTraces = n
 		}
 	}

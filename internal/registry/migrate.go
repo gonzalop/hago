@@ -111,8 +111,8 @@ func migrateAreas(oldMajor, oldMinor int, oldData any) (any, error) {
 			sort.SliceStable(areas.Items, func(i, j int) bool {
 				ai, _ := areas.Items[i].(*pyval.Dict)
 				aj, _ := areas.Items[j].(*pyval.Dict)
-				ni, _ := dictStr(ai, "name")
-				nj, _ := dictStr(aj, "name")
+				ni, _ := ai.StrOK("name")
+				nj, _ := aj.StrOK("name")
 				return strings.ToLower(ni) < strings.ToLower(nj)
 			})
 		}
@@ -168,8 +168,8 @@ func migrateFloors(oldMajor, oldMinor int, oldData any) (any, error) {
 				if li != lj {
 					return li < lj
 				}
-				ni, _ := dictStr(fi, "name")
-				nj, _ := dictStr(fj, "name")
+				ni, _ := fi.StrOK("name")
+				nj, _ := fj.StrOK("name")
 				return strings.ToLower(ni) < strings.ToLower(nj)
 			})
 		}
@@ -271,18 +271,6 @@ func migrateIssues(oldMajor, oldMinor int, oldData any) (any, error) {
 		}
 	}
 	return d, nil
-}
-
-func dictStr(d *pyval.Dict, key string) (string, bool) {
-	if d == nil {
-		return "", false
-	}
-	v, ok := d.GetStr(key)
-	if !ok {
-		return "", false
-	}
-	s, ok := v.(string)
-	return s, ok
 }
 
 func normalizeStoredConnections(v any) *pyval.List {
@@ -390,7 +378,7 @@ func (r *Registries) migrateDevices(oldMajor, oldMinor int, oldData any) (any, e
 				setDefault(dev, "area_id", nil)
 				setDefault(dev, "configuration_url", nil)
 				setDefault(dev, "disabled_by", nil)
-				if et, ok := dictStr(dev, "entry_type"); ok && et == "service" {
+				if et, ok := dev.StrOK("entry_type"); ok && et == "service" {
 					dev.Set("entry_type", "service")
 				} else {
 					dev.Set("entry_type", nil)
@@ -560,7 +548,7 @@ func (r *Registries) migrateDevices(oldMajor, oldMinor int, oldData any) (any, e
 			}
 		}
 		for _, split := range activeSplits {
-			ceID, _ := dictStr(split, "config_entry_id")
+			ceID, _ := split.StrOK("config_entry_id")
 			if ce := r.configEntry(ceID); ce != nil {
 				migrateDeviceDisabledBy(split, ce.DisabledBy != nil)
 			}
@@ -624,10 +612,10 @@ func (r *Registries) migrateDevices(oldMajor, oldMinor int, oldData any) (any, e
 			if !ok {
 				continue
 			}
-			id, _ := dictStr(dev, "id")
+			id, _ := dev.StrOK("id")
 			deviceIDs[id] = true
-			if cid, ok := dictStr(dev, "composite_device_id"); ok && cid != "" {
-				ceID, _ := dictStr(dev, "config_entry_id")
+			if cid, ok := dev.StrOK("composite_device_id"); ok && cid != "" {
+				ceID, _ := dev.StrOK("config_entry_id")
 				compositeSplits[cid] = append(compositeSplits[cid], splitEntry{entryID: ceID, splitID: id})
 			}
 		}
@@ -651,12 +639,12 @@ func (r *Registries) migrateDevices(oldMajor, oldMinor int, oldData any) (any, e
 			if !ok {
 				continue
 			}
-			viaID, ok := dictStr(dev, "via_device_id")
+			viaID, ok := dev.StrOK("via_device_id")
 			if !ok || viaID == "" || deviceIDs[viaID] {
 				continue
 			}
 			if splits, ok := compositeSplits[viaID]; ok && len(splits) > 0 {
-				ceID, _ := dictStr(dev, "config_entry_id")
+				ceID, _ := dev.StrOK("config_entry_id")
 				dev.Set("via_device_id", pickSplit(ceID, splits))
 			} else {
 				dev.Set("via_device_id", nil)
@@ -670,8 +658,8 @@ func (r *Registries) migrateDevices(oldMajor, oldMinor int, oldData any) (any, e
 			if !ok {
 				continue
 			}
-			id, _ := dictStr(dev, "id")
-			viaID, ok := dictStr(dev, "via_device_id")
+			id, _ := dev.StrOK("id")
+			viaID, ok := dev.StrOK("via_device_id")
 			if ok && viaID == id {
 				dev.Set("via_device_id", nil)
 			}
@@ -821,7 +809,7 @@ func (r *Registries) migrateEntities(oldMajor, oldMinor int, oldData any) (any, 
 		if oldMinor < 8 {
 			for _, it := range entities.Items {
 				if ent, ok := it.(*pyval.Dict); ok {
-					eid, _ := dictStr(ent, "entity_id")
+					eid, _ := ent.StrOK("entity_id")
 					dom, _, _ := strings.Cut(eid, ".")
 					if dom == "binary_sensor" || dom == "cover" {
 						continue
@@ -951,7 +939,7 @@ func (r *Registries) migrateEntities(oldMajor, oldMinor int, oldData any) (any, 
 				nameV2, _ := ent.GetStr("name_v2")
 				ent.Delete("name_v2")
 				if nameV2 != oldName {
-					if devID, ok := dictStr(ent, "device_id"); ok && devID != "" && r.Devices != nil {
+					if devID, ok := ent.StrOK("device_id"); ok && devID != "" && r.Devices != nil {
 						if dev := r.Devices.Get(devID); dev != nil {
 							devName := ""
 							if dev.NameByUser != nil && *dev.NameByUser != "" {
@@ -1001,11 +989,11 @@ func (r *Registries) migrateEntities(oldMajor, oldMinor int, oldData any) (any, 
 					continue
 				}
 				ent.Set("compat_name", nil)
-				name, ok := dictStr(ent, "name")
+				name, ok := ent.StrOK("name")
 				if !ok || name == "" {
 					continue
 				}
-				devID, ok := dictStr(ent, "device_id")
+				devID, ok := ent.StrOK("device_id")
 				if !ok || devID == "" || r.Devices == nil {
 					continue
 				}

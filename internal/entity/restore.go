@@ -190,7 +190,7 @@ func (m *Manager) LoadRestoreState(loadEmpty bool) error {
 	r.loadStoredStates(items)
 	atStart(m.hass, r.setupDump)
 	_, _ = m.hass.Bus.Listen(registry.EventEntityRegistryUpdated, r.entryCreated, func(d *pyval.Dict) bool {
-		return str(d, "action") == "create"
+		return d.Str("action") == "create"
 	})
 	return nil
 }
@@ -217,12 +217,12 @@ func (r *restoreData) loadStoredStates(items []any) {
 		}
 		sv, _ := d.GetStr("state")
 		sd, _ := sv.(*pyval.Dict)
-		if sd == nil || !core.ValidEntityID(str(sd, "entity_id")) {
+		if sd == nil || !core.ValidEntityID(sd.Str("entity_id")) {
 			continue
 		}
 		s, hasRegID, err := storedStateFromDict(d, now)
 		if err != nil {
-			r.m.log.Warn("Ignoring stored state", "entity_id", str(sd, "entity_id"), "error", err)
+			r.m.log.Warn("Ignoring stored state", "entity_id", sd.Str("entity_id"), "error", err)
 			continue
 		}
 		id := s.State.EntityID
@@ -242,7 +242,7 @@ func (r *restoreData) loadStoredStates(items []any) {
 // entryCreated indexes a state stored by entity id by the registry entry
 // created for it (_async_entity_registry_entry_created).
 func (r *restoreData) entryCreated(ev *core.Event) {
-	id := str(ev.Data, "entity_id")
+	id := ev.Data.Str("entity_id")
 	entry := r.m.reg.Entities.Get(id)
 	r.mu.Lock()
 	defer r.mu.Unlock()

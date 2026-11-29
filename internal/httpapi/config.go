@@ -463,10 +463,10 @@ func ParseServerConfig(c *pyval.Dict) (*ServerConfig, error) {
 		}
 		sc.TrustedProxies = append(sc.TrustedProxies, pfx)
 	}
-	sc.UseXForwardedFor = getBool(c, ConfUseXForwardedFor, false)
-	sc.IPBanEnabled = getBool(c, ConfIPBanEnabled, true)
-	sc.UseXFrameOptions = getBool(c, ConfUseXFrameOptions, true)
-	if th, ok := mustGet(c, ConfLoginAttemptsThreshold).(int64); ok {
+	sc.UseXForwardedFor = c.BoolOr(ConfUseXForwardedFor, false)
+	sc.IPBanEnabled = c.BoolOr(ConfIPBanEnabled, true)
+	sc.UseXFrameOptions = c.BoolOr(ConfUseXFrameOptions, true)
+	if th, ok := c.Value(ConfLoginAttemptsThreshold).(int64); ok {
 		sc.LoginAttemptsThreshold = int(th)
 	} else {
 		sc.LoginAttemptsThreshold = NoLoginAttemptThreshold
@@ -476,18 +476,6 @@ func ParseServerConfig(c *pyval.Dict) (*ServerConfig, error) {
 		sc.SSLProfile = DefaultSSLProfile
 	}
 	return sc, nil
-}
-
-func mustGet(c *pyval.Dict, k string) any {
-	v, _ := c.GetStr(k)
-	return v
-}
-
-func getBool(c *pyval.Dict, k string, def bool) bool {
-	if v, ok := mustGet(c, k).(bool); ok {
-		return v
-	}
-	return def
 }
 
 // ParseNetwork is ipaddress.ip_network with strict=True: an address is a

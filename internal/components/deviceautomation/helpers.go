@@ -140,7 +140,7 @@ var (
 func attachStateTrigger(te *trigger.Env, config *pyval.Dict, action trigger.Action, info *trigger.Info, toState any, fromStates []any) (func(), error) {
 	sc := pyval.DictOf(
 		"platform", "state",
-		"entity_id", mustGet(config, "entity_id"),
+		"entity_id", config.Value("entity_id"),
 	)
 	if toState != nil {
 		_ = sc.Set("to", toState)
@@ -159,7 +159,7 @@ func attachStateTrigger(te *trigger.Env, config *pyval.Dict, action trigger.Acti
 func attachNumericTrigger(te *trigger.Env, config *pyval.Dict, action trigger.Action, info *trigger.Info, valueTemplate string, defaultAbove, defaultBelow any) (func(), error) {
 	nc := pyval.DictOf(
 		"platform", "numeric_state",
-		"entity_id", mustGet(config, "entity_id"),
+		"entity_id", config.Value("entity_id"),
 	)
 	if above, ok := config.GetStr("above"); ok {
 		_ = nc.Set("above", above)
@@ -183,7 +183,7 @@ func attachNumericTrigger(te *trigger.Env, config *pyval.Dict, action trigger.Ac
 }
 
 func checkStateCondition(e *Env, ce *condition.Env, config *pyval.Dict, wanted any, withFor bool) (condition.Checker, error) {
-	entityID := resolveEntityID(e.entities(), pyval.Str(mustGet(config, "entity_id")))
+	entityID := resolveEntityID(e.entities(), pyval.Str(config.Value("entity_id")))
 	var forVal any
 	if withFor {
 		forVal, _ = config.GetStr("for")
@@ -201,7 +201,7 @@ func checkStateCondition(e *Env, ce *condition.Env, config *pyval.Dict, wanted a
 }
 
 func checkNumericCondition(e *Env, ce *condition.Env, config *pyval.Dict, attr *string) (condition.Checker, error) {
-	entityID := resolveEntityID(e.entities(), pyval.Str(mustGet(config, "entity_id")))
+	entityID := resolveEntityID(e.entities(), pyval.Str(config.Value("entity_id")))
 	below, _ := config.GetStr("below")
 	above, _ := config.GetStr("above")
 	return condition.CheckerFunc(func(ctx context.Context, vars map[string]any) (condition.Result, error) {
@@ -324,7 +324,7 @@ func toggleTriggerSchema(domain string) func(*cv.V) schema.Validator {
 
 func toggleAttach(te *trigger.Env, config *pyval.Dict, action trigger.Action, info *trigger.Info) (func(), error) {
 	var toState any
-	switch pyval.Str(mustGet(config, "type")) {
+	switch pyval.Str(config.Value("type")) {
 	case "turned_on":
 		toState = "on"
 	case "turned_off":
@@ -370,7 +370,7 @@ func toggleConditionPlatform(domain string) *conditionPlatform {
 		),
 		fromConfig: func(e *Env, ce *condition.Env, config *pyval.Dict) (condition.Checker, error) {
 			wanted := "off"
-			if pyval.Str(mustGet(config, "type")) == "is_on" {
+			if pyval.Str(config.Value("type")) == "is_on" {
 				wanted = "on"
 			}
 			return checkStateCondition(e, ce, config, wanted, true)
@@ -401,13 +401,13 @@ func toggleActionValidate(_ *Env, domain string) (*actionPlatform, schema.Valida
 		},
 		call: func(ctx context.Context, e *Env, config *pyval.Dict, _ map[string]any, hctx *core.Context) error {
 			svc := "toggle"
-			switch pyval.Str(mustGet(config, "type")) {
+			switch pyval.Str(config.Value("type")) {
 			case "turn_on":
 				svc = "turn_on"
 			case "turn_off":
 				svc = "turn_off"
 			}
-			return callEntityService(ctx, e, domain, svc, mustGet(config, "entity_id"), nil, hctx)
+			return callEntityService(ctx, e, domain, svc, config.Value("entity_id"), nil, hctx)
 		},
 		list: func(e *Env, deviceID string) []*pyval.Dict {
 			return listForEntities(e, deviceID, domain, func(entryID, _ string) []*pyval.Dict {
@@ -435,7 +435,7 @@ func simpleStateTriggerPlatform(domain string, statesByType map[string]string, l
 			)
 		},
 		attach: func(_ *Env, te *trigger.Env, config *pyval.Dict, action trigger.Action, info *trigger.Info) (func(), error) {
-			toState := statesByType[pyval.Str(mustGet(config, "type"))]
+			toState := statesByType[pyval.Str(config.Value("type"))]
 			return attachStateTrigger(te, config, action, info, toState, nil)
 		},
 		list: func(e *Env, deviceID string) []*pyval.Dict {
@@ -471,8 +471,8 @@ func simpleStateConditionPlatform(domain string, statesByType map[string]string,
 			f(req("type"), schema.In(types...)),
 		),
 		fromConfig: func(e *Env, ce *condition.Env, config *pyval.Dict) (condition.Checker, error) {
-			eid := resolveEntityID(e.entities(), pyval.Str(mustGet(config, "entity_id")))
-			wanted := statesByType[pyval.Str(mustGet(config, "type"))]
+			eid := resolveEntityID(e.entities(), pyval.Str(config.Value("entity_id")))
+			wanted := statesByType[pyval.Str(config.Value("type"))]
 			return condition.CheckerFunc(func(_ context.Context, _ map[string]any) (condition.Result, error) {
 				if eid == "" {
 					return condition.False, nil

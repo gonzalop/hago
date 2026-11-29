@@ -200,7 +200,7 @@ func (e *ESPHome) clearDynamicEncryptionKey(ctx context.Context, entry *configen
 	if uid == "" {
 		return
 	}
-	psk := strFromDict(entry.Data(), ConfNoisePSK)
+	psk := entry.Data().Str(ConfNoisePSK)
 	if psk == "" {
 		return
 	}
@@ -208,7 +208,7 @@ func (e *ESPHome) clearDynamicEncryptionKey(ctx context.Context, entry *configen
 	if err != nil || stored == "" {
 		return
 	}
-	host := strFromDict(entry.Data(), ConfHost)
+	host := entry.Data().Str(ConfHost)
 	port := intFromDict(entry.Data(), ConfPort, DefaultPort)
 	conn, err := api.Dial(ctx, api.Config{
 		Address:    hostPort(host, port),

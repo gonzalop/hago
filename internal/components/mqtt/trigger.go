@@ -83,7 +83,7 @@ func (m *MQTT) attachTrigger(_ *trigger.Env, config *pyval.Dict, action trigger.
 		}
 	}
 
-	topic, err := get(config, "topic").(*cv.Template).RenderString(variables)
+	topic, err := config.Value("topic").(*cv.Template).RenderString(variables)
 	if err != nil {
 		return nil, err
 	}
@@ -131,9 +131,4 @@ func (m *MQTT) attachTrigger(_ *trigger.Env, config *pyval.Dict, action trigger.
 	m.hass.Log.Debug(fmt.Sprintf("Attaching MQTT trigger for topic: '%s', payload: '%s'", topic, pyval.Str(pyPayload(wanted))),
 		"logger", triggerLogger)
 	return m.Subscribe(topic, qos, listener)
-}
-
-func get(d *pyval.Dict, key string) any {
-	v, _ := d.GetStr(key)
-	return v
 }

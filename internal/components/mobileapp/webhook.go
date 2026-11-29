@@ -159,7 +159,7 @@ func webhookErrorResponse(w http.ResponseWriter, code, message string, status in
 }
 
 func webhookResponse(w http.ResponseWriter, reg *pyval.Dict, status int, data any) error {
-	if !boolField(reg, attrSupportsEncryption) {
+	if !reg.BoolOr(attrSupportsEncryption, false) {
 		return writeJSON(w, status, data)
 	}
 	_, noLegacy := reg.GetStr(attrNoLegacyEncryption)
@@ -207,7 +207,7 @@ func (m *MobileApp) handleWebhook(w http.ResponseWriter, r *http.Request, webhoo
 	}
 
 	_, hasEncrypted := reqDict.GetStr(attrWebhookEncrypted)
-	if !hasEncrypted && boolField(reg, attrSupportsEncryption) {
+	if !hasEncrypted && reg.BoolOr(attrSupportsEncryption, false) {
 		m.log.Warn("Refusing to accept unencrypted webhook", "device", deviceName)
 		return webhookErrorResponse(w, errEncryptionRequired, "Encryption required", http.StatusBadRequest)
 	}
@@ -419,7 +419,7 @@ func (m *MobileApp) whUpdateRegistration(w http.ResponseWriter, entry *configent
 
 func (m *MobileApp) whEnableEncryption(w http.ResponseWriter, entry *configentries.Entry) error {
 	reg := entry.Data()
-	if boolField(reg, attrSupportsEncryption) {
+	if reg.BoolOr(attrSupportsEncryption, false) {
 		m.log.Warn("Refusing to enable encryption because it is already enabled", "device", strField(reg, attrDeviceName))
 		return webhookErrorResponse(w, errEncryptionAlreadyEnabled, "Encryption already enabled", http.StatusBadRequest)
 	}

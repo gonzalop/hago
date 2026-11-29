@@ -90,7 +90,7 @@ func (v *mqttValve) setupFromConfig(conf *pyval.Dict) {
 	v.AttrReportsPosition = &reports
 	closed, open := cfgInt(conf, "position_closed"), cfgInt(conf, "position_open")
 	v.posRange = [2]float64{float64(closed + 1), float64(open)}
-	v.optimistic = boolOr(conf, "optimistic", false) || !hasKey(conf, "state_topic")
+	v.optimistic = conf.BoolOr("optimistic", false) || !hasKey(conf, "state_topic")
 	v.Attr.AssumedState = v.optimistic
 	v.cmd = v.newCommandTemplate(conf, "command_template")
 	v.tpl = v.newValueTemplate(conf, "value_template", map[string]any{"position_open": open, "position_closed": closed})

@@ -27,11 +27,6 @@ const Domain = "person"
 
 const homeZone = "zone.home"
 
-func get(d *pyval.Dict, k string) any {
-	v, _ := d.GetStr(k)
-	return v
-}
-
 // trackers is EnsureList + cv.entities_domain("device_tracker").
 func trackers(v any) (any, error) {
 	lv, err := schema.EnsureList(v)
@@ -131,7 +126,7 @@ func (*Person) UnrecordedAttributes() []string { return []string{"device_tracker
 
 func newPerson(config *pyval.Dict, editable bool) *Person {
 	p := &Person{editable: editable, inZones: pyval.NewList()}
-	id := pyval.Str(get(config, "id"))
+	id := pyval.Str(config.Value("id"))
 	p.Attr.UniqueID = &id
 	p.Attr.ShouldPoll = entity.Set(false)
 	p.setConfig(config)
@@ -142,10 +137,10 @@ func (p *Person) setConfig(config *pyval.Dict) {
 	p.mu.Lock()
 	p.config = config
 	p.mu.Unlock()
-	name := pyval.Str(get(config, "name"))
+	name := pyval.Str(config.Value("name"))
 	p.Attr.Name = entity.Set(&name)
 	p.Attr.EntityPicture = nil
-	if pic, ok := get(config, "picture").(string); ok {
+	if pic, ok := config.Value("picture").(string); ok {
 		p.Attr.EntityPicture = &pic
 	}
 }
@@ -159,7 +154,7 @@ func (p *Person) State() any {
 
 // trackerIDs returns the configured device trackers; callers hold p.mu.
 func (p *Person) trackerIDs() []string {
-	l, _ := get(p.config, "device_trackers").(*pyval.List)
+	l, _ := p.config.Value("device_trackers").(*pyval.List)
 	var out []string
 	if l != nil {
 		for _, x := range l.Items {
@@ -180,7 +175,7 @@ func (p *Person) parseSource(s *core.State, lat, lon, gps, inZones any) {
 		if home := p.Hass().States.Get(homeZone); home != nil {
 			p.inZones = pyval.NewList(homeZone)
 			if lat == nil && lon == nil {
-				p.lat, p.lon = get(home.Attributes, "latitude"), get(home.Attributes, "longitude")
+				p.lat, p.lon = home.Attributes.Value("latitude"), home.Attributes.Value("longitude")
 			}
 		}
 	}
@@ -194,11 +189,11 @@ func (p *Person) extraAttrs() {
 	for _, t := range p.trackerIDs() {
 		trk.Items = append(trk.Items, t)
 	}
-	d := pyval.DictOf("editable", p.editable, "id", get(p.config, "id"), "device_trackers", trk, "in_zones", p.inZones)
+	d := pyval.DictOf("editable", p.editable, "id", p.config.Value("id"), "device_trackers", trk, "in_zones", p.inZones)
 	for _, kv := range []struct {
 		k string
 		v any
-	}{{"latitude", p.lat}, {"longitude", p.lon}, {"gps_accuracy", p.gps}, {"source", p.source}, {"user_id", get(p.config, "user_id")}} {
+	}{{"latitude", p.lat}, {"longitude", p.lon}, {"gps_accuracy", p.gps}, {"source", p.source}, {"user_id", p.config.Value("user_id")}} {
 		if kv.v != nil {
 			_ = d.Set(kv.k, kv.v)
 		}
@@ -226,9 +221,9 @@ func (p *Person) updateState() {
 			continue
 		}
 		switch {
-		case get(s.Attributes, "tracking_type") == "connection" && pyval.Truthy(get(s.Attributes, "in_zones")):
+		case s.Attributes.Value("tracking_type") == "connection" && pyval.Truthy(s.Attributes.Value("in_zones")):
 			connected = latest(connected, s)
-		case get(s.Attributes, "source_type") == "gps":
+		case s.Attributes.Value("source_type") == "gps":
 			gpsS = latest(gpsS, s)
 		case s.State == "home":
 			home = latest(home, s)
@@ -247,7 +242,7 @@ func (p *Person) updateState() {
 		if src != nil {
 			a := src.Attributes
 			inZones, _ := a.GetStr("in_zones")
-			p.parseSource(src, get(a, "latitude"), get(a, "longitude"), get(a, "gps_accuracy"), inZones)
+			p.parseSource(src, a.Value("latitude"), a.Value("longitude"), a.Value("gps_accuracy"), inZones)
 		} else {
 			p.state, p.source, p.lat, p.lon, p.gps, p.inZones = nil, nil, nil, nil, nil, pyval.NewList()
 		}
@@ -279,8 +274,8 @@ func (p *Person) AddedToHass(context.Context) error {
 	if s := p.LastState(); s != nil {
 		p.mu.Lock()
 		inZones, _ := s.Attributes.GetStr("in_zones")
-		p.parseSource(s, get(s.Attributes, "latitude"), get(s.Attributes, "longitude"),
-			get(s.Attributes, "gps_accuracy"), inZones)
+		p.parseSource(s, s.Attributes.Value("latitude"), s.Attributes.Value("longitude"),
+			s.Attributes.Value("gps_accuracy"), inZones)
 		p.mu.Unlock()
 	}
 	p.OnRemove(func() {
@@ -326,10 +321,10 @@ func filterYAML(o Options, log *slog.Logger, conf any) []*pyval.Dict {
 	var invalid []string
 	for _, x := range conf.(*pyval.List).Items {
 		p := x.(*pyval.Dict)
-		if uid, ok := get(p, "user_id").(string); ok && o.Auth.User(uid) == nil {
-			id := pyval.Str(get(p, "id"))
+		if uid, ok := p.Value("user_id").(string); ok && o.Auth.User(uid) == nil {
+			id := pyval.Str(p.Value("id"))
 			log.Error("Invalid user_id detected for person " + id)
-			invalid = append(invalid, "- Person "+pyval.Str(get(p, "name"))+" (id: "+id+") points at invalid user "+uid)
+			invalid = append(invalid, "- Person "+pyval.Str(p.Value("name"))+" (id: "+id+") points at invalid user "+uid)
 			continue
 		}
 		out = append(out, p)
@@ -365,7 +360,7 @@ func Setup(o Options) (*collection.Collection, error) {
 			return &collection.ValueError{Msg: "User does not exist"}
 		}
 		for _, p := range append(coll.Items(), yamlColl.Items()...) {
-			if get(p, "user_id") == id {
+			if p.Value("user_id") == id {
 				return &collection.ValueError{Msg: "User already taken"}
 			}
 		}
@@ -391,22 +386,22 @@ func Setup(o Options) (*collection.Collection, error) {
 				return nil, err
 			}
 			out := v.(*pyval.Dict)
-			if uid, ok := get(out, "user_id").(string); ok {
+			if uid, ok := out.Value("user_id").(string); ok {
 				if err := validateUser(uid, nil); err != nil {
 					return nil, err
 				}
 			}
 			return out, nil
 		},
-		SuggestedID: func(d *pyval.Dict) string { return pyval.Str(get(d, "name")) },
+		SuggestedID: func(d *pyval.Dict) string { return pyval.Str(d.Value("name")) },
 		Update: func(item, d *pyval.Dict) (*pyval.Dict, error) {
 			v, err := updateSchema.Validate(d)
 			if err != nil {
 				return nil, err
 			}
 			upd := v.(*pyval.Dict)
-			if uid, ok := get(upd, "user_id").(string); ok {
-				if err := validateUser(uid, get(item, "user_id")); err != nil {
+			if uid, ok := upd.Value("user_id").(string); ok {
+				if err := validateUser(uid, item.Value("user_id")); err != nil {
 					return nil, err
 				}
 			}
@@ -420,10 +415,10 @@ func Setup(o Options) (*collection.Collection, error) {
 		LoadData: func(s *storage.Store) (any, error) {
 			v, err := s.Load()
 			if d, ok := v.(*pyval.Dict); ok { // a past onboarding bug stored None
-				items, _ := get(d, "items").(*pyval.List)
+				items, _ := d.Value("items").(*pyval.List)
 				if items != nil {
 					for _, it := range items.Items {
-						if p, ok := it.(*pyval.Dict); ok && get(p, "device_trackers") == nil {
+						if p, ok := it.(*pyval.Dict); ok && p.Value("device_trackers") == nil {
 							_ = p.Set("device_trackers", pyval.NewList())
 						}
 					}
@@ -467,9 +462,9 @@ func Setup(o Options) (*collection.Collection, error) {
 	})
 	// A removed device tracker leaves the persons that follow it.
 	if _, err := h.Bus.Listen("entity_registry_updated", func(ev *core.Event) {
-		id := pyval.Str(get(ev.Data, "entity_id"))
+		id := pyval.Str(ev.Data.Value("entity_id"))
 		for _, p := range coll.Items() {
-			l, _ := get(p, "device_trackers").(*pyval.List)
+			l, _ := p.Value("device_trackers").(*pyval.List)
 			if l == nil {
 				continue
 			}
@@ -480,20 +475,20 @@ func Setup(o Options) (*collection.Collection, error) {
 				}
 			}
 			if len(keep.Items) != len(l.Items) {
-				_, _ = coll.Update(pyval.Str(get(p, "id")), pyval.DictOf("device_trackers", keep))
+				_, _ = coll.Update(pyval.Str(p.Value("id")), pyval.DictOf("device_trackers", keep))
 			}
 		}
 	}, func(d *pyval.Dict) bool {
-		id, _ := get(d, "entity_id").(string)
-		return get(d, "action") == "remove" && strings.HasPrefix(id, "device_tracker.")
+		id, _ := d.Value("entity_id").(string)
+		return d.Value("action") == "remove" && strings.HasPrefix(id, "device_tracker.")
 	}); err != nil {
 		return nil, err
 	}
 	if _, err := h.Bus.Listen(auth.EventUserRemoved, func(ev *core.Event) {
-		uid := get(ev.Data, "user_id")
+		uid := ev.Data.Value("user_id")
 		for _, p := range coll.Items() {
-			if get(p, "user_id") == uid {
-				_, _ = coll.Update(pyval.Str(get(p, "id")), pyval.DictOf("user_id", nil))
+			if p.Value("user_id") == uid {
+				_, _ = coll.Update(pyval.Str(p.Value("id")), pyval.DictOf("user_id", nil))
 			}
 		}
 	}, nil); err != nil {
@@ -509,11 +504,11 @@ func AddUserDeviceTracker(coll *collection.Collection, userID, deviceTrackerEnti
 		return nil
 	}
 	for _, p := range coll.Items() {
-		if get(p, "user_id") != userID {
+		if p.Value("user_id") != userID {
 			continue
 		}
 		var items []any
-		if l, ok := get(p, "device_trackers").(*pyval.List); ok && l != nil {
+		if l, ok := p.Value("device_trackers").(*pyval.List); ok && l != nil {
 			for _, it := range l.Items {
 				if pyval.Str(it) == deviceTrackerEntityID {
 					return nil
@@ -522,7 +517,7 @@ func AddUserDeviceTracker(coll *collection.Collection, userID, deviceTrackerEnti
 			}
 		}
 		items = append(items, deviceTrackerEntityID)
-		_, err := coll.Update(pyval.Str(get(p, "id")), pyval.DictOf("device_trackers", pyval.NewList(items...)))
+		_, err := coll.Update(pyval.Str(p.Value("id")), pyval.DictOf("device_trackers", pyval.NewList(items...)))
 		return err
 	}
 	return nil
@@ -559,7 +554,7 @@ func registerOwnProfile(ws *wsapi.API, coll, yamlColl *collection.Collection, am
 		}
 		var person *pyval.Dict
 		for _, it := range coll.Items() {
-			if get(it, "user_id") == u.ID {
+			if it.Value("user_id") == u.ID {
 				person = it
 				break
 			}
@@ -568,7 +563,7 @@ func registerOwnProfile(ws *wsapi.API, coll, yamlColl *collection.Collection, am
 			if person == nil {
 				key := "no_person_linked"
 				for _, it := range yamlColl.Items() {
-					if get(it, "user_id") == u.ID {
+					if it.Value("user_id") == u.ID {
 						key = "person_not_editable"
 					}
 				}
@@ -596,8 +591,8 @@ func registerOwnProfile(ws *wsapi.API, coll, yamlColl *collection.Collection, am
 			}
 			result = person
 			if upd.Len() > 0 {
-				_ = upd.Set("device_trackers", get(person, "device_trackers"))
-				p, err := coll.Update(pyval.Str(get(person, "id")), upd)
+				_ = upd.Set("device_trackers", person.Value("device_trackers"))
+				p, err := coll.Update(pyval.Str(person.Value("id")), upd)
 				if err != nil {
 					return err
 				}

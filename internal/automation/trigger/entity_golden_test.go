@@ -304,8 +304,8 @@ func replayEntity(t *testing.T, c entityCase) {
 		mu.Unlock()
 		var results []any
 		switch {
-		case has(step, "set"):
-			d := get(step, "set").(*pyval.Dict)
+		case step.HasStr("set"):
+			d := step.Value("set").(*pyval.Dict)
 			for i := range d.Len() {
 				id, x := d.At(i)
 				pair := x.(*pyval.List).Items
@@ -314,17 +314,17 @@ func replayEntity(t *testing.T, c entityCase) {
 					t.Fatal(err)
 				}
 			}
-		case has(step, "advance"):
-			f, _ := pyval.AsFloat(get(step, "advance"))
+		case step.HasStr("advance"):
+			f, _ := pyval.AsFloat(step.Value("advance"))
 			haNow = haNow.Add(time.Duration(f * float64(time.Second)))
 			clock.Jump(haNow.Add(500 * time.Millisecond).Sub(clock.Now()))
-		case has(step, "remove"):
+		case step.HasStr("remove"):
 			if remove != nil {
 				remove()
 				remove = nil
 			}
-		case has(step, "area"):
-			a := get(step, "area").(*pyval.List).Items
+		case step.HasStr("area"):
+			a := step.Value("area").(*pyval.List).Items
 			area, _ := a[1].(string)
 			var ap *string
 			if area != "" {
@@ -333,15 +333,15 @@ func replayEntity(t *testing.T, c entityCase) {
 			if _, err := reg.Entities.UpdateEntity(a[0].(string), registry.EntityUpdate{AreaID: registry.Set(ap)}); err != nil {
 				t.Fatal(err)
 			}
-		case has(step, "location"):
-			loc := get(step, "location").(*pyval.List).Items
+		case step.HasStr("location"):
+			loc := step.Value("location").(*pyval.List).Items
 			lat, _ := pyval.AsFloat(loc[0])
 			lon, _ := pyval.AsFloat(loc[1])
 			config.mu.Lock()
 			config.lat, config.lon = lat, lon
 			config.mu.Unlock()
-		case has(step, "check"):
-			vars := cv.VarsMap(get(step, "check").(*pyval.Dict))
+		case step.HasStr("check"):
+			vars := cv.VarsMap(step.Value("check").(*pyval.Dict))
 			for _, ch := range checkers {
 				r, err := ch.Check(t.Context(), vars)
 				if err != nil {
@@ -365,7 +365,7 @@ func replayEntity(t *testing.T, c entityCase) {
 			}
 			continue
 		}
-		if !has(step, "check") {
+		if !step.HasStr("check") {
 			continue
 		}
 		if got, want := pyval.Repr(pyval.NewList(results...)), pyval.Repr(fromJSON(t, st.Results)); got != want {

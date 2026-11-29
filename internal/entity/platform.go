@@ -804,7 +804,7 @@ func Remove(ctx context.Context, e Entity, force bool) {
 
 // registryUpdated is _async_registry_updated + _async_process_registry_update_or_remove.
 func (b *Base) registryUpdated(ev *core.Event) {
-	action := str(ev.Data, "action")
+	action := ev.Data.Str("action")
 	isRemove := action == "remove"
 	b.mu.Lock()
 	b.removedFromRegistry = isRemove
@@ -833,7 +833,7 @@ func (b *Base) registryUpdated(ev *core.Event) {
 		b.friendlyCache = nil
 		b.mu.Unlock()
 	}
-	entry := p.m.reg.Entities.Get(str(ev.Data, "entity_id"))
+	entry := p.m.reg.Entities.Get(ev.Data.Str("entity_id"))
 	if entry == nil {
 		return
 	}
@@ -904,7 +904,7 @@ func (p *Platform) moveEntity(oldID, newID string) {
 
 // deviceRegistryUpdated is _async_device_registry_updated.
 func (b *Base) deviceRegistryUpdated(ev *core.Event) {
-	if str(ev.Data, "action") != "update" {
+	if ev.Data.Str("action") != "update" {
 		return
 	}
 	if !changed(ev.Data, "name") && !changed(ev.Data, "name_by_user") {
@@ -917,7 +917,7 @@ func (b *Base) deviceRegistryUpdated(ev *core.Event) {
 	if p == nil {
 		return
 	}
-	b.SetDeviceEntry(p.m.reg.Devices.Get(str(ev.Data, "device_id")))
+	b.SetDeviceEntry(p.m.reg.Devices.Get(ev.Data.Str("device_id")))
 	if e := p.Entity(b.EntityID()); e != nil && e.EntityBase() == b {
 		WriteState(e)
 	}

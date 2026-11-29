@@ -120,33 +120,21 @@ func (in *Integration) onZeroconfUpdate(info zeroconf.ServiceInfo) {
 	}
 }
 
-func dictStr(d *pyval.Dict, key string) string {
-	if d == nil {
-		return ""
-	}
-	v, ok := d.GetStr(key)
-	if !ok {
-		return ""
-	}
-	s, _ := v.(string)
-	return s
-}
-
 func pairingFromEntry(entry *configentries.Entry) (PairingData, error) {
 	d := entry.Data()
 	if d == nil {
 		return PairingData{}, errors.New("homekit_controller: empty config entry data")
 	}
-	if connType := dictStr(d, KeyConnection); connType != "" && connType != ConnectionIP {
+	if connType := d.Str(KeyConnection); connType != "" && connType != ConnectionIP {
 		return PairingData{}, fmt.Errorf("homekit_controller: unsupported transport %q (only IP is supported)", connType)
 	}
 	p := PairingData{
-		AccessoryPairingID: dictStr(d, KeyAccessoryPairingID),
-		AccessoryIP:        dictStr(d, KeyAccessoryIP),
-		AccessoryLTPK:      dictStr(d, KeyAccessoryLTPK),
-		IOSPairingID:       dictStr(d, KeyIOSPairingID),
-		IOSDeviceLTSK:      dictStr(d, KeyIOSDeviceLTSK),
-		IOSDeviceLTPK:      dictStr(d, KeyIOSDeviceLTPK),
+		AccessoryPairingID: d.Str(KeyAccessoryPairingID),
+		AccessoryIP:        d.Str(KeyAccessoryIP),
+		AccessoryLTPK:      d.Str(KeyAccessoryLTPK),
+		IOSPairingID:       d.Str(KeyIOSPairingID),
+		IOSDeviceLTSK:      d.Str(KeyIOSDeviceLTSK),
+		IOSDeviceLTPK:      d.Str(KeyIOSDeviceLTPK),
 	}
 	if v, ok := d.GetStr(KeyAccessoryPort); ok {
 		if port, ok := toInt(v); ok {
@@ -588,9 +576,9 @@ func (f *configFlow) stepUser(input *pyval.Dict) (*flow.Result, error) {
 		return f.cf.ShowForm(flow.FormOpts{StepID: "user", Schema: s, Errors: errs}), nil
 	}
 
-	host := strings.TrimSpace(dictStr(input, "host"))
-	portStr := strings.TrimSpace(dictStr(input, "port"))
-	rawCode := strings.TrimSpace(dictStr(input, "pairing_code"))
+	host := strings.TrimSpace(input.Str("host"))
+	portStr := strings.TrimSpace(input.Str("port"))
+	rawCode := strings.TrimSpace(input.Str("pairing_code"))
 	port, err := strconv.Atoi(portStr)
 
 	if host == "" {

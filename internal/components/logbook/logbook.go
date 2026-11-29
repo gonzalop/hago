@@ -139,8 +139,8 @@ func describeAutomation(e *LazyEvent) *pyval.Dict {
 	if hasSource {
 		message += " by " + pyval.Str(src)
 	}
-	d := pyval.DictOf("name", get(data, "name"), "message", message, "source", get(data, "source"),
-		"entity_id", get(data, "entity_id"), "context_id", e.ContextID())
+	d := pyval.DictOf("name", data.Value("name"), "message", message, "source", data.Value("source"),
+		"entity_id", data.Value("entity_id"), "context_id", e.ContextID())
 	traceIDs(data, d)
 	return d
 }
@@ -157,7 +157,7 @@ func traceIDs(data, d *pyval.Dict) {
 // describeScript is script's async_describe_logbook_event.
 func describeScript(e *LazyEvent) *pyval.Dict {
 	data := e.Data
-	d := pyval.DictOf("name", get(data, "name"), "message", "started", "entity_id", get(data, "entity_id"),
+	d := pyval.DictOf("name", data.Value("name"), "message", "started", "entity_id", data.Value("entity_id"),
 		"context_id", e.ContextID())
 	traceIDs(data, d)
 	return d
@@ -237,7 +237,7 @@ func logSchema(d *pyval.Dict) (*pyval.Dict, error) {
 
 // logMessage is _log_message with async_log_entry.
 func (lb *logbook) logMessage(_ context.Context, call *core.ServiceCall) (*pyval.Dict, error) {
-	data := pyval.DictOf("name", get(call.Data, "name"), "message", get(call.Data, "message"))
+	data := pyval.DictOf("name", call.Data.Value("name"), "message", call.Data.Value("message"))
 	domain, hasDomain := call.Data.GetStr("domain")
 	entityID, hasEntity := call.Data.GetStr("entity_id")
 	if !hasDomain && !hasEntity {

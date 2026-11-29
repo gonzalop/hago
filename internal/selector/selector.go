@@ -403,7 +403,7 @@ func init() {
 		d := out.(*pyval.Dict)
 		ctx, _ := d.GetStr("context")
 		for _, p := range [][2]string{{"device_classes", "filter_device_class"}, {"state_classes", "filter_state_class"}} {
-			if pyval.Truthy(get(d, p[0])) && ctx != nil {
+			if pyval.Truthy(d.Value(p[0])) && ctx != nil {
 				if _, ok := ctx.(*pyval.Dict).GetStr(p[1]); ok {
 					return nil, schema.Errorf("Context key " + p[1] + " can not be used with " + p[0])
 				}

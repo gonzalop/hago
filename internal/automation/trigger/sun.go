@@ -153,7 +153,7 @@ func dawnDuskClass(event string) *class {
 	return &class{
 		validate: eventOptions(f(schema.Default("type", twilightCivil), schema.In("civil", "nautical", "astronomical"))),
 		attach: func(e *Env, o *pyval.Dict, run Runner, _ *Info) (func(), error) {
-			twilight := pyval.Str(get(o, "type"))
+			twilight := pyval.Str(o.Value("type"))
 			depression := twilightDepressions[twilight]
 			offset := optOffset(o)
 			next := func(e *Env, now time.Time) (time.Time, bool, error) {
@@ -170,7 +170,7 @@ func goldenBlueClass(name string, rising, setting float64) *class {
 	return &class{
 		validate: eventOptions(f(schema.Default("period", periodAny), schema.In(periodAny, periodMorning, periodEvening))),
 		attach: func(e *Env, o *pyval.Dict, run Runner, _ *Info) (func(), error) {
-			period := pyval.Str(get(o, "period"))
+			period := pyval.Str(o.Value("period"))
 			offset := optOffset(o)
 			next := func(e *Env, now time.Time) (time.Time, bool, error) {
 				type crossing struct {
@@ -252,7 +252,7 @@ func legacySunClass() *class {
 		topLevel: []string{"event", "offset"},
 		validate: optionsSchema(false, options),
 		attach: func(e *Env, o *pyval.Dict, run Runner, _ *Info) (func(), error) {
-			event := pyval.Str(get(o, "event"))
+			event := pyval.Str(o.Value("event"))
 			off, _ := o.GetStr("offset")
 			td, _ := off.(pyval.TimeDelta)
 			return sunEvent(e, astralNext(event, td.Duration()), event, func() *pyval.Dict {

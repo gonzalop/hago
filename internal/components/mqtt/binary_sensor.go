@@ -60,7 +60,7 @@ func (b *mqttBinarySensor) setupFromConfig(conf *pyval.Dict) {
 			b.expired = new(true)
 		}
 	}
-	b.Attr.ForceUpdate = entity.Set(boolOr(conf, "force_update", false))
+	b.Attr.ForceUpdate = entity.Set(conf.BoolOr("force_update", false))
 	b.Attr.DeviceClass = entity.Set(optStr(conf, "device_class"))
 	b.tpl = &valueTemplate{m: b.m, e: &b.mqttEntity}
 	if v, ok := conf.GetStr("value_template"); ok {

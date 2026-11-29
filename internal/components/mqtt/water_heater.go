@@ -133,7 +133,7 @@ func (w *mqttWaterHeater) setupFromConfig(conf *pyval.Dict) {
 			w.topic[k] = pyval.Str(v)
 		}
 	}
-	w.optimistic = boolOr(conf, "optimistic", false)
+	w.optimistic = conf.BoolOr("optimistic", false)
 
 	initTemp := float64(waterheater.DefaultMinTemp)
 	if hasKey(conf, "initial") {

@@ -47,7 +47,7 @@ func newSelect(m *MQTT, conf *pyval.Dict, entry *configentries.Entry, disc *disc
 // shortcut: the options are kept as their str(); HA compares the payload
 // with the options as configured, so a non-string option never matches.
 func (s *mqttSelect) setupFromConfig(conf *pyval.Dict) {
-	s.Attr.AssumedState = boolOr(conf, "optimistic", false)
+	s.Attr.AssumedState = conf.BoolOr("optimistic", false)
 	s.AttrOptions = []string{}
 	if l, ok := must(conf.GetStr("options")).(*pyval.List); ok {
 		for _, o := range l.Items {

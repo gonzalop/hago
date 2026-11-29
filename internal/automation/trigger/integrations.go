@@ -70,7 +70,7 @@ func attachNotification(e *Env, register NotificationsFunc, config *pyval.Dict, 
 				continue
 			}
 			nd := n.(*pyval.Dict)
-			if hasID && pyval.Truthy(id) && get(nd, "notification_id") != id {
+			if hasID && pyval.Truthy(id) && nd.Value("notification_id") != id {
 				continue
 			}
 			action(info.payload("platform", "persistent_notification",
@@ -83,7 +83,7 @@ func attachNotification(e *Env, register NotificationsFunc, config *pyval.Dict, 
 // pyNotification is the Notification dict with created_at as a datetime.
 func pyNotification(n *pyval.Dict) *pyval.Dict {
 	out := n.Copy()
-	if t, ok := get(n, "created_at").(time.Time); ok {
+	if t, ok := n.Value("created_at").(time.Time); ok {
 		_ = out.Set("created_at", pyval.FromInstant(t, dtutil.Zone(time.UTC)))
 	}
 	return out
@@ -115,7 +115,7 @@ type webhookTriggers struct {
 
 // attach is webhook's async_attach_trigger.
 func (wt *webhookTriggers) attach(_ *Env, config *pyval.Dict, action Action, info *Info) (func(), error) {
-	id, err := get(config, "webhook_id").(*cv.Template).RenderString(info.variables())
+	id, err := config.Value("webhook_id").(*cv.Template).RenderString(info.variables())
 	if err != nil {
 		return nil, err
 	}

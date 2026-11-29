@@ -210,12 +210,6 @@ func (r *Registries) listen(typ string, fn func(*pyval.Dict), actions ...string)
 	_, _ = r.Hass.Bus.Listen(typ, func(e *core.Event) { fn(e.Data) }, filter)
 }
 
-func dataStr(d *pyval.Dict, key string) string {
-	v, _ := d.GetStr(key)
-	s, _ := v.(string)
-	return s
-}
-
 func dataNstr(d *pyval.Dict, key string) *string {
 	v, _ := d.GetStr(key)
 	if s, ok := v.(string); ok {

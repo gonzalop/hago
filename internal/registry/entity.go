@@ -1473,8 +1473,8 @@ func (er *EntityRegistry) editDeleted(fn func(*DeletedEntityEntry) bool) {
 
 // deviceModified is async_device_modified.
 func (er *EntityRegistry) deviceModified(d *pyval.Dict) {
-	action := dataStr(d, "action")
-	deviceID := dataStr(d, "device_id")
+	action := d.Str("action")
+	deviceID := d.Str("device_id")
 	if action == "remove" {
 		removed, _ := d.GetStr("device")
 		rd, _ := removed.(*pyval.Dict)
@@ -1564,18 +1564,18 @@ func (er *EntityRegistry) deviceModified(d *pyval.Dict) {
 func (er *EntityRegistry) setupListeners() {
 	er.r.listen(EventDeviceRegistryUpdated, er.deviceModified)
 	er.r.listen(EventLabelRegistryUpdated, func(d *pyval.Dict) {
-		er.ClearLabelID(dataStr(d, "label_id"))
+		er.ClearLabelID(d.Str("label_id"))
 	}, "remove")
 	er.r.listen(EventCategoryRegistryUpdated, func(d *pyval.Dict) {
-		er.ClearCategoryID(dataStr(d, "scope"), dataStr(d, "category_id"))
+		er.ClearCategoryID(d.Str("scope"), d.Str("category_id"))
 	}, "remove")
 	issueFields := []string{"area_id", "device_id", "entity_id", "has_entity_name", "name", "original_name"}
 	_, _ = er.r.Hass.Bus.Listen(EventEntityRegistryUpdated, func(ev *core.Event) {
-		if e := er.Get(dataStr(ev.Data, "entity_id")); e != nil {
+		if e := er.Get(ev.Data.Str("entity_id")); e != nil {
 			er.syncOwnAreaIssue(e)
 		}
 	}, func(d *pyval.Dict) bool {
-		switch dataStr(d, "action") {
+		switch d.Str("action") {
 		case "create":
 			return true
 		case "update":

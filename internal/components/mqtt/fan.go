@@ -113,7 +113,7 @@ func (e *mqttFan) setupFromConfig(conf *pyval.Dict) {
 	if hasPct {
 		e.AttrSpeedCount = min(int64(color.StatesInRange(e.speedRange)), 100)
 	}
-	optimistic := boolOr(conf, "optimistic", false)
+	optimistic := conf.BoolOr("optimistic", false)
 	e.optimistic = optimistic || !hasKey(conf, "state_topic")
 	e.Attr.AssumedState = e.optimistic
 	e.optDirection = optimistic || !hasKey(conf, "direction_state_topic")

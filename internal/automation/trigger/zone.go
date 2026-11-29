@@ -72,7 +72,7 @@ func zoneClasses() map[string]*class {
 			if err != nil {
 				return nil, err
 			}
-			od := get(out, "options").(*pyval.Dict)
+			od := out.Value("options").(*pyval.Dict)
 			if _, err := e.resolveEntityIDs(od); err != nil {
 				return nil, err
 			}
@@ -174,9 +174,9 @@ func zoneOccupancy(detected bool) *class {
 // attachLegacyZone is LegacyZoneTrigger.async_attach_runner.
 func attachLegacyZone(e *Env, o *pyval.Dict, run Runner, _ *Info) (func(), error) {
 	h := e.Hass
-	ids := pyval.Strings(get(o, "entity_id"))
-	zoneID := pyval.Str(get(o, "zone"))
-	event := pyval.Str(get(o, "event"))
+	ids := pyval.Strings(o.Value("entity_id"))
+	zoneID := pyval.Str(o.Value("zone"))
+	event := pyval.Str(o.Value("event"))
 	return h.TrackStateChangeEvent(ids, func(ev *core.Event) {
 		from, to := stateOf(ev.Data, "old_state"), stateOf(ev.Data, "new_state")
 		if (from != nil && !hasZoneInfo(from)) || (to != nil && !hasZoneInfo(to)) {
@@ -189,7 +189,7 @@ func attachLegacyZone(e *Env, o *pyval.Dict, run Runner, _ *Info) (func(), error
 		}
 		fromMatch, toMatch := zoneMatch(z, from), zoneMatch(z, to)
 		if (event == "enter" && !fromMatch && toMatch) || (event == "leave" && fromMatch && !toMatch) {
-			id := pyval.Str(get(ev.Data, "entity_id"))
+			id := pyval.Str(ev.Data.Value("entity_id"))
 			name, _ := z.Attributes.GetStr("friendly_name")
 			var hctx *core.Context
 			if to != nil {
@@ -233,9 +233,9 @@ func geoLocationSchema(v *cv.V) schema.Validator {
 // attachGeoLocation is geo_location's async_attach_trigger.
 func attachGeoLocation(e *Env, config *pyval.Dict, action Action, info *Info) (func(), error) {
 	h := e.Hass
-	source := strings.ToLower(pyval.Str(get(config, "source")))
-	zoneID := pyval.Str(get(config, "zone"))
-	event := pyval.Str(get(config, "event"))
+	source := strings.ToLower(pyval.Str(config.Value("source")))
+	zoneID := pyval.Str(config.Value("zone"))
+	event := pyval.Str(config.Value("event"))
 	sourceMatch := func(st *core.State) bool {
 		if st == nil {
 			return false
@@ -256,7 +256,7 @@ func attachGeoLocation(e *Env, config *pyval.Dict, action Action, info *Info) (f
 		}
 		fromMatch, toMatch := zoneMatch(z, from), zoneMatch(z, to)
 		if (event == "enter" && !fromMatch && toMatch) || (event == "leave" && fromMatch && !toMatch) {
-			action(info.payload("platform", "geo_location", "source", source, "entity_id", get(ev.Data, "entity_id"),
+			action(info.payload("platform", "geo_location", "source", source, "entity_id", ev.Data.Value("entity_id"),
 				"from_state", stateValue(from), "to_state", stateValue(to), "zone", z, "event", event,
 				"description", "geo_location - "+source), ev.Context)
 		}
@@ -276,7 +276,7 @@ func tagSchema(v *cv.V) schema.Validator {
 // shortcut: pre-migration composite device ids are not expanded to the
 // devices they were split into.
 func attachTag(e *Env, config *pyval.Dict, action Action, info *Info) (func(), error) {
-	tagIDs := pyval.Strings(get(config, "tag_id"))
+	tagIDs := pyval.Strings(config.Value("tag_id"))
 	dv, hasDevices := config.GetStr("device_id")
 	deviceIDs := pyval.Strings(dv)
 	return e.Hass.Bus.Listen("tag_scanned", func(ev *core.Event) {

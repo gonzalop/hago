@@ -56,3 +56,47 @@ func TestStrListAndStrings(t *testing.T) {
 		t.Fatalf("Strings = %#v, want [x y]", got)
 	}
 }
+
+func TestDictAccessors(t *testing.T) {
+	var nilDict *Dict
+	if nilDict.Value("a") != nil || nilDict.HasStr("a") || nilDict.Str("a") != "" {
+		t.Fatal("nil dict Value/HasStr/Str failed")
+	}
+	if s, ok := nilDict.StrOK("a"); ok || s != "" {
+		t.Fatalf("nilDict.StrOK = %q, %v", s, ok)
+	}
+	if sub, ok := nilDict.DictOK("a"); ok || sub != nil {
+		t.Fatalf("nilDict.DictOK = %v, %v", sub, ok)
+	}
+	if !nilDict.BoolOr("a", true) || nilDict.BoolOr("a", false) {
+		t.Fatal("nilDict.BoolOr failed")
+	}
+
+	sub := DictOf("k", "v")
+	d := DictOf("s", "hello", "n", int64(7), "b", false, "nil", nil, "sub", sub)
+
+	if d.Value("s") != "hello" || d.Value("missing") != nil {
+		t.Fatal("Value failed")
+	}
+	if !d.HasStr("nil") || d.HasStr("missing") {
+		t.Fatal("HasStr failed")
+	}
+	if d.Str("s") != "hello" || d.Str("n") != "" || d.Str("missing") != "" {
+		t.Fatal("Str failed")
+	}
+	if s, ok := d.StrOK("s"); !ok || s != "hello" {
+		t.Fatalf("StrOK(s) = %q, %v", s, ok)
+	}
+	if _, ok := d.StrOK("n"); ok {
+		t.Fatal("StrOK(n) should be false")
+	}
+	if got, ok := d.DictOK("sub"); !ok || got != sub {
+		t.Fatalf("DictOK(sub) = %v, %v", got, ok)
+	}
+	if _, ok := d.DictOK("s"); ok {
+		t.Fatal("DictOK(s) should be false")
+	}
+	if d.BoolOr("b", true) != false || d.BoolOr("missing", true) != true || d.BoolOr("n", true) != true {
+		t.Fatal("BoolOr failed")
+	}
+}

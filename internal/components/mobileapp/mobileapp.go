@@ -610,7 +610,7 @@ func safeRegistration(reg *pyval.Dict) *pyval.Dict {
 		attrManufacturer, strField(reg, attrManufacturer),
 		attrModel, strField(reg, attrModel),
 		attrOSVersion, osVer,
-		attrSupportsEncryption, boolField(reg, attrSupportsEncryption),
+		attrSupportsEncryption, reg.BoolOr(attrSupportsEncryption, false),
 	)
 }
 
@@ -650,16 +650,4 @@ func optStrEq(a, b *string) bool {
 		return a == b
 	}
 	return *a == *b
-}
-
-func boolField(d *pyval.Dict, key string) bool {
-	if d == nil {
-		return false
-	}
-	v, ok := d.GetStr(key)
-	if !ok {
-		return false
-	}
-	b, _ := v.(bool)
-	return b
 }

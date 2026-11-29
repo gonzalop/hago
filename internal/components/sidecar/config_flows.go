@@ -94,7 +94,7 @@ func isUserStartedFlow(f *pyval.Dict) bool {
 	if ctxDict == nil {
 		return false
 	}
-	src := strFromDict(ctxDict, "source")
+	src := ctxDict.Str("source")
 	return src == configentries.SourceUser || src == configentries.SourceReconfigure
 }
 
@@ -103,7 +103,7 @@ func (rt *EntryRuntime) integrationType(ctx context.Context, domain string) (str
 		return t, true
 	}
 	if mf, ok, err := rt.manifest(ctx, domain); err == nil && ok && mf != nil {
-		if t := strFromDict(mf, "integration_type"); t != "" {
+		if t := mf.Str("integration_type"); t != "" {
 			return t, true
 		}
 		return "hub", true
@@ -115,7 +115,7 @@ func (rt *EntryRuntime) entryMatchesFilter(ctx context.Context, entry *pyval.Dic
 	if entry == nil {
 		return false
 	}
-	dom := strFromDict(entry, "domain")
+	dom := entry.Str("domain")
 	if !rt.filter.AllowDomain(dom) {
 		return false
 	}
@@ -245,8 +245,8 @@ func (rt *EntryRuntime) applyEntrySnapshot(entries []*pyval.Dict) {
 	next := make(map[string]*pyval.Dict, len(entries))
 	nextSig := make(map[string]string, len(entries))
 	for _, e := range entries {
-		id := strFromDict(e, "entry_id")
-		dom := strFromDict(e, "domain")
+		id := e.Str("entry_id")
+		dom := e.Str("domain")
 		if id == "" || !rt.filter.AllowDomain(dom) {
 			continue
 		}
@@ -351,14 +351,14 @@ func (rt *EntryRuntime) handleConfigEntryEvent(raw json.RawMessage) {
 		if d == nil {
 			continue
 		}
-		typ := strFromDict(d, "type")
+		typ := d.Str("type")
 		ev, _ := d.GetStr("entry")
 		ed, _ := ev.(*pyval.Dict)
 		if ed == nil {
 			continue
 		}
-		id := strFromDict(ed, "entry_id")
-		dom := strFromDict(ed, "domain")
+		id := ed.Str("entry_id")
+		dom := ed.Str("domain")
 		if id == "" || !rt.filter.AllowDomain(dom) {
 			continue
 		}
@@ -395,8 +395,8 @@ func (rt *EntryRuntime) upsertSidecarEntry(ed *pyval.Dict) {
 	if ed == nil {
 		return
 	}
-	id := strFromDict(ed, "entry_id")
-	dom := strFromDict(ed, "domain")
+	id := ed.Str("entry_id")
+	dom := ed.Str("domain")
 	if id == "" || !rt.filter.AllowDomain(dom) {
 		return
 	}
@@ -447,8 +447,8 @@ func (rt *EntryRuntime) applyFlowSnapshot(flows []*pyval.Dict) {
 		if f == nil || isUserStartedFlow(f) {
 			continue
 		}
-		fid := strFromDict(f, "flow_id")
-		handler := strFromDict(f, "handler")
+		fid := f.Str("flow_id")
+		handler := f.Str("handler")
 		if fid == "" || !rt.filter.AllowDomain(handler) {
 			continue
 		}
@@ -549,8 +549,8 @@ func (rt *EntryRuntime) handleFlowProgressEvent(raw json.RawMessage) {
 		if d == nil {
 			continue
 		}
-		typ := strFromDict(d, "type")
-		fid := strFromDict(d, "flow_id")
+		typ := d.Str("type")
+		fid := d.Str("flow_id")
 		if fid == "" {
 			continue
 		}
@@ -569,7 +569,7 @@ func (rt *EntryRuntime) handleFlowProgressEvent(raw json.RawMessage) {
 			if fd == nil || isUserStartedFlow(fd) {
 				continue
 			}
-			handler := strFromDict(fd, "handler")
+			handler := fd.Str("handler")
 			if !rt.filter.AllowDomain(handler) {
 				continue
 			}
@@ -742,11 +742,11 @@ func (s *Sidecar) MatchingEntries(ctx context.Context, typeFilter []string, doma
 		rt.cfgMu.RUnlock()
 
 		sort.Slice(snapshot, func(i, j int) bool {
-			di, dj := strFromDict(snapshot[i], "domain"), strFromDict(snapshot[j], "domain")
+			di, dj := snapshot[i].Str("domain"), snapshot[j].Str("domain")
 			if di != dj {
 				return di < dj
 			}
-			return strFromDict(snapshot[i], "entry_id") < strFromDict(snapshot[j], "entry_id")
+			return snapshot[i].Str("entry_id") < snapshot[j].Str("entry_id")
 		})
 		for _, e := range snapshot {
 			if rt.entryMatchesFilter(ctx, e, typeFilter, domain) {
@@ -793,7 +793,7 @@ func (s *Sidecar) GetEntry(ctx context.Context, entryID string) (*pyval.Dict, er
 
 // UpdateEntry forwards config_entries/update for a sidecar config entry.
 func (s *Sidecar) UpdateEntry(ctx context.Context, args *pyval.Dict) (*pyval.Dict, error) {
-	entryID := strFromDict(args, "entry_id")
+	entryID := args.Str("entry_id")
 	rt := s.runtimeForEntry(entryID)
 	if rt == nil {
 		return nil, &wsProxyError{code: "not_found", msg: "Config entry not found"}
@@ -944,7 +944,7 @@ func (s *Sidecar) ProgressFlows(_ context.Context) []*pyval.Dict {
 		}
 		rt.cfgMu.RUnlock()
 		sort.Slice(snapshot, func(i, j int) bool {
-			return strFromDict(snapshot[i], "flow_id") < strFromDict(snapshot[j], "flow_id")
+			return snapshot[i].Str("flow_id") < snapshot[j].Str("flow_id")
 		})
 		out = append(out, snapshot...)
 	}
@@ -991,7 +991,7 @@ func flowBasePath(kind string) string {
 func (s *Sidecar) InitFlow(ctx context.Context, kind string, data *pyval.Dict) (int, []byte, error) {
 	var rt *EntryRuntime
 	if kind == "options" {
-		rt = s.runtimeForEntry(strFromDict(data, "handler"))
+		rt = s.runtimeForEntry(data.Str("handler"))
 	} else if kind == "subentries" {
 		if h, ok := data.GetStr("handler"); ok {
 			if l, ok := h.(*pyval.List); ok && len(l.Items) > 0 {
@@ -1000,10 +1000,10 @@ func (s *Sidecar) InitFlow(ctx context.Context, kind string, data *pyval.Dict) (
 				}
 			}
 		}
-	} else if eid := strFromDict(data, "entry_id"); eid != "" {
+	} else if eid := data.Str("entry_id"); eid != "" {
 		rt = s.runtimeForEntry(eid)
 	} else {
-		domain := strFromDict(data, "handler")
+		domain := data.Str("handler")
 		for _, cand := range s.activeRuntimes() {
 			if cand.filter.AllowDomain(domain) {
 				rt = cand
@@ -1074,11 +1074,11 @@ func (rt *EntryRuntime) doFlowHTTP(ctx context.Context, kind, method, path, flow
 
 	if val, err := pyval.FromJSON(raw); err == nil {
 		if res, ok := val.(*pyval.Dict); ok {
-			resFlowID := strFromDict(res, "flow_id")
+			resFlowID := res.Str("flow_id")
 			if resFlowID == "" {
 				resFlowID = flowID
 			}
-			resType := strFromDict(res, "type")
+			resType := res.Str("type")
 			switch resType {
 			case "create_entry", "abort":
 				if resFlowID != "" {

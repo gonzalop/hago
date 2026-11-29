@@ -407,8 +407,8 @@ func (e *Env) resolveSidecarAction(config *pyval.Dict) (*pyval.Dict, bool, error
 		return nil, false, nil
 	}
 	vd := v.(*pyval.Dict)
-	devID := pyval.Str(mustGet(vd, "device_id"))
-	dom := pyval.Str(mustGet(vd, "domain"))
+	devID := pyval.Str(vd.Value("device_id"))
+	dom := pyval.Str(vd.Value("domain"))
 	if devID == "" || dom == "" || e.getActionPlatform(dom) != nil {
 		return nil, false, nil
 	}
@@ -440,7 +440,7 @@ func (e *Env) CallAction(ctx context.Context, config *pyval.Dict, vars map[strin
 	p := e.getActionPlatform(dom)
 	if p == nil {
 		if e.Sidecar != nil {
-			devID := pyval.Str(mustGet(config, "device_id"))
+			devID := pyval.Str(config.Value("device_id"))
 			if devs := e.devices(); devs != nil && devID != "" {
 				devID = devs.ResolveDomain(devID, dom)
 			}
@@ -471,8 +471,8 @@ func (e *Env) validateBase(config *pyval.Dict, base schema.Validator, kind strin
 			return nil, "", &schema.Invalid{Msg: "required value is empty", Path: []any{k}}
 		}
 	}
-	devID := pyval.Str(mustGet(vd, "device_id"))
-	dom := pyval.Str(mustGet(vd, "domain"))
+	devID := pyval.Str(vd.Value("device_id"))
+	dom := pyval.Str(vd.Value("domain"))
 	devs := e.devices()
 	if devs != nil {
 		resolved := devs.ResolveDomain(devID, dom)
@@ -656,7 +656,7 @@ func (e *Env) Capabilities(kind string, cfg *pyval.Dict) *pyval.Dict {
 	domVal, _ := cfg.GetStr("domain")
 	dom := pyval.Str(domVal)
 	if e.Sidecar != nil {
-		if devID := pyval.Str(mustGet(cfg, "device_id")); devID != "" {
+		if devID := pyval.Str(cfg.Value("device_id")); devID != "" {
 			if devs := e.devices(); devs != nil {
 				devID = devs.ResolveDomain(devID, dom)
 			}
@@ -768,9 +768,4 @@ func sortedMapKeys[V any](m map[string]V) []string {
 	}
 	slices.Sort(keys)
 	return keys
-}
-
-func mustGet(d *pyval.Dict, key string) any {
-	v, _ := d.GetStr(key)
-	return v
 }

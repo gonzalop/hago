@@ -92,7 +92,7 @@ func TestHomeAssistantSystemStateAndUpdated(t *testing.T) {
 	var mu sync.Mutex
 	var got []string
 	remove, err := e.Initialize(validatedTrig, func(vars *pyval.Dict, _ *core.Context) {
-		trig := get(vars, "trigger").(*pyval.Dict)
+		trig := vars.Value("trigger").(*pyval.Dict)
 		p, _ := trig.GetStr("platform")
 		d, _ := trig.GetStr("description")
 		extra := ""
@@ -210,7 +210,7 @@ func TestButtonHeldTimeout(t *testing.T) {
 	var mu sync.Mutex
 	var counts []int64
 	remove, err := e.Initialize(validated, func(vars *pyval.Dict, _ *core.Context) {
-		trig := get(vars, "trigger").(*pyval.Dict)
+		trig := vars.Value("trigger").(*pyval.Dict)
 		rc, _ := trig.GetStr("repeat_count")
 		mu.Lock()
 		counts = append(counts, rc.(int64))

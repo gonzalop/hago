@@ -65,7 +65,7 @@ func (m *EntryManager) start() error {
 	m.ctx, m.cancel = context.WithCancel(context.Background())
 
 	if m.e.o.Registries != nil {
-		if allowCalls := boolFromDict(m.entry.Options(), ConfAllowServiceCalls, DefaultAllowServiceCalls); allowCalls {
+		if allowCalls := m.entry.Options().BoolOr(ConfAllowServiceCalls, DefaultAllowServiceCalls); allowCalls {
 			m.e.o.Registries.Issues.Delete(Domain, m.servicesIssueID())
 		}
 	}
@@ -122,11 +122,11 @@ func (m *EntryManager) start() error {
 		}
 	}
 
-	host := strFromDict(m.entry.Data(), ConfHost)
+	host := m.entry.Data().Str(ConfHost)
 	port := intFromDict(m.entry.Data(), ConfPort, DefaultPort)
-	password := strFromDict(m.entry.Data(), ConfPassword)
-	psk := strFromDict(m.entry.Data(), ConfNoisePSK)
-	devName := strFromDict(m.entry.Data(), ConfDeviceName)
+	password := m.entry.Data().Str(ConfPassword)
+	psk := m.entry.Data().Str(ConfNoisePSK)
+	devName := m.entry.Data().Str(ConfDeviceName)
 	expectedMAC := strAny(m.entry.UniqueID())
 
 	addr := hostPort(host, port)
@@ -221,7 +221,7 @@ func (m *EntryManager) onConnect(ctx context.Context, conn *api.Conn) {
 	m.msgUnsub = unsub
 	m.mu.Unlock()
 
-	if boolFromDict(m.entry.Options(), ConfSubscribeLogs, false) {
+	if m.entry.Options().BoolOr(ConfSubscribeLogs, false) {
 		_ = conn.Send(&pb.SubscribeLogsRequest{
 			Level:      esphomeSubscribeLogLevel(m.log),
 			DumpConfig: false,
@@ -259,7 +259,7 @@ func (m *EntryManager) onConnect(ctx context.Context, conn *api.Conn) {
 		_, _ = m.e.o.ConfigEntries.Update(m.entry, configentries.Update{UniqueID: &macAny})
 	} else if uidIsMAC && uid != deviceMAC {
 		m.log.Error("esphome MAC mismatch on connect", "expected", uid, "got", deviceMAC, "name", di.Name)
-		if m.e.o.Registries != nil && strFromDict(m.entry.Data(), ConfDeviceName) == di.Name {
+		if m.e.o.Registries != nil && m.entry.Data().Str(ConfDeviceName) == di.Name {
 			eid := m.entry.EntryID
 			_, _ = m.e.o.Registries.Issues.GetOrCreate(Domain, "device_conflict-"+eid, registry.IssueCreate{
 				ConfigEntryID:  &eid,
@@ -276,7 +276,7 @@ func (m *EntryManager) onConnect(ctx context.Context, conn *api.Conn) {
 					"mac", deviceMAC,
 					"stored_mac", uid,
 					"model", di.Model,
-					"ip", strFromDict(m.entry.Data(), ConfHost),
+					"ip", m.entry.Data().Str(ConfHost),
 				),
 			})
 		}
@@ -474,7 +474,7 @@ func (m *EntryManager) handleServiceCall(conn *api.Conn, req *pb.HomeassistantAc
 		for _, kv := range req.DataTemplate {
 			val, _, err := m.e.o.Templates.RenderHA(kv.Value, vars, template.RenderOptions{ParseResult: true})
 			if err != nil {
-				m.log.Error("esphome data_template render failed", "host", strFromDict(m.entry.Data(), ConfHost), "key", kv.Key, "error", err)
+				m.log.Error("esphome data_template render failed", "host", m.entry.Data().Str(ConfHost), "key", kv.Key, "error", err)
 				return
 			}
 			_ = data.Set(kv.Key, val)
@@ -492,7 +492,7 @@ func (m *EntryManager) handleServiceCall(conn *api.Conn, req *pb.HomeassistantAc
 			return
 		}
 		if svcName == "tag_scanned" && mainDevID != "" {
-			tagID := strFromDict(data, "tag_id")
+			tagID := data.Str("tag_id")
 			if tagID != "" {
 				_ = tag.ScanTag(m.e.o.Hass, tagID, mainDevID)
 			}
@@ -505,7 +505,7 @@ func (m *EntryManager) handleServiceCall(conn *api.Conn, req *pb.HomeassistantAc
 		return
 	}
 
-	if !boolFromDict(m.entry.Options(), ConfAllowServiceCalls, DefaultAllowServiceCalls) {
+	if !m.entry.Options().BoolOr(ConfAllowServiceCalls, DefaultAllowServiceCalls) {
 		if m.e.o.Registries != nil && devInfo != nil {
 			eid := m.entry.EntryID
 			name := devInfo.FriendlyName
@@ -669,7 +669,7 @@ func (m *EntryManager) setupDeviceRegistry(di *pb.DeviceInfoResponse) {
 
 	var configURL *string
 	if di.WebserverPort > 0 {
-		h := strFromDict(m.entry.Data(), ConfHost)
+		h := m.entry.Data().Str(ConfHost)
 		if strings.Contains(h, ":") && !strings.HasPrefix(h, "[") {
 			h = "[" + h + "]"
 		}

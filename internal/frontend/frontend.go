@@ -249,7 +249,7 @@ func (f *Frontend) Setup(o Options) error {
 	} else if v != nil {
 		f.log.Warn("Ignoring invalid panel storage data")
 	}
-	if err := f.setupThemes(get(conf, "themes")); err != nil {
+	if err := f.setupThemes(conf.Value("themes")); err != nil {
 		return err
 	}
 	f.registerWS(o.WS)
@@ -274,11 +274,6 @@ func (f *Frontend) Setup(o Options) error {
 	return nil
 }
 
-func get(d *pyval.Dict, k string) any {
-	v, _ := d.GetStr(k)
-	return v
-}
-
 // applyYAML takes the options of the frontend section and returns the
 // frontend directory to serve.
 //
@@ -290,8 +285,8 @@ func (f *Frontend) applyYAML(conf *pyval.Dict, dir string) string {
 			f.log.Error("Please remove " + key + " from your frontend config. It is no longer supported")
 		}
 	}
-	repo, _ := get(conf, "development_repo").(string)
-	pr := get(conf, "development_pr")
+	repo, _ := conf.Value("development_repo").(string)
+	pr := conf.Value("development_pr")
 	if repo != "" && pr != nil {
 		f.log.Warn("Both development_repo and development_pr are specified for frontend. " +
 			"Using development_repo, remove development_repo to use automatic PR download")
@@ -301,8 +296,8 @@ func (f *Frontend) applyYAML(conf *pyval.Dict, dir string) string {
 		f.log.Error("Failed to download PR #" + pyval.Str(pr) + ": hago does not download frontend builds, falling back to the integrated frontend")
 	}
 	// HA's URL managers keep frozensets; hago keeps the config order.
-	f.extraModules = uniqueURLs(get(conf, "extra_module_url"))
-	f.extraES5 = uniqueURLs(get(conf, "extra_js_url_es5"))
+	f.extraModules = uniqueURLs(conf.Value("extra_module_url"))
+	f.extraES5 = uniqueURLs(conf.Value("extra_js_url_es5"))
 	if dir == "" && repo != "" {
 		dir = repo + "/hass_frontend" // _frontend_root
 	}
@@ -544,7 +539,7 @@ func (f *Frontend) reloadThemes() error {
 	if err != nil {
 		return err
 	}
-	sec, _ := get(c.Data, Domain).(*pyval.Dict)
+	sec, _ := c.Data.Value(Domain).(*pyval.Dict)
 	var themes any = pyval.NewDict()
 	if sec != nil {
 		if t, ok := sec.GetStr("themes"); ok {

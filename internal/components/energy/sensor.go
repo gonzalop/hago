@@ -92,16 +92,16 @@ func (sm *sensorManager) process() {
 	powerToRemove := map[string]*powerSensor{}
 	maps.Copy(powerToRemove, sm.currentP)
 	if d := sm.e.m.Data(); d != nil && d.Len() > 0 {
-		for _, s := range dicts(get(d, "energy_sources")) {
+		for _, s := range dicts(d.Value("energy_sources")) {
 			for _, a := range sourceAdapters {
-				if a.sourceType != get(s, "type") {
+				if a.sourceType != s.Value("type") {
 					continue
 				}
 				if c := sm.processSensorData(a, s, toRemove); c != nil {
 					toAdd = append(toAdd, c)
 				}
 			}
-			if get(s, "type") == "grid" {
+			if s.Value("type") == "grid" {
 				if c := sm.processGridExport(s, toRemove); c != nil {
 					toAdd = append(toAdd, c)
 				}
@@ -147,7 +147,7 @@ func removeIfAdded(ctx context.Context, e entity.Entity) {
 // processSensorData is _process_sensor_data.
 func (sm *sensorManager) processSensorData(a sourceAdapter, config *pyval.Dict, toRemove map[string]*costSensor) *costSensor {
 	// No need to create an entity if we already have a cost stat.
-	if get(config, a.totalMoneyKey) != nil {
+	if config.Value(a.totalMoneyKey) != nil {
 		return nil
 	}
 	// Skip when the energy stat is not configured (export-only or
@@ -158,7 +158,7 @@ func (sm *sensorManager) processSensorData(a sourceAdapter, config *pyval.Dict, 
 	}
 	key := costKey(a.sourceType, stat)
 	// An existing entity is not taken out of toRemove, so it is removed.
-	if !core.ValidEntityID(stat) || (get(config, "entity_energy_price") == nil && get(config, "number_energy_price") == nil) {
+	if !core.ValidEntityID(stat) || (config.Value("entity_energy_price") == nil && config.Value("number_energy_price") == nil) {
 		return nil
 	}
 	if cur, ok := toRemove[key]; ok {
@@ -173,20 +173,20 @@ func (sm *sensorManager) processSensorData(a sourceAdapter, config *pyval.Dict, 
 
 // processGridExport is _process_grid_export_sensor.
 func (sm *sensorManager) processGridExport(config *pyval.Dict, toRemove map[string]*costSensor) *costSensor {
-	to := get(config, "stat_energy_to")
-	if to == nil || get(config, "stat_compensation") != nil {
+	to := config.Value("stat_energy_to")
+	if to == nil || config.Value("stat_compensation") != nil {
 		return nil
 	}
 	stat := pyval.Str(to)
 	key := costKey("grid", stat)
 	if !core.ValidEntityID(stat) ||
-		(get(config, "entity_energy_price_export") == nil && get(config, "number_energy_price_export") == nil) {
+		(config.Value("entity_energy_price_export") == nil && config.Value("number_energy_price_export") == nil) {
 		return nil
 	}
 	// The export price fields under the names EnergyCostSensor reads.
-	export := pyval.DictOf("stat_energy_to", stat, "stat_compensation", get(config, "stat_compensation"),
-		"entity_energy_price", get(config, "entity_energy_price_export"),
-		"number_energy_price", get(config, "number_energy_price_export"))
+	export := pyval.DictOf("stat_energy_to", stat, "stat_compensation", config.Value("stat_compensation"),
+		"entity_energy_price", config.Value("entity_energy_price_export"),
+		"number_energy_price", config.Value("number_energy_price_export"))
 	if cur, ok := toRemove[key]; ok {
 		delete(toRemove, key)
 		cur.updateConfig(export)
@@ -199,18 +199,18 @@ func (sm *sensorManager) processGridExport(config *pyval.Dict, toRemove map[stri
 
 // needsPowerSensor is _needs_power_sensor.
 func needsPowerSensor(pc *pyval.Dict) bool {
-	return has(pc, "stat_rate_inverted") || (has(pc, "stat_rate_from") && has(pc, "stat_rate_to")) ||
-		slices.ContainsFunc(batteryDirections, func(d direction) bool { return has(pc, d.power) })
+	return pc.HasStr("stat_rate_inverted") || (pc.HasStr("stat_rate_from") && pc.HasStr("stat_rate_to")) ||
+		slices.ContainsFunc(batteryDirections, func(d direction) bool { return pc.HasStr(d.power) })
 }
 
 // processPowerSensor is _process_power_sensor_data and
 // _create_or_keep_power_sensor.
 func (sm *sensorManager) processPowerSensor(s *pyval.Dict, toRemove map[string]*powerSensor) *powerSensor {
-	t, _ := str(s, "type")
+	t, _ := s.StrOK("type")
 	if t != "battery" && t != "grid" {
 		return nil
 	}
-	pc := dict(get(s, "power_config"))
+	pc := dict(s.Value("power_config"))
 	if pc == nil || pc.Len() == 0 || !needsPowerSensor(pc) {
 		return nil
 	}
@@ -287,7 +287,7 @@ type costSensor struct {
 
 func newCostSensor(sm *sensorManager, a sourceAdapter, config *pyval.Dict) *costSensor {
 	c := &costSensor{sm: sm, adapter: a, config: config}
-	stat, _ := str(config, a.statEnergyKey)
+	stat, _ := config.StrOK(a.statEnergyKey)
 	c.SetEntityID(stat + "_" + a.entityIDSuffix)
 	c.Attr.TranslationKey = entity.Set(&a.translationKey)
 	c.Attr.DeviceClass = entity.Set(new(sensor.DeviceClassMonetary))
@@ -299,7 +299,7 @@ func newCostSensor(sm *sensorManager, a sourceAdapter, config *pyval.Dict) *cost
 }
 
 func (c *costSensor) stat() string {
-	s, _ := str(c.config, c.adapter.statEnergyKey)
+	s, _ := c.config.StrOK(c.adapter.statEnergyKey)
 	return s
 }
 
@@ -369,7 +369,7 @@ func (c *costSensor) updateCost() {
 			defaultPriceUnit = new("m³")
 		}
 	}
-	stat, _ := str(config, c.adapter.statEnergyKey)
+	stat, _ := config.StrOK(c.adapter.statEnergyKey)
 	energyState := h.States.Get(stat)
 	if energyState == nil {
 		return
@@ -418,7 +418,7 @@ func (c *costSensor) updateCost() {
 		if !c.wrongPriceUnitReported {
 			c.wrongPriceUnitReported = true
 			c.sm.log.Warn(fmt.Sprintf("Not updating cost of %s: unit %s does not match price unit per %s of %s",
-				energyState.EntityID, energyUnit, unitsStr(priceUnit), pyval.Str(get(config, "entity_energy_price"))))
+				energyState.EntityID, energyUnit, unitsStr(priceUnit), pyval.Str(config.Value("entity_energy_price"))))
 		}
 		return
 	}
@@ -485,9 +485,9 @@ func (c *costSensor) resetDetected(stat string, energy, last float64, lastState 
 // number (HA raises KeyError; the frontend always sends both keys).
 func (c *costSensor) energyPrice(config *pyval.Dict, validUnits []string, defaultUnit *string) (price float64, unit *string,
 	found, valid bool) {
-	ep := get(config, "entity_energy_price")
+	ep := config.Value("entity_energy_price")
 	if ep == nil {
-		f, _ := pyval.PyFloat(get(config, "number_energy_price"))
+		f, _ := pyval.PyFloat(config.Value("number_energy_price"))
 		return f, defaultUnit, true, true
 	}
 	ps := c.sm.e.h.States.Get(pyval.Str(ep))
@@ -590,7 +590,7 @@ func (c *costSensor) lastSensorData() *lastEnergyState {
 	if sensor.ExtraStoredDataFromDict(d) == nil {
 		return nil
 	}
-	sd := dict(get(d, "last_energy_sensor_state"))
+	sd := dict(d.Value("last_energy_sensor_state"))
 	if sd == nil {
 		return nil
 	}
@@ -622,15 +622,15 @@ type powerSensor struct {
 }
 
 func newPowerSensor(sm *sensorManager, sourceType string, pc *pyval.Dict, uid, entityID string) *powerSensor {
-	p := &powerSensor{sm: sm, sourceType: sourceType, config: pc, inverted: has(pc, "stat_rate_inverted")}
+	p := &powerSensor{sm: sm, sourceType: sourceType, config: pc, inverted: pc.HasStr("stat_rate_inverted")}
 	p.Attr.ShouldPoll = entity.Set(false)
 	p.Attr.DeviceClass = entity.Set(new(sensor.DeviceClassPower))
 	p.AttrStateClass = entity.Set(new(sensor.StateClassMeasurement))
 	p.Attr.HasEntityName = entity.Set(true)
 	p.Attr.UniqueID = &uid
 	p.SetEntityID(entityID)
-	if has(pc, "stat_rate_from") && has(pc, "stat_rate_to") {
-		p.terms = []powerTerm{{pyval.Str(get(pc, "stat_rate_from")), 1}, {pyval.Str(get(pc, "stat_rate_to")), -1}}
+	if pc.HasStr("stat_rate_from") && pc.HasStr("stat_rate_to") {
+		p.terms = []powerTerm{{pyval.Str(pc.Value("stat_rate_from")), 1}, {pyval.Str(pc.Value("stat_rate_to")), -1}}
 	} else {
 		for _, d := range batteryDirections {
 			if x, ok := pc.GetStr(d.power); ok {
@@ -649,7 +649,7 @@ func newPowerSensor(sm *sensorManager, sourceType string, pc *pyval.Dict, uid, e
 		p.Attr.TranslationKey = entity.Set(new(sourceType + "_power"))
 	}
 	if p.inverted {
-		p.sources = []string{pyval.Str(get(pc, "stat_rate_inverted"))}
+		p.sources = []string{pyval.Str(pc.Value("stat_rate_inverted"))}
 		p.Attr.TranslationKey = entity.Set(new("power_inverted"))
 	} else if len(p.terms) > 0 {
 		for _, t := range p.terms {

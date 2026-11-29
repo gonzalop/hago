@@ -39,12 +39,6 @@ var (
 	createFields = append([]schema.Field{schema.F(schema.Optional("tag_id"), schema.String)}, updateFields...)
 )
 
-func str(d *pyval.Dict, k string) string {
-	v, _ := d.GetStr(k)
-	s, _ := v.(string)
-	return s
-}
-
 // uuid4 is str(uuid.uuid4()).
 func uuid4() string {
 	var b [16]byte
@@ -120,7 +114,7 @@ func (t *tags) create(data *pyval.Dict) (*pyval.Dict, error) {
 	d.Delete("tag_id")
 	_ = d.Set("id", id)
 	isoScanned(d)
-	if _, err := t.createEntry(pyval.Str(id), str(d, "name")); err != nil {
+	if _, err := t.createEntry(pyval.Str(id), d.Str("name")); err != nil {
 		return nil, err
 	}
 	return d, nil
@@ -139,8 +133,8 @@ func (t *tags) update(item, data *pyval.Dict) (*pyval.Dict, error) {
 		_ = out.Set(k, x)
 	}
 	isoScanned(out)
-	tagID := str(item, "id")
-	if name := str(out, "name"); name != "" {
+	tagID := item.Str("id")
+	if name := out.Str("name"); name != "" {
 		eid := t.reg.GetEntityID(Domain, Domain, tagID)
 		if eid == "" {
 			return nil, &collection.ItemNotFound{ID: tagID}
@@ -159,7 +153,7 @@ func (t *tags) list(conn *wsapi.Conn, m *wsapi.Msg) error {
 	for _, it := range t.coll.Items() {
 		it = it.Copy()
 		it.Delete("migrated")
-		if eid := t.reg.GetEntityID(Domain, Domain, str(it, "id")); eid != "" {
+		if eid := t.reg.GetEntityID(Domain, Domain, it.Str("id")); eid != "" {
 			if e := t.reg.Get(eid); e != nil {
 				_ = it.Set("name", entryName(e))
 			}
@@ -215,7 +209,7 @@ type Entity struct {
 }
 
 func (t *tags) newEntity(name string, item *pyval.Dict) *Entity {
-	e := &Entity{t: t, tagID: str(item, "id"), deviceID: optStr(item, "device_id"), scanned: optStr(item, lastScanned)}
+	e := &Entity{t: t, tagID: item.Str("id"), deviceID: optStr(item, "device_id"), scanned: optStr(item, lastScanned)}
 	e.Attr.Name = entity.Set(&name)
 	e.Attr.UniqueID = &e.tagID
 	e.Attr.ShouldPoll = entity.Set(false)
@@ -331,7 +325,7 @@ func Setup(m *entity.Manager, ws *wsapi.API) error {
 	tagInstances.Store(m.Hass(), t)
 	hooks := collection.Hooks{
 		Create:      t.create,
-		SuggestedID: func(d *pyval.Dict) string { return str(d, "id") },
+		SuggestedID: func(d *pyval.Dict) string { return d.Str("id") },
 		Update:      t.update,
 		GenerateID: func(s string, taken func(string) bool) (string, error) {
 			if taken(s) {
@@ -362,7 +356,7 @@ func Setup(m *entity.Manager, ws *wsapi.API) error {
 			if oldMajor == 1 && oldMinor < 2 {
 				for _, it := range items.Items {
 					if td, ok := it.(*pyval.Dict); ok {
-						_, _ = t.createEntry(str(td, "id"), str(td, "name"))
+						_, _ = t.createEntry(td.Str("id"), td.Str("name"))
 					}
 				}
 			}
@@ -384,7 +378,7 @@ func Setup(m *entity.Manager, ws *wsapi.API) error {
 	t.coll.Listen(t.changed)
 	var entities []entity.Entity
 	for _, item := range t.coll.Items() {
-		id := str(item, "id")
+		id := item.Str("id")
 		var entry *registry.EntityEntry
 		if eid := t.reg.GetEntityID(Domain, Domain, id); eid != "" {
 			entry = t.reg.Get(eid)

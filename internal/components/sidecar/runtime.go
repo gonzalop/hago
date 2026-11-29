@@ -166,9 +166,9 @@ type EntryRuntime struct {
 
 func (s *Sidecar) setupEntry(ctx context.Context, entry *configentries.Entry) error {
 	data := entry.Data()
-	rawURL := strings.TrimSpace(strFromDict(data, ConfURL))
-	token := strings.TrimSpace(strFromDict(data, ConfToken))
-	verifySSL := boolFromDict(data, ConfVerifySSL, true)
+	rawURL := strings.TrimSpace(data.Str(ConfURL))
+	token := strings.TrimSpace(data.Str(ConfToken))
+	verifySSL := data.BoolOr(ConfVerifySSL, true)
 	inc := strSliceFromDict(data, ConfIncludeDomains)
 	exc := strSliceFromDict(data, ConfExcludeDomains)
 	fwd := strSliceFromDict(data, ConfForwardEvents)

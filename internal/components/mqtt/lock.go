@@ -60,7 +60,7 @@ func newLock(m *MQTT, conf *pyval.Dict, entry *configentries.Entry, disc *discov
 // setupFromConfig is MqttLock._setup_from_config.
 func (l *mqttLock) setupFromConfig(conf *pyval.Dict) {
 	_, hasState := conf.GetStr("state_topic")
-	l.optimistic = boolOr(conf, "optimistic", false) || !hasState
+	l.optimistic = conf.BoolOr("optimistic", false) || !hasState
 	if l.optimistic {
 		l.AttrIsLocked = new(false)
 	}

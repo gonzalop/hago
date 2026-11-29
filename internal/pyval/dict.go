@@ -157,6 +157,74 @@ func (d *Dict) GetStr(key string) (v any, ok bool) {
 	return d.vals[i], true
 }
 
+// Value returns the value stored under a string key, or nil if d is nil or the
+// key is absent.
+func (d *Dict) Value(key string) any {
+	if d == nil {
+		return nil
+	}
+	v, _ := d.GetStr(key)
+	return v
+}
+
+// HasStr reports whether d is non-nil and contains string key.
+func (d *Dict) HasStr(key string) bool {
+	if d == nil {
+		return false
+	}
+	_, ok := d.GetStr(key)
+	return ok
+}
+
+// StrOK returns the string value stored under key and whether it was present
+// and of type string. Safe on a nil Dict.
+func (d *Dict) StrOK(key string) (string, bool) {
+	if d == nil {
+		return "", false
+	}
+	v, ok := d.GetStr(key)
+	if !ok {
+		return "", false
+	}
+	s, ok := v.(string)
+	return s, ok
+}
+
+// Str returns the string value stored under key, or "" if d is nil, the key is
+// absent, or the value is not a string.
+func (d *Dict) Str(key string) string {
+	s, _ := d.StrOK(key)
+	return s
+}
+
+// DictOK returns the *Dict value stored under key and whether it was present
+// and of type *Dict. Safe on a nil Dict.
+func (d *Dict) DictOK(key string) (*Dict, bool) {
+	if d == nil {
+		return nil, false
+	}
+	v, ok := d.GetStr(key)
+	if !ok {
+		return nil, false
+	}
+	sub, ok := v.(*Dict)
+	return sub, ok
+}
+
+// BoolOr returns the bool value stored under key, or def if d is nil, the key
+// is absent, or the value is not a bool.
+func (d *Dict) BoolOr(key string, def bool) bool {
+	if d == nil {
+		return def
+	}
+	if v, ok := d.GetStr(key); ok {
+		if b, ok := v.(bool); ok {
+			return b
+		}
+	}
+	return def
+}
+
 // Set stores value under key; it fails for unhashable keys.
 func (d *Dict) Set(key, value any) error {
 	k, err := Key(key)

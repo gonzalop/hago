@@ -51,14 +51,14 @@ type Entity struct {
 func (s *Scripts) newEntity(ic *itemConfig) *Entity {
 	c := ic.conf
 	e := &Entity{s: s, id: ic.key, raw: ic.raw, blueprintInputs: ic.blueprintInputs, changed: core.NewFuture()}
-	e.description = pyval.Str(get(c, "description"))
+	e.description = pyval.Str(c.Value("description"))
 	e.storedTraces = tracecomp.DefaultStoredTraces
-	if tc, ok := get(c, "trace").(*pyval.Dict); ok {
-		if n, ok := pyval.AsIndex(get(tc, "stored_traces")); ok {
+	if tc, ok := c.Value("trace").(*pyval.Dict); ok {
+		if n, ok := pyval.AsIndex(tc.Value("stored_traces")); ok {
 			e.storedTraces = n
 		}
 	}
-	e.fields = get(c, "fields")
+	e.fields = c.Value("fields")
 	name := ic.key
 	if alias, ok := c.GetStr("alias"); ok {
 		name = pyval.Str(alias)
@@ -67,10 +67,10 @@ func (s *Scripts) newEntity(ic *itemConfig) *Entity {
 	if v, ok := c.GetStr("variables"); ok {
 		vars = v.(*acv.ScriptVariables)
 	}
-	maxRuns, _ := pyval.AsIndex(get(c, "max"))
-	e.script = s.engine.New(get(c, "sequence").(*pyval.List), name, Domain, script.Options{
+	maxRuns, _ := pyval.AsIndex(c.Value("max"))
+	e.script = s.engine.New(c.Value("sequence").(*pyval.List), name, Domain, script.Options{
 		Logger: logger + "." + ic.key, RunningDescription: "script sequence", ChangeListener: e.changeListener,
-		Mode: pyval.Str(get(c, "mode")), Max: maxRuns, MaxExceeded: pyval.Str(get(c, "max_exceeded")), Variables: vars,
+		Mode: pyval.Str(c.Value("mode")), Max: maxRuns, MaxExceeded: pyval.Str(c.Value("max_exceeded")), Variables: vars,
 	})
 	uid := ic.key
 	e.Attr.UniqueID = &uid
@@ -81,11 +81,6 @@ func (s *Scripts) newEntity(ic *itemConfig) *Entity {
 	}
 	e.SetEntityID(Domain + "." + ic.key)
 	return e
-}
-
-func get(d *pyval.Dict, k string) any {
-	v, _ := d.GetStr(k)
-	return v
 }
 
 // ShouldPoll is false (_attr_should_poll).

@@ -72,8 +72,8 @@ func attachTime(e *Env, config *pyval.Dict, action Action, info *Info) (func(), 
 		loc := h.TimeZone()
 		switch {
 		case st.Domain == "input_datetime":
-			hasDate := pyval.Truthy(get(st.Attributes, "has_date"))
-			hasTime := pyval.Truthy(get(st.Attributes, "has_time"))
+			hasDate := pyval.Truthy(st.Attributes.Value("has_date"))
+			hasTime := pyval.Truthy(st.Attributes.Value("has_time"))
 			hour, minute, second := 0, 0, 0
 			if hasTime {
 				hour, minute, second = intAttr(st, "hour"), intAttr(st, "minute"), intAttr(st, "second")
@@ -93,7 +93,7 @@ func attachTime(e *Env, config *pyval.Dict, action Action, info *Info) (func(), 
 				remove, _ = h.TrackTimeChange(int64(hour), int64(minute), int64(second), true, cb)
 			}
 		case st.Domain == "sensor" && st.State != entity.StateUnavailable && st.State != entity.StateUnknown:
-			dc := get(st.Attributes, "device_class")
+			dc := st.Attributes.Value("device_class")
 			if dc != "timestamp" && dc != "uptime" {
 				break
 			}
@@ -121,7 +121,7 @@ func attachTime(e *Env, config *pyval.Dict, action Action, info *Info) (func(), 
 		offset pyval.TimeDelta
 	}
 	var toTrack []track
-	for _, at := range get(config, "at").(*pyval.List).Items {
+	for _, at := range config.Value("at").(*pyval.List).Items {
 		if t, ok := at.(*cv.Template); ok {
 			render, err := cv.RenderComplex(t, info.variables(), true)
 			if err != nil {
@@ -139,8 +139,8 @@ func attachTime(e *Env, config *pyval.Dict, action Action, info *Info) (func(), 
 			update(a, h.States.Get(a), pyval.TimeDelta{})
 			toTrack = append(toTrack, track{a, pyval.TimeDelta{}})
 		case *pyval.Dict:
-			id := pyval.Str(get(a, "entity_id"))
-			offset, _ := get(a, "offset").(pyval.TimeDelta)
+			id := pyval.Str(a.Value("entity_id"))
+			offset, _ := a.Value("offset").(pyval.TimeDelta)
 			update(id, h.States.Get(id), offset)
 			toTrack = append(toTrack, track{id, offset})
 		case pyval.Time:
@@ -154,7 +154,7 @@ func attachTime(e *Env, config *pyval.Dict, action Action, info *Info) (func(), 
 	}
 	for _, t := range toTrack {
 		removes = append(removes, h.TrackStateChangeEvent([]string{t.id}, func(ev *core.Event) {
-			update(pyval.Str(get(ev.Data, "entity_id")), stateOf(ev.Data, "new_state"), t.offset)
+			update(pyval.Str(ev.Data.Value("entity_id")), stateOf(ev.Data, "new_state"), t.offset)
 		}))
 	}
 	return func() {

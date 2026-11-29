@@ -98,7 +98,7 @@ func NewManager(h *core.Hass, reg *registry.Registries, o Options) *Manager {
 		trCache:         map[[3]string]map[string]string{},
 	}
 	_, _ = h.Bus.Listen(registry.EventEntityRegistryUpdated, m.dispatchEntityRegistry, func(d *pyval.Dict) bool {
-		id := str(d, "entity_id")
+		id := d.Str("entity_id")
 		if old, ok := d.GetStr("old_entity_id"); ok {
 			id, _ = old.(string)
 		}
@@ -109,7 +109,7 @@ func NewManager(h *core.Hass, reg *registry.Registries, o Options) *Manager {
 	_, _ = h.Bus.Listen(registry.EventDeviceRegistryUpdated, m.dispatchDeviceRegistry, func(d *pyval.Dict) bool {
 		m.mu.Lock()
 		defer m.mu.Unlock()
-		return len(m.devTrack[str(d, "device_id")]) > 0
+		return len(m.devTrack[d.Str("device_id")]) > 0
 	})
 	m.restore = newRestoreData(m)
 	m.setupEntityRestore()
@@ -121,12 +121,6 @@ func (m *Manager) Hass() *core.Hass { return m.hass }
 
 // Registries returns the registries.
 func (m *Manager) Registries() *registry.Registries { return m.reg }
-
-func str(d *pyval.Dict, key string) string {
-	v, _ := d.GetStr(key)
-	s, _ := v.(string)
-	return s
-}
 
 // Sources returns a copy of entity_sources and its entity ids in the
 // dict's order.
@@ -226,7 +220,7 @@ func (m *Manager) track(idx map[string][]*Base, key string, b *Base) func() {
 }
 
 func (m *Manager) dispatchEntityRegistry(ev *core.Event) {
-	id := str(ev.Data, "entity_id")
+	id := ev.Data.Str("entity_id")
 	if old, ok := ev.Data.GetStr("old_entity_id"); ok {
 		id, _ = old.(string)
 	}
@@ -240,7 +234,7 @@ func (m *Manager) dispatchEntityRegistry(ev *core.Event) {
 
 func (m *Manager) dispatchDeviceRegistry(ev *core.Event) {
 	m.mu.Lock()
-	l := slices.Clone(m.devTrack[str(ev.Data, "device_id")])
+	l := slices.Clone(m.devTrack[ev.Data.Str("device_id")])
 	m.mu.Unlock()
 	for _, b := range l {
 		m.safe("device registry update", func() { b.deviceRegistryUpdated(ev) })
@@ -305,8 +299,8 @@ func (m *Manager) removeRestoredState(entityID string, ctx *core.Context) bool {
 func (m *Manager) setupEntityRestore() {
 	_, _ = m.hass.Bus.Listen(registry.EventEntityRegistryUpdated, func(ev *core.Event) {
 		d := ev.Data
-		id := str(d, "entity_id")
-		if str(d, "action") == "remove" {
+		id := d.Str("entity_id")
+		if d.Str("action") == "remove" {
 			m.removeRestoredState(id, ev.Context)
 			return
 		}
@@ -328,12 +322,12 @@ func (m *Manager) setupEntityRestore() {
 			m.WriteUnavailableState(entry)
 		}
 	}, func(d *pyval.Dict) bool {
-		switch str(d, "action") {
+		switch d.Str("action") {
 		case "remove":
 			return true
 		case "update":
 			old, ok := d.GetStr("old_entity_id")
-			return (ok && old != str(d, "entity_id")) || changed(d, "disabled_by")
+			return (ok && old != d.Str("entity_id")) || changed(d, "disabled_by")
 		}
 		return false
 	})

@@ -30,15 +30,10 @@ var storageFields = []schema.Field{
 	schema.F(schema.Optional("initial"), schema.String),
 }
 
-func flag(cfg *pyval.Dict, k string) bool {
-	v, _ := cfg.GetStr(k)
-	return v == true
-}
-
 // hasDateOrTime is has_date_or_time.
 func hasDateOrTime(v any) (any, error) {
 	cfg := v.(*pyval.Dict)
-	if flag(cfg, "has_date") || flag(cfg, "has_time") {
+	if cfg.BoolOr("has_date", false) || cfg.BoolOr("has_time", false) {
 		return cfg, nil
 	}
 	return nil, schema.Errorf("Entity needs at least a date or a time")
@@ -78,7 +73,7 @@ func timeOf(dt pyval.DateTime) pyval.Time {
 func parseInitial(cfg *pyval.Dict, today pyval.Date) (pyval.DateTime, error) {
 	v, _ := cfg.GetStr("initial")
 	initial := pyval.Str(v)
-	hasDate, hasTime := flag(cfg, "has_date"), flag(cfg, "has_time")
+	hasDate, hasTime := cfg.BoolOr("has_date", false), cfg.BoolOr("has_time", false)
 	switch {
 	case hasDate && hasTime:
 		if dt, ok := dtutil.ParseDatetime(initial); ok {
@@ -139,8 +134,8 @@ func (e *InputDatetime) applyConfig(config *pyval.Dict) {
 	collection.HelperAttrs(&e.Base, config, e.editable)
 }
 
-func (e *InputDatetime) hasDate() bool { return flag(e.config, "has_date") }
-func (e *InputDatetime) hasTime() bool { return flag(e.config, "has_time") }
+func (e *InputDatetime) hasDate() bool { return e.config.BoolOr("has_date", false) }
+func (e *InputDatetime) hasTime() bool { return e.config.BoolOr("has_time", false) }
 
 // State implements entity.Entity.
 func (e *InputDatetime) State() any {

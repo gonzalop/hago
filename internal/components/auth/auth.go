@@ -370,8 +370,8 @@ func (c *Component) linkUser(w http.ResponseWriter, r *http.Request) error {
 	if !ok {
 		return &httpapi.StatusError{Code: http.StatusUnauthorized}
 	}
-	clientID, okc := dictStr(data, "client_id")
-	code, okd := dictStr(data, "code")
+	clientID, okc := data.StrOK("client_id")
+	code, okd := data.StrOK("code")
 	if !okc || !okd {
 		// data["client_id"] of an optional key: KeyError, a 500.
 		return fmt.Errorf("KeyError: missing client_id or code")
@@ -390,12 +390,6 @@ func (c *Component) linkUser(w http.ResponseWriter, r *http.Request) error {
 		}
 	}
 	return httpapi.JSONMessage(w, r, http.StatusOK, "User linked", "")
-}
-
-func dictStr(d *pyval.Dict, k string) (string, bool) {
-	v, ok := d.GetStr(k)
-	s, isStr := v.(string)
-	return s, ok && isStr
 }
 
 // wellKnownOAuth is WellKnownOAuthInfoView.get: absolute endpoints when

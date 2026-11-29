@@ -172,12 +172,6 @@ func NormalizeUsername(s string) string {
 	return foldCaser.String(s)
 }
 
-func userField(u *pyval.Dict, key string) string {
-	v, _ := u.GetStr(key)
-	s, _ := v.(string)
-	return s
-}
-
 func hashPassword(password string) (string, error) {
 	h, err := bcrypt.GenerateFromPassword(truncate72(password), bcryptCost)
 	if err != nil {
@@ -208,13 +202,13 @@ func (p *HassProvider) ValidateLogin(username, password string) error {
 	var found *pyval.Dict
 	p.mu.Lock()
 	for _, u := range p.users {
-		if NormalizeUsername(userField(u, "username")) == username {
+		if NormalizeUsername(u.Str("username")) == username {
 			found = u
 		}
 	}
 	var stored string
 	if found != nil {
-		stored = userField(found, "password")
+		stored = found.Str("password")
 	}
 	p.mu.Unlock()
 	if found == nil {
@@ -249,7 +243,7 @@ func (p *HassProvider) validateNewUsernameLocked(name string) error {
 		return &InvalidUserError{Key: "username_not_normalized", Placeholders: map[string]string{"new_username": name}}
 	}
 	for _, u := range p.users {
-		if NormalizeUsername(userField(u, "username")) == norm {
+		if NormalizeUsername(u.Str("username")) == norm {
 			return &InvalidUserError{Key: "username_already_exists", Placeholders: map[string]string{"username": name}}
 		}
 	}
@@ -284,7 +278,7 @@ func (p *HassProvider) AddAuth(username, password string) error {
 func (p *HassProvider) indexLocked(username string) int {
 	username = NormalizeUsername(username)
 	for i, u := range p.users {
-		if NormalizeUsername(userField(u, "username")) == username {
+		if NormalizeUsername(u.Str("username")) == username {
 			return i
 		}
 	}

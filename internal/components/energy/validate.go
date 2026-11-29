@@ -350,23 +350,23 @@ type meter struct {
 
 // costed is the cost part of the grid, gas and water validations.
 func (v *validator) costed(s *pyval.Dict, m meter, is *issues) {
-	id, _ := str(s, m.stat)
+	id, _ := s.StrOK(m.stat)
 	v.usageStat(id, m.u, is)
-	if c := get(s, m.cost); c != nil {
+	if c := s.Value(m.cost); c != nil {
 		v.costStat(pyval.Str(c), is)
-	} else if p := get(s, m.entityPrice); p != nil {
+	} else if p := s.Value(m.entityPrice); p != nil {
 		v.priceEntity(pyval.Str(p), is, m.priceUnits, m.priceError)
 		if m.gas {
 			v.gasPriceUnitMismatch(id, pyval.Str(p), is)
 		}
 	}
-	if get(s, m.entityPrice) != nil || get(s, m.numberPrice) != nil {
+	if s.Value(m.entityPrice) != nil || s.Value(m.numberPrice) != nil {
 		v.autoCostEntity(id, is)
 	}
 }
 
 func truthy(s *pyval.Dict, k string) (string, bool) {
-	x, ok := str(s, k)
+	x, ok := s.StrOK(k)
 	return x, ok && x != ""
 }
 
@@ -406,21 +406,21 @@ func (v *validator) batterySource(s *pyval.Dict, sources []*pyval.Dict, is *issu
 		keys = append(keys, d.energy)
 	}
 	for _, k := range keys {
-		if x := get(s, k); x != nil {
+		if x := s.Value(k); x != nil {
 			v.usageStat(pyval.Str(x), energyUsage, is)
 		}
 	}
-	if pc := dict(get(s, "power_config")); pc != nil && pc.Len() > 0 {
+	if pc := dict(s.Value("power_config")); pc != nil && pc.Len() > 0 {
 		for _, d := range batteryDirections {
-			if x := get(pc, d.power); x != nil {
+			if x := pc.Value(d.power); x != nil {
 				v.powerStat(pyval.Str(x), powerUsage, is, true)
 			}
 		}
 	}
 	gridHas := func(k string) bool {
-		return slices.ContainsFunc(sources, func(g *pyval.Dict) bool { return get(g, "type") == "grid" && get(g, k) != nil })
+		return slices.ContainsFunc(sources, func(g *pyval.Dict) bool { return g.Value("type") == "grid" && g.Value(k) != nil })
 	}
-	solar := slices.ContainsFunc(sources, func(x *pyval.Dict) bool { return get(x, "type") == "solar" })
+	solar := slices.ContainsFunc(sources, func(x *pyval.Dict) bool { return x.Value("type") == "solar" })
 	// The dashboard has nowhere to draw a flow from or to a missing source.
 	for _, c := range []struct {
 		key       string
@@ -431,7 +431,7 @@ func (v *validator) batterySource(s *pyval.Dict, sources []*pyval.Dict, is *issu
 		{"stat_energy_to_grid", gridHas("stat_energy_to"), "battery_to_grid_without_grid_export"},
 		{"stat_energy_from_solar", solar, "battery_from_solar_without_solar"},
 	} {
-		if x := get(s, c.key); x != nil && !c.hasSource {
+		if x := s.Value(c.key); x != nil && !c.hasSource {
 			is.add(c.typ, pyval.Str(x), nil)
 		}
 	}
@@ -443,11 +443,11 @@ func (e *Energy) validate(ctx context.Context) (*pyval.Dict, error) {
 	lists := map[string][]*issues{}
 	data := e.m.Data()
 	if data != nil {
-		sources := dicts(get(data, "energy_sources"))
+		sources := dicts(data.Value("energy_sources"))
 		for _, s := range sources {
 			is := e.newIssues()
 			lists["energy_sources"] = append(lists["energy_sources"], is)
-			switch get(s, "type") {
+			switch s.Value("type") {
 			case "grid":
 				v.gridSource(s, is)
 			case "gas":
@@ -455,10 +455,10 @@ func (e *Energy) validate(ctx context.Context) (*pyval.Dict, error) {
 			case "water":
 				v.gasWaterSource(s, is, false)
 			case "solar":
-				id, _ := str(s, "stat_energy_from")
+				id, _ := s.StrOK("stat_energy_from")
 				v.usageStat(id, energyUsage, is)
 			case "home":
-				id, _ := str(s, "stat_energy_to")
+				id, _ := s.StrOK("stat_energy_to")
 				v.usageStat(id, energyUsage, is)
 				if r, ok := truthy(s, "stat_rate"); ok {
 					v.powerStat(r, powerUsage, is, false)
@@ -471,10 +471,10 @@ func (e *Energy) validate(ctx context.Context) (*pyval.Dict, error) {
 			key string
 			u   usage
 		}{{"device_consumption", energyUsage}, {"device_consumption_water", waterUsage}, {"device_consumption_gas", gasUsage}} {
-			for _, d := range dicts(get(data, c.key)) {
+			for _, d := range dicts(data.Value(c.key)) {
 				is := e.newIssues()
 				lists[c.key] = append(lists[c.key], is)
-				id, _ := str(d, "stat_consumption")
+				id, _ := d.StrOK("stat_consumption")
 				v.usageStat(id, c.u, is)
 			}
 		}

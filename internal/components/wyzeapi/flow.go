@@ -175,7 +175,7 @@ func (f *wyzeOptionsFlow) stepInit(input *pyval.Dict) (*flow.Result, error) {
 	}
 	cur := DefaultBulbLocalControl
 	if entry, err := f.of.Entry(); err == nil && entry != nil {
-		cur = dataBool(entry.Options(), ConfBulbLocalControl, DefaultBulbLocalControl)
+		cur = entry.Options().BoolOr(ConfBulbLocalControl, DefaultBulbLocalControl)
 	}
 	s := form.New(
 		form.Field{

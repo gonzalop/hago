@@ -247,7 +247,7 @@ func (c *mqttClimate) setupFromConfig(conf *pyval.Dict) {
 			c.topic[k] = pyval.Str(v)
 		}
 	}
-	c.optimistic = boolOr(conf, "optimistic", false)
+	c.optimistic = conf.BoolOr("optimistic", false)
 	opt := func(stateTopic string) bool { return c.optimistic || !c.has(stateTopic) }
 
 	initTemp := defaultClimateInitialTemperature

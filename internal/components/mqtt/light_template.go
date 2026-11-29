@@ -53,7 +53,7 @@ func (l *mqttLightTemplate) setupFromConfig(conf *pyval.Dict) {
 	for _, k := range templateLightValueTemplates {
 		l.tpl[k] = l.newValueTemplate(conf, k, nil)
 	}
-	l.optimistic = boolOr(conf, "optimistic", false) || !hasKey(conf, "state_topic") || !hasKey(conf, "state_template")
+	l.optimistic = conf.BoolOr("optimistic", false) || !hasKey(conf, "state_topic") || !hasKey(conf, "state_template")
 	l.Attr.AssumedState = l.optimistic
 	modes := []string{light.ColorModeOnOff}
 	if hasKey(conf, "brightness_template") {

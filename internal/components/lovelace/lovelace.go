@@ -179,7 +179,7 @@ func Setup(h *core.Hass, o Options) (*Lovelace, error) {
 		conf = pyval.DictOf("resource_mode", modeStorage)
 	}
 	l := &Lovelace{hass: h, fe: o.Frontend, log: o.Log, named: map[string]*dashboard{},
-		resourceMode: pyval.Str(get(conf, "resource_mode")), loadYAML: o.LoadYAML}
+		resourceMode: pyval.Str(conf.Value("resource_mode")), loadYAML: o.LoadYAML}
 	l.def = newDashboard(h, nil)
 	yamlRes, hasRes := conf.GetStr("resources")
 	if l.resourceMode == modeYAML {
@@ -193,7 +193,7 @@ func Setup(h *core.Hass, o Options) (*Lovelace, error) {
 	}
 	l.registerWS(o.WS)
 	o.Auth.RegisterAdminService(Domain, "reload_resources", nil, l.reloadResources)
-	yamlDashboards, _ := get(conf, "dashboards").(*pyval.Dict)
+	yamlDashboards, _ := conf.Value("dashboards").(*pyval.Dict)
 	if yamlDashboards == nil {
 		yamlDashboards = pyval.NewDict()
 	}
@@ -208,7 +208,7 @@ func Setup(h *core.Hass, o Options) (*Lovelace, error) {
 		}
 	}
 	l.dashboards = collection.New(storage.New(h, 1, 1, "lovelace_dashboards", storage.Options{}), collection.Hooks{
-		Create: l.createDashboard, SuggestedID: func(d *pyval.Dict) string { return pyval.Str(get(d, "url_path")) },
+		Create: l.createDashboard, SuggestedID: func(d *pyval.Dict) string { return pyval.Str(d.Value("url_path")) },
 		Update: updateDashboard,
 	}, nil)
 	l.dashboards.Listen(l.dashboardChanged)
@@ -248,11 +248,6 @@ func (l *Lovelace) CreateMapDashboard(title string) {
 	}
 }
 
-func get(d *pyval.Dict, k string) any {
-	v, _ := d.GetStr(k)
-	return v
-}
-
 func (l *Lovelace) ensureDefaultPanel() error {
 	if l.fe.HasPanel(Domain) {
 		return nil
@@ -262,21 +257,21 @@ func (l *Lovelace) ensureDefaultPanel() error {
 
 // registerPanel is _register_panel.
 func (l *Lovelace) registerPanel(urlPath string, item *pyval.Dict, mode string, update bool) error {
-	title := pyval.Str(get(item, "title"))
+	title := pyval.Str(item.Value("title"))
 	icon := defaultIcon
 	if v, ok := item.GetStr("icon"); ok {
 		icon = pyval.Str(v)
 	}
 	return l.fe.RegisterPanel(frontend.Panel{
 		ComponentName: Domain, URLPath: urlPath, Title: &title, Icon: &icon, DefaultVisible: true,
-		Config: pyval.DictOf("mode", mode), RequireAdmin: pyval.Truthy(get(item, "require_admin")),
-		ShowInSidebar: pyval.Truthy(get(item, "show_in_sidebar")),
+		Config: pyval.DictOf("mode", mode), RequireAdmin: pyval.Truthy(item.Value("require_admin")),
+		ShowInSidebar: pyval.Truthy(item.Value("show_in_sidebar")),
 	}, update)
 }
 
 // dashboardChanged is storage_dashboard_changed.
 func (l *Lovelace) dashboardChanged(ch collection.Change) func() {
-	url := pyval.Str(get(ch.Item, "url_path"))
+	url := pyval.Str(ch.Item.Value("url_path"))
 	switch ch.Type {
 	case collection.Removed:
 		l.fe.RemovePanel(url)
@@ -362,8 +357,8 @@ var (
 // createDashboard is DashboardsCollection._process_create_data.
 func (l *Lovelace) createDashboard(data *pyval.Dict) (*pyval.Dict, error) {
 	data = data.Copy()
-	url := pyval.Str(get(data, "url_path"))
-	single := pyval.Truthy(get(data, "allow_single_word"))
+	url := pyval.Str(data.Value("url_path"))
+	single := pyval.Truthy(data.Value("allow_single_word"))
 	data.Delete("allow_single_word")
 	if !single && !strings.Contains(url, "-") {
 		return nil, schema.Errorf("Url path needs to contain a hyphen (-)")
@@ -411,7 +406,7 @@ func updateDashboard(item, data *pyval.Dict) (*pyval.Dict, error) {
 // becomes the "lovelace" storage dashboard.
 func (l *Lovelace) migrateDefault() error {
 	for _, it := range l.dashboards.Items() {
-		if get(it, "url_path") == Domain {
+		if it.Value("url_path") == Domain {
 			return nil
 		}
 	}
@@ -421,7 +416,7 @@ func (l *Lovelace) migrateDefault() error {
 		return err
 	}
 	oldData, _ := v.(*pyval.Dict)
-	if oldData == nil || get(oldData, "config") == nil {
+	if oldData == nil || oldData.Value("config") == nil {
 		return nil
 	}
 	l.log.Info("Migrating default lovelace config to dashboard entry")
@@ -447,7 +442,7 @@ func (l *Lovelace) migrateDefault() error {
 	}
 	l.log.Info("Successfully migrated default lovelace config to dashboard entry")
 	core, _ := l.fe.SystemData("core").(*pyval.Dict)
-	if core == nil || get(core, "default_panel") == nil {
+	if core == nil || core.Value("default_panel") == nil {
 		upd := pyval.NewDict()
 		if core != nil {
 			upd = core.Copy()

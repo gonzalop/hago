@@ -77,7 +77,7 @@ func (m *MobileApp) handleRegistration(w http.ResponseWriter, r *http.Request) e
 	webhookID := hex.EncodeToString(whBytes[:])
 	_ = data.Set(confWebhook, webhookID)
 
-	if boolField(data, attrSupportsEncryption) {
+	if data.BoolOr(attrSupportsEncryption, false) {
 		secret, err := generateHexSecret()
 		if err != nil {
 			return httpapi.JSONMessage(w, r, http.StatusInternalServerError, "Failed to generate secret", "")

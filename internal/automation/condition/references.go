@@ -18,7 +18,7 @@ func ExtractEntities(cfg any) []string {
 		if !ok {
 			continue
 		}
-		cond, _ := getStr(d, "condition")
+		cond, _ := d.StrOK("condition")
 		if cond == "and" || cond == "or" || cond == "not" {
 			if sub, ok := d.GetStr("conditions"); ok {
 				if l, ok := sub.(*pyval.List); ok {
@@ -29,26 +29,26 @@ func ExtractEntities(cfg any) []string {
 		}
 		if cond == "time" {
 			for _, k := range []string{"after", "before"} {
-				if s, ok := getStr(d, k); ok && core.ValidEntityID(s) {
+				if s, ok := d.StrOK(k); ok && core.ValidEntityID(s) {
 					out = append(out, s)
 				}
 			}
 			continue
 		}
 		if cond == "zone" {
-			if opts, ok := getDict(d, "options"); ok {
-				out = appendStrings(out, getVal(opts, "entity_id"))
-				out = appendStrings(out, getVal(opts, "zone"))
+			if opts, ok := d.DictOK("options"); ok {
+				out = appendStrings(out, opts.Value("entity_id"))
+				out = appendStrings(out, opts.Value("zone"))
 			}
 		} else if cond == "zone.in_zone" || cond == "zone.not_in_zone" ||
 			cond == "zone.occupancy_is_detected" || cond == "zone.occupancy_is_not_detected" {
-			if opts, ok := getDict(d, "options"); ok {
-				if z, ok := getStr(opts, "zone"); ok && z != "" {
+			if opts, ok := d.DictOK("options"); ok {
+				if z, ok := opts.StrOK("zone"); ok && z != "" {
 					out = append(out, z)
 				}
 			}
 		}
-		out = appendStrings(out, getVal(d, "entity_id"))
+		out = appendStrings(out, d.Value("entity_id"))
 		out = append(out, extractTargets(d, "entity_id")...)
 	}
 	return out
@@ -66,7 +66,7 @@ func ExtractDevices(cfg any) []string {
 		if !ok {
 			continue
 		}
-		cond, _ := getStr(d, "condition")
+		cond, _ := d.StrOK("condition")
 		if cond == "and" || cond == "or" || cond == "not" {
 			if sub, ok := d.GetStr("conditions"); ok {
 				if l, ok := sub.(*pyval.List); ok {
@@ -76,7 +76,7 @@ func ExtractDevices(cfg any) []string {
 			continue
 		}
 		if cond == "device" {
-			if id, ok := getStr(d, "device_id"); ok && id != "" {
+			if id, ok := d.StrOK("device_id"); ok && id != "" {
 				out = append(out, id)
 			}
 			continue
@@ -98,7 +98,7 @@ func ExtractTargets(cfg any, targetKey string) []string {
 		if !ok {
 			continue
 		}
-		cond, _ := getStr(d, "condition")
+		cond, _ := d.StrOK("condition")
 		if cond == "and" || cond == "or" || cond == "not" {
 			if sub, ok := d.GetStr("conditions"); ok {
 				if l, ok := sub.(*pyval.List); ok {
@@ -113,39 +113,16 @@ func ExtractTargets(cfg any, targetKey string) []string {
 }
 
 func extractTargets(d *pyval.Dict, key string) []string {
-	target, ok := getDict(d, "target")
+	target, ok := d.DictOK("target")
 	if !ok {
 		return nil
 	}
 	var out []string
-	out = appendStrings(out, getVal(target, key))
-	if excl, ok := getDict(target, "exclude"); ok {
-		out = appendStrings(out, getVal(excl, key))
+	out = appendStrings(out, target.Value(key))
+	if excl, ok := target.DictOK("exclude"); ok {
+		out = appendStrings(out, excl.Value(key))
 	}
 	return out
-}
-
-func getVal(d *pyval.Dict, k string) any {
-	v, _ := d.GetStr(k)
-	return v
-}
-
-func getStr(d *pyval.Dict, k string) (string, bool) {
-	v, ok := d.GetStr(k)
-	if !ok {
-		return "", false
-	}
-	s, ok := v.(string)
-	return s, ok
-}
-
-func getDict(d *pyval.Dict, k string) (*pyval.Dict, bool) {
-	v, ok := d.GetStr(k)
-	if !ok {
-		return nil, false
-	}
-	sub, ok := v.(*pyval.Dict)
-	return sub, ok
 }
 
 func appendStrings(dst []string, v any) []string {

@@ -1798,7 +1798,7 @@ func (dr *DeviceRegistry) PurgeExpiredOrphaned() {
 
 func (dr *DeviceRegistry) setupListeners() {
 	dr.r.listen(EventLabelRegistryUpdated, func(d *pyval.Dict) {
-		dr.ClearLabelID(dataStr(d, "label_id"))
+		dr.ClearLabelID(d.Str("label_id"))
 	}, "remove")
 	// The debounced cleanup of devices without config entry or entities
 	// (async_cleanup) is configentries' setupDeviceCleanup.

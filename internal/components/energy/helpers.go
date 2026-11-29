@@ -11,7 +11,7 @@ import (
 func directionSensors(pc *pyval.Dict) []string {
 	var out []string
 	for _, d := range batteryDirections {
-		if s, ok := str(pc, d.power); ok && s != "" {
+		if s, ok := pc.StrOK(d.power); ok && s != "" {
 			out = append(out, s)
 		}
 	}
@@ -31,7 +31,7 @@ func powerSensorUniqueID(sourceType string, pc *pyval.Dict) string {
 	}
 	var dirs []string
 	for _, d := range batteryDirections {
-		if s, ok := str(pc, d.power); ok && s != "" {
+		if s, ok := pc.StrOK(d.power); ok && s != "" {
 			dirs = append(dirs, strings.TrimPrefix(d.power, "stat_rate_")+"="+s)
 		}
 	}

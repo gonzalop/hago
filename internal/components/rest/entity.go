@@ -220,17 +220,6 @@ func optStrFromDict(d *pyval.Dict, key string) *string {
 	return &s
 }
 
-func boolFromDict(d *pyval.Dict, key string, def bool) bool {
-	v, ok := d.GetStr(key)
-	if !ok {
-		return def
-	}
-	if b, ok := v.(bool); ok {
-		return b
-	}
-	return def
-}
-
 func scanIntervalFromDict(d *pyval.Dict) time.Duration {
 	v, ok := d.GetStr("scan_interval")
 	if !ok || v == nil {
@@ -293,7 +282,7 @@ func newSensor(coord *Coordinator, rest *Data, conf *pyval.Dict, env *template.E
 			s.AttrSuggestedDisplayPrecision = entity.Set(&p)
 		}
 	}
-	s.Attr.ForceUpdate = entity.Set(boolFromDict(conf, "force_update", DefaultForceUpdate))
+	s.Attr.ForceUpdate = entity.Set(conf.BoolOr("force_update", DefaultForceUpdate))
 	s.Attr.ShouldPoll = entity.Set(false)
 	s.Attr.Icon = entity.Set(renderOptionalString(env, s.tmpls.iconTmpl, nil))
 	s.Attr.EntityPicture = renderOptionalString(env, s.tmpls.pictureTmpl, nil)
@@ -484,7 +473,7 @@ func newBinarySensor(coord *Coordinator, rest *Data, conf *pyval.Dict, env *temp
 	if dc := optStrFromDict(conf, "device_class"); dc != nil {
 		b.Attr.DeviceClass = entity.Set(dc)
 	}
-	b.Attr.ForceUpdate = entity.Set(boolFromDict(conf, "force_update", DefaultForceUpdate))
+	b.Attr.ForceUpdate = entity.Set(conf.BoolOr("force_update", DefaultForceUpdate))
 	b.Attr.ShouldPoll = entity.Set(false)
 	b.Attr.Icon = entity.Set(renderOptionalString(env, b.tmpls.iconTmpl, nil))
 	b.Attr.EntityPicture = renderOptionalString(env, b.tmpls.pictureTmpl, nil)
@@ -630,7 +619,7 @@ func newSwitch(conf *pyval.Dict, env *template.Env, log *slog.Logger, offline bo
 			timeout = time.Duration(n) * time.Second
 		}
 	}
-	verifySSL := boolFromDict(conf, "verify_ssl", DefaultVerifySSL)
+	verifySSL := conf.BoolOr("verify_ssl", DefaultVerifySSL)
 	transport := http.DefaultTransport.(*http.Transport).Clone()
 	if !verifySSL {
 		transport.TLSClientConfig = &tls.Config{InsecureSkipVerify: true} //nolint:gosec // user-configured verify_ssl: false
@@ -860,7 +849,7 @@ func registerRestNotify(hass *core.Hass, env *template.Env, conf *pyval.Dict, of
 	authType := strFromDict(conf, "authentication")
 	username := strFromDict(conf, "username")
 	password := strFromDict(conf, "password")
-	verifySSL := boolFromDict(conf, "verify_ssl", DefaultVerifySSL)
+	verifySSL := conf.BoolOr("verify_ssl", DefaultVerifySSL)
 	var headers, params map[string]string
 	if v, ok := conf.GetStr("headers"); ok {
 		if hd, ok := v.(*pyval.Dict); ok {

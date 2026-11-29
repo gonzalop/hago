@@ -118,12 +118,6 @@ func (m *Manager) notifyFlows(change, flowID string) {
 	}
 }
 
-func ctxStr(ctx *pyval.Dict, k string) (string, bool) {
-	v, ok := ctx.GetStr(k)
-	s, isStr := v.(string)
-	return s, ok && isStr
-}
-
 func (m *Manager) hasEntries(domain string, includeIgnore bool) bool {
 	return len(m.Entries(domain, includeIgnore, true)) > 0
 }
@@ -139,7 +133,7 @@ func (m *Manager) singleConfigEntry(domain string) bool {
 func (m *Manager) InitFlow(handler string, ctx, data *pyval.Dict) (*flow.Result, error) {
 	source, ok := "", false
 	if ctx != nil {
-		source, ok = ctxStr(ctx, "source")
+		source, ok = ctx.StrOK("source")
 	}
 	if !ok {
 		return nil, errors.New("'Context not set or doesn't have a source set'")
@@ -250,7 +244,7 @@ func (h configHooks) CreateFlow(f *flow.Flow, ctx, _ *pyval.Dict) (flow.Handler,
 	if integ == nil || integ.Flow == nil || integ.Flow.New == nil {
 		return nil, &flow.UnknownHandler{}
 	}
-	source, ok := ctxStr(ctx, "source")
+	source, ok := ctx.StrOK("source")
 	if !ok {
 		return nil, errors.New("'Context not set or doesn't have a source set'")
 	}
@@ -342,7 +336,7 @@ func (h configHooks) FinishFlow(f *flow.Flow, r *flow.Result) (*flow.Result, err
 		if p.FlowID == f.ID {
 			continue
 		}
-		pu, _ := ctxStr(p.Context, "unique_id")
+		pu, _ := p.Context.StrOK("unique_id")
 		if (hasUID && uid != "" && pu == uid) || pu == DefaultDiscoveryUniqueID || single {
 			_ = m.fl.config.Abort(p.FlowID)
 		}
@@ -424,7 +418,7 @@ func flowDiscoveryKey(f *flow.Flow) (*pyval.Dict, string, bool) {
 	if !ok {
 		return nil, "", false
 	}
-	domain, ok := ctxStr(dk, "domain")
+	domain, ok := dk.StrOK("domain")
 	if !ok || domain == "" {
 		return nil, "", false
 	}
@@ -1049,7 +1043,7 @@ func (sf *SubentryFlow) UpdateReloadAndAbort(e *Entry, s *Subentry, c SubentryCh
 }
 
 func (h subentryHooks) CreateFlow(f *flow.Flow, ctx, _ *pyval.Dict) (flow.Handler, error) {
-	source, ok := ctxStr(ctx, "source")
+	source, ok := ctx.StrOK("source")
 	if !ok {
 		return nil, errors.New("'Context not set or doesn't have a source set'")
 	}

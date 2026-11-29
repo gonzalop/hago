@@ -533,8 +533,8 @@ func (a *api) importStatistics(c *wsapi.Conn, m *wsapi.Msg) error {
 			"deprecated and will stop working in HA Core 2026.11")
 	}
 	get := func(k string) any { v, _ := md.GetStr(k); return v }
-	meta := recorder.StatisticMetaData{Name: strPtr(get("name")), Source: getStr(md, "source"),
-		StatisticID: getStr(md, "statistic_id"), UnitClass: strPtr(get("unit_class")), Unit: strPtr(get("unit_of_measurement"))}
+	meta := recorder.StatisticMetaData{Name: strPtr(get("name")), Source: md.Str("source"),
+		StatisticID: md.Str("statistic_id"), UnitClass: strPtr(get("unit_class")), Unit: strPtr(get("unit_of_measurement"))}
 	meta.HasSum, _ = get("has_sum").(bool)
 	if mt, ok := get("mean_type").(int64); ok {
 		meta.MeanType = recorder.MeanType(mt)
@@ -577,11 +577,4 @@ func (a *api) wall(dt pyval.DateTime) time.Time {
 		return dt.Wall()
 	}
 	return dt.Instant().In(time.FixedZone("", dt.UTCOffset()))
-}
-
-// getStr is a str value of a dict.
-func getStr(d *pyval.Dict, k string) string {
-	v, _ := d.GetStr(k)
-	s, _ := v.(string)
-	return s
 }

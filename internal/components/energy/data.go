@@ -52,28 +52,6 @@ func defaultPreferences() *pyval.Dict {
 	return d
 }
 
-func get(d *pyval.Dict, k string) any {
-	if d == nil {
-		return nil
-	}
-	v, _ := d.GetStr(k)
-	return v
-}
-
-func has(d *pyval.Dict, k string) bool {
-	if d == nil {
-		return false
-	}
-	_, ok := d.GetStr(k)
-	return ok
-}
-
-// str is d.get(k) when it is a string.
-func str(d *pyval.Dict, k string) (string, bool) {
-	s, ok := get(d, k).(string)
-	return s, ok
-}
-
 func dict(v any) *pyval.Dict {
 	d, _ := v.(*pyval.Dict)
 	return d
@@ -99,11 +77,11 @@ func invalid(msg string) error { return schema.Errorf(msg) }
 func rejectPriceForExternalStat(statKey, entityPriceKey, numberPriceKey, costStatKey string) schema.Validator {
 	return func(v any) (any, error) {
 		d := dict(v)
-		id, ok := str(d, statKey)
-		if !ok || core.ValidEntityID(id) || get(d, costStatKey) != nil {
+		id, ok := d.StrOK(statKey)
+		if !ok || core.ValidEntityID(id) || d.Value(costStatKey) != nil {
 			return v, nil
 		}
-		if get(d, entityPriceKey) != nil || get(d, numberPriceKey) != nil {
+		if d.Value(entityPriceKey) != nil || d.Value(numberPriceKey) != nil {
 			return nil, invalid("Entity or number price is not supported for external statistics. Use " + costStatKey + " instead")
 		}
 		return v, nil
@@ -121,8 +99,8 @@ func validatePowerConfig(v any) (any, error) {
 		return nil, invalid("power_config must have at least one option")
 	}
 	n := 0
-	for _, b := range []bool{has(d, "stat_rate"), has(d, "stat_rate_inverted"), has(d, "stat_rate_from"),
-		slices.ContainsFunc(batteryDirections, func(dir direction) bool { return has(d, dir.power) })} {
+	for _, b := range []bool{d.HasStr("stat_rate"), d.HasStr("stat_rate_inverted"), d.HasStr("stat_rate_from"),
+		slices.ContainsFunc(batteryDirections, func(dir direction) bool { return d.HasStr(dir.power) })} {
 		if b {
 			n++
 		}
@@ -172,7 +150,7 @@ var floatOrNone = schema.Any(schema.CoerceFloat, schema.Literal(nil))
 func ensureSinglePrice(entityKey, numberKey, what string) schema.Validator {
 	return func(v any) (any, error) {
 		d := dict(v)
-		if get(d, entityKey) != nil && get(d, numberKey) != nil {
+		if d.Value(entityKey) != nil && d.Value(numberKey) != nil {
 			return nil, invalid("Define either an entity or a fixed number for " + what + " price")
 		}
 		return v, nil
@@ -182,8 +160,8 @@ func ensureSinglePrice(entityKey, numberKey, what string) schema.Validator {
 // gridEnsureAtLeastOneStat is _grid_ensure_at_least_one_stat.
 func gridEnsureAtLeastOneStat(v any) (any, error) {
 	d := dict(v)
-	if get(d, "stat_energy_from") == nil && get(d, "stat_energy_to") == nil && get(d, "stat_rate") == nil &&
-		get(d, "power_config") == nil {
+	if d.Value("stat_energy_from") == nil && d.Value("stat_energy_to") == nil && d.Value("stat_rate") == nil &&
+		d.Value("power_config") == nil {
 		return nil, invalid("Grid must have at least one of: import meter, export meter, or power sensor")
 	}
 	return v, nil
@@ -235,17 +213,17 @@ var homeSourceSchema = schema.NewDict(schema.PreventExtra,
 // validateBatteryMeasurement is _validate_battery_measurement.
 func validateBatteryMeasurement(v any) (any, error) {
 	d := dict(v)
-	pc := dict(get(d, "power_config"))
+	pc := dict(d.Value("power_config"))
 	var powerDirections []string
 	for _, dir := range batteryDirections {
-		if has(pc, dir.power) {
+		if pc.HasStr(dir.power) {
 			powerDirections = append(powerDirections, dir.power)
 		}
 	}
 	anyEnergy := func(dirs []direction) bool {
-		return slices.ContainsFunc(dirs, func(dir direction) bool { return has(d, dir.energy) })
+		return slices.ContainsFunc(dirs, func(dir direction) bool { return d.HasStr(dir.energy) })
 	}
-	if has(d, "stat_energy_from") {
+	if d.HasStr("stat_energy_from") {
 		if anyEnergy(batteryDirections) {
 			return nil, invalid("Battery must be measured either in total or per direction")
 		}
@@ -262,11 +240,11 @@ func validateBatteryMeasurement(v any) (any, error) {
 	if pcSet && len(powerDirections) == 0 {
 		return nil, invalid("Battery measured per direction needs direction power")
 	}
-	if has(d, "stat_rate") && !pcSet {
+	if d.HasStr("stat_rate") && !pcSet {
 		return nil, invalid("Battery measured per direction needs its power sensors in power_config")
 	}
 	for _, dir := range batteryDirections {
-		if has(pc, dir.power) && !has(d, dir.energy) {
+		if pc.HasStr(dir.power) && !d.HasStr(dir.energy) {
 			return nil, invalid(dir.power + " needs " + dir.energy)
 		}
 	}
@@ -277,12 +255,12 @@ func validateBatteryMeasurement(v any) (any, error) {
 		n++
 	}
 	for _, dir := range batteryDirections {
-		if has(d, dir.energy) {
-			add(get(d, dir.energy))
+		if d.HasStr(dir.energy) {
+			add(d.Value(dir.energy))
 		}
 	}
 	for _, k := range powerDirections {
-		add(get(pc, k))
+		add(pc.Value(k))
 	}
 	if n != len(seen) {
 		return nil, invalid("A statistic can only be used once in a battery")
@@ -357,7 +335,7 @@ func sourceSchema(v any) (any, error) {
 	if !ok {
 		return nil, invalid("expected a dictionary")
 	}
-	if t, ok := get(d, "type").(string); ok {
+	if t, ok := d.Value("type").(string); ok {
 		if sch, ok := sourceSchemas[t]; ok {
 			return sch(v)
 		}
@@ -373,7 +351,7 @@ func sourceSchema(v any) (any, error) {
 func checkTypeLimits(v any) (any, error) {
 	n := 0
 	for _, s := range dicts(v) {
-		if get(s, "type") == "home" {
+		if s.Value("type") == "home" {
 			n++
 		}
 	}
@@ -387,7 +365,7 @@ func checkTypeLimits(v any) (any, error) {
 func validateGridStatUniqueness(v any) (any, error) {
 	seen := map[string]map[any]bool{"import": {}, "export": {}, "rate": {}}
 	for _, s := range dicts(v) {
-		if get(s, "type") != "grid" {
+		if s.Value("type") != "grid" {
 			continue
 		}
 		for _, c := range []struct{ key, set, msg string }{
@@ -395,7 +373,7 @@ func validateGridStatUniqueness(v any) (any, error) {
 			{"stat_energy_to", "export", "Export meter %s is used in multiple grid connections"},
 			{"stat_rate", "rate", "Power stat %s is used in multiple grid connections"},
 		} {
-			x := get(s, c.key)
+			x := s.Value(c.key)
 			if x == nil {
 				continue
 			}
@@ -410,10 +388,10 @@ func validateGridStatUniqueness(v any) (any, error) {
 
 // batteryDirectionStats is _battery_direction_stats.
 func batteryDirectionStats(s *pyval.Dict) map[string]bool {
-	pc := dict(get(s, "power_config"))
+	pc := dict(s.Value("power_config"))
 	out := map[string]bool{}
 	for _, d := range batteryDirections {
-		for _, x := range []any{get(s, d.energy), get(pc, d.power)} {
+		for _, x := range []any{s.Value(d.energy), pc.Value(d.power)} {
 			if x != nil {
 				out[pyval.Str(x)] = true
 			}
@@ -424,10 +402,10 @@ func batteryDirectionStats(s *pyval.Dict) map[string]bool {
 
 // batteryStats is _battery_stats.
 func batteryStats(s *pyval.Dict) map[string]bool {
-	pc := dict(get(s, "power_config"))
+	pc := dict(s.Value("power_config"))
 	out := batteryDirectionStats(s)
-	for _, x := range []any{get(s, "stat_energy_from"), get(s, "stat_energy_to"), get(s, "stat_rate"),
-		get(pc, "stat_rate"), get(pc, "stat_rate_inverted"), get(pc, "stat_rate_from"), get(pc, "stat_rate_to")} {
+	for _, x := range []any{s.Value("stat_energy_from"), s.Value("stat_energy_to"), s.Value("stat_rate"),
+		pc.Value("stat_rate"), pc.Value("stat_rate_inverted"), pc.Value("stat_rate_from"), pc.Value("stat_rate_to")} {
 		if x != nil {
 			out[pyval.Str(x)] = true
 		}
@@ -439,7 +417,7 @@ func batteryStats(s *pyval.Dict) map[string]bool {
 func validateBatteryStatUniqueness(v any) (any, error) {
 	var batteries []*pyval.Dict
 	for _, s := range dicts(v) {
-		if get(s, "type") == "battery" {
+		if s.Value("type") == "battery" {
 			batteries = append(batteries, s)
 		}
 	}
@@ -520,12 +498,12 @@ func migrateEnergyData(oldMajor, oldMinor int, oldData any) (any, error) {
 		return oldData, nil
 	}
 	if oldMajor == 1 && oldMinor < 2 {
-		if !has(d, "device_consumption_water") {
+		if !d.HasStr("device_consumption_water") {
 			_ = d.Set("device_consumption_water", pyval.NewList())
 		}
 	}
 	if oldMajor == 1 && oldMinor < 3 {
-		if srcs := list(get(d, "energy_sources")); srcs != nil {
+		if srcs := list(d.Value("energy_sources")); srcs != nil {
 			migrated := pyval.NewList()
 			for _, item := range srcs.Items {
 				src := dict(item)
@@ -541,12 +519,12 @@ func migrateEnergyData(oldMajor, oldMinor int, oldData any) (any, error) {
 		}
 	}
 	if oldMajor == 1 && oldMinor < 4 {
-		if !has(d, "device_consumption_gas") {
+		if !d.HasStr("device_consumption_gas") {
 			_ = d.Set("device_consumption_gas", pyval.NewList())
 		}
 	}
 	if oldMajor == 1 && oldMinor < 5 {
-		if srcs := list(get(d, "energy_sources")); srcs != nil {
+		if srcs := list(d.Value("energy_sources")); srcs != nil {
 			for _, item := range srcs.Items {
 				if src := dict(item); src != nil {
 					src.Delete("cost_adjustment_day")
@@ -558,8 +536,8 @@ func migrateEnergyData(oldMajor, oldMinor int, oldData any) (any, error) {
 }
 
 func isLegacyGridFormat(src *pyval.Dict) bool {
-	t, _ := str(src, "type")
-	return t == "grid" && has(src, "flow_from")
+	t, _ := src.StrOK("type")
+	return t == "grid" && src.HasStr("flow_from")
 }
 
 func list(v any) *pyval.List {
@@ -569,13 +547,13 @@ func list(v any) *pyval.List {
 
 func migrateLegacyGridToUnified(oldGrid *pyval.Dict) []*pyval.Dict {
 	var flowFrom, flowTo, powerList []any
-	if l := list(get(oldGrid, "flow_from")); l != nil {
+	if l := list(oldGrid.Value("flow_from")); l != nil {
 		flowFrom = l.Items
 	}
-	if l := list(get(oldGrid, "flow_to")); l != nil {
+	if l := list(oldGrid.Value("flow_to")); l != nil {
 		flowTo = l.Items
 	}
-	if l := list(get(oldGrid, "power")); l != nil {
+	if l := list(oldGrid.Value("power")); l != nil {
 		powerList = l.Items
 	}
 	maxLen := max(len(flowFrom), len(flowTo), len(powerList))
@@ -589,13 +567,13 @@ func migrateLegacyGridToUnified(oldGrid *pyval.Dict) []*pyval.Dict {
 			ff := dict(flowFrom[i])
 			var statFrom any
 			if ff != nil {
-				if v := get(ff, "stat_energy_from"); v != nil && v != "" {
+				if v := ff.Value("stat_energy_from"); v != nil && v != "" {
 					statFrom = v
 				}
 				_ = src.Set("stat_energy_from", statFrom)
-				_ = src.Set("stat_cost", get(ff, "stat_cost"))
-				_ = src.Set("entity_energy_price", get(ff, "entity_energy_price"))
-				_ = src.Set("number_energy_price", get(ff, "number_energy_price"))
+				_ = src.Set("stat_cost", ff.Value("stat_cost"))
+				_ = src.Set("entity_energy_price", ff.Value("entity_energy_price"))
+				_ = src.Set("number_energy_price", ff.Value("number_energy_price"))
 			}
 		} else {
 			_ = src.Set("stat_energy_from", nil)
@@ -606,10 +584,10 @@ func migrateLegacyGridToUnified(oldGrid *pyval.Dict) []*pyval.Dict {
 		if i < len(flowTo) {
 			ft := dict(flowTo[i])
 			if ft != nil {
-				_ = src.Set("stat_energy_to", get(ft, "stat_energy_to"))
-				_ = src.Set("stat_compensation", get(ft, "stat_compensation"))
-				_ = src.Set("entity_energy_price_export", get(ft, "entity_energy_price"))
-				_ = src.Set("number_energy_price_export", get(ft, "number_energy_price"))
+				_ = src.Set("stat_energy_to", ft.Value("stat_energy_to"))
+				_ = src.Set("stat_compensation", ft.Value("stat_compensation"))
+				_ = src.Set("entity_energy_price_export", ft.Value("entity_energy_price"))
+				_ = src.Set("number_energy_price_export", ft.Value("number_energy_price"))
 			}
 		} else {
 			_ = src.Set("stat_energy_to", nil)
@@ -619,11 +597,11 @@ func migrateLegacyGridToUnified(oldGrid *pyval.Dict) []*pyval.Dict {
 		}
 		if i < len(powerList) {
 			if p := dict(powerList[i]); p != nil {
-				if has(p, "power_config") {
-					_ = src.Set("power_config", get(p, "power_config"))
+				if p.HasStr("power_config") {
+					_ = src.Set("power_config", p.Value("power_config"))
 				}
-				if has(p, "stat_rate") {
-					_ = src.Set("stat_rate", get(p, "stat_rate"))
+				if p.HasStr("stat_rate") {
+					_ = src.Set("stat_rate", p.Value("stat_rate"))
 				}
 			}
 		}
@@ -641,16 +619,16 @@ func (m *Manager) Data() *pyval.Dict {
 
 // powerSensorUpdated is _async_filter_power_sensor_registry_updated.
 func (m *Manager) powerSensorUpdated(data *pyval.Dict) bool {
-	switch get(data, "action") {
+	switch data.Value("action") {
 	case "update":
-		if !has(dict(get(data, "changes")), "entity_id") {
+		if !dict(data.Value("changes")).HasStr("entity_id") {
 			return false
 		}
 	case "create":
 	default:
 		return false
 	}
-	id, _ := str(data, "entity_id")
+	id, _ := data.StrOK("entity_id")
 	e := m.ents.Get(id)
 	return e != nil && e.Platform == Domain
 }
@@ -688,7 +666,7 @@ func (m *Manager) Update(update *pyval.Dict) {
 			_ = data.Set(k, v)
 		}
 	}
-	if has(update, "energy_sources") {
+	if update.HasStr("energy_sources") {
 		v, _ := data.GetStr("energy_sources")
 		_ = data.Set("energy_sources", m.processEnergySources(v))
 	}
@@ -727,7 +705,7 @@ func (m *Manager) processEnergySources(v any) any {
 	out := pyval.NewList()
 	for _, x := range l.Items {
 		s := dict(x)
-		if t := get(s, "type"); t == "battery" || t == "grid" {
+		if t := s.Value("type"); t == "battery" || t == "grid" {
 			x = m.processPower(pyval.Str(t), s)
 		}
 		out.Items = append(out.Items, x)
@@ -737,8 +715,8 @@ func (m *Manager) processEnergySources(v any) any {
 
 // processPower is _process_battery_power and _process_grid_power.
 func (m *Manager) processPower(sourceType string, s *pyval.Dict) *pyval.Dict {
-	pc := dict(get(s, "power_config"))
-	if !has(s, "power_config") {
+	pc := dict(s.Value("power_config"))
+	if !s.HasStr("power_config") {
 		return s
 	}
 	out := s.Copy()

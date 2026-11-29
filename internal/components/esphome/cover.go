@@ -150,7 +150,7 @@ func (e *esphomeCover) StopCover(context.Context, *pyval.Dict) error {
 }
 
 func (e *esphomeCover) SetCoverPosition(_ context.Context, params *pyval.Dict) error {
-	pos, _ := pyval.AsFloat(mustGet(params, cover.AttrPosition))
+	pos, _ := pyval.AsFloat(params.Value(cover.AttrPosition))
 	return e.esp.sendCommand(&pb.CoverCommandRequest{
 		Key: e.esp.key, DeviceId: e.esp.deviceID, HasPosition: true, Position: float32(pos / 100.0),
 	})
@@ -175,16 +175,8 @@ func (e *esphomeCover) StopCoverTilt(context.Context, *pyval.Dict) error {
 }
 
 func (e *esphomeCover) SetCoverTiltPosition(_ context.Context, params *pyval.Dict) error {
-	tilt, _ := pyval.AsFloat(mustGet(params, cover.AttrTiltPosition))
+	tilt, _ := pyval.AsFloat(params.Value(cover.AttrTiltPosition))
 	return e.esp.sendCommand(&pb.CoverCommandRequest{
 		Key: e.esp.key, DeviceId: e.esp.deviceID, HasTilt: true, Tilt: float32(tilt / 100.0),
 	})
-}
-
-func mustGet(d *pyval.Dict, key string) any {
-	if d == nil {
-		return nil
-	}
-	v, _ := d.GetStr(key)
-	return v
 }

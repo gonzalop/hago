@@ -118,7 +118,7 @@ func (h *mqttHumidifier) setupFromConfig(conf *pyval.Dict) {
 		h.AttrMode = nil
 	}
 
-	optimistic := boolOr(conf, "optimistic", false)
+	optimistic := conf.BoolOr("optimistic", false)
 	h.optimistic = optimistic || !hasKey(conf, "state_topic")
 	h.Attr.AssumedState = h.optimistic
 	h.optHumidity = optimistic || !hasKey(conf, "target_humidity_state_topic")
