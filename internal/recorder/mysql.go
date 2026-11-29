@@ -138,6 +138,12 @@ func configureMySQLTLS(cfg *mysql.Config, u *URL, host string) error {
 				return nil
 			}
 			requireTLS = true
+			if !verifyCertSet {
+				verifyCert = true
+			}
+			if !verifyIdentitySet {
+				verifyIdentity = true
+			}
 		}
 	}
 

@@ -7,6 +7,7 @@ package image
 import (
 	"context"
 	"crypto/rand"
+	"crypto/subtle"
 	"crypto/tls"
 	"encoding/hex"
 	"errors"
@@ -18,7 +19,6 @@ import (
 	"net/url"
 	"os"
 	"path/filepath"
-	"slices"
 	"strings"
 	"sync"
 	"syscall"
@@ -428,7 +428,11 @@ func (e *Entity) ValidToken(tok string) bool {
 	e.token()
 	e.tokMu.Lock()
 	defer e.tokMu.Unlock()
-	return slices.Contains(e.tokens, tok)
+	matched := 0
+	for _, t := range e.tokens {
+		matched |= subtle.ConstantTimeCompare([]byte(t), []byte(tok))
+	}
+	return matched == 1
 }
 
 // EntityPicture returns the image proxy URL with access token unless

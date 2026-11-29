@@ -4,12 +4,16 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
+	"fmt"
 	"io"
 	"net/http"
 	"strings"
 )
 
-const maxErrorBodyBytes = 64 * 1024
+const (
+	maxErrorBodyBytes   = 64 * 1024
+	maxSidecarJSONBytes = 32 << 20 // 32 MiB
+)
 
 // Get performs an authenticated HTTP GET request to a sidecar REST path (e.g. "/api/states").
 func (c *Client) Get(ctx context.Context, path string) ([]byte, error) {
@@ -93,7 +97,14 @@ func (c *Client) doJSON(ctx context.Context, method, path string, body any) ([]b
 	defer func() {
 		_ = resp.Body.Close()
 	}()
-	return io.ReadAll(resp.Body)
+	raw, err := io.ReadAll(io.LimitReader(resp.Body, maxSidecarJSONBytes+1))
+	if err != nil {
+		return nil, err
+	}
+	if len(raw) > maxSidecarJSONBytes {
+		return nil, fmt.Errorf("sidecar JSON response exceeds %d bytes", maxSidecarJSONBytes)
+	}
+	return raw, nil
 }
 
 func (c *Client) resolveURL(path string) string {

@@ -90,7 +90,9 @@ func optStr(m *wsapi.Msg, key string) registry.Opt[*string] {
 		return registry.Opt[*string]{}
 	}
 	if v := m.Get(key); v != nil {
-		return registry.Str(v.(string))
+		if s, ok := v.(string); ok {
+			return registry.Str(s)
+		}
 	}
 	return registry.Null()
 }

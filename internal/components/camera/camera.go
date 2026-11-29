@@ -12,10 +12,10 @@ package camera
 import (
 	"context"
 	"crypto/rand"
+	"crypto/subtle"
 	"encoding/hex"
 	"errors"
 	"net/http"
-	"slices"
 	"strings"
 	"sync"
 	"time"
@@ -241,7 +241,11 @@ func (e *Entity) ValidToken(tok string) bool {
 	e.token()
 	e.tokMu.Lock()
 	defer e.tokMu.Unlock()
-	return slices.Contains(e.tokens, tok)
+	matched := 0
+	for _, t := range e.tokens {
+		matched |= subtle.ConstantTimeCompare([]byte(t), []byte(tok))
+	}
+	return matched == 1
 }
 
 // EntityPicture is the camera proxy URL with the access token, unless

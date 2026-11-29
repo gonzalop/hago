@@ -112,6 +112,18 @@ func TestNewMySQLTLSOptions(t *testing.T) {
 		t.Fatalf("tls=skip-verify: tlsErr=%v TLS=%+v", d.tlsErr, d.cfg.TLS)
 	}
 
+	// ssl=true verifies server certificate and hostname by default.
+	d = newMySQL(mustParse("mysql://user:pass@db.example.local/ha?ssl=true"))
+	if d.tlsErr != nil || d.cfg.TLS == nil || d.cfg.TLS.InsecureSkipVerify || d.cfg.TLS.VerifyConnection != nil {
+		t.Fatalf("ssl=true: tlsErr=%v TLS=%+v", d.tlsErr, d.cfg.TLS)
+	}
+
+	// ssl=true&ssl_verify_cert=false explicitly opts out of verification.
+	d = newMySQL(mustParse("mysql://user:pass@db.example.local/ha?ssl=true&ssl_verify_cert=false"))
+	if d.tlsErr != nil || d.cfg.TLS == nil || !d.cfg.TLS.InsecureSkipVerify {
+		t.Fatalf("ssl=true&ssl_verify_cert=false: tlsErr=%v TLS=%+v", d.tlsErr, d.cfg.TLS)
+	}
+
 	// Missing ssl_key when ssl_cert is given -> error returned on open().
 	d = newMySQL(mustParse("mysql://user:pass@db.example.local/ha?ssl_cert=" + url.QueryEscape(certPath)))
 	if d.tlsErr == nil {

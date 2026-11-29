@@ -691,8 +691,15 @@ func (c *Client) dispatchIncoming(msg incomingMessage) {
 	}
 }
 
+const maxEventQueueLen = 16384
+
 func (c *Client) enqueueEvent(ev queuedEvent) {
 	c.evMu.Lock()
+	if len(c.evQueue) >= maxEventQueueLen {
+		c.evMu.Unlock()
+		c.opts.Logger.Warn("sidecar client event queue full, dropping event", "limit", maxEventQueueLen)
+		return
+	}
 	c.evQueue = append(c.evQueue, ev)
 	notify := c.evNotify
 	c.evMu.Unlock()

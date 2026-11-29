@@ -23,9 +23,8 @@ func TestRestDataRejectsOversizedResponse(t *testing.T) {
 	defer srv.Close()
 
 	d := NewData(DataConfig{
-		Method:    http.MethodGet,
-		Resource:  srv.URL,
-		VerifySSL: true,
+		Method:   http.MethodGet,
+		Resource: srv.URL,
 	})
 	err := d.Update(context.Background(), nil, nil)
 	if err == nil || !strings.Contains(err.Error(), "exceeds") {
@@ -41,9 +40,8 @@ func TestRestSanitizeURLRedactsCredentialsAndQuery(t *testing.T) {
 	var logBuf bytes.Buffer
 	log := slog.New(slog.NewTextHandler(&logBuf, nil))
 	d := NewData(DataConfig{
-		Method:    http.MethodGet,
-		Resource:  "http://user:s3cr3t@127.0.0.1:1/endpoint?api_key=topsecret",
-		VerifySSL: true,
+		Method:   http.MethodGet,
+		Resource: "http://user:s3cr3t@127.0.0.1:1/endpoint?api_key=topsecret",
 	})
 	err := d.Update(context.Background(), nil, log)
 	if err == nil {
@@ -56,5 +54,12 @@ func TestRestSanitizeURLRedactsCredentialsAndQuery(t *testing.T) {
 		if strings.Contains(logBuf.String(), secret) {
 			t.Errorf("log leaked %q: %s", secret, logBuf.String())
 		}
+	}
+}
+
+func TestRestDataConfigZeroValueVerifiesSSL(t *testing.T) {
+	d := NewData(DataConfig{Resource: "https://example.com"})
+	if !d.verifySSL {
+		t.Fatal("expected zero-value DataConfig to verify SSL by default")
 	}
 }

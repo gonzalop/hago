@@ -80,7 +80,7 @@ type DataConfig struct {
 	Params           map[string]string
 	Payload          *string
 	PayloadTemplate  string
-	VerifySSL        bool
+	VerifySSL        *bool // nil defaults to DefaultVerifySSL (true)
 	Timeout          time.Duration
 }
 
@@ -95,8 +95,12 @@ func NewData(cfg DataConfig) *Data {
 	if cfg.Timeout <= 0 {
 		cfg.Timeout = DefaultTimeout * time.Second
 	}
+	verifySSL := DefaultVerifySSL
+	if cfg.VerifySSL != nil {
+		verifySSL = *cfg.VerifySSL
+	}
 	transport := http.DefaultTransport.(*http.Transport).Clone()
-	if !cfg.VerifySSL {
+	if !verifySSL {
 		transport.TLSClientConfig = &tls.Config{InsecureSkipVerify: true} //nolint:gosec // user-configured verify_ssl: false
 	}
 	return &Data{
@@ -111,17 +115,18 @@ func NewData(cfg DataConfig) *Data {
 		params:       cfg.Params,
 		payload:      cfg.Payload,
 		payloadTmpl:  cfg.PayloadTemplate,
-		verifySSL:    cfg.VerifySSL,
+		verifySSL:    verifySSL,
 		timeout:      cfg.Timeout,
 		client:       &http.Client{Transport: transport, Timeout: cfg.Timeout},
 	}
 }
 
 func dataConfigFromDict(d *pyval.Dict) DataConfig {
+	defaultVerify := DefaultVerifySSL
 	cfg := DataConfig{
 		Method:    DefaultMethod,
 		Encoding:  DefaultEncoding,
-		VerifySSL: DefaultVerifySSL,
+		VerifySSL: &defaultVerify,
 		Timeout:   DefaultTimeout * time.Second,
 	}
 	if v, ok := d.GetStr("method"); ok && v != nil {
@@ -154,7 +159,7 @@ func dataConfigFromDict(d *pyval.Dict) DataConfig {
 	}
 	if v, ok := d.GetStr("verify_ssl"); ok {
 		if b, ok := v.(bool); ok {
-			cfg.VerifySSL = b
+			cfg.VerifySSL = &b
 		}
 	}
 	if v, ok := d.GetStr("timeout"); ok {

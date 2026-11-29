@@ -166,7 +166,7 @@ func Setup(h *core.Hass, srv *httpapi.Server, ws *wsapi.API) (*Webhooks, error) 
 		methods[m] = wh.serve
 	}
 	if err := srv.RegisterView(&httpapi.View{URL: "/api/webhook/{webhook_id}", Name: "api:webhook", NoAuth: true,
-		CORSAllowed: true, Methods: methods}); err != nil {
+		CORSAllowed: true, MaxBodySize: 1 << 20, Methods: methods}); err != nil {
 		return nil, err
 	}
 	ws.Register(&wsapi.Command{Type: "webhook/list", Admin: true, Handler: func(c *wsapi.Conn, m *wsapi.Msg) error {

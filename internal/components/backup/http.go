@@ -79,9 +79,12 @@ func (m *Manager) handleDownload(w http.ResponseWriter, r *http.Request) error {
 
 	filename := slug.Slugify(meta.Name, "_")
 	if filename == "" {
-		filename = backupID
+		filename = slug.Slugify(backupID, "_")
 	}
-	w.Header().Set("Content-Disposition", "attachment; filename="+filename+".tar")
+	if filename == "" {
+		filename = "backup"
+	}
+	w.Header().Set("Content-Disposition", mime.FormatMediaType("attachment", map[string]string{"filename": filename + ".tar"}))
 	w.Header().Set("Content-Type", "application/x-tar")
 
 	if password == "" || !meta.Protected {

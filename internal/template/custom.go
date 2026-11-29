@@ -2,6 +2,7 @@ package template
 
 import (
 	"fmt"
+	"io"
 	"io/fs"
 	"os"
 	"path/filepath"
@@ -42,30 +43,46 @@ func (c *CustomTemplates) Set(sources map[string]string) {
 func (c *CustomTemplates) Load(configDir string) error {
 	root := filepath.Join(configDir, "custom_templates")
 	sources := map[string]string{}
-	err := filepath.WalkDir(root, func(path string, d fs.DirEntry, err error) error {
+	rootFD, err := os.OpenRoot(root)
+	if err != nil {
+		if os.IsNotExist(err) {
+			c.Set(sources)
+			return nil
+		}
+		return err
+	}
+	defer func() { _ = rootFD.Close() }()
+
+	err = filepath.WalkDir(root, func(path string, d fs.DirEntry, err error) error {
 		if err != nil {
-			if path == root && os.IsNotExist(err) {
-				return fs.SkipAll
-			}
 			return err
 		}
 		if !strings.HasSuffix(d.Name(), ".jinja") {
 			return nil
 		}
-		fi, err := os.Stat(path) // is_file() follows symlinks
-		if err != nil || !fi.Mode().IsRegular() || fi.Size() > MaxCustomTemplateSize {
-			return nil
-		}
-		data, err := os.ReadFile(path)
-		if err != nil {
-			return err
-		}
-		if !utf8.Valid(data) {
-			return fmt.Errorf("%s: invalid UTF-8", path)
-		}
 		rel, err := filepath.Rel(root, path)
 		if err != nil {
 			return err
+		}
+		f, err := rootFD.Open(rel)
+		if err != nil {
+			// Skip broken symlinks and symlinks escaping custom_templates/.
+			return nil
+		}
+		defer func() { _ = f.Close() }()
+		fi, err := f.Stat()
+		if err != nil || !fi.Mode().IsRegular() || fi.Size() > MaxCustomTemplateSize {
+			return nil
+		}
+		data, err := io.ReadAll(io.LimitReader(f, MaxCustomTemplateSize+1))
+		if err != nil {
+			return err
+		}
+		if len(data) > MaxCustomTemplateSize {
+			return nil
+		}
+		if !utf8.Valid(data) {
+			return fmt.Errorf("%s: invalid UTF-8", path)
 		}
 		sources[rel] = string(data)
 		return nil

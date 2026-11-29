@@ -230,13 +230,21 @@ func (v *View) write(data any, key string, value any) any {
 		cur, _ := v.get(data, key).(*pyval.Dict)
 		if cur == nil {
 			cur = pyval.DictOf("id", key)
-			l := data.(*pyval.List)
+			l, ok := data.(*pyval.List)
+			if !ok {
+				l = pyval.NewList()
+				data = l
+			}
 			l.Items = append(l.Items, cur)
 		}
 		update(cur, nv)
 		return data
 	}
-	d := data.(*pyval.Dict)
+	d, ok := data.(*pyval.Dict)
+	if !ok {
+		d = pyval.NewDict()
+		data = d
+	}
 	cur, _ := d.GetStr(key)
 	cd, ok := cur.(*pyval.Dict)
 	if !ok {
@@ -261,7 +269,10 @@ func update(dst, src *pyval.Dict) {
 // delete is _delete_value.
 func (v *View) delete(data any, key string) any {
 	if v.IDBased {
-		l := data.(*pyval.List)
+		l, ok := data.(*pyval.List)
+		if !ok {
+			return data
+		}
 		for i, x := range l.Items {
 			if d, ok := x.(*pyval.Dict); ok {
 				if id, ok := d.GetStr("id"); ok && id == key {
@@ -272,7 +283,9 @@ func (v *View) delete(data any, key string) any {
 		}
 		return l
 	}
-	data.(*pyval.Dict).Delete(key)
+	if d, ok := data.(*pyval.Dict); ok {
+		d.Delete(key)
+	}
 	return data
 }
 
