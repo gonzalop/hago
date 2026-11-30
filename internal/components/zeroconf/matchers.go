@@ -16,6 +16,9 @@ var defaultMatchers = map[string][]Matcher{
 		{Domain: "esphome"},
 		{Domain: "zha", Name: "tube*"},
 	},
+	"_hap._tcp.local.": {
+		{Domain: "homekit_controller"},
+	},
 	"_zwave-js-server._tcp.local.": {
 		{Domain: "zwave_js"},
 	},

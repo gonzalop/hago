@@ -206,3 +206,14 @@ func TestMatchDomainsZWaveJS(t *testing.T) {
 		t.Fatalf("matchDomains = %v, want [zwave_js]", got)
 	}
 }
+
+func TestMatchDomainsHomeKitController(t *testing.T) {
+	got := matchDomains(defaultMatchers, ServiceInfo{
+		Type:       "_hap._tcp.local.",
+		Name:       "My ecobee._hap._tcp.local.",
+		Properties: map[string]string{"id": "AA:BB:CC:DD:EE:FF", "sf": "0"},
+	})
+	if len(got) != 1 || got[0] != "homekit_controller" {
+		t.Fatalf("matchDomains = %v, want [homekit_controller]", got)
+	}
+}

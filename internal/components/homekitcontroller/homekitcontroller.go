@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"log/slog"
+	"net/netip"
 	"regexp"
 	"strconv"
 	"strings"
@@ -102,21 +103,114 @@ func Setup(o Options) *Integration {
 	return in
 }
 
+func zeroconfProp(props map[string]string, key string) string {
+	if v, ok := props[key]; ok {
+		return v
+	}
+	for k, v := range props {
+		if strings.EqualFold(k, key) {
+			return v
+		}
+	}
+	return ""
+}
+
+func endpointIPs(info zeroconf.ServiceInfo) []string {
+	var ips []string
+	for _, addr := range info.IPAddresses {
+		if !addr.IsLinkLocalUnicast() && !addr.IsUnspecified() {
+			ips = append(ips, addr.String())
+		}
+	}
+	if len(ips) == 0 && info.IPAddress.IsValid() {
+		ips = append(ips, info.IPAddress.String())
+	}
+	return ips
+}
+
+func endpointUpdatesDict(ip string, ips []string, port int) *pyval.Dict {
+	rawIPs := make([]any, 0, len(ips))
+	for _, addr := range ips {
+		rawIPs = append(rawIPs, addr)
+	}
+	if len(rawIPs) == 0 && ip != "" {
+		rawIPs = append(rawIPs, ip)
+	}
+	return pyval.DictOf(
+		KeyAccessoryIP, ip,
+		KeyAccessoryIPs, pyval.NewList(rawIPs...),
+		KeyAccessoryPort, int64(port),
+	)
+}
+
+func (in *Integration) findEntryByHKID(normID string) *configentries.Entry {
+	if in.o.Entries == nil || normID == "" {
+		return nil
+	}
+	if e := in.o.Entries.EntryForUniqueID(Domain, normID); e != nil {
+		return e
+	}
+	for _, e := range in.o.Entries.Entries(Domain, false, true) {
+		if d := e.Data(); d != nil && normalizeHKID(d.Str(KeyAccessoryPairingID)) == normID {
+			return e
+		}
+	}
+	return nil
+}
+
+func (in *Integration) persistEntryEndpoint(entry *configentries.Entry, ip string, ips []string, port int) bool {
+	if entry == nil || in.o.Entries == nil {
+		return false
+	}
+	data := entry.Data().Copy()
+	updates := endpointUpdatesDict(ip, ips, port)
+	for i := range updates.Len() {
+		k, v := updates.At(i)
+		_ = data.Set(k, v)
+	}
+	changed, err := in.o.Entries.Update(entry, configentries.Update{Data: data})
+	if err != nil {
+		in.log.Warn("failed to persist accessory endpoint", "entry_id", entry.EntryID, "ip", ip, "port", port, "err", err)
+		return false
+	}
+	if changed {
+		in.log.Info("persisted accessory endpoint via zeroconf", "entry_id", entry.EntryID, "ip", ip, "port", port)
+	}
+	return changed
+}
+
 func (in *Integration) onZeroconfUpdate(info zeroconf.ServiceInfo) {
-	if info.Type != "_hap._tcp.local." || !info.IPAddress.IsValid() || info.Port <= 0 {
+	if !strings.EqualFold(info.Type, "_hap._tcp.local.") || !info.IPAddress.IsValid() || info.Port <= 0 {
 		return
 	}
-	id := normalizeHKID(info.Properties["id"])
+	id := normalizeHKID(zeroconfProp(info.Properties, "id"))
 	if id == "" {
 		return
 	}
 	ip := info.IPAddress.String()
+	ips := endpointIPs(info)
+
 	in.mu.Lock()
-	defer in.mu.Unlock()
+	var matched []*hkDevice
 	for _, dev := range in.devices {
 		if normalizeHKID(dev.uniqueID) == id {
-			dev.updateEndpoint(ip, info.Port)
+			matched = append(matched, dev)
 		}
+	}
+	in.mu.Unlock()
+
+	if entry := in.findEntryByHKID(id); entry != nil {
+		changed := in.persistEntryEndpoint(entry, ip, ips, info.Port)
+		if len(matched) == 0 {
+			st, _ := entry.State()
+			if st == configentries.SetupRetry || (changed && st == configentries.SetupError) {
+				_ = in.o.Entries.ScheduleReload(entry.EntryID)
+			}
+		}
+	}
+
+	for _, dev := range matched {
+		dev.updateEndpoint(ip, info.Port)
 	}
 }
 
@@ -193,6 +287,28 @@ func (in *Integration) setupEntry(ctx context.Context, entry *configentries.Entr
 		return err
 	}
 
+	// Refresh IP/port from any already-discovered zeroconf service before dialing.
+	if in.o.Zeroconf != nil {
+		wantID := normalizeHKID(pairing.AccessoryPairingID)
+		for _, svc := range in.o.Zeroconf.Services() {
+			if !strings.EqualFold(svc.Type, "_hap._tcp.local.") || !svc.IPAddress.IsValid() || svc.Port <= 0 {
+				continue
+			}
+			if normalizeHKID(zeroconfProp(svc.Properties, "id")) != wantID {
+				continue
+			}
+			ip := svc.IPAddress.String()
+			ips := endpointIPs(svc)
+			if ip != pairing.AccessoryIP || svc.Port != pairing.AccessoryPort {
+				pairing.AccessoryIP = ip
+				pairing.AccessoryIPs = ips
+				pairing.AccessoryPort = svc.Port
+				in.persistEntryEndpoint(entry, ip, ips, svc.Port)
+			}
+			break
+		}
+	}
+
 	devCtx, cancel := context.WithCancel(context.Background())
 	pollInt := in.o.PollInterval
 	if pollInt <= 0 {
@@ -220,13 +336,17 @@ func (in *Integration) setupEntry(ctx context.Context, entry *configentries.Entr
 	client, err := dialHAP(dialCtx, pairing, dev.onEvent)
 	if err != nil {
 		cancel()
-		return fmt.Errorf("homekit_controller: connect %s:%d: %w", pairing.AccessoryIP, pairing.AccessoryPort, err)
+		return &core.ConfigEntryNotReady{
+			Err: fmt.Errorf("homekit_controller: connect %s:%d: %w", pairing.AccessoryIP, pairing.AccessoryPort, err),
+		}
 	}
 	accessories, err := client.GetAccessories(dialCtx)
 	if err != nil {
 		_ = client.Close()
 		cancel()
-		return fmt.Errorf("homekit_controller: GET /accessories: %w", err)
+		return &core.ConfigEntryNotReady{
+			Err: fmt.Errorf("homekit_controller: GET /accessories: %w", err),
+		}
 	}
 
 	dev.client = client
@@ -439,6 +559,7 @@ func (d *hkDevice) runLoop() {
 		c := d.client
 		d.mu.Unlock()
 
+		endpointChanged := false
 		if c != nil {
 			backoff = baseBackoff
 			ticker := time.NewTicker(d.pollInterval)
@@ -452,6 +573,10 @@ func (d *hkDevice) runLoop() {
 					return
 				case <-c.Closed():
 					disconnected = true
+				case <-d.endpointCh:
+					_ = c.Close()
+					disconnected = true
+					endpointChanged = true
 				case <-ticker.C:
 					if err := d.pollOnce(d.ctx, c); err != nil {
 						pollFailures++
@@ -476,15 +601,17 @@ func (d *hkDevice) runLoop() {
 			d.setAllAvailable(false)
 		}
 
-		// Wait backoff (or early wakeup on zeroconf IP change) before reconnecting.
-		timer := time.NewTimer(backoff)
-		select {
-		case <-d.ctx.Done():
-			timer.Stop()
-			return
-		case <-d.endpointCh:
-			timer.Stop()
-		case <-timer.C:
+		// Wait backoff (or early wakeup on zeroconf IP/port change) before reconnecting.
+		if !endpointChanged {
+			timer := time.NewTimer(backoff)
+			select {
+			case <-d.ctx.Done():
+				timer.Stop()
+				return
+			case <-d.endpointCh:
+				timer.Stop()
+			case <-timer.C:
+			}
 		}
 
 		d.mu.Lock()
@@ -532,14 +659,22 @@ func (d *hkDevice) stop() {
 // --- Config Flow (manual IP pairing) ---
 
 type configFlow struct {
-	in *Integration
-	cf *configentries.ConfigFlow
+	in       *Integration
+	cf       *configentries.ConfigFlow
+	host     string
+	port     int
+	name     string
+	category string
 }
 
 func (f *configFlow) Step(name string) flow.StepFunc {
 	switch name {
 	case "user":
 		return f.stepUser
+	case "zeroconf":
+		return f.stepZeroconf
+	case "pair":
+		return f.stepPair
 	default:
 		return nil
 	}
@@ -595,13 +730,22 @@ func (f *configFlow) stepUser(input *pyval.Dict) (*flow.Result, error) {
 		return f.cf.ShowForm(flow.FormOpts{StepID: "user", Schema: s, Errors: errs}), nil
 	}
 
+	return f.completePairing(host, port, code, "user", s, errs, nil)
+}
+
+func (f *configFlow) completePairing(host string, port int, code, stepID string, s *form.Schema, errs, placeholders *pyval.Dict) (*flow.Result, error) {
 	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
 	defer cancel()
 	pairing, err := PairSetup(ctx, host, port, code)
 	if err != nil {
 		f.in.log.Warn("pair-setup failed", "host", host, "port", port, "err", err)
 		_ = errs.Set("base", "pairing_failed")
-		return f.cf.ShowForm(flow.FormOpts{StepID: "user", Schema: s, Errors: errs}), nil
+		return f.cf.ShowForm(flow.FormOpts{
+			StepID:       stepID,
+			Schema:       s,
+			Errors:       errs,
+			Placeholders: placeholders,
+		}), nil
 	}
 
 	uid := normalizeHKID(pairing.AccessoryPairingID)
@@ -626,4 +770,131 @@ func (f *configFlow) stepUser(input *pyval.Dict) (*flow.Result, error) {
 		Title: title,
 		Data:  pairingToDict(pairing),
 	})
+}
+
+func dictPropCI(d *pyval.Dict, key string) string {
+	if d == nil {
+		return ""
+	}
+	if v, ok := d.GetStr(key); ok {
+		if s, ok := v.(string); ok {
+			return s
+		}
+	}
+	for i := range d.Len() {
+		k, v := d.At(i)
+		if ks, ok := k.(string); ok && strings.EqualFold(ks, key) {
+			if vs, ok := v.(string); ok {
+				return vs
+			}
+		}
+	}
+	return ""
+}
+
+func (f *configFlow) stepZeroconf(in *pyval.Dict) (*flow.Result, error) {
+	if in == nil {
+		return f.cf.Abort("invalid_properties", nil, nil), nil
+	}
+	var props *pyval.Dict
+	if p, ok := in.GetStr("properties"); ok {
+		props, _ = p.(*pyval.Dict)
+	}
+	id := normalizeHKID(dictPropCI(props, "id"))
+	host := strings.TrimSpace(in.Str("host"))
+	var port int
+	if pv, ok := in.GetStr("port"); ok {
+		port, _ = toInt(pv)
+	}
+	if id == "" || host == "" || port <= 0 {
+		return f.cf.Abort("invalid_properties", nil, nil), nil
+	}
+
+	var ips []string
+	if av, ok := in.GetStr("addresses"); ok {
+		if list, ok := av.(*pyval.List); ok {
+			for _, item := range list.Items {
+				s, ok := item.(string)
+				if !ok {
+					continue
+				}
+				if addr, err := netip.ParseAddr(s); err == nil && !addr.IsLinkLocalUnicast() && !addr.IsUnspecified() {
+					ips = append(ips, addr.String())
+				}
+			}
+		}
+	}
+	if len(ips) == 0 {
+		ips = []string{host}
+	}
+
+	if _, err := f.cf.SetUniqueID(&id, false); err != nil {
+		return nil, err
+	}
+	updates := endpointUpdatesDict(host, ips, port)
+	if abort := f.cf.AbortIfUniqueIDConfigured(updates, false); abort != nil {
+		return nil, abort
+	}
+	if entry := f.in.findEntryByHKID(id); entry != nil {
+		changed := f.in.persistEntryEndpoint(entry, host, ips, port)
+		st, _ := entry.State()
+		if st == configentries.SetupRetry || (changed && st == configentries.SetupError) {
+			_ = f.in.o.Entries.ScheduleReload(entry.EntryID)
+		}
+		return f.cf.Abort("already_configured", nil, nil), nil
+	}
+
+	sfStr := dictPropCI(props, "sf")
+	sf, err := strconv.Atoi(sfStr)
+	if sfStr == "" || err != nil {
+		return f.cf.Abort("invalid_properties", nil, nil), nil
+	}
+	paired := sf&0x01 == 0
+	if paired {
+		return f.cf.Abort("already_paired", nil, nil), nil
+	}
+
+	name := strings.TrimSuffix(in.Str("name"), "._hap._tcp.local.")
+	if name == "" {
+		name = host
+	}
+	category := dictPropCI(props, "md")
+	if category == "" {
+		category = "Accessory"
+	}
+	f.host = host
+	f.port = port
+	f.name = name
+	f.category = category
+
+	placeholders := pyval.DictOf("name", name, "category", category)
+	_ = f.cf.Context().Set("title_placeholders", placeholders)
+	return f.stepPair(nil)
+}
+
+func (f *configFlow) stepPair(input *pyval.Dict) (*flow.Result, error) {
+	s := form.New(
+		form.Field{Key: schema.Required("pairing_code"), Value: form.Str},
+	)
+	errs := pyval.NewDict()
+	placeholders := pyval.DictOf("name", f.name, "category", f.category)
+	if input == nil {
+		return f.cf.ShowForm(flow.FormOpts{
+			StepID:       "pair",
+			Schema:       s,
+			Errors:       errs,
+			Placeholders: placeholders,
+		}), nil
+	}
+	code, pinErr := ensurePinFormat(strings.TrimSpace(input.Str("pairing_code")))
+	if pinErr != "" {
+		_ = errs.Set("pairing_code", pinErr)
+		return f.cf.ShowForm(flow.FormOpts{
+			StepID:       "pair",
+			Schema:       s,
+			Errors:       errs,
+			Placeholders: placeholders,
+		}), nil
+	}
+	return f.completePairing(f.host, f.port, code, "pair", s, errs, placeholders)
 }
