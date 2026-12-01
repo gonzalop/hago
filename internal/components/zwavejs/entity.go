@@ -200,7 +200,8 @@ func (z *zwaveBase) available() bool {
 	z.mu.Lock()
 	removed := z.primaryValueRemoved
 	z.mu.Unlock()
-	return z.rt.client.Connected() && z.info.Node.Ready && !removed
+	_, ready := z.info.Node.GetStatus()
+	return z.rt.client.Connected() && ready && !removed
 }
 
 func (z *zwaveBase) getZWaveValue(
@@ -352,8 +353,9 @@ func (z *zwaveBase) addedToHass(self entity.Entity) {
 
 func (z *zwaveBase) pollValue(ctx context.Context, refreshAll bool) {
 	if !refreshAll {
-		if _, err := z.rt.client.PollValue(ctx, z.info.Node.NodeID, z.info.PrimaryValue.ValueID()); err != nil {
-			z.rt.z.log.Error("Error while refreshing value", "value_id", z.info.PrimaryValue.ID, "err", err)
+		pv := z.primaryValue()
+		if _, err := z.rt.client.PollValue(ctx, z.info.Node.NodeID, pv.ValueID()); err != nil {
+			z.rt.z.log.Error("Error while refreshing value", "value_id", pv.ID, "err", err)
 		}
 		return
 	}

@@ -101,6 +101,20 @@ func registerBuiltinFilters(e *Env) {
 				n = -1
 			}
 		}
+		if len(repl) > len(old) {
+			var count int
+			if old == "" {
+				count = utf8.RuneCountInString(s) + 1
+			} else {
+				count = strings.Count(s, old)
+			}
+			if n >= 0 && count > n {
+				count = n
+			}
+			if int64(len(s))+int64(count)*int64(len(repl)-len(old)) > maxFilterOutputBytes {
+				return nil, pyval.Errorf("MemoryError", "replace result too large")
+			}
+		}
 		return strings.Replace(s, old, repl, n), nil
 	}
 	f["indent"] = filterIndent
@@ -251,9 +265,17 @@ func registerBuiltinFilters(e *Env) {
 			return nil, err
 		}
 		parts := make([]string, len(items))
+		var total int64
 		for i, item := range items {
 			if parts[i], err = r.Str(item); err != nil {
 				return nil, err
+			}
+			total += int64(len(parts[i]))
+			if i > 0 {
+				total += int64(len(sep))
+			}
+			if total > maxFilterOutputBytes {
+				return nil, pyval.Errorf("MemoryError", "join result too large")
 			}
 		}
 		return strings.Join(parts, sep), nil
@@ -325,6 +347,9 @@ func registerBuiltinFilters(e *Env) {
 		if u, ok := v.(*Undefined); ok {
 			return nil, u.fail()
 		}
+		if isMutatingMethod(v, name) {
+			return r.unsafeUndefined(v, name), nil
+		}
 		if !strings.HasPrefix(name, "_") {
 			if val, ok := pyval.GetAttr(v, name); ok {
 				return val, nil
@@ -338,6 +363,12 @@ func registerBuiltinFilters(e *Env) {
 	f["selectattr"] = selectFilter(false, true)
 	f["rejectattr"] = selectFilter(true, true)
 }
+
+const (
+	maxFilterOutputBytes = 10 << 20
+	maxFilterSeqLen      = 1_000_000
+	maxToJSONIndent      = 1000
+)
 
 var (
 	titleSplitRe = regexp.MustCompile(`[-\s({\[<]+`)
@@ -402,6 +433,22 @@ func filterIndent(r *Renderer, v any, args []any, kwargs []pyval.Kwarg) (any, er
 	}
 	s += "\n" // jinja: "this quirk is necessary for splitlines method"
 	lines := splitLines(s)
+	var indLines int64
+	if pyval.Truthy(a[2]) {
+		indLines = int64(max(len(lines)-1, 0))
+	} else {
+		for _, line := range lines[min(1, len(lines)):] {
+			if line != "" {
+				indLines++
+			}
+		}
+	}
+	if pyval.Truthy(a[1]) {
+		indLines++
+	}
+	if int64(len(s))+indLines*int64(len(ind)) > maxFilterOutputBytes {
+		return nil, pyval.Errorf("MemoryError", "indent result too large")
+	}
 	var rv string
 	if pyval.Truthy(a[2]) {
 		rv = strings.Join(lines, "\n"+ind)
@@ -485,7 +532,10 @@ func filterWordwrap(r *Renderer, v any, args []any, kwargs []pyval.Kwarg) (any, 
 	if err != nil {
 		return nil, err
 	}
-	width, _ := pyval.AsIndex(a[0])
+	width, ok := pyval.AsIndex(a[0])
+	if !ok || width <= 0 {
+		return nil, pyval.ValueError("invalid width %d (must be > 0)", width)
+	}
 	sep := "\n"
 	if a[2] != nil {
 		sep = pyval.Str(a[2])
@@ -780,6 +830,9 @@ func filterBatch(r *Renderer, v any, args []any, kwargs []pyval.Kwarg) (any, err
 	for i := 0; i < len(items); i += n {
 		chunk := append([]any(nil), items[i:min(i+n, len(items))]...)
 		if len(chunk) < n && a[1] != nil {
+			if n > maxFilterSeqLen {
+				return nil, pyval.Errorf("MemoryError", "batch size too large")
+			}
 			for len(chunk) < n {
 				chunk = append(chunk, a[1])
 			}
@@ -797,6 +850,9 @@ func filterSlice(r *Renderer, v any, args []any, kwargs []pyval.Kwarg) (any, err
 	slices, ok := pyval.AsIndex(a[0])
 	if !ok || slices <= 0 {
 		return nil, pyval.ValueError("slices must be a positive integer")
+	}
+	if slices > maxFilterSeqLen {
+		return nil, pyval.Errorf("MemoryError", "slice count too large")
 	}
 	items, err := r.ToSlice(v)
 	if err != nil {
@@ -1197,6 +1253,9 @@ func filterToJSON(_ *Renderer, v any, args []any, kwargs []pyval.Kwarg) (any, er
 	indent := -1
 	if a[0] != nil {
 		indent, _ = pyval.AsIndex(a[0])
+		if indent > maxToJSONIndent {
+			return nil, pyval.Errorf("MemoryError", "indent too large")
+		}
 	}
 	s, err := pyval.JSONDumps(v, pyval.JSONOptions{SortKeys: true, Indent: indent, EnsureASCII: true})
 	if err != nil {

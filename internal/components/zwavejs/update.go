@@ -114,20 +114,24 @@ func (e *zwaveFirmwareUpdateEntity) CheckForUpdates(ctx context.Context) error {
 			cp := *latest
 			e.latestFirmware = &cp
 			v := cp.Version
-			e.AttrLatestVersion = &v
 			e.mu.Unlock()
+			e.Mutate(func() { e.AttrLatestVersion = &v })
 			entity.WriteState(e)
 			return nil
 		}
 	}
 	e.latestFirmware = nil
-	if e.AttrLatestVersion != e.AttrInstalledVersion {
-		e.AttrLatestVersion = e.AttrInstalledVersion
-		e.mu.Unlock()
-		entity.WriteState(e)
-		return nil
-	}
 	e.mu.Unlock()
+	var changed bool
+	e.Mutate(func() {
+		if e.AttrLatestVersion != e.AttrInstalledVersion {
+			e.AttrLatestVersion = e.AttrInstalledVersion
+			changed = true
+		}
+	})
+	if changed {
+		entity.WriteState(e)
+	}
 	return nil
 }
 
@@ -145,8 +149,9 @@ func (e *zwaveFirmwareUpdateEntity) ReleaseNotes() *string {
 
 func (e *zwaveFirmwareUpdateEntity) onFirmwareProgress(ev client.Event) {
 	e.mu.Lock()
-	if e.latestFirmware == nil {
-		e.mu.Unlock()
+	hasFW := e.latestFirmware != nil
+	e.mu.Unlock()
+	if !hasFW {
 		return
 	}
 	var pct int64
@@ -158,9 +163,10 @@ func (e *zwaveFirmwareUpdateEntity) onFirmwareProgress(ev client.Event) {
 		pct = int64(p)
 	}
 	t := true
-	e.AttrInProgress = entity.Set(&t)
-	e.AttrUpdatePercentage = pct
-	e.mu.Unlock()
+	e.Mutate(func() {
+		e.AttrInProgress = entity.Set(&t)
+		e.AttrUpdatePercentage = pct
+	})
 	entity.WriteState(e)
 }
 
@@ -178,14 +184,13 @@ func (e *zwaveFirmwareUpdateEntity) onFirmwareFinished(ev client.Event) {
 		}
 	}
 	e.mu.Lock()
-	ch := e.finishedCh
-	e.mu.Unlock()
-	if ch != nil {
+	if e.finishedCh != nil {
 		select {
-		case ch <- res:
+		case e.finishedCh <- res:
 		default:
 		}
 	}
+	e.mu.Unlock()
 }
 
 func (e *zwaveFirmwareUpdateEntity) unsubFirmwareEvents(writeState bool) {
@@ -198,11 +203,16 @@ func (e *zwaveFirmwareUpdateEntity) unsubFirmwareEvents(writeState bool) {
 		e.finishedUnsub()
 		e.finishedUnsub = nil
 	}
-	e.finishedCh = nil
-	f := false
-	e.AttrInProgress = entity.Set(&f)
-	e.AttrUpdatePercentage = nil
+	if e.finishedCh != nil {
+		close(e.finishedCh)
+		e.finishedCh = nil
+	}
 	e.mu.Unlock()
+	f := false
+	e.Mutate(func() {
+		e.AttrInProgress = entity.Set(&f)
+		e.AttrUpdatePercentage = nil
+	})
 	if writeState {
 		entity.WriteState(e)
 	}
@@ -224,13 +234,15 @@ func (e *zwaveFirmwareUpdateEntity) Install(ctx context.Context, _ *string, _ bo
 	ch := make(chan *client.FirmwareUpdateResult, 1)
 
 	e.mu.Lock()
-	t := true
-	e.AttrInProgress = entity.Set(&t)
-	e.AttrUpdatePercentage = nil
 	e.finishedCh = ch
 	e.progressUnsub = e.node.On("firmware update progress", e.onFirmwareProgress)
 	e.finishedUnsub = e.node.On("firmware update finished", e.onFirmwareFinished)
 	e.mu.Unlock()
+	t := true
+	e.Mutate(func() {
+		e.AttrInProgress = entity.Set(&t)
+		e.AttrUpdatePercentage = nil
+	})
 	entity.WriteState(e)
 
 	if _, err := e.rt.client.FirmwareUpdateOTA(ctx, e.node.NodeID, *fw); err != nil {
@@ -257,10 +269,12 @@ func (e *zwaveFirmwareUpdateEntity) Install(ctx context.Context, _ *string, _ bo
 
 	e.mu.Lock()
 	v := fw.Version
-	e.AttrInstalledVersion = &v
-	e.AttrLatestVersion = &v
 	e.latestFirmware = nil
 	e.mu.Unlock()
+	e.Mutate(func() {
+		e.AttrInstalledVersion = &v
+		e.AttrLatestVersion = &v
+	})
 	e.unsubFirmwareEvents(true)
 	return nil
 }

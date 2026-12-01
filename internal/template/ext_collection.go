@@ -165,6 +165,13 @@ func registerCollection(e *Env) {
 
 // flatten is CollectionExtension.flatten; levels < 0 is None.
 func flatten(v any, levels int) ([]any, error) {
+	return flattenDepth(v, levels, 0)
+}
+
+func flattenDepth(v any, levels, depth int) ([]any, error) {
+	if depth > maxCallDepth {
+		return nil, pyval.Errorf("RecursionError", "maximum recursion depth exceeded")
+	}
 	if !isCollection(v) {
 		return nil, pyval.TypeError("flatten expected a list, got %s", pyval.TypeName(v))
 	}
@@ -182,7 +189,7 @@ func flatten(v any, levels int) ([]any, error) {
 		if levels > 0 {
 			next = levels - 1
 		}
-		sub, err := flatten(item, next)
+		sub, err := flattenDepth(item, next, depth+1)
 		if err != nil {
 			return nil, err
 		}
@@ -359,13 +366,21 @@ func mergeResponse(v any) (any, error) {
 				for _, item := range l.Items {
 					d, ok := item.(*pyval.Dict)
 					if !ok {
-						out.Items = append(out.Items, deepCopy(item))
+						cp, err := deepCopy(item, 0)
+						if err != nil {
+							return nil, err
+						}
+						out.Items = append(out.Items, cp)
 						continue
 					}
 					if _, has := d.GetStr("entity_id"); has {
 						return nil, alreadyHas
 					}
-					c := deepCopy(d).(*pyval.Dict)
+					cp, err := deepCopy(d, 0)
+					if err != nil {
+						return nil, err
+					}
+					c := cp.(*pyval.Dict)
 					_ = c.Set("entity_id", entityID)
 					_ = c.Set("value_key", key)
 					out.Items = append(out.Items, c)
@@ -376,7 +391,11 @@ func mergeResponse(v any) (any, error) {
 		if _, has := resp.GetStr("entity_id"); has {
 			return nil, alreadyHas
 		}
-		c := deepCopy(resp).(*pyval.Dict)
+		cp, err := deepCopy(resp, 0)
+		if err != nil {
+			return nil, err
+		}
+		c := cp.(*pyval.Dict)
 		_ = c.Set("entity_id", entityID)
 		out.Items = append(out.Items, c)
 	}
@@ -384,27 +403,45 @@ func mergeResponse(v any) (any, error) {
 }
 
 // deepCopy copies the lists and dicts in v.
-func deepCopy(v any) any {
+func deepCopy(v any, depth int) (any, error) {
+	if depth > maxCallDepth {
+		return nil, pyval.Errorf("RecursionError", "maximum recursion depth exceeded")
+	}
 	switch v := v.(type) {
 	case *pyval.List:
 		out := make([]any, len(v.Items))
 		for i, x := range v.Items {
-			out[i] = deepCopy(x)
+			cp, err := deepCopy(x, depth+1)
+			if err != nil {
+				return nil, err
+			}
+			out[i] = cp
 		}
-		return pyval.NewList(out...)
+		return pyval.NewList(out...), nil
 	case *pyval.Dict:
 		out := pyval.NewDict()
 		for i := range v.Len() {
 			k, x := v.At(i)
-			_ = out.Set(k, deepCopy(x))
+			cp, err := deepCopy(x, depth+1)
+			if err != nil {
+				return nil, err
+			}
+			_ = out.Set(k, cp)
 		}
-		return out
+		return out, nil
 	}
-	return v
+	return v, nil
 }
 
 // combine is FunctionalExtension.combine.
 func combine(args []any, recursive bool) (*pyval.Dict, error) {
+	return combineDepth(args, recursive, 0)
+}
+
+func combineDepth(args []any, recursive bool, depth int) (*pyval.Dict, error) {
+	if depth > maxCallDepth {
+		return nil, pyval.Errorf("RecursionError", "maximum recursion depth exceeded")
+	}
 	out := pyval.NewDict()
 	for _, arg := range args {
 		d, ok := arg.(*pyval.Dict)
@@ -418,7 +455,7 @@ func combine(args []any, recursive bool) (*pyval.Dict, error) {
 				pd, ok1 := prev.(*pyval.Dict)
 				vd, ok2 := v.(*pyval.Dict)
 				if ok1 && ok2 {
-					merged, err := combine([]any{pd, vd}, true)
+					merged, err := combineDepth([]any{pd, vd}, true, depth+1)
 					if err != nil {
 						return nil, err
 					}

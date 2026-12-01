@@ -320,6 +320,13 @@ func (w *writer) processState(ev *core.Event) {
 		}
 	}
 
+	b, ok := w.sharedAttrs(newState)
+	if entityID == "" || !ok {
+		// shortcut: HA's ORM would still insert this state through the
+		// next state's old_state relationship.
+		return
+	}
+
 	s := w.s
 	if pending := s.pendingState[entityID]; pending != nil {
 		delete(s.pendingState, entityID)
@@ -340,13 +347,6 @@ func (w *writer) processState(ev *core.Event) {
 	} else {
 		s.pendingState[entityID] = row
 		w.r.addOldest(row.lastUpdated)
-	}
-
-	b, ok := w.sharedAttrs(newState)
-	if entityID == "" || !ok {
-		// shortcut: HA's ORM would still insert this state through the
-		// next state's old_state relationship.
-		return
 	}
 
 	if m := s.metaBy[entityID]; m != nil {

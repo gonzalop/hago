@@ -199,6 +199,16 @@ func Compare(op string, a, b any) (cmp int, unordered bool, err error) {
 		if y, ok := b.(Tuple); ok {
 			return compareSlices(op, x, y)
 		}
+		if y, ok := b.(*NamedTuple); ok {
+			return compareSlices(op, x, y.Items)
+		}
+	case *NamedTuple:
+		if y, ok := b.(*NamedTuple); ok {
+			return compareSlices(op, x.Items, y.Items)
+		}
+		if y, ok := b.(Tuple); ok {
+			return compareSlices(op, x.Items, y)
+		}
 	case Orderer:
 		if c, ok := x.PyCompare(b); ok {
 			return c, false, nil

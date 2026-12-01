@@ -12,6 +12,7 @@ import (
 	"slices"
 	"strconv"
 	"strings"
+	"sync"
 	"testing"
 	"time"
 
@@ -276,10 +277,11 @@ type flowSession struct {
 	sub     *pyval.List
 	// The group scenarios' websocket messages after a command's result,
 	// with HA's ids (wsIDs maps the real ones), and call_service events.
-	wsev   *pyval.List
-	wsIDs  map[int64]int64
-	prevWS int64
-	calls  *pyval.List
+	wsev    *pyval.List
+	wsIDs   map[int64]int64
+	prevWS  int64
+	callsMu sync.Mutex
+	calls   *pyval.List
 	// uploads are the file_upload ids, for @upload:N.
 	uploads []string
 }
@@ -596,10 +598,14 @@ func (s *flowSession) groupRecords(got *pyval.Dict) {
 	}
 	_ = got.Set("states", toList(states))
 	_ = got.Set("registry", toList(reg))
-	_ = got.Set("calls", s.calls)
+	s.callsMu.Lock()
+	calls := s.calls
+	s.calls = pyval.NewList()
+	s.callsMu.Unlock()
+	_ = got.Set("calls", calls)
 	_ = got.Set("group_issues", s.groupIssues())
 	_ = got.Set("wsev", s.wsev)
-	s.calls, s.wsev = pyval.NewList(), pyval.NewList()
+	s.wsev = pyval.NewList()
 }
 
 // groupMenuShortcut drops the types hago lacks from a group or template
@@ -705,7 +711,6 @@ func (s *flowSession) issues() *pyval.List {
 // TestFlowGolden replays testdata/golden/flow/cases.json: config, options
 // and subentry flows through the flow views and websocket commands.
 func TestFlowGolden(t *testing.T) {
-	t.Parallel()
 	raw, err := os.ReadFile("../../testdata/golden/flow/cases.json")
 	if err != nil {
 		t.Fatal(err)
@@ -745,7 +750,9 @@ func replayFlowScenario(t *testing.T, name string, recs *pyval.List) {
 		wsev: pyval.NewList(), wsIDs: map[int64]int64{}, calls: pyval.NewList()}
 	removeCalls, err := in.Hass.Bus.Listen(core.EventCallService, func(e *core.Event) {
 		get := func(k string) any { v, _ := e.Data.GetStr(k); return v }
+		s.callsMu.Lock()
 		s.calls.Items = append(s.calls.Items, pyval.NewList(get("domain"), get("service"), get("service_data")))
+		s.callsMu.Unlock()
 	}, nil)
 	if err != nil {
 		t.Fatal(err)
@@ -755,9 +762,21 @@ func replayFlowScenario(t *testing.T, name string, recs *pyval.List) {
 	b, _ := json.Marshal(map[string]any{"type": "auth", "access_token": token})
 	_ = ws.Write(context.Background(), websocket.MessageText, b)
 	recvFrame(ws, 5*time.Second) // auth_ok
+	var evMu sync.Mutex
 	var events []*pyval.List
+	progressedCh := make(chan struct{}, 8)
 	for _, typ := range []string{flow.EventProgressed, flow.EventProgressUpdate} {
-		remove, err := in.Hass.Bus.Listen(typ, func(e *core.Event) { events = append(events, pyval.NewList(e.Type, e.Data)) }, nil)
+		remove, err := in.Hass.Bus.Listen(typ, func(e *core.Event) {
+			evMu.Lock()
+			events = append(events, pyval.NewList(e.Type, e.Data))
+			evMu.Unlock()
+			if e.Type == flow.EventProgressed {
+				select {
+				case progressedCh <- struct{}{}:
+				default:
+				}
+			}
+		}, nil)
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -774,7 +793,11 @@ func replayFlowScenario(t *testing.T, name string, recs *pyval.List) {
 		if op, _ := step.GetStr("op"); op != "subscribe" {
 			result := s.step(step)
 			if op == "release" {
-				time.Sleep(10 * time.Millisecond)
+				select {
+				case <-progressedCh:
+				case <-time.After(2 * time.Second):
+					t.Fatal("timed out waiting for EventProgressed after release")
+				}
 			}
 			in.ConfigEntries.Wait()
 			s.drain()
@@ -800,10 +823,12 @@ func replayFlowScenario(t *testing.T, name string, recs *pyval.List) {
 			_ = got.Set("mqtt_data", mq)
 			_ = got.Set("issues", s.issues())
 			evs := pyval.NewList()
+			evMu.Lock()
 			for _, e := range events {
 				evs.Items = append(evs.Items, e)
 			}
 			events = nil
+			evMu.Unlock()
 			_ = got.Set("events", evs)
 			if strings.HasPrefix(name, "group") || strings.HasPrefix(name, "template") {
 				s.groupRecords(got)

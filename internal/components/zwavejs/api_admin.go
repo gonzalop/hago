@@ -321,15 +321,16 @@ func (z *ZWaveJS) wsNodeCapabilities(c *wsapi.Conn, msg *wsapi.Msg) error {
 	if !ok {
 		return nil
 	}
-	idxs := make([]int, 0, len(node.Endpoints))
-	for idx := range node.Endpoints {
+	eps := node.EndpointsSnapshot()
+	idxs := make([]int, 0, len(eps))
+	for idx := range eps {
 		idxs = append(idxs, idx)
 	}
 	slices.Sort(idxs)
 	out := pyval.NewDict()
 	for _, idx := range idxs {
 		l := pyval.NewList()
-		for _, cc := range node.Endpoints[idx].CommandClasses {
+		for _, cc := range eps[idx].CommandClasses {
 			// consumers expect the snake_case is_secure next to isSecure
 			l.Items = append(l.Items, pyval.DictOf(
 				"id", int64(cc.ID), "name", cc.Name, "version", int64(cc.Version),

@@ -845,7 +845,13 @@ func TestStage6ExitCheckBrowser(t *testing.T) {
 			cdpCall("Runtime.enable", nil)
 			cdpCall("Network.enable", nil)
 			cdpCall("Page.navigate", map[string]any{"url": base + "/"})
-			time.Sleep(300 * time.Millisecond)
+			deadlineOrigin := time.Now().Add(5 * time.Second)
+			for time.Now().Before(deadlineOrigin) {
+				if orig, _ := eval("location.origin").(string); orig == base {
+					break
+				}
+				time.Sleep(50 * time.Millisecond)
+			}
 			eval(fmt.Sprintf("localStorage.setItem('hassTokens', %s)", strconv.Quote(string(tokJSON))))
 
 			for _, view := range []struct {

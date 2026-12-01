@@ -154,7 +154,7 @@ func (e *barrierEventSignalingSwitch) IsOn() *bool {
 }
 
 func (e *barrierEventSignalingSwitch) TurnOn(ctx context.Context, _ *pyval.Dict) error {
-	if err := e.setValue(ctx, e.info.PrimaryValue, barrierEventSignalingOn, nil); err != nil {
+	if err := e.setValue(ctx, e.primaryValue(), barrierEventSignalingOn, nil); err != nil {
 		return err
 	}
 	b := true
@@ -166,7 +166,7 @@ func (e *barrierEventSignalingSwitch) TurnOn(ctx context.Context, _ *pyval.Dict)
 }
 
 func (e *barrierEventSignalingSwitch) TurnOff(ctx context.Context, _ *pyval.Dict) error {
-	if err := e.setValue(ctx, e.info.PrimaryValue, barrierEventSignalingOff, nil); err != nil {
+	if err := e.setValue(ctx, e.primaryValue(), barrierEventSignalingOff, nil); err != nil {
 		return err
 	}
 	b := false

@@ -440,7 +440,9 @@ func mysqlTableBytes(ctx context.Context, tx *sql.Tx) (map[string]int64, int64, 
 		if err := tx.QueryRowContext(ctx, "SELECT @@SESSION.information_schema_stats_expiry").Scan(&prevExpiry); err == nil && prevExpiry.Valid {
 			_, _ = tx.ExecContext(ctx, "SET SESSION information_schema_stats_expiry = 0")
 			defer func() {
-				_, _ = tx.ExecContext(ctx, "SET SESSION information_schema_stats_expiry = ?", prevExpiry.Int64)
+				restoreCtx, cancel := context.WithTimeout(context.WithoutCancel(ctx), 5*time.Second)
+				defer cancel()
+				_, _ = tx.ExecContext(restoreCtx, "SET SESSION information_schema_stats_expiry = ?", prevExpiry.Int64)
 			}()
 		}
 	}

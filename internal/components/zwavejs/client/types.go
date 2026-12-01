@@ -762,6 +762,23 @@ func (n *Node) GetStatus() (NodeStatus, bool) {
 	return n.Status, n.Ready
 }
 
+// GetEndpoint returns the endpoint at index safely.
+func (n *Node) GetEndpoint(index int) (*Endpoint, bool) {
+	n.driver.mu.RLock()
+	defer n.driver.mu.RUnlock()
+	ep, ok := n.Endpoints[index]
+	return ep, ok
+}
+
+// EndpointsSnapshot returns a shallow copy of the node's endpoints map safely.
+func (n *Node) EndpointsSnapshot() map[int]*Endpoint {
+	n.driver.mu.RLock()
+	defer n.driver.mu.RUnlock()
+	out := make(map[int]*Endpoint, len(n.Endpoints))
+	maps.Copy(out, n.Endpoints)
+	return out
+}
+
 // ControllerState is the wire representation of the Z-Wave controller.
 type ControllerState struct {
 	LibraryVersion                string           `json:"libraryVersion,omitempty"`

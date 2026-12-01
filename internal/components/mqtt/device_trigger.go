@@ -143,18 +143,32 @@ func (t *mqttDeviceTrigger) detach() {
 	}
 }
 
+func equalPtr[T comparable](a, b *T) bool {
+	if a == nil || b == nil {
+		return a == b
+	}
+	return *a == *b
+}
+
 func (t *mqttDeviceTrigger) update(conf *pyval.Dict) {
 	t.typ = pyval.Str(must(conf.GetStr("type")))
 	t.subtype = pyval.Str(must(conf.GetStr("subtype")))
-	t.payload = optStrPtr(conf, "payload")
+	newPayload := optStrPtr(conf, "payload")
+	var newQoS *int64
 	if q, ok := conf.GetStr("qos"); ok && q != nil {
 		qv := q.(int64)
-		t.qos = &qv
+		newQoS = &qv
 	}
 	newTopic := pyval.Str(must(conf.GetStr("topic")))
-	changed := t.topic == nil || *t.topic != newTopic
+	newTpl := optStrPtr(conf, "value_template")
+	changed := t.topic == nil || *t.topic != newTopic ||
+		!equalPtr(t.payload, newPayload) ||
+		!equalPtr(t.qos, newQoS) ||
+		!equalPtr(t.valueTemplate, newTpl)
+	t.payload = newPayload
+	t.qos = newQoS
 	t.topic = &newTopic
-	t.valueTemplate = optStrPtr(conf, "value_template")
+	t.valueTemplate = newTpl
 	if changed {
 		for _, inst := range t.instances {
 			_ = inst.attach()

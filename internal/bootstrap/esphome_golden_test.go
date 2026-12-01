@@ -55,7 +55,7 @@ type espFakeNode struct {
 
 	mu       sync.Mutex
 	conns    []net.Conn
-	writers  []api.Framer
+	writers  []func(proto.Message)
 	received []proto.Message
 	msgCh    chan proto.Message
 }
@@ -159,7 +159,7 @@ func (fn *espFakeNode) serveConn(c net.Conn) {
 		_ = fr.WritePacket(id, payload)
 	}
 	fn.mu.Lock()
-	fn.writers = append(fn.writers, fr)
+	fn.writers = append(fn.writers, send)
 	fn.mu.Unlock()
 
 	for {
@@ -240,16 +240,13 @@ func (fn *espFakeNode) serveConn(c net.Conn) {
 
 func (fn *espFakeNode) sendLatest(msg proto.Message) {
 	fn.mu.Lock()
-	var fr api.Framer
+	var send func(proto.Message)
 	if len(fn.writers) > 0 {
-		fr = fn.writers[len(fn.writers)-1]
+		send = fn.writers[len(fn.writers)-1]
 	}
 	fn.mu.Unlock()
-	if fr != nil {
-		id, payload, err := api.EncodeMessage(msg)
-		if err == nil {
-			_ = fr.WritePacket(id, payload)
-		}
+	if send != nil {
+		send(msg)
 	}
 }
 

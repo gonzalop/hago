@@ -95,7 +95,7 @@ func (z *ZWaveJS) wsInvokeCCAPI(c *wsapi.Conn, msg *wsapi.Msg) error {
 		n, _ := v.(int64)
 		index = int(n)
 	}
-	ep, found := node.Endpoints[index]
+	ep, found := node.GetEndpoint(index)
 	if !found {
 		// node.endpoints[endpoint] raises KeyError.
 		return fmt.Errorf("endpoint %d not found", index)

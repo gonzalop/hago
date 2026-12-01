@@ -456,7 +456,7 @@ func (r *EntryRuntime) onNodeAdded(node *client.Node) {
 	}
 	r.addEntities("sensor", newStatisticsSensors(r, node, isController))
 
-	if node.Ready {
+	if _, ready := node.GetStatus(); ready {
 		r.onNodeReady(node)
 	}
 }

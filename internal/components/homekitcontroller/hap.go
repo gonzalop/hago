@@ -117,6 +117,8 @@ type hapHTTPMessage struct {
 	Body       []byte
 }
 
+const maxHAPBodyBytes = 16 << 20
+
 func readHAPHTTPMessage(br *bufio.Reader) (*hapHTTPMessage, error) {
 	tp := textproto.NewReader(br)
 	statusLine, err := tp.ReadLine()
@@ -148,10 +150,16 @@ func readHAPHTTPMessage(br *bufio.Reader) (*hapHTTPMessage, error) {
 		if err != nil || cl < 0 {
 			return nil, fmt.Errorf("hap: invalid Content-Length %q", clStr)
 		}
+		if cl > maxHAPBodyBytes {
+			return nil, fmt.Errorf("hap: Content-Length %d exceeds limit", cl)
+		}
 		if cl > 0 {
-			body = make([]byte, cl)
-			if _, err := io.ReadFull(br, body); err != nil {
+			body, err = io.ReadAll(io.LimitReader(br, int64(cl)))
+			if err != nil {
 				return nil, err
+			}
+			if len(body) != cl {
+				return nil, io.ErrUnexpectedEOF
 			}
 		}
 	}
@@ -191,11 +199,12 @@ func readChunkedBody(br *bufio.Reader) ([]byte, error) {
 			}
 			return out.Bytes(), nil
 		}
-		chunk := make([]byte, size)
-		if _, err := io.ReadFull(br, chunk); err != nil {
+		if size > maxHAPBodyBytes || int64(out.Len())+size > maxHAPBodyBytes {
+			return nil, fmt.Errorf("hap: chunked body exceeds limit")
+		}
+		if _, err := io.CopyN(&out, br, size); err != nil {
 			return nil, err
 		}
-		out.Write(chunk)
 		// Consume chunk trailing CRLF.
 		if _, err := br.ReadString('\n'); err != nil {
 			return nil, err

@@ -175,10 +175,13 @@ func (r *Recorder) now() time.Time { return r.o.Now().UTC().Truncate(time.Micros
 // DialectName is the database's SQLAlchemy dialect ("sqlite", "mysql"),
 // "" before the connection is set up.
 func (r *Recorder) DialectName() string {
-	if r.d == nil {
+	r.dbMu.RLock()
+	d := r.d
+	r.dbMu.RUnlock()
+	if d == nil {
 		return ""
 	}
-	return r.d.name()
+	return d.name()
 }
 
 // Start starts listening to the bus (async_initialize) and the recorder
@@ -293,10 +296,10 @@ func (r *Recorder) LockDatabase(ctx context.Context) error {
 		r.lockMu.Unlock()
 		return errors.New("recorder stopped while locking database")
 	case <-ctx.Done():
-		close(task.unlock)
 		r.lockMu.Lock()
 		if r.lockTask == task {
 			r.lockTask = nil
+			close(task.unlock)
 		}
 		r.lockMu.Unlock()
 		return fmt.Errorf("could not lock database: %w", ctx.Err())
@@ -322,7 +325,9 @@ func (r *Recorder) UnlockDatabase() bool {
 
 func (r *Recorder) setReady(ok bool) {
 	r.once.Do(func() {
+		r.dbMu.Lock()
 		r.ok = ok
+		r.dbMu.Unlock()
 		close(r.ready)
 	})
 }
@@ -399,7 +404,9 @@ func (r *Recorder) setupConnection() error {
 		if err != nil {
 			return err
 		}
+		r.dbMu.Lock()
 		r.d, r.sqlitePath = d, path
+		r.dbMu.Unlock()
 	}
 	if r.sqlitePath != "" {
 		if err := r.validateOrMoveAway(r.sqlitePath); err != nil {
@@ -410,13 +417,18 @@ func (r *Recorder) setupConnection() error {
 	if err != nil {
 		return err
 	}
+	if err := r.d.firstConnection(r.ctx, db); err != nil {
+		_ = db.Close()
+		return err
+	}
+	if err := createAll(r.ctx, db, r.d); err != nil {
+		_ = db.Close()
+		return err
+	}
 	r.dbMu.Lock()
 	r.db = db
 	r.dbMu.Unlock()
-	if err := r.d.firstConnection(r.ctx, db); err != nil {
-		return err
-	}
-	return createAll(r.ctx, db, r.d)
+	return nil
 }
 
 // newDialect picks the dialect for the URL (create_engine and

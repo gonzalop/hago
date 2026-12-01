@@ -185,6 +185,12 @@ func (r *Recorder) loop() {
 	r.adjustLRU()
 	for {
 		for _, it := range r.q.take() {
+			if r.db == nil {
+				if st, ok := it.(syncTask); ok {
+					close(st.done)
+				}
+				return
+			}
 			switch x := it.(type) {
 			case *core.Event:
 				r.w.process(x)
@@ -243,6 +249,9 @@ func (r *Recorder) loop() {
 				r.w.commit()
 				r.runChangeStatisticsUnit(x)
 			case stopTask:
+				return
+			}
+			if r.db == nil {
 				return
 			}
 		}
@@ -365,7 +374,9 @@ func (r *Recorder) handleDatabaseError(err error) bool {
 		r.log.Error("Error moving away the database", "logger", loggerCore, "error", err)
 	}
 	r.runID = 0
+	r.dbMu.Lock()
 	r.recordingStart = r.now()
+	r.dbMu.Unlock()
 	if r.setupRecorder() {
 		if err := r.setupRun(); err != nil {
 			r.log.Error("Error setting up the run", "logger", loggerCore, "error", err)

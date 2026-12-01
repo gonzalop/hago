@@ -16,10 +16,14 @@ func (r *Recorder) SystemHealthInfo(ctx context.Context) (*pyval.Dict, error) {
 	select {
 	case <-r.ready:
 	default:
-		if r.d != nil {
-			_ = out.Set("database_engine", r.d.name())
+		r.dbMu.RLock()
+		d := r.d
+		start := r.recordingStart
+		r.dbMu.RUnlock()
+		if d != nil {
+			_ = out.Set("database_engine", d.name())
 		}
-		_ = out.Set("current_recorder_run", r.recordingStart)
+		_ = out.Set("current_recorder_run", start)
 		return out, nil
 	}
 

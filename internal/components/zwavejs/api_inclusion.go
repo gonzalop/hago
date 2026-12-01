@@ -328,10 +328,11 @@ func (z *ZWaveJS) wsAddNode(c *wsapi.Conn, msg *wsapi.Msg) error {
 
 	forwardNodeAdded := func(node *client.Node, lowSecurity bool, lowSecurityReason any) {
 		subs.add(fw.interview(node)...)
+		status, ready := node.GetStatus()
 		c.SendEvent(id, pyval.DictOf("event", "node added", "node", pyval.DictOf(
 			"node_id", int64(node.NodeID),
-			"status", int64(node.Status),
-			"ready", node.Ready,
+			"status", int64(status),
+			"ready", ready,
 			"low_security", lowSecurity,
 			"low_security_reason", lowSecurityReason,
 		)))
@@ -357,7 +358,7 @@ func (z *ZWaveJS) wsAddNode(c *wsapi.Conn, msg *wsapi.Msg) error {
 		nodes := ctrl.AllNodes()
 		slices.SortFunc(nodes, func(a, b *client.Node) int { return a.NodeID - b.NodeID })
 		for _, node := range nodes {
-			if node.Status != client.NodeStatusDead && !node.Ready {
+			if status, ready := node.GetStatus(); status != client.NodeStatusDead && !ready {
 				forwardNodeAdded(node, inclusionLowSecurity(node), nil)
 			}
 		}

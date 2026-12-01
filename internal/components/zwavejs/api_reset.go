@@ -38,18 +38,23 @@ func (z *ZWaveJS) registerResetWS(reg func(typ string, admin bool, h wsapi.Handl
 // waitForDriverReady is async_wait_for_driver_ready_event: armed before the
 // command, the returned function waits for the driver ready event and for
 // the entry to be loaded again, giving up after driverReadyEventTimeout.
-func (r *EntryRuntime) waitForDriverReady() func() {
+func (r *EntryRuntime) waitForDriverReady() (wait func(), cancel func()) {
 	ready, loaded := make(chan struct{}), make(chan struct{})
-	var readyOnce, loadedOnce sync.Once
+	var readyOnce, loadedOnce, cancelOnce sync.Once
 	unReady := r.driver.Once("driver ready", func(client.Event) { readyOnce.Do(func() { close(ready) }) })
 	unState := r.entry.OnStateChange(func() {
 		if st, _ := r.entry.State(); st == configentries.Loaded {
 			loadedOnce.Do(func() { close(loaded) })
 		}
 	})
-	return func() {
-		defer unReady()
-		defer unState()
+	cancel = func() {
+		cancelOnce.Do(func() {
+			unReady()
+			unState()
+		})
+	}
+	wait = func() {
+		defer cancel()
 		t := time.NewTimer(driverReadyEventTimeout)
 		defer t.Stop()
 		for _, ch := range []chan struct{}{ready, loaded} {
@@ -60,6 +65,7 @@ func (r *EntryRuntime) waitForDriverReady() func() {
 			}
 		}
 	}
+	return wait, cancel
 }
 
 // updateUniqueIDFromServer sets the entry's unique id to the home id the
@@ -99,7 +105,8 @@ func (z *ZWaveJS) wsHardResetController(c *wsapi.Conn, msg *wsapi.Msg) error {
 			subs.cancel()
 		})
 	}))
-	wait := rt.waitForDriverReady()
+	wait, cancelWait := rt.waitForDriverReady()
+	defer cancelWait()
 	if err := rt.client.HardReset(bg()); err != nil {
 		return failed(c, id, err)
 	}
@@ -126,7 +133,8 @@ func (z *ZWaveJS) wsRestoreNVM(c *wsapi.Conn, msg *wsapi.Msg) error {
 	subs := &unsubs{}
 	c.Subscribe(id, subs.cancel)
 	subs.add(ctrl.On("nvm convert progress", forward), ctrl.On("nvm restore progress", forward))
-	wait := rt.waitForDriverReady()
+	wait, cancelWait := rt.waitForDriverReady()
+	defer cancelWait()
 	if err := rt.client.RestoreNVMBase64(bg(), msg.Str("data"), map[string]any{"preserveRoutes": false}); err != nil {
 		return failed(c, id, err)
 	}

@@ -40,7 +40,7 @@ func (e *booleanNodeButton) AddedToHass(ctx context.Context) error {
 }
 
 func (e *booleanNodeButton) Press(ctx context.Context) error {
-	return e.setValue(ctx, e.info.PrimaryValue, true, nil)
+	return e.setValue(ctx, e.primaryValue(), true, nil)
 }
 
 type notificationIdleButton struct {
@@ -73,8 +73,9 @@ func (e *notificationIdleButton) AddedToHass(ctx context.Context) error {
 }
 
 func (e *notificationIdleButton) Press(ctx context.Context) error {
-	if err := e.rt.client.ManuallyIdleNotificationValue(ctx, e.info.Node.NodeID, e.info.PrimaryValue.ValueID()); err != nil {
-		return &core.HomeAssistantError{Msg: fmt.Sprintf("Unable to idle notification value %s: %v", e.info.PrimaryValue.ID, err)}
+	pv := e.primaryValue()
+	if err := e.rt.client.ManuallyIdleNotificationValue(ctx, e.info.Node.NodeID, pv.ValueID()); err != nil {
+		return &core.HomeAssistantError{Msg: fmt.Sprintf("Unable to idle notification value %s: %v", pv.ID, err)}
 	}
 	return nil
 }

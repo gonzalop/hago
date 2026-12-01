@@ -21,6 +21,7 @@ type mqttTagScanner struct {
 	tpl          *valueTemplate
 	unsubTopic   func()
 	unsubUpdated func()
+	tornDown     bool
 }
 
 func (m *MQTT) tagDiscoverySchema() schema.Validator {
@@ -120,6 +121,10 @@ func (s *mqttTagScanner) applyConfig(conf *pyval.Dict) {
 
 func (s *mqttTagScanner) subscribe() {
 	s.m.tagMu.Lock()
+	if s.tornDown {
+		s.m.tagMu.Unlock()
+		return
+	}
 	old := s.unsubTopic
 	s.unsubTopic = nil
 	topic := s.topic
@@ -137,8 +142,17 @@ func (s *mqttTagScanner) subscribe() {
 		return
 	}
 	s.m.tagMu.Lock()
+	if s.tornDown || s.m.tags[s.hash] != s || s.topic != topic || s.qos != qos {
+		s.m.tagMu.Unlock()
+		unsub()
+		return
+	}
+	replaced := s.unsubTopic
 	s.unsubTopic = unsub
 	s.m.tagMu.Unlock()
+	if replaced != nil {
+		replaced()
+	}
 }
 
 func (s *mqttTagScanner) handleMessage(msg Message) {
@@ -166,6 +180,7 @@ func (s *mqttTagScanner) handleMessage(msg Message) {
 }
 
 func (s *mqttTagScanner) tearDown() {
+	s.tornDown = true
 	if s.unsubTopic != nil {
 		s.unsubTopic()
 		s.unsubTopic = nil

@@ -287,7 +287,7 @@ func (z *ZWaveJS) svcSetConfigParameter(ctx context.Context, call *core.ServiceC
 	var errs []string
 	var matched int
 	for _, rn := range nodes {
-		if _, hasEP := rn.node.Endpoints[endpoint]; !hasEP && endpoint != 0 {
+		if _, hasEP := rn.node.GetEndpoint(endpoint); !hasEP && endpoint != 0 {
 			continue
 		}
 		matched++
