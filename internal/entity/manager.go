@@ -455,12 +455,22 @@ func (m *Manager) EntityOptions(entityID string) *pyval.Dict {
 // IntegrationEntities returns the entities an integration added, in the
 // order they were added (template.Entities).
 func (m *Manager) IntegrationEntities(domain string) []string {
-	ids, sources := m.Sources()
-	var out []string
-	for _, id := range ids {
-		if sources[id].Domain == domain {
-			out = append(out, id)
+	type item struct {
+		id    string
+		added uint64
+	}
+	m.mu.Lock()
+	var items []item
+	for id, s := range m.sources {
+		if s.Domain == domain {
+			items = append(items, item{id: id, added: s.added})
 		}
+	}
+	m.mu.Unlock()
+	slices.SortFunc(items, func(a, b item) int { return cmp.Compare(a.added, b.added) })
+	out := make([]string, len(items))
+	for i, it := range items {
+		out[i] = it.id
 	}
 	return out
 }

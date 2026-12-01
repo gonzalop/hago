@@ -1052,7 +1052,7 @@ func migrateConfigEntries(oldMajor, oldMinor int, oldData any) (any, error) {
 			_ = entry.Set("discovery_keys", pyval.NewDict())
 		}
 		if oldMinor < 5 {
-			setIfAbsent(entry, "subentries", pyval.NewDict())
+			setIfAbsent(entry, "subentries", pyval.NewList())
 		}
 	}
 	return d, nil

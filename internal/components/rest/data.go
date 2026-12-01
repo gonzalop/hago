@@ -383,9 +383,13 @@ func (r *Data) Update(ctx context.Context, env *template.Env, log *slog.Logger) 
 		}
 		return r.setFailure(err)
 	}
-	text := decodeBody(rawBytes, resp.Header.Get("Content-Type"), encoding, &r.forceSetEnc)
+	r.mu.Lock()
+	forceSet := r.forceSetEnc
+	r.mu.Unlock()
+	text := decodeBody(rawBytes, resp.Header.Get("Content-Type"), encoding, &forceSet)
 
 	r.mu.Lock()
+	r.forceSetEnc = forceSet
 	r.data = &text
 	r.respHdr = resp.Header.Clone()
 	r.lastErr = nil
@@ -726,11 +730,12 @@ func stepIndex(nodes []any, idx int) []any {
 	var out []any
 	for _, n := range nodes {
 		if list, ok := n.([]any); ok {
-			if idx < 0 {
-				idx = len(list) + idx
+			i := idx
+			if i < 0 {
+				i += len(list)
 			}
-			if idx >= 0 && idx < len(list) {
-				out = append(out, list[idx])
+			if i >= 0 && i < len(list) {
+				out = append(out, list[i])
 			}
 		}
 	}

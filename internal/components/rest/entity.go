@@ -720,12 +720,14 @@ func (sw *Switch) Update(ctx context.Context) error {
 		sw.mu.Lock()
 		sw.hasData = false
 		sw.mu.Unlock()
+		entity.WriteState(sw)
 		return err
 	}
 	if status < 200 || status >= 300 {
 		sw.mu.Lock()
 		sw.hasData = false
 		sw.mu.Unlock()
+		entity.WriteState(sw)
 		return nil
 	}
 	vars := templateVarsForValue(sw.env, sw.EntityID(), &body)

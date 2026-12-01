@@ -79,7 +79,12 @@ func eventToRow(ev *core.Event) *row {
 		return r
 	}
 	v, _ := ev.Data.GetStr("new_state")
-	st := v.(*core.State)
+	st, ok := v.(*core.State)
+	if !ok || st == nil {
+		f := ts(ev.TimeFired)
+		r.timeFired = &f
+		return r
+	}
 	f := ts(st.LastUpdated)
 	r.timeFired = &f
 	s, e := st.State, st.EntityID

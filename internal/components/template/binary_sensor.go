@@ -21,6 +21,7 @@ type BinarySensor struct {
 	// Guarded by the attribute lock.
 	delayOn, delayOff, autoOff *time.Duration
 	delayCancel, autoOffCancel func()
+	delayGen, autoOffGen       uint64
 	lastDelayFrom, lastDelayTo *bool
 	autoOffTime                *pyval.DateTime
 }
@@ -70,11 +71,13 @@ func (b *BinarySensor) cancelDelays() {
 	if b.delayCancel != nil {
 		b.delayCancel()
 		b.delayCancel = nil
+		b.delayGen++
 	}
 	if b.autoOffCancel != nil {
 		b.autoOffCancel()
 		b.autoOffCancel = nil
 		b.autoOffTime = nil
+		b.autoOffGen++
 	}
 }
 
@@ -93,14 +96,23 @@ func (b *BinarySensor) resolveDuration(key string, stat *time.Duration) (*time.D
 
 func (b *BinarySensor) setAutoOff(autoOffTime pyval.DateTime) {
 	b.autoOffTime = &autoOffTime
+	b.autoOffGen++
+	gen := b.autoOffGen
 	dur := max(0, autoOffTime.Instant().Sub(b.hass.Now()))
 	b.autoOffCancel = b.hass.CallLater(dur, func(time.Time) {
+		var fire bool
 		b.Mutate(func() {
+			if gen != b.autoOffGen {
+				return
+			}
 			off := false
 			b.AttrIsOn = &off
 			b.autoOffCancel = nil
+			fire = true
 		})
-		b.writeRenderState()
+		if fire {
+			b.writeRenderState()
+		}
 	})
 }
 
@@ -153,17 +165,27 @@ func (b *BinarySensor) updateState(res any) {
 			return
 		}
 		b.lastDelayFrom, b.lastDelayTo = b.AttrIsOn, state
+		b.delayGen++
+		gen := b.delayGen
 		b.delayCancel = b.hass.CallLater(*delay, func(time.Time) {
+			var fire bool
 			b.Mutate(func() {
+				if gen != b.delayGen {
+					return
+				}
 				b.setTriggerState(state)
+				fire = true
 			})
-			b.writeRenderState()
+			if fire {
+				b.writeRenderState()
+			}
 		})
 		return
 	}
 	if b.delayCancel != nil {
 		b.delayCancel()
 		b.delayCancel = nil
+		b.delayGen++
 	}
 	if eqBool(state, b.AttrIsOn) {
 		return
@@ -176,12 +198,21 @@ func (b *BinarySensor) updateState(res any) {
 	if *state {
 		delay = b.delayOn
 	}
+	b.delayGen++
+	gen := b.delayGen
 	b.delayCancel = b.hass.CallLater(*delay, func(time.Time) {
+		var fire bool
 		b.Mutate(func() {
+			if gen != b.delayGen {
+				return
+			}
 			b.AttrIsOn = state
 			b.delayCancel = nil
+			fire = true
 		})
-		b.writeRenderState()
+		if fire {
+			b.writeRenderState()
+		}
 	})
 }
 

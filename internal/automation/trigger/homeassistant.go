@@ -364,6 +364,7 @@ func attachState(e *Env, config *pyval.Dict, action Action, info *Info) (func(),
 	matchAll := !config.HasStr("from") && !config.HasStr("not_from") && !config.HasStr("not_to") && !config.HasStr("to")
 	attribute := config.Value("attribute")
 	var mu sync.Mutex
+	closed := false
 	unsubSame := map[string]func(){}
 	period := map[string]pyval.TimeDelta{}
 	listener := func(ev *core.Event) {
@@ -414,13 +415,23 @@ func attachState(e *Env, config *pyval.Dict, action Action, info *Info) (func(),
 		mu.Unlock()
 		remove := trackSameState(h, p, callAction, check, []string{entity})
 		mu.Lock()
+		if closed {
+			mu.Unlock()
+			remove()
+			return
+		}
+		prev := unsubSame[entity]
 		unsubSame[entity] = remove
 		mu.Unlock()
+		if prev != nil {
+			prev()
+		}
 	}
 	unsub := h.TrackStateChangeEvent(ids, listener)
 	return func() {
 		unsub()
 		mu.Lock()
+		closed = true
 		removes := unsubSame
 		unsubSame = map[string]func(){}
 		mu.Unlock()

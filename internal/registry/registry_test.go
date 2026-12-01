@@ -505,3 +505,95 @@ func TestSaveAndReload(t *testing.T) {
 		}
 	}
 }
+
+func TestDeviceClearConfigSubentryWithOrphan(t *testing.T) {
+	entries := fakeEntries{
+		"entry1": {EntryID: "entry1", Domain: "hue", Title: "Hue Bridge", Subentries: []string{"sub1"}},
+	}
+	r, _ := newTestRegistries(t, t.TempDir(), entries)
+	dr := r.Devices
+	sub := "sub1"
+	dom := "hue"
+
+	// Create and remove an orphan device with the same identifier, plus two subentry devices.
+	dOrphan, err := dr.GetOrCreate("entry1", DeviceInfo{Identifiers: [][2]string{{"hue", "dup"}}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	_ = dr.RemoveDevice(dOrphan.ID)
+	dr.ClearConfigEntry("entry1", &dom) // orphans dOrphan
+
+	d1, err := dr.GetOrCreate("entry1", DeviceInfo{ConfigSubentryID: Set(&sub), Identifiers: [][2]string{{"hue", "dup"}}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	d2, err := dr.GetOrCreate("entry1", DeviceInfo{ConfigSubentryID: Set(&sub), Identifiers: [][2]string{{"hue", "second"}}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	_ = dr.RemoveDevice(d1.ID)
+	_ = dr.RemoveDevice(d2.ID)
+
+	dr.ClearConfigSubentry("entry1", sub, &dom)
+
+	for _, del := range dr.ListDeleted() {
+		if del.ConfigSubentryID != nil && *del.ConfigSubentryID == sub {
+			t.Fatalf("deleted device %s still bound to subentry %s after ClearConfigSubentry", del.ID, sub)
+		}
+	}
+}
+
+func TestFloorAndAreaReorderRejectsDuplicates(t *testing.T) {
+	r, _ := newTestRegistries(t, t.TempDir(), testEntries)
+	f1, err := r.Floors.Create("First", FloorCreate{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	f2, err := r.Floors.Create("Second", FloorCreate{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := r.Floors.Reorder([]string{f1.FloorID, f2.FloorID, f1.FloorID}); err == nil {
+		t.Fatal("FloorRegistry.Reorder accepted duplicate IDs")
+	}
+
+	a1, err := r.Areas.Create("Kitchen", AreaCreate{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	a2, err := r.Areas.Create("Hall", AreaCreate{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := r.Areas.Reorder([]string{a1.ID, a2.ID, a1.ID}); err == nil {
+		t.Fatal("AreaRegistry.Reorder accepted duplicate IDs")
+	}
+}
+
+func TestIssueCleanupUnknownEntries(t *testing.T) {
+	entries := fakeEntries{
+		"entry1": {EntryID: "entry1", Domain: "hue", Title: "Hue", Subentries: []string{"sub1", "sub2"}},
+		"entry2": {EntryID: "entry2", Domain: "mqtt", Title: "MQTT"},
+	}
+	r, _ := newTestRegistries(t, t.TempDir(), entries)
+	ir := r.Issues
+	e1, e2, sub1, sub2 := "entry1", "entry2", "sub1", "sub2"
+	mk := must[*IssueEntry](t)
+	mk(ir.GetOrCreate("hue", "keep_entry", IssueCreate{IsPersistent: true, Severity: SeverityWarning, TranslationKey: "k", ConfigEntryID: &e1}))
+	mk(ir.GetOrCreate("hue", "drop_entry", IssueCreate{IsPersistent: true, Severity: SeverityWarning, TranslationKey: "k", ConfigEntryID: &e2}))
+	mk(ir.GetOrCreate("hue", "keep_sub", IssueCreate{IsPersistent: true, Severity: SeverityWarning, TranslationKey: "k", ConfigEntryID: &e1, ConfigSubentryID: &sub1}))
+	mk(ir.GetOrCreate("hue", "drop_sub", IssueCreate{IsPersistent: true, Severity: SeverityWarning, TranslationKey: "k", ConfigEntryID: &e1, ConfigSubentryID: &sub2}))
+	mk(ir.GetOrCreate("hue", "no_entry", IssueCreate{IsPersistent: true, Severity: SeverityWarning, TranslationKey: "k"}))
+
+	ir.CleanupUnknownEntries(
+		func(entryID string) bool { return entryID == e1 },
+		func(entryID, subentryID string) bool { return entryID == e1 && subentryID == sub1 },
+	)
+
+	if ir.Get("hue", "keep_entry") == nil || ir.Get("hue", "keep_sub") == nil || ir.Get("hue", "no_entry") == nil {
+		t.Fatal("CleanupUnknownEntries deleted a valid issue")
+	}
+	if ir.Get("hue", "drop_entry") != nil || ir.Get("hue", "drop_sub") != nil {
+		t.Fatal("CleanupUnknownEntries left an unknown entry/subentry issue")
+	}
+}

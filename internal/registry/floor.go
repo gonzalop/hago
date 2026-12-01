@@ -140,9 +140,13 @@ func (fr *FloorRegistry) GetByName(name string) *FloorEntry {
 func (fr *FloorRegistry) GetByAlias(alias string) []*FloorEntry {
 	fr.mu.RLock()
 	defer fr.mu.RUnlock()
+	ids := fr.aliases[NormalizeName(alias)]
+	if len(ids) == 0 {
+		return nil
+	}
 	var out []*FloorEntry
 	for _, id := range fr.order {
-		if fr.aliases[NormalizeName(alias)][id] {
+		if ids[id] {
 			c := *fr.floors[id]
 			out = append(out, &c)
 		}
@@ -269,11 +273,12 @@ func intEq(a, b *int64) bool {
 // Reorder sets the floor order; ids must list every floor exactly once.
 func (fr *FloorRegistry) Reorder(ids []string) error {
 	fr.mu.Lock()
-	if !sameSet(uniq(ids), fr.order) {
+	u := uniq(ids)
+	if len(u) != len(ids) || !sameSet(u, fr.order) {
 		fr.mu.Unlock()
 		return valueError("The floor_ids list must contain all existing floor IDs exactly once")
 	}
-	fr.order = uniq(ids)
+	fr.order = u
 	fr.mu.Unlock()
 	fr.scheduleSave()
 	fr.r.fire(EventFloorRegistryUpdated, "action", "reorder")

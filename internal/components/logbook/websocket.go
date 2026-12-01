@@ -287,7 +287,15 @@ func (lb *logbook) handleStream(c *wsapi.Conn, m *wsapi.Msg) error {
 		cancel()
 	}()
 	if !end.IsZero() {
-		s.endStop = lb.h.TrackPointInUTCTime(end, func(time.Time) { s.unsub() })
+		stop := lb.h.TrackPointInUTCTime(end, func(time.Time) { s.unsub() })
+		s.mu.Lock()
+		if s.closed {
+			s.mu.Unlock()
+			stop()
+		} else {
+			s.endStop = stop
+			s.mu.Unlock()
+		}
 	}
 	// _queue_or_cancel
 	enqueue := func(ev *core.Event) {
@@ -308,8 +316,16 @@ func (lb *logbook) handleStream(c *wsapi.Conn, m *wsapi.Msg) error {
 	}
 	subs := lb.subscribeEvents(enqueue, types, filter, entityIDs, deviceIDs)
 	s.mu.Lock()
-	s.subs = append(s.subs, subs...)
+	closed := s.closed
+	if !closed {
+		s.subs = append(s.subs, subs...)
+	}
 	s.mu.Unlock()
+	if closed {
+		for _, f := range subs {
+			f()
+		}
+	}
 	setup := lb.now()
 	c.Subscribe(id, s.unsub)
 	c.SendResult(id, nil)

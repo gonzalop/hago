@@ -56,6 +56,7 @@ type Integration struct {
 	cancel     context.CancelFunc
 	Components []string
 
+	reloadMu       sync.Mutex
 	mu             sync.Mutex
 	coordinators   []*Coordinator
 	entities       []trackedEntity
@@ -127,6 +128,7 @@ func (in *Integration) Stop() {
 
 func (in *Integration) platform(domain string) *entity.Platform {
 	c := in.o.Entities.Component(domain)
+	in.mu.Lock()
 	if c == nil {
 		c = componentSetup[domain](in.o.Entities)
 		if !slices.Contains(in.Components, domain) {
@@ -136,6 +138,7 @@ func (in *Integration) platform(domain string) *entity.Platform {
 	if full := Domain + "." + domain; !slices.Contains(in.Components, full) {
 		in.Components = append(in.Components, full)
 	}
+	in.mu.Unlock()
 	return c.YAMLPlatform(Domain, 0, nil, nil)
 }
 
@@ -304,6 +307,8 @@ func (in *Integration) Reload(ctx context.Context) {
 	if in.o.Load == nil {
 		return
 	}
+	in.reloadMu.Lock()
+	defer in.reloadMu.Unlock()
 	cfg, err := in.o.Load()
 	if err != nil {
 		if in.o.Log != nil {

@@ -19,6 +19,7 @@ import (
 	"log/slog"
 	"slices"
 	"strings"
+	"sync"
 
 	"github.com/gonzalop/hago/internal/auth"
 	"github.com/gonzalop/hago/internal/automation/condition"
@@ -66,6 +67,7 @@ type Integration struct {
 	load         func() (*config.Config, error)
 	schemas      *schemas
 	log          *slog.Logger
+	mu           sync.Mutex
 	coordinators []*coordinator
 	// Components are the components set up so far (the entity domains
 	// and their template platforms), for hass.config.components.
@@ -551,6 +553,8 @@ func (e *reloadFailed) Translation() *core.Translation {
 
 // reload is _async_reload_config.
 func (t *Integration) reload(ctx context.Context, call *core.ServiceCall) error {
+	t.mu.Lock()
+	defer t.mu.Unlock()
 	if t.bp != nil {
 		t.bp.ResetCache()
 	}

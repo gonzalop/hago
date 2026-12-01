@@ -199,6 +199,7 @@ func (r *Renderer) expand(h *Hass, args []any) ([]any, error) {
 		if seen[id] {
 			continue
 		}
+		seen[id] = true
 		domain, _ := st.property("domain")
 		attr := ""
 		switch {
@@ -220,7 +221,6 @@ func (r *Renderer) expand(h *Hass, args []any) ([]any, error) {
 			continue
 		}
 		r.collectEntity(id)
-		seen[id] = true
 		found = append(found, st)
 	}
 	return found, nil

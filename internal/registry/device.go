@@ -606,9 +606,13 @@ func (dr *DeviceRegistry) Children(parentID string) []*DeviceEntry {
 }
 
 func (dr *DeviceRegistry) childrenLocked(parentID string) []*DeviceEntry {
+	m := dr.parentIdx[parentID]
+	if len(m) == 0 {
+		return nil
+	}
 	var out []*DeviceEntry
 	for _, id := range dr.childOrder {
-		if dr.parentIdx[parentID][id] {
+		if m[id] {
 			out = append(out, dr.children[id])
 		}
 	}

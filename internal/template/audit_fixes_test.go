@@ -3,8 +3,10 @@ package template
 import (
 	"fmt"
 	"math"
+	"strings"
 	"testing"
 
+	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/pyval"
 )
 
@@ -71,6 +73,56 @@ func TestAuditFixesTemplateFiltersAndStruct(t *testing.T) {
 		gotMax, err := pyval.ToSlice(subMax)
 		if err != nil || len(gotMax) != 1 || gotMax[0] != int64(0) {
 			t.Fatalf("range[::MaxInt64] = %v (%v), want [0]", gotMax, err)
+		}
+	})
+
+	t.Run("Range.PyGetItem avoids int64 Stop overflow", func(t *testing.T) {
+		r := Range{Start: 0, Stop: 9_000_000_000_000_000_000, Step: 3_000_000_000_000_000_000}
+		sub, err := r.PyGetItem(pyval.SliceSpec{Step: int64(2)})
+		if err != nil {
+			t.Fatalf("range[::2] err: %v", err)
+		}
+		got, err := pyval.ToSlice(sub)
+		if err != nil || len(got) != 2 || got[0] != int64(0) || got[1] != int64(6_000_000_000_000_000_000) {
+			t.Fatalf("range[::2] = %v (%v), want [0 6000000000000000000]", got, err)
+		}
+		r1 := Range{Start: 0, Stop: 9_000_000_000_000_000_000, Step: 5_000_000_000_000_000_000}
+		sub1, err := r1.PyGetItem(pyval.SliceSpec{Start: int64(1), Stop: int64(2)})
+		if err != nil {
+			t.Fatalf("range[1:2] err: %v", err)
+		}
+		got1, err := pyval.ToSlice(sub1)
+		if err != nil || len(got1) != 1 || got1[0] != int64(5_000_000_000_000_000_000) {
+			t.Fatalf("range[1:2] = %v (%v), want [5000000000000000000]", got1, err)
+		}
+	})
+
+	t.Run("zip strict rejects unequal lengths", func(t *testing.T) {
+		_, got, err := env.RenderHA(`{{ zip([1, 2], [3, 4], strict=true)|list }}`, nil, RenderOptions{})
+		if err != nil {
+			t.Fatalf("zip strict equal err: %v", err)
+		}
+		if got != "[(1, 3), (2, 4)]" {
+			t.Fatalf("zip strict equal = %q", got)
+		}
+		_, _, err = env.RenderHA(`{{ zip([1, 2], [3], strict=true)|list }}`, nil, RenderOptions{})
+		if err == nil || !strings.Contains(err.Error(), "ValueError") {
+			t.Fatalf("zip strict unequal err = %v, want ValueError", err)
+		}
+	})
+
+	t.Run("expand terminates on cyclic groups", func(t *testing.T) {
+		h := core.New(core.Options{})
+		_ = h.States.Set("group.a", "on", pyval.DictOf("entity_id", pyval.NewList("group.b", "light.lamp")), core.SetOptions{})
+		_ = h.States.Set("group.b", "on", pyval.DictOf("entity_id", pyval.NewList("group.a")), core.SetOptions{})
+		_ = h.States.Set("light.lamp", "on", pyval.NewDict(), core.SetOptions{})
+		henv := NewHassEnv(&Hass{States: h.States})
+		_, got, err := henv.RenderHA(`{{ expand('group.a') | map(attribute='entity_id') | list }}`, nil, RenderOptions{})
+		if err != nil {
+			t.Fatalf("expand cyclic group err: %v", err)
+		}
+		if got != "['light.lamp']" {
+			t.Fatalf("expand cyclic group = %q, want ['light.lamp']", got)
 		}
 	})
 }

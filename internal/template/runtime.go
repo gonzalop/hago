@@ -221,12 +221,24 @@ func (r Range) PyGetItem(key any) (any, error) {
 		}
 		newStart := r.Start + int64(start)*r.Step
 		if count == 1 {
-			return Range{Start: newStart, Stop: newStart + r.Step, Step: r.Step}, nil
+			newStop, err := rangeStopAfter(newStart, r.Step)
+			if err != nil {
+				return nil, err
+			}
+			return Range{Start: newStart, Stop: newStop, Step: r.Step}, nil
 		}
-		newStep := r.Step * int64(step)
+		newStep, ok := mulInt64(r.Step, int64(step))
+		if !ok {
+			return nil, pyval.Errorf("OverflowError", "range step overflows int64")
+		}
+		last := newStart + int64(count-1)*newStep
+		newStop, err := rangeStopAfter(last, newStep)
+		if err != nil {
+			return nil, err
+		}
 		return Range{
 			Start: newStart,
-			Stop:  newStart + int64(count)*newStep,
+			Stop:  newStop,
 			Step:  newStep,
 		}, nil
 	}
@@ -241,6 +253,39 @@ func (r Range) PyGetItem(key any) (any, error) {
 		return nil, pyval.Errorf("IndexError", "range object index out of range")
 	}
 	return r.Start + int64(i)*r.Step, nil
+}
+
+// mulInt64 multiplies a and b, reporting false on int64 overflow.
+func mulInt64(a, b int64) (int64, bool) {
+	if a == 0 || b == 0 {
+		return 0, true
+	}
+	if (a == math.MinInt64 && b == -1) || (b == math.MinInt64 && a == -1) {
+		return 0, false
+	}
+	p := a * b
+	return p, p/b == a
+}
+
+// rangeStopAfter computes Stop = last + step without int64 overflow, clamping
+// to MaxInt64/MinInt64 when last+step exceeds int64 bounds so Range.Len() stays exact.
+func rangeStopAfter(last, step int64) (int64, error) {
+	if step > 0 {
+		if last > math.MaxInt64-step {
+			if last == math.MaxInt64 {
+				return 0, pyval.Errorf("OverflowError", "range stop overflows int64")
+			}
+			return math.MaxInt64, nil
+		}
+		return last + step, nil
+	}
+	if last < math.MinInt64-step {
+		if last == math.MinInt64 {
+			return 0, pyval.Errorf("OverflowError", "range stop overflows int64")
+		}
+		return math.MinInt64, nil
+	}
+	return last + step, nil
 }
 
 // PyEqual implements pyval.Equaler.

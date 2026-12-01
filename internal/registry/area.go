@@ -333,11 +333,12 @@ func (ar *AreaRegistry) update(id string, u AreaUpdate, validate bool) (*AreaEnt
 // Reorder sets the area order; ids must list every area exactly once.
 func (ar *AreaRegistry) Reorder(ids []string) error {
 	ar.mu.Lock()
-	if !sameSet(uniq(ids), ar.order) {
+	u := uniq(ids)
+	if len(u) != len(ids) || !sameSet(u, ar.order) {
 		ar.mu.Unlock()
 		return valueError("The area_ids list must contain all existing area IDs exactly once")
 	}
-	ar.order = uniq(ids)
+	ar.order = u
 	ar.mu.Unlock()
 	ar.scheduleSave()
 	ar.r.fire(EventAreaRegistryUpdated, "action", "reorder", "area_id", nil)

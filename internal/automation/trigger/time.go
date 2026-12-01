@@ -35,8 +35,27 @@ func attachTime(e *Env, config *pyval.Dict, action Action, info *Info) (func(), 
 	h := e.Hass
 	weekday, hasWeekday := config.GetStr("weekday")
 	var mu sync.Mutex
+	closed := false
 	entities := map[entityOffset]func(){}
 	var removes []func()
+	cleanup := func() {
+		mu.Lock()
+		closed = true
+		mu.Unlock()
+		for _, r := range removes {
+			r()
+		}
+		mu.Lock()
+		rs := make([]func(), 0, len(entities))
+		for _, r := range entities {
+			rs = append(rs, r)
+		}
+		entities = map[entityOffset]func(){}
+		mu.Unlock()
+		for _, r := range rs {
+			r()
+		}
+	}
 	fire := func(description string, now time.Time, entityID any) {
 		local := e.localDateTime(now)
 		if hasWeekday {
@@ -112,8 +131,17 @@ func attachTime(e *Env, config *pyval.Dict, action Action, info *Info) (func(), 
 		}
 		if remove != nil {
 			mu.Lock()
+			if closed {
+				mu.Unlock()
+				remove()
+				return
+			}
+			prev := entities[key]
 			entities[key] = remove
 			mu.Unlock()
+			if prev != nil {
+				prev()
+			}
 		}
 	}
 	type track struct {
@@ -125,10 +153,12 @@ func attachTime(e *Env, config *pyval.Dict, action Action, info *Info) (func(), 
 		if t, ok := at.(*cv.Template); ok {
 			render, err := cv.RenderComplex(t, info.variables(), true)
 			if err != nil {
+				cleanup()
 				return nil, err
 			}
 			v, err := e.schemasFor(e.v()).timeAtAt(render)
 			if err != nil {
+				cleanup()
 				return nil, &core.HomeAssistantError{Msg: "Limited Template for 'at' rendered a unexpected value '" + pyval.Str(render) +
 					"', expected HH:MM, HH:MM:SS or Entity ID with domain 'input_datetime' or 'sensor'"}
 			}
@@ -147,6 +177,7 @@ func attachTime(e *Env, config *pyval.Dict, action Action, info *Info) (func(), 
 			remove, err := h.TrackTimeChange(int64(a.Hour), int64(a.Minute), int64(a.Second), true,
 				func(now time.Time) { fire("time", now, nil) })
 			if err != nil {
+				cleanup()
 				return nil, err
 			}
 			removes = append(removes, remove)
@@ -157,18 +188,5 @@ func attachTime(e *Env, config *pyval.Dict, action Action, info *Info) (func(), 
 			update(pyval.Str(ev.Data.Value("entity_id")), stateOf(ev.Data, "new_state"), t.offset)
 		}))
 	}
-	return func() {
-		mu.Lock()
-		rs := make([]func(), 0, len(entities))
-		for _, r := range entities {
-			rs = append(rs, r)
-		}
-		mu.Unlock()
-		for _, r := range rs {
-			r()
-		}
-		for _, r := range removes {
-			r()
-		}
-	}, nil
+	return cleanup, nil
 }

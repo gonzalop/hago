@@ -8,6 +8,7 @@ import (
 	"time"
 
 	"github.com/gonzalop/hago/internal/core"
+	"github.com/gonzalop/hago/internal/pyval"
 	"github.com/gonzalop/hago/internal/storage"
 )
 
@@ -55,5 +56,41 @@ func TestStoreRoundTrip(t *testing.T) {
 		}
 		lo := max(0, i-200)
 		t.Fatalf("saved file differs at byte %d:\n got …%s\nwant …%s", i, got[lo:min(len(got), i+200)], want[lo:min(len(want), i+200)])
+	}
+}
+
+func TestMigrateConfigEntriesV1ToV1_5(t *testing.T) {
+	raw := pyval.DictOf("entries", pyval.NewList(
+		pyval.DictOf(
+			"entry_id", "e1",
+			"version", int64(1),
+			"domain", "demo",
+			"title", "Demo",
+			"data", pyval.NewDict(),
+			"source", "user",
+			"system_options", pyval.DictOf("disable_new_entities", true),
+		),
+	))
+	got, err := migrateConfigEntries(1, 1, raw)
+	if err != nil {
+		t.Fatalf("migrateConfigEntries: %v", err)
+	}
+	d, ok := got.(*pyval.Dict)
+	if !ok {
+		t.Fatalf("migrated data is %T, want *pyval.Dict", got)
+	}
+	entries := d.Value("entries").(*pyval.List)
+	entry := entries.Items[0].(*pyval.Dict)
+	if _, ok := entry.Value("subentries").(*pyval.List); !ok {
+		t.Fatalf("subentries is %T, want *pyval.List", entry.Value("subentries"))
+	}
+	if entry.Value("pref_disable_new_entities") != true {
+		t.Fatalf("pref_disable_new_entities = %v, want true", entry.Value("pref_disable_new_entities"))
+	}
+	if _, ok := entry.Value("discovery_keys").(*pyval.Dict); !ok {
+		t.Fatalf("discovery_keys is %T, want *pyval.Dict", entry.Value("discovery_keys"))
+	}
+	if entry.Str("created_at") == "" || entry.Str("modified_at") == "" {
+		t.Fatalf("expected created_at/modified_at timestamps")
 	}
 }

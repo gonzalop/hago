@@ -290,8 +290,9 @@ func (ir *IssueRegistry) load() error {
 func (ir *IssueRegistry) CleanupUnknownEntries(hasEntry func(entryID string) bool, hasSubentry func(entryID, subentryID string) bool) {
 	ir.mu.Lock()
 	var remove []issueKey
-	for k, e := range ir.issues {
-		if e.ConfigEntryID == nil {
+	for _, k := range ir.order {
+		e := ir.issues[k]
+		if e == nil || e.ConfigEntryID == nil {
 			continue
 		}
 		if !hasEntry(*e.ConfigEntryID) || (e.ConfigSubentryID != nil && !hasSubentry(*e.ConfigEntryID, *e.ConfigSubentryID)) {

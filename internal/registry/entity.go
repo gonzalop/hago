@@ -314,10 +314,19 @@ func (er *EntityRegistry) GetEntityID(domain, platform, uniqueID string) string 
 	return er.byKey[entityKey{domain, platform, uniqueID}]
 }
 
-func (er *EntityRegistry) listIdx(idx map[string]bool) []*EntityEntry {
-	er.mu.RLock()
-	defer er.mu.RUnlock()
-	var out []*EntityEntry
+func (er *EntityRegistry) listIdxLocked(idx map[string]bool) []*EntityEntry {
+	if len(idx) == 0 {
+		return nil
+	}
+	if len(idx) == 1 {
+		for id := range idx {
+			if e := er.entities[id]; e != nil {
+				return []*EntityEntry{ecp(e)}
+			}
+		}
+		return nil
+	}
+	out := make([]*EntityEntry, 0, len(idx))
 	for _, id := range er.order {
 		if idx[id] {
 			out = append(out, ecp(er.entities[id]))
@@ -365,33 +374,30 @@ func (er *EntityRegistry) GetDeleted(domain, platform, uniqueID string) *Deleted
 // ForDevice is async_entries_for_device.
 func (er *EntityRegistry) ForDevice(deviceID string, includeDisabled bool) []*EntityEntry {
 	er.mu.RLock()
-	idx := er.deviceIdx[deviceID]
+	out := er.listIdxLocked(er.deviceIdx[deviceID])
 	er.mu.RUnlock()
-	return slices.DeleteFunc(er.listIdx(idx), func(e *EntityEntry) bool { return e.Disabled() && !includeDisabled })
+	return slices.DeleteFunc(out, func(e *EntityEntry) bool { return e.Disabled() && !includeDisabled })
 }
 
 // ForArea is async_entries_for_area.
 func (er *EntityRegistry) ForArea(areaID string) []*EntityEntry {
 	er.mu.RLock()
-	idx := er.areaIdx[areaID]
-	er.mu.RUnlock()
-	return er.listIdx(idx)
+	defer er.mu.RUnlock()
+	return er.listIdxLocked(er.areaIdx[areaID])
 }
 
 // ForLabel is async_entries_for_label.
 func (er *EntityRegistry) ForLabel(labelID string) []*EntityEntry {
 	er.mu.RLock()
-	idx := er.labelIdx[labelID]
-	er.mu.RUnlock()
-	return er.listIdx(idx)
+	defer er.mu.RUnlock()
+	return er.listIdxLocked(er.labelIdx[labelID])
 }
 
 // ForConfigEntry is async_entries_for_config_entry.
 func (er *EntityRegistry) ForConfigEntry(configEntryID string) []*EntityEntry {
 	er.mu.RLock()
-	idx := er.entryIdx[configEntryID]
-	er.mu.RUnlock()
-	return er.listIdx(idx)
+	defer er.mu.RUnlock()
+	return er.listIdxLocked(er.entryIdx[configEntryID])
 }
 
 // ForCategory is async_entries_for_category.

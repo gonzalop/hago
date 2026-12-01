@@ -44,6 +44,7 @@ const (
 	SlowUpdateWarning = 10 * time.Second
 	// floatPrecision is FLOAT_PRECISION: significant digits of float states.
 	floatPrecision = 15
+	floatFormat    = "{:.15}"
 )
 
 // Opt is an optional value: unset, or set (possibly to nil for pointer
@@ -657,13 +658,13 @@ func stringifyState(e Entity, available bool) (string, error) {
 	case string:
 		return s, nil
 	case float64:
-		out, err := pyval.StrFormat(fmt.Sprintf("{:.%d}", floatPrecision), []any{s}, nil)
+		out, err := pyval.StrFormat(floatFormat, []any{s}, nil)
 		if err == nil {
 			return out, nil
 		}
 		return pyval.Str(s), nil
 	case float32:
-		out, _ := pyval.StrFormat(fmt.Sprintf("{:.%d}", floatPrecision), []any{float64(s)}, nil)
+		out, _ := pyval.StrFormat(floatFormat, []any{float64(s)}, nil)
 		return out, nil
 	case int:
 		return pyval.Str(int64(s)), nil

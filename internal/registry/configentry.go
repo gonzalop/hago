@@ -1,6 +1,8 @@
 package registry
 
 import (
+	"slices"
+
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/pyval"
 )
@@ -72,7 +74,7 @@ func (dr *DeviceRegistry) ClearConfigSubentry(configEntryID, subentryID string, 
 	now := core.Timestamp(dr.r.now())
 	dr.mu.Lock()
 	changed := false
-	for _, id := range dr.deletedOrder {
+	for _, id := range slices.Clone(dr.deletedOrder) {
 		if d := dr.deleted[id]; d != nil && pyval.PtrEqual(d.ConfigEntryID, &configEntryID) && pyval.PtrEqual(d.ConfigSubentryID, &subentryID) {
 			dr.orphanDeletedLocked(id, domain, now)
 			changed = true

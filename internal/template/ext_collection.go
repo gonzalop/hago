@@ -292,10 +292,12 @@ func registerFunctional(e *Env) {
 	}, false, true, false)
 
 	e.define("zip", func(_ *Renderer, args []any, kwargs []pyval.Kwarg) (any, error) {
+		strict := false
 		for _, k := range kwargs {
 			if k.Name != "strict" {
 				return nil, pyval.TypeError("zip() got an unexpected keyword argument '%s'", k.Name)
 			}
+			strict = pyval.Truthy(k.Value)
 		}
 		cols := make([][]any, len(args))
 		n := -1
@@ -307,6 +309,21 @@ func registerFunctional(e *Env) {
 			cols[i] = items
 			if n < 0 || len(items) < n {
 				n = len(items)
+			}
+		}
+		if strict && len(cols) > 1 {
+			want := len(cols[0])
+			for i := 1; i < len(cols); i++ {
+				if len(cols[i]) != want {
+					cmp := "shorter"
+					if len(cols[i]) > want {
+						cmp = "longer"
+					}
+					if i == 1 {
+						return nil, pyval.ValueError("zip() argument 2 is %s than argument 1", cmp)
+					}
+					return nil, pyval.ValueError("zip() argument %d is %s than arguments 1-%d", i+1, cmp, i)
+				}
 			}
 		}
 		out := make([]any, max(n, 0))

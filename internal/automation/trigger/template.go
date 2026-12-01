@@ -18,6 +18,8 @@ func attachTemplate(e *Env, config *pyval.Dict, action Action, info *Info) (func
 	vars := info.variables()
 	var mu sync.Mutex
 	var delayCancel func()
+	var delayGen uint64
+	closed := false
 	armed := false
 	if out, err := tpl.Render(vars); err != nil {
 		h.Log.Warn("Error initializing 'template' trigger for '"+info.Name+"': "+err.Error(), "logger", loggerTemplate)
@@ -33,6 +35,11 @@ func attachTemplate(e *Env, config *pyval.Dict, action Action, info *Info) (func
 		if delayCancel != nil {
 			delayCancel()
 			delayCancel = nil
+			delayGen++
+		}
+		if closed {
+			mu.Unlock()
+			return
 		}
 		if !template.ResultAsBoolean(res.Result) {
 			armed = true
@@ -81,17 +88,39 @@ func attachTemplate(e *Env, config *pyval.Dict, action Action, info *Info) (func
 		}
 		forValue = p
 		mu.Lock()
-		delayCancel = h.CallLater(p.Duration(), func(time.Time) { callAction() })
+		if closed {
+			mu.Unlock()
+			return
+		}
+		if delayCancel != nil {
+			delayCancel()
+		}
+		delayGen++
+		gen := delayGen
+		delayCancel = h.CallLater(p.Duration(), func(time.Time) {
+			mu.Lock()
+			if closed || gen != delayGen {
+				mu.Unlock()
+				return
+			}
+			delayCancel = nil
+			mu.Unlock()
+			callAction()
+		})
 		mu.Unlock()
 	}
 	tracker := tpl.Env().Track(h, tpl.Src, vars, template.RenderOptions{}, listener)
 	return func() {
 		tracker.Remove()
 		mu.Lock()
-		if delayCancel != nil {
-			delayCancel()
-		}
+		closed = true
+		delayGen++
+		cancel := delayCancel
+		delayCancel = nil
 		mu.Unlock()
+		if cancel != nil {
+			cancel()
+		}
 	}, nil
 }
 
@@ -100,8 +129,10 @@ func attachTemplate(e *Env, config *pyval.Dict, action Action, info *Info) (func
 func trackSameState(h *core.Hass, period pyval.TimeDelta, action func(), check func(id string, from, to *core.State) bool, entityIDs []string) func() {
 	var mu sync.Mutex
 	var removeTimer, removeListen func()
+	done := false
 	clearAll := func() {
 		mu.Lock()
+		done = true
 		t, l := removeTimer, removeListen
 		removeTimer, removeListen = nil, nil
 		mu.Unlock()
@@ -116,9 +147,18 @@ func trackSameState(h *core.Hass, period pyval.TimeDelta, action func(), check f
 	defer mu.Unlock()
 	removeTimer = h.CallLater(period.Duration(), func(time.Time) {
 		mu.Lock()
+		if done {
+			mu.Unlock()
+			return
+		}
+		done = true
 		removeTimer = nil
+		l := removeListen
+		removeListen = nil
 		mu.Unlock()
-		clearAll()
+		if l != nil {
+			l()
+		}
 		action()
 	})
 	removeListen = h.TrackStateChangeEvent(entityIDs, func(ev *core.Event) {
