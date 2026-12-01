@@ -118,9 +118,11 @@ func (e *Element) UpdateVariables(ctx context.Context, variables *pyval.Dict) {
 	if e == nil {
 		return
 	}
-	snapshot := pyval.NewDict()
+	var snapshot *pyval.Dict
 	if variables != nil {
 		snapshot = variables.Copy()
+	} else {
+		snapshot = pyval.NewDict()
 	}
 	if st := from(ctx); st != nil {
 		st.vars.set(snapshot)
@@ -200,7 +202,12 @@ func (t *Trace) append(e *Element, maxlen int) {
 		t.paths = append(t.paths, e.path)
 	}
 	if maxlen > 0 && len(list) >= maxlen {
-		list = list[1:]
+		copy(list, list[len(list)-maxlen+1:])
+		clear(list[maxlen:])
+		list = list[:maxlen]
+		list[maxlen-1] = e
+		t.elems[e.path] = list
+		return
 	}
 	t.elems[e.path] = append(list, e)
 }

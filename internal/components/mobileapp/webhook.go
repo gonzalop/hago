@@ -228,9 +228,14 @@ func (m *MobileApp) handleWebhook(w http.ResponseWriter, r *http.Request, webhoo
 		if derr == nil {
 			payload = decrypted
 			if _, hasNoLegacy := reg.GetStr(attrNoLegacyEncryption); !hasNoLegacy {
-				upd := reg.Copy()
-				_ = upd.Set(attrNoLegacyEncryption, true)
-				_, _ = m.o.ConfigEntries.Update(entry, configentries.Update{Data: upd})
+				m.regMu.Lock()
+				curReg := entry.Data()
+				if _, hasNoLegacy := curReg.GetStr(attrNoLegacyEncryption); !hasNoLegacy {
+					upd := curReg.Copy()
+					_ = upd.Set(attrNoLegacyEncryption, true)
+					_, _ = m.o.ConfigEntries.Update(entry, configentries.Update{Data: upd})
+				}
+				m.regMu.Unlock()
 			}
 		} else if _, hasNoLegacy := reg.GetStr(attrNoLegacyEncryption); !hasNoLegacy {
 			decryptedLegacy, lerr := DecryptPayloadLegacy(secret, encData)
@@ -400,6 +405,7 @@ func (m *MobileApp) whUpdateRegistration(w http.ResponseWriter, entry *configent
 		return emptyOkayResponse(w, http.StatusOK)
 	}
 	upd := val.(*pyval.Dict)
+	m.regMu.Lock()
 	newReg := entry.Data().Copy()
 	for i := range upd.Len() {
 		k, v := upd.At(i)
@@ -411,6 +417,7 @@ func (m *MobileApp) whUpdateRegistration(w http.ResponseWriter, entry *configent
 		}
 	}
 	_, _ = m.o.ConfigEntries.Update(entry, configentries.Update{Data: newReg})
+	m.regMu.Unlock()
 	if m.NotifyReload != nil {
 		m.NotifyReload()
 	}
@@ -418,19 +425,23 @@ func (m *MobileApp) whUpdateRegistration(w http.ResponseWriter, entry *configent
 }
 
 func (m *MobileApp) whEnableEncryption(w http.ResponseWriter, entry *configentries.Entry) error {
+	m.regMu.Lock()
 	reg := entry.Data()
 	if reg.BoolOr(attrSupportsEncryption, false) {
+		m.regMu.Unlock()
 		m.log.Warn("Refusing to enable encryption because it is already enabled", "device", strField(reg, attrDeviceName))
 		return webhookErrorResponse(w, errEncryptionAlreadyEnabled, "Encryption already enabled", http.StatusBadRequest)
 	}
 	secret, err := generateHexSecret()
 	if err != nil {
+		m.regMu.Unlock()
 		return err
 	}
 	upd := reg.Copy()
 	_ = upd.Set(attrSupportsEncryption, true)
 	_ = upd.Set(confSecret, secret)
 	_, _ = m.o.ConfigEntries.Update(entry, configentries.Update{Data: upd})
+	m.regMu.Unlock()
 	return writeJSON(w, http.StatusOK, pyval.DictOf(confSecret, secret))
 }
 

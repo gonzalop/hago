@@ -151,12 +151,18 @@ func repeat(seq, count any) (v any, ok bool, err error) {
 	}
 	switch s := seq.(type) {
 	case string:
-		if len(s) > 0 && n64 > int64(maxRepeat/len(s)) {
+		if len(s) == 0 || n64 == 0 {
+			return "", true, nil
+		}
+		if n64 > int64(maxRepeat/len(s)) {
 			return nil, true, Errorf("MemoryError", "repeated string is too long")
 		}
 		return strings.Repeat(s, int(n64)), true, nil
 	case *List:
-		if len(s.Items) > 0 && n64 > int64(maxRepeat/len(s.Items)) {
+		if len(s.Items) == 0 || n64 == 0 {
+			return &List{}, true, nil
+		}
+		if n64 > int64(maxRepeat/len(s.Items)) {
 			return nil, true, Errorf("MemoryError", "repeated list is too long")
 		}
 		n := int(n64)
@@ -166,7 +172,10 @@ func repeat(seq, count any) (v any, ok bool, err error) {
 		}
 		return &List{Items: out}, true, nil
 	case Tuple:
-		if len(s) > 0 && n64 > int64(maxRepeat/len(s)) {
+		if len(s) == 0 || n64 == 0 {
+			return Tuple{}, true, nil
+		}
+		if n64 > int64(maxRepeat/len(s)) {
 			return nil, true, Errorf("MemoryError", "repeated tuple is too long")
 		}
 		n := int(n64)
@@ -324,7 +333,7 @@ func bigOp(op string, x, y *big.Int) (any, error) {
 		m := new(big.Int)
 		z.DivMod(x, y, m) // Euclidean: m >= 0
 		if m.Sign() != 0 && y.Sign() < 0 {
-			z.Add(z, big.NewInt(1))
+			z.Sub(z, big.NewInt(1))
 			m.Add(m, y)
 		}
 		if op == "//" {

@@ -368,7 +368,15 @@ func (hi *history) handleStream(c *wsapi.Conn, m *wsapi.Msg) error {
 		cancel()
 	}()
 	if !end.IsZero() {
-		s.endStop = hi.h.TrackPointInUTCTime(end, func(time.Time) { s.unsub() })
+		stop := hi.h.TrackPointInUTCTime(end, func(time.Time) { s.unsub() })
+		s.mu.Lock()
+		if s.closed {
+			s.mu.Unlock()
+			stop()
+			return nil
+		}
+		s.endStop = stop
+		s.mu.Unlock()
 	}
 	// _async_subscribe_events
 	cancelTrack := hi.h.TrackStateChangeEvent(ids, func(ev *core.Event) {
@@ -391,6 +399,11 @@ func (hi *history) handleStream(c *wsapi.Conn, m *wsapi.Msg) error {
 		}
 	})
 	s.mu.Lock()
+	if s.closed {
+		s.mu.Unlock()
+		cancelTrack()
+		return nil
+	}
 	s.subs = append(s.subs, cancelTrack)
 	s.mu.Unlock()
 	setup := hi.now()
@@ -398,6 +411,7 @@ func (hi *history) handleStream(c *wsapi.Conn, m *wsapi.Msg) error {
 	c.SendResult(id, nil)
 	last, err := hi.sendHistorical(ctx, c, id, start, setup, ids, o, true)
 	if err != nil {
+		s.unsub()
 		return err
 	}
 	if s.cancelled() {
@@ -417,6 +431,9 @@ func (hi *history) handleStream(c *wsapi.Conn, m *wsapi.Msg) error {
 	_, err = hi.sendHistorical(ctx, c, id, from.Add(time.Microsecond), setup, ids, o, last.IsZero())
 	if s.cancelled() {
 		return nil
+	}
+	if err != nil {
+		s.unsub()
 	}
 	return err
 }

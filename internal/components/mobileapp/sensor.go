@@ -24,26 +24,32 @@ func newMobileSensor(m *MobileApp, rt *entryRuntime, entry *configentries.Entry,
 }
 
 func (s *mobileSensor) AddedToHass(_ context.Context) error {
-	s.rt.registerEntity(attrSensorTypeSensor, s.uniqueID, s)
-	s.applyPendingUpdate()
-	if st, _ := s.cfg.GetStr(attrSensorState); st == nil || pyval.Str(st) == entity.StateUnknown {
-		if last := s.LastState(); last != nil {
-			s.restoreBaseState(last)
-			if extra := s.LastSensorData(); extra != nil {
-				_ = s.cfg.Set(attrSensorState, extra.NativeValue)
-				if extra.NativeUnitOfMeasurement != nil {
-					_ = s.cfg.Set(attrSensorUOM, *extra.NativeUnitOfMeasurement)
-				}
-			} else {
-				_ = s.cfg.Set(attrSensorState, nil)
-				rawUID := extractSensorUniqueID(strField(s.entry.Data(), confWebhook), s.uniqueID)
-				if dc, ok := s.cfg.GetStr(attrSensorDeviceClass); ok && pyval.Str(dc) == sensor.DeviceClassTemperature && rawUID == "battery_temperature" {
-					_ = s.cfg.Set(attrSensorUOM, "\u00b0C")
+	s.Mutate(func() {
+		s.applyPendingUpdate()
+		if st, _ := s.cfg.GetStr(attrSensorState); st == nil || pyval.Str(st) == entity.StateUnknown {
+			if last := s.LastState(); last != nil {
+				s.restoreBaseState(last)
+				if extra := s.LastSensorData(); extra != nil {
+					_ = s.cfg.Set(attrSensorState, extra.NativeValue)
+					if extra.NativeUnitOfMeasurement != nil {
+						_ = s.cfg.Set(attrSensorUOM, *extra.NativeUnitOfMeasurement)
+					}
+				} else {
+					_ = s.cfg.Set(attrSensorState, nil)
+					rawUID := extractSensorUniqueID(strField(s.entry.Data(), confWebhook), s.uniqueID)
+					if dc, ok := s.cfg.GetStr(attrSensorDeviceClass); ok && pyval.Str(dc) == sensor.DeviceClassTemperature && rawUID == "battery_temperature" {
+						_ = s.cfg.Set(attrSensorUOM, "\u00b0C")
+					}
 				}
 			}
 		}
-	}
-	s.updateFromConfig()
+		s.updateFromConfig()
+	})
+	s.rt.registerEntity(attrSensorTypeSensor, s.uniqueID, s)
+	s.Mutate(func() {
+		s.applyPendingUpdate()
+		s.updateFromConfig()
+	})
 	return nil
 }
 

@@ -217,11 +217,11 @@ func (m *MobileApp) registerWSCommands(ws *wsapi.API) {
 			ch := newPushChannel(m, webhookID, supportConfirm, func(data *pyval.Dict) {
 				c.SendEvent(msg.ID, data)
 			})
+			c.Subscribe(msg.ID, ch.teardown)
+			c.SendResult(msg.ID, nil)
 			if prev := m.registerPushChannel(webhookID, ch); prev != nil {
 				prev.teardown()
 			}
-			c.Subscribe(msg.ID, ch.teardown)
-			c.SendResult(msg.ID, nil)
 			return nil
 		},
 	})

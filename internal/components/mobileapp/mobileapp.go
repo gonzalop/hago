@@ -333,6 +333,12 @@ func (m *MobileApp) setupEntry(ctx context.Context, entry *configentries.Entry) 
 			notify.Domain,
 			attrSensorTypeSensor,
 		}); err != nil {
+			if m.o.Webhooks != nil {
+				m.o.Webhooks.Unregister(webhookID)
+			}
+			m.mu.Lock()
+			delete(m.entries, webhookID)
+			m.mu.Unlock()
 			return err
 		}
 	}
@@ -353,15 +359,21 @@ func (m *MobileApp) unloadEntry(ctx context.Context, entry *configentries.Entry)
 		})
 	}
 	webhookID := strField(entry.Data(), confWebhook)
+	m.mu.Lock()
+	for whID, rt := range m.entries {
+		if rt.entry != nil && rt.entry.EntryID == entry.EntryID {
+			webhookID = whID
+			break
+		}
+	}
+	delete(m.entries, webhookID)
+	m.mu.Unlock()
 	if ch := m.pushChannelForWebhook(webhookID); ch != nil {
 		ch.teardown()
 	}
 	if m.o.Webhooks != nil && webhookID != "" {
 		m.o.Webhooks.Unregister(webhookID)
 	}
-	m.mu.Lock()
-	delete(m.entries, webhookID)
-	m.mu.Unlock()
 	if m.NotifyReload != nil {
 		m.NotifyReload()
 	}

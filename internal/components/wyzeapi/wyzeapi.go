@@ -697,7 +697,7 @@ func Register(o Options) {
 	})
 }
 
-func connectFromEntry(ctx context.Context, entry *configentries.Entry, tokenCB wyze.TokenCallback) (*wyze.Client, error) {
+func connectFromEntry(ctx context.Context, entry *configentries.Entry, tokenCB wyze.TokenCallback, extraOpts ...wyze.AuthOption) (*wyze.Client, error) {
 	data := entry.Data()
 	email := dataString(data, ConfUsername)
 	password := dataString(data, ConfPassword)
@@ -717,6 +717,7 @@ func connectFromEntry(ctx context.Context, entry *configentries.Entry, tokenCB w
 		opts = append(opts, wyze.WithToken(wyze.NewToken(accessTok, refreshTok, rt)))
 		hasToken = true
 	}
+	opts = append(opts, extraOpts...)
 
 	auth, err := wyze.NewAuthLib(opts...)
 	if err != nil {

@@ -1060,6 +1060,15 @@ func (m *Manager) DeleteBackupWithErrors(ctx context.Context, backupID string, a
 // DeleteBackup deletes backupID from the specified agents (or all agents if empty),
 // removing KnownBackup metadata once no agent holds it.
 func (m *Manager) DeleteBackup(ctx context.Context, backupID string, agentIDs []string) error {
+	err := m.deleteBackupFromAgents(ctx, backupID, agentIDs)
+	remaining, _ := m.ListBackups(ctx)
+	if _, stillExists := remaining[backupID]; !stillExists {
+		m.Known.Remove(backupID)
+	}
+	return err
+}
+
+func (m *Manager) deleteBackupFromAgents(ctx context.Context, backupID string, agentIDs []string) error {
 	m.agentsMu.RLock()
 	agents := maps.Clone(m.agents)
 	m.agentsMu.RUnlock()
@@ -1091,10 +1100,6 @@ func (m *Manager) DeleteBackup(ctx context.Context, backupID string, agentIDs []
 		deletedAny = true
 	}
 
-	remaining, _ := m.ListBackups(ctx)
-	if _, stillExists := remaining[backupID]; !stillExists {
-		m.Known.Remove(backupID)
-	}
 	if !deletedAny && len(errs) == 0 && len(agentIDs) == 0 {
 		return fmt.Errorf("%w: %s", ErrBackupNotFound, backupID)
 	}

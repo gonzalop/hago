@@ -44,7 +44,9 @@ func Strftime(dt DateTime, format string) string {
 			if width < 0 {
 				width = 0
 			}
-			width = width*10 + int(format[i]-'0')
+			if width < maxFormatWidth {
+				width = min(width*10+int(format[i]-'0'), maxFormatWidth)
+			}
 			i++
 		}
 		if i >= len(format) {

@@ -126,7 +126,7 @@ func newMobileTracker(rt *entryRuntime, entry *configentries.Entry) *mobileTrack
 }
 
 func (t *mobileTracker) AddedToHass(_ context.Context) error {
-	t.rt.setTracker(t)
+	defer t.rt.setTracker(t)
 	if extra := t.LastExtraData(); extra != nil {
 		if d := extra.AsDict(); d != nil {
 			if raw, ok := d.GetStr("data"); ok {

@@ -111,6 +111,7 @@ type Coordinator[T any] struct {
 	listeners       []listener
 	lastListenerID  uint64
 	unsubRefresh    func()
+	refreshGen      uint64
 	unsubShutdown   func()
 	retryAfter      *time.Duration
 	shutdown        bool
@@ -287,6 +288,7 @@ func (c *Coordinator[T]) unsubRefreshLocked() {
 	if c.unsubRefresh != nil {
 		c.unsubRefresh()
 		c.unsubRefresh = nil
+		c.refreshGen++
 	}
 }
 
@@ -299,7 +301,7 @@ func stopping(h *core.Hass) bool {
 // the coordinator's random microsecond offset plus the interval (or the
 // UpdateFailed retry delay).
 func (c *Coordinator[T]) scheduleRefreshLocked() {
-	if c.interval == 0 {
+	if c.shutdown || c.interval == 0 {
 		return
 	}
 	if c.entry != nil && c.entry.PrefDisablePolling {
@@ -314,11 +316,17 @@ func (c *Coordinator[T]) scheduleRefreshLocked() {
 		c.retryAfter = nil
 	}
 	next := c.hass.Now().Truncate(time.Second).Add(c.microsecond + d)
-	c.unsubRefresh = c.hass.TrackPointInUTCTime(next, func(time.Time) { c.handleRefreshInterval() })
+	c.refreshGen++
+	gen := c.refreshGen
+	c.unsubRefresh = c.hass.TrackPointInUTCTime(next, func(time.Time) { c.handleRefreshInterval(gen) })
 }
 
-func (c *Coordinator[T]) handleRefreshInterval() {
+func (c *Coordinator[T]) handleRefreshInterval(gen uint64) {
 	c.mu.Lock()
+	if c.shutdown || gen != c.refreshGen {
+		c.mu.Unlock()
+		return
+	}
 	c.unsubRefresh = nil
 	c.mu.Unlock()
 	unlock, err := c.debounced.Lock(c.ctx)

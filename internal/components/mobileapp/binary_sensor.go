@@ -24,15 +24,21 @@ func newMobileBinarySensor(m *MobileApp, rt *entryRuntime, entry *configentries.
 }
 
 func (b *mobileBinarySensor) AddedToHass(_ context.Context) error {
-	b.rt.registerEntity(attrSensorTypeBinary, b.uniqueID, b)
-	b.applyPendingUpdate()
-	if st, _ := b.cfg.GetStr(attrSensorState); st == nil || pyval.Str(st) == entity.StateUnknown {
-		if last := b.LastState(); last != nil {
-			b.restoreBaseState(last)
-			_ = b.cfg.Set(attrSensorState, last.State == entity.StateOn)
+	b.Mutate(func() {
+		b.applyPendingUpdate()
+		if st, _ := b.cfg.GetStr(attrSensorState); st == nil || pyval.Str(st) == entity.StateUnknown {
+			if last := b.LastState(); last != nil {
+				b.restoreBaseState(last)
+				_ = b.cfg.Set(attrSensorState, last.State == entity.StateOn)
+			}
 		}
-	}
-	b.updateFromConfig()
+		b.updateFromConfig()
+	})
+	b.rt.registerEntity(attrSensorTypeBinary, b.uniqueID, b)
+	b.Mutate(func() {
+		b.applyPendingUpdate()
+		b.updateFromConfig()
+	})
 	return nil
 }
 

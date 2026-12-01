@@ -18,6 +18,8 @@ type Debouncer struct {
 	log       *slog.Logger
 	cooldown  time.Duration
 	immediate bool
+	ctx       context.Context
+	cancel    context.CancelFunc
 
 	// exec is the execute lock (a one-slot semaphore). It is not
 	// re-entrant: fn must not call Call or Lock.
@@ -36,7 +38,8 @@ func NewDebouncer(h *core.Hass, log *slog.Logger, cooldown time.Duration, immedi
 	if log == nil {
 		log = slog.Default()
 	}
-	return &Debouncer{hass: h, log: log, cooldown: cooldown, immediate: immediate, fn: fn, exec: make(chan struct{}, 1)}
+	ctx, cancel := context.WithCancel(context.Background())
+	return &Debouncer{hass: h, log: log, cooldown: cooldown, immediate: immediate, ctx: ctx, cancel: cancel, fn: fn, exec: make(chan struct{}, 1)}
 }
 
 // SetFunction replaces the debounced function.
@@ -154,7 +157,7 @@ func (d *Debouncer) handleTimerFinish() {
 	if fn == nil {
 		return
 	}
-	if err := fn(context.Background()); err != nil {
+	if err := fn(d.ctx); err != nil {
 		d.log.Error("Unexpected exception from debounced function", "error", err)
 	}
 }
@@ -166,6 +169,7 @@ func (d *Debouncer) Shutdown() {
 	d.cancelLocked()
 	d.fn = nil
 	d.mu.Unlock()
+	d.cancel()
 }
 
 // Cancel cancels any scheduled call (async_cancel).
@@ -202,6 +206,22 @@ func (d *Debouncer) onDebounce(async bool) {
 	d.handleTimerFinish()
 }
 
+func (d *Debouncer) onTimer(gen uint64) {
+	d.mu.Lock()
+	if gen != d.timerGen {
+		d.mu.Unlock()
+		return
+	}
+	d.cancelTimer = nil
+	pending := d.executeAtEnd
+	d.executeAtEnd = false
+	d.mu.Unlock()
+	if !pending {
+		return
+	}
+	d.handleTimerFinish()
+}
+
 func (d *Debouncer) scheduleTimer() {
 	d.mu.Lock()
 	d.scheduleTimerLocked()
@@ -218,11 +238,6 @@ func (d *Debouncer) scheduleTimerLocked() {
 	d.timerGen++
 	gen := d.timerGen
 	d.cancelTimer = d.hass.CallLater(d.cooldown, func(time.Time) {
-		d.mu.Lock()
-		stale := gen != d.timerGen
-		d.mu.Unlock()
-		if !stale {
-			d.onDebounce(false)
-		}
+		d.onTimer(gen)
 	})
 }

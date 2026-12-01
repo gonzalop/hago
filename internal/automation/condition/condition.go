@@ -431,6 +431,9 @@ func (e *Env) fromConfig(config *pyval.Dict) (Checker, error) {
 			for _, c := range l.Items {
 				ch, err := e.FromConfig(c.(*pyval.Dict))
 				if err != nil {
+					for _, built := range checks {
+						Unload(built)
+					}
 					return nil, err
 				}
 				checks = append(checks, ch)

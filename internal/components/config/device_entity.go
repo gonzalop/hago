@@ -2,6 +2,7 @@ package config
 
 import (
 	"context"
+	"strconv"
 	"strings"
 
 	"github.com/gonzalop/hago/internal/configentries"
@@ -111,7 +112,8 @@ func entityDisplay(e *registry.EntityEntry) *pyval.Dict {
 
 // rawList joins entries' JSON into a list without re-encoding each.
 func rawList[T any](items []T, f func(T) *pyval.Dict, keep func(T) bool) pyval.RawJSON {
-	b := []byte{'['}
+	b := make([]byte, 0, len(items)*128+2)
+	b = append(b, '[')
 	n := 0
 	for _, it := range items {
 		if keep != nil && !keep(it) {
@@ -203,10 +205,21 @@ func entityNameParts(v any) (any, error) {
 	return l, nil
 }
 
+const (
+	rawResultPrefix = `{"id":`
+	rawResultMid    = `,"type": "result","success":true,"result": `
+)
+
 // rawResultList is the hand-built result message of the device and entity
 // registry lists, spaces included.
 func rawResultList(id int64, items pyval.RawJSON) []byte {
-	return []byte(`{"id":` + pyval.Str(id) + `,"type": "result","success":true,"result": ` + string(items) + `}`)
+	b := make([]byte, 0, len(rawResultPrefix)+20+len(rawResultMid)+len(items)+1)
+	b = append(b, rawResultPrefix...)
+	b = strconv.AppendInt(b, id, 10)
+	b = append(b, rawResultMid...)
+	b = append(b, items...)
+	b = append(b, '}')
+	return b
 }
 
 func (c *Component) compositeSplits() (map[string][]*registry.DeviceEntry, []string) {

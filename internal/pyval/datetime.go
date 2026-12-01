@@ -159,10 +159,6 @@ func deltaFromMicros(us *big.Int) TimeDelta {
 	return TimeDelta{Days: d.Int64(), Seconds: s, Microseconds: r.Int64() % 1_000_000}
 }
 
-func deltaFromDuration(d time.Duration) TimeDelta {
-	return NewTimeDelta(0, 0, d.Microseconds())
-}
-
 // Micros returns the total length in microseconds.
 func (d TimeDelta) Micros() *big.Int {
 	t := big.NewInt(d.Days*86400 + d.Seconds)
@@ -384,9 +380,11 @@ func dateOf(t time.Time) Date { y, m, d := t.Date(); return Date{y, m, d} }
 
 func (d Date) time() time.Time { return time.Date(d.Year, d.Month, d.Day, 0, 0, 0, 0, time.UTC) }
 
+const ordinalEpochUnix = -62135596800 // 0001-01-01T00:00:00Z
+
 // Ordinal is date.toordinal() (0001-01-01 is 1).
 func (d Date) Ordinal() int64 {
-	return int64(d.time().Sub(time.Date(1, 1, 1, 0, 0, 0, 0, time.UTC))/(24*time.Hour)) + 1
+	return (d.time().Unix()-ordinalEpochUnix)/86400 + 1
 }
 
 // PyType implements Typer.
@@ -840,13 +838,19 @@ func (dt DateTime) PyBinary(op string, other any, reflected bool) (any, bool, er
 		if (a.TZ == nil) != (b.TZ == nil) {
 			return nil, true, TypeError("can't subtract offset-naive and offset-aware datetimes")
 		}
-		var diff time.Duration
+		var t1, t2 time.Time
 		if a.TZ == nil || sameTZ(a.TZ, b.TZ) {
-			diff = a.wall.Sub(b.wall)
+			t1, t2 = a.wall, b.wall
 		} else {
-			diff = a.Instant().Sub(b.Instant())
+			t1, t2 = a.Instant(), b.Instant()
 		}
-		return deltaFromDuration(diff), true, nil
+		sec := t1.Unix() - t2.Unix()
+		nsec := int64(t1.Nanosecond() - t2.Nanosecond())
+		if nsec < 0 {
+			sec--
+			nsec += 1e9
+		}
+		return NewTimeDelta(0, sec, nsec/1000), true, nil
 	}
 	return nil, false, nil
 }

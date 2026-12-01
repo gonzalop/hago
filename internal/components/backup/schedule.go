@@ -485,8 +485,16 @@ func (m *Manager) deleteFilteredAutomaticBackups(ctx context.Context, selectFn f
 
 	var firstErr error
 	for backupID, agentIDs := range finalDeletes {
-		if err := m.DeleteBackup(ctx, backupID, agentIDs); err != nil && firstErr == nil {
+		if err := m.deleteBackupFromAgents(ctx, backupID, agentIDs); err != nil && firstErr == nil {
 			firstErr = err
+		}
+	}
+	if len(finalDeletes) > 0 {
+		remaining, _ := m.ListBackups(ctx)
+		for backupID := range finalDeletes {
+			if _, stillExists := remaining[backupID]; !stillExists {
+				m.Known.Remove(backupID)
+			}
 		}
 	}
 	return firstErr

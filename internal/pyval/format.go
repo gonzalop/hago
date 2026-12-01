@@ -600,13 +600,16 @@ func formatField(field string, args []any, kwargs []Kwarg, auto *int) (any, erro
 		}
 		v = args[*auto]
 		*auto++
-	case isDigitByte(head[0]):
-		n, _ := strconv.Atoi(head)
-		if n >= len(args) {
-			return nil, Errorf("IndexError", "Replacement index %d out of range for positional args tuple", n)
-		}
-		v = args[n]
 	default:
+		if isDigitByte(head[0]) {
+			if n, err := strconv.Atoi(head); err == nil {
+				if n >= len(args) {
+					return nil, Errorf("IndexError", "Replacement index %d out of range for positional args tuple", n)
+				}
+				v = args[n]
+				break
+			}
+		}
 		found := false
 		for _, kw := range kwargs {
 			if kw.Name == head {
