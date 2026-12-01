@@ -1,6 +1,7 @@
 package pyval
 
 import (
+	"bytes"
 	"fmt"
 	"math"
 	"math/big"
@@ -119,12 +120,19 @@ type RawJSON string
 
 // Orjson encodes v the way Home Assistant's json_bytes (orjson) does.
 func Orjson(v any) ([]byte, error) {
-	s, err := JSONDumps(v, JSONOptions{Indent: -1, Orjson: true})
-	return []byte(s), err
+	return jsonDumpsBytes(v, JSONOptions{Indent: -1, Orjson: true})
 }
 
 // JSONDumps implements json.dumps with Python's output format.
 func JSONDumps(v any, o JSONOptions) (string, error) {
+	b, err := jsonDumpsBytes(v, o)
+	if err != nil {
+		return "", err
+	}
+	return string(b), nil
+}
+
+func jsonDumpsBytes(v any, o JSONOptions) ([]byte, error) {
 	if o.IndentStr == "" && o.Indent >= 0 {
 		o.IndentStr = strings.Repeat(" ", o.Indent)
 	}
@@ -144,14 +152,14 @@ func JSONDumps(v any, o JSONOptions) (string, error) {
 	if o.KeySep == "" {
 		o.KeySep = ": "
 	}
-	var b strings.Builder
+	var b bytes.Buffer
 	if err := jsonEncode(&b, v, o, pretty, 0); err != nil {
-		return "", err
+		return nil, err
 	}
-	return b.String(), nil
+	return b.Bytes(), nil
 }
 
-func jsonNewline(b *strings.Builder, o JSONOptions, depth int) {
+func jsonNewline(b *bytes.Buffer, o JSONOptions, depth int) {
 	b.WriteByte('\n')
 	for range depth {
 		b.WriteString(o.IndentStr)
@@ -196,7 +204,7 @@ func jsonFloat(f float64) string {
 	return reprFloat(f)
 }
 
-func jsonEncode(b *strings.Builder, v any, o JSONOptions, pretty bool, depth int) error {
+func jsonEncode(b *bytes.Buffer, v any, o JSONOptions, pretty bool, depth int) error {
 	if depth > 500 {
 		return Errorf("RecursionError", "maximum recursion depth exceeded while encoding a JSON object")
 	}
@@ -266,7 +274,7 @@ func jsonEncode(b *strings.Builder, v any, o JSONOptions, pretty bool, depth int
 }
 
 // jsonDefault encodes what the encoder does not know with o.Default.
-func jsonDefault(b *strings.Builder, v any, o JSONOptions, pretty bool, depth int) error {
+func jsonDefault(b *bytes.Buffer, v any, o JSONOptions, pretty bool, depth int) error {
 	if o.Default != nil {
 		conv, err := o.Default(v)
 		if err != nil {
@@ -277,7 +285,7 @@ func jsonDefault(b *strings.Builder, v any, o JSONOptions, pretty bool, depth in
 	return TypeError("Object of type %s is not JSON serializable", TypeName(v))
 }
 
-func jsonArray(b *strings.Builder, items []any, o JSONOptions, pretty bool, depth int) error {
+func jsonArray(b *bytes.Buffer, items []any, o JSONOptions, pretty bool, depth int) error {
 	if len(items) == 0 {
 		b.WriteString("[]")
 		return nil
@@ -320,16 +328,17 @@ func jsonKey(k any) (string, bool, error) {
 	return "", false, TypeError("keys must be str, int, float, bool or None, not %s", QualName(k))
 }
 
-func jsonObject(b *strings.Builder, d *Dict, o JSONOptions, pretty bool, depth int) error {
+func jsonObject(b *bytes.Buffer, d *Dict, o JSONOptions, pretty bool, depth int) error {
 	if d.Len() == 0 {
 		b.WriteString("{}")
 		return nil
 	}
-	order := make([]int, d.Len())
-	for i := range order {
-		order[i] = i
-	}
+	var order []int
 	if o.SortKeys {
+		order = make([]int, d.Len())
+		for i := range order {
+			order[i] = i
+		}
 		var err error
 		sort.SliceStable(order, func(i, j int) bool {
 			if o.Orjson || o.StrKeys {
@@ -348,11 +357,12 @@ func jsonObject(b *strings.Builder, d *Dict, o JSONOptions, pretty bool, depth i
 		}
 	}
 	b.WriteByte('{')
-	for n, i := range order {
-		k, err := func() (string, error) {
-			s, _, err := jsonKey(d.keys[i])
-			return s, err
-		}()
+	for n := range d.Len() {
+		i := n
+		if order != nil {
+			i = order[n]
+		}
+		k, _, err := jsonKey(d.keys[i])
 		if err != nil {
 			return err
 		}
@@ -382,7 +392,7 @@ func jsonObject(b *strings.Builder, d *Dict, o JSONOptions, pretty bool, depth i
 	return nil
 }
 
-func jsonString(b *strings.Builder, s string, ensureASCII bool) {
+func jsonString(b *bytes.Buffer, s string, ensureASCII bool) {
 	b.WriteByte('"')
 	for _, r := range s {
 		switch r {
@@ -419,7 +429,7 @@ func jsonString(b *strings.Builder, s string, ensureASCII bool) {
 
 // orjsonString escapes like orjson: only quote, backslash and control
 // characters; everything else is written as UTF-8.
-func orjsonString(b *strings.Builder, s string) {
+func orjsonString(b *bytes.Buffer, s string) {
 	b.WriteByte('"')
 	for _, r := range s {
 		switch r {

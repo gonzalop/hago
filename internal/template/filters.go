@@ -5,6 +5,7 @@ import (
 	"html"
 	"math"
 	"math/big"
+	"math/bits"
 	"math/rand/v2"
 	"regexp"
 	"sort"
@@ -399,8 +400,13 @@ func jinjaTitle(s string) string {
 	return b.String()
 }
 
+var (
+	htmlEscaper     = strings.NewReplacer("&", "&amp;", "<", "&lt;", ">", "&gt;", `"`, "&#34;", "'", "&#39;")
+	jsonHTMLEscaper = strings.NewReplacer("<", "\\u003c", ">", "\\u003e", "&", "\\u0026", "'", "\\u0027")
+)
+
 func escapeHTML(s string) string {
-	return strings.NewReplacer("&", "&amp;", "<", "&lt;", ">", "&gt;", `"`, "&#34;", "'", "&#39;").Replace(s)
+	return htmlEscaper.Replace(s)
 }
 
 func stripTags(s string) string {
@@ -508,7 +514,7 @@ func filterTruncate(r *Renderer, v any, args []any, kwargs []pyval.Kwarg) (any, 
 		return nil, pyval.Errorf("AssertionError", "expected leeway >= 0, got %d", leeway)
 	}
 	runes := []rune(s)
-	if len(runes) <= length+leeway {
+	if length >= len(runes) || len(runes)-length <= leeway {
 		return s, nil
 	}
 	cut := string(runes[:length-utf8.RuneCountInString(end)])
@@ -546,14 +552,17 @@ func filterWordwrap(r *Renderer, v any, args []any, kwargs []pyval.Kwarg) (any, 
 		var lines []string
 		line := ""
 		for word := range strings.FieldsSeq(para) {
-			for pyval.Truthy(a[1]) && utf8.RuneCountInString(word) > width {
+			if pyval.Truthy(a[1]) && utf8.RuneCountInString(word) > width {
 				if line != "" {
 					lines = append(lines, line)
 					line = ""
 				}
 				rw := []rune(word)
-				lines = append(lines, string(rw[:width]))
-				word = string(rw[width:])
+				for len(rw) > width {
+					lines = append(lines, string(rw[:width]))
+					rw = rw[width:]
+				}
+				word = string(rw)
 			}
 			switch {
 			case word == "":
@@ -868,7 +877,7 @@ func filterSlice(r *Renderer, v any, args []any, kwargs []pyval.Kwarg) (any, err
 		}
 		end := offset + (i+1)*perSlice
 		chunk := append([]any(nil), items[start:end]...)
-		if a[1] != nil && i >= extra {
+		if a[1] != nil && extra > 0 && i >= extra {
 			chunk = append(chunk, a[1])
 		}
 		out = append(out, &pyval.List{Items: chunk})
@@ -1049,12 +1058,16 @@ func filterUnique(r *Renderer, v any, args []any, kwargs []pyval.Kwarg) (any, er
 	if err != nil {
 		return nil, err
 	}
+	var path []any
+	if a[1] != nil {
+		path = attrPath(a[1])
+	}
 	seen, _ := pyval.NewSet()
 	var out []any
 	for _, item := range items {
 		key := item
-		if a[1] != nil {
-			if key, err = r.getPath(item, attrPath(a[1])); err != nil {
+		if path != nil {
+			if key, err = r.getPath(item, path); err != nil {
 				return nil, err
 			}
 		}
@@ -1082,11 +1095,15 @@ func (r *Renderer) minMax(name string, v any, args []any, kwargs []pyval.Kwarg) 
 	if len(items) == 0 {
 		return &Undefined{Hint: "No aggregated item, sequence was empty.", logHook: r.Log, strict: r.isStrict(), cls: r.env.UndefinedClass}, nil
 	}
+	var path []any
+	if a[1] != nil {
+		path = attrPath(a[1])
+	}
 	best, bestKey := items[0], any(nil)
 	for i, item := range items {
 		key := item
-		if a[1] != nil {
-			if key, err = r.getPath(item, attrPath(a[1])); err != nil {
+		if path != nil {
+			if key, err = r.getPath(item, path); err != nil {
 				return nil, err
 			}
 		}
@@ -1261,7 +1278,7 @@ func filterToJSON(_ *Renderer, v any, args []any, kwargs []pyval.Kwarg) (any, er
 	if err != nil {
 		return nil, err
 	}
-	return strings.NewReplacer("<", "\\u003c", ">", "\\u003e", "&", "\\u0026", "'", "\\u0027").Replace(s), nil
+	return jsonHTMLEscaper.Replace(s), nil
 }
 
 func isBool(v any) bool { _, ok := v.(bool); return ok }
@@ -1273,7 +1290,28 @@ func roundInt(v any, ndigits int) (any, error) {
 	if ndigits >= 0 {
 		return i, nil
 	}
-	pow := new(big.Int).Exp(big.NewInt(10), big.NewInt(int64(-ndigits)), nil)
+	mag := uint64(0) - uint64(ndigits)
+	var bitLen int
+	switch x := i.(type) {
+	case int64:
+		if x == 0 {
+			return int64(0), nil
+		}
+		u := uint64(x)
+		if x < 0 {
+			u = uint64(0) - u
+		}
+		bitLen = bits.Len64(u)
+	case *big.Int:
+		if x.Sign() == 0 {
+			return int64(0), nil
+		}
+		bitLen = x.BitLen()
+	}
+	if mag > uint64(bitLen/3+2) {
+		return int64(0), nil
+	}
+	pow := new(big.Int).Exp(big.NewInt(10), new(big.Int).SetUint64(mag), nil)
 	q, err := pyval.Binary("//", i, pyval.NormInt(pow))
 	if err != nil {
 		return nil, err

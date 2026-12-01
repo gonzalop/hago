@@ -210,6 +210,8 @@ func (e *ESPHome) clearDynamicEncryptionKey(ctx context.Context, entry *configen
 	}
 	host := entry.Data().Str(ConfHost)
 	port := intFromDict(entry.Data(), ConfPort, DefaultPort)
+	ctx, cancel := context.WithTimeout(ctx, dialTimeout)
+	defer cancel()
 	conn, err := api.Dial(ctx, api.Config{
 		Address:    hostPort(host, port),
 		NoisePSK:   psk,

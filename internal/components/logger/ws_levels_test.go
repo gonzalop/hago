@@ -127,3 +127,75 @@ func TestLoggerWSLevelsAndPersistence(t *testing.T) {
 		t.Fatalf("second reload sun = %d, want %d (INFO)", got, levelInfo)
 	}
 }
+
+func TestLoggerLogInfoUnloadedDomainNoDeadlock(t *testing.T) {
+	dir := t.TempDir()
+	log := slog.New(slog.NewTextHandler(io.Discard, nil))
+	h := core.New(core.Options{ConfigDir: dir, Log: log})
+	am, err := auth.New(h, auth.Options{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	cs, err := httpapi.LoadConfigStore(h)
+	if err != nil {
+		t.Fatal(err)
+	}
+	sc, err := httpapi.ParseServerConfig(cs.Default())
+	if err != nil {
+		t.Fatal(err)
+	}
+	cfg := coreconfig.New(h, coreconfig.Options{})
+	ws, err := wsapi.Setup(h, wsapi.Options{
+		Auth:   am,
+		HTTP:   httpapi.NewServer(h, sc, httpapi.Options{}),
+		Config: cfg,
+		Log:    log,
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	Setup(h, cfg, Options{Auth: am, WS: ws})
+
+	admin, err := am.CreateUser("Admin", []string{auth.GroupIDAdmin}, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	call := func(u *auth.User, msg *pyval.Dict) *pyval.Dict {
+		t.Helper()
+		ch := make(chan *pyval.Dict, 4)
+		conn := ws.LocalConn(u, func(b []byte) {
+			if v, err := pyval.FromJSON(b); err == nil {
+				if d, ok := v.(*pyval.Dict); ok {
+					ch <- d
+				}
+			}
+		})
+		defer conn.CancelSubscriptions()
+		conn.Handle(msg)
+		select {
+		case d := <-ch:
+			return d
+		case <-time.After(2 * time.Second):
+			t.Fatalf("timeout/deadlock waiting for %v", msg)
+			return nil
+		}
+	}
+
+	// Set log level for an unloaded metadata domain ("sun"), then call logger/log_info.
+	resp := call(admin, pyval.DictOf(
+		"id", int64(1),
+		"type", "logger/integration_log_level",
+		"integration", "sun",
+		"level", "DEBUG",
+		"persistence", "once",
+	))
+	if ok, _ := resp.GetStr("success"); ok != true {
+		t.Fatalf("integration_log_level failed: %v", resp)
+	}
+
+	info := call(admin, pyval.DictOf("id", int64(2), "type", "logger/log_info"))
+	if ok, _ := info.GetStr("success"); ok != true {
+		t.Fatalf("logger/log_info failed: %v", info)
+	}
+}

@@ -202,9 +202,45 @@ func (r Range) PyContains(item any) (bool, error) {
 
 // PyGetItem implements pyval.Itemer.
 func (r Range) PyGetItem(key any) (any, error) {
-	items := make([]any, 0, r.Len())
-	_ = r.PyIter(func(v any) bool { items = append(items, v); return true })
-	return pyval.GetItem(pyval.Tuple(items), key)
+	n := r.Len()
+	if sl, ok := key.(pyval.SliceSpec); ok {
+		start, stop, step, err := sl.Indices(n)
+		if err != nil {
+			return nil, err
+		}
+		var count int
+		if step > 0 {
+			if start < stop {
+				count = int(uint64(stop-start-1)/uint64(step)) + 1
+			}
+		} else if start > stop {
+			count = int(uint64(start-stop-1)/(uint64(0)-uint64(step))) + 1
+		}
+		if count == 0 {
+			return Range{Start: r.Start + int64(start)*r.Step, Stop: r.Start + int64(start)*r.Step, Step: 1}, nil
+		}
+		newStart := r.Start + int64(start)*r.Step
+		if count == 1 {
+			return Range{Start: newStart, Stop: newStart + r.Step, Step: r.Step}, nil
+		}
+		newStep := r.Step * int64(step)
+		return Range{
+			Start: newStart,
+			Stop:  newStart + int64(count)*newStep,
+			Step:  newStep,
+		}, nil
+	}
+	i, ok := pyval.AsIndex(key)
+	if !ok {
+		return nil, pyval.TypeError("range indices must be integers or slices, not %s", pyval.QualName(key))
+	}
+	if i < 0 {
+		i += n
+	}
+	if i < 0 || i >= n {
+		return nil, pyval.Errorf("IndexError", "range object index out of range")
+	}
+	return r.Start + int64(i)*r.Step, nil
 }
 
 // PyEqual implements pyval.Equaler.

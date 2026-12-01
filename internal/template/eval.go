@@ -439,8 +439,11 @@ func (r *Renderer) exec(s Stmt, sc *scope, out *strings.Builder) error {
 }
 
 func (r *Renderer) execIf(s *If, sc *scope, out *strings.Builder) error {
-	branches := append([]*If{s}, s.Elif...)
-	for _, b := range branches {
+	for i := -1; i < len(s.Elif); i++ {
+		b := s
+		if i >= 0 {
+			b = s.Elif[i]
+		}
 		v, err := r.eval(b.Test, sc)
 		if err != nil {
 			return r.wrap(b, err)
@@ -652,10 +655,10 @@ func (m *macro) PyCall(args []any, kwargs []pyval.Kwarg) (any, error) {
 		}
 		sc.vars[p] = &Undefined{Hint: fmt.Sprintf("parameter %s was not provided", pyval.Repr(p)), Name: p, logHook: r.Log, strict: r.isStrict(), cls: r.env.UndefinedClass}
 	}
-	if !usesName(m.body, "varargs") && len(varargs) > 0 {
+	if len(varargs) > 0 && !usesName(m.body, "varargs") {
 		return nil, pyval.TypeError("macro %s takes not more than %d argument(s)", pyval.Repr(m.name), len(m.params))
 	}
-	if !usesName(m.body, "kwargs") && kw.Len() > 0 {
+	if kw.Len() > 0 && !usesName(m.body, "kwargs") {
 		return nil, pyval.TypeError("macro %s takes no keyword argument %s", pyval.Repr(m.name), pyval.Repr(kw.Keys()[0]))
 	}
 	sc.vars["varargs"] = pyval.Tuple(varargs)

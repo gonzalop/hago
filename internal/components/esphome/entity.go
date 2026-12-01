@@ -6,6 +6,7 @@ import (
 	"maps"
 	"slices"
 	"strings"
+	"sync"
 
 	"github.com/gonzalop/hago/internal/components/esphome/api"
 	"github.com/gonzalop/hago/internal/components/esphome/api/pb"
@@ -38,6 +39,8 @@ type esphomeEntity struct {
 	state    proto.Message
 
 	lastAvail bool
+	subMu     sync.Mutex
+	removed   bool
 	keyUnsubs []func()
 }
 
@@ -512,15 +515,23 @@ func (ee *esphomeEntity) applyCommonStaticInfoLocked(info proto.Message) {
 	b.Attr.Icon = entity.Set(optStrPtr(ci.icon))
 }
 
+func (ee *esphomeEntity) currentKey() uint32 {
+	var key uint32
+	ee.adapter.EntityBase().Mutate(func() {
+		key = ee.key
+	})
+	return key
+}
+
 func (ee *esphomeEntity) addedToHass() {
 	b := ee.adapter.EntityBase()
 
 	devUnsub := ee.rd.subscribeDeviceUpdate(ee.onDeviceUpdate)
-	ee.subscribeKeyUpdates()
+	ee.setKeySubs(ee.currentKey(), false)
 
 	b.OnRemove(func() {
 		devUnsub()
-		ee.unsubscribeKeyUpdates()
+		ee.markRemovedAndUnsubscribe()
 	})
 
 	b.Mutate(func() {
@@ -529,27 +540,41 @@ func (ee *esphomeEntity) addedToHass() {
 	})
 }
 
-func (ee *esphomeEntity) subscribeKeyUpdates() {
+func (ee *esphomeEntity) setKeySubs(key uint32, requireExisting bool) {
+	ee.subMu.Lock()
+	if ee.removed || (requireExisting && len(ee.keyUnsubs) == 0) {
+		ee.subMu.Unlock()
+		return
+	}
+	old := ee.keyUnsubs
 	var unsubs []func()
 	if ee.sk != stateKindNone {
 		unsubs = append(unsubs, ee.rd.subscribeStateUpdate(
-			stateSlot{kind: ee.sk, deviceID: ee.deviceID, key: ee.key},
+			stateSlot{kind: ee.sk, deviceID: ee.deviceID, key: key},
 			ee.onStateUpdate,
 		))
 	}
-	slot := infoSlot{kind: ee.infoKind, deviceID: ee.deviceID, key: ee.key}
+	slot := infoSlot{kind: ee.infoKind, deviceID: ee.deviceID, key: key}
 	unsubs = append(unsubs,
 		ee.rd.subscribeKeyInfo(slot, ee.onStaticInfoUpdate),
 		ee.rd.subscribeEntityRemoval(slot, ee.onRemovalSignal),
 	)
 	ee.keyUnsubs = unsubs
-}
-
-func (ee *esphomeEntity) unsubscribeKeyUpdates() {
-	for _, fn := range ee.keyUnsubs {
+	ee.subMu.Unlock()
+	for _, fn := range old {
 		fn()
 	}
+}
+
+func (ee *esphomeEntity) markRemovedAndUnsubscribe() {
+	ee.subMu.Lock()
+	ee.removed = true
+	old := ee.keyUnsubs
 	ee.keyUnsubs = nil
+	ee.subMu.Unlock()
+	for _, fn := range old {
+		fn()
+	}
 }
 
 func (ee *esphomeEntity) onRemovalSignal() {
@@ -561,17 +586,17 @@ func (ee *esphomeEntity) onStaticInfoUpdate(info proto.Message) {
 	if !ok {
 		return
 	}
-	rekeyed := ci.key != ee.key
+	var rekeyed bool
 	ee.adapter.EntityBase().Mutate(func() {
+		rekeyed = ci.key != ee.key
 		ee.applyCommonStaticInfoLocked(info)
 		if rekeyed {
 			ee.key = ci.key
 		}
 		ee.adapter.applyStaticInfo(info)
 	})
-	if rekeyed && len(ee.keyUnsubs) > 0 {
-		ee.unsubscribeKeyUpdates()
-		ee.subscribeKeyUpdates()
+	if rekeyed {
+		ee.setKeySubs(ee.currentKey(), true)
 	}
 }
 

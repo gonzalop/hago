@@ -4,6 +4,7 @@ import (
 	"maps"
 	"math"
 	"math/big"
+	"strconv"
 	"strings"
 )
 
@@ -65,12 +66,13 @@ func Key(v any) (any, error) {
 }
 
 func writeKey(b *strings.Builder, k any) {
+	var buf [24]byte
 	switch k := k.(type) {
 	case noneKey:
 		b.WriteString("N;")
 	case int64:
 		b.WriteString("i")
-		b.WriteString(big.NewInt(k).String())
+		b.Write(strconv.AppendInt(buf[:0], k, 10))
 		b.WriteByte(';')
 	case bigKey:
 		b.WriteString("i")
@@ -82,12 +84,12 @@ func writeKey(b *strings.Builder, k any) {
 		b.WriteByte(';')
 	case string:
 		b.WriteString("s")
-		b.WriteString(big.NewInt(int64(len(k))).String())
+		b.Write(strconv.AppendInt(buf[:0], int64(len(k)), 10))
 		b.WriteByte(':')
 		b.WriteString(k)
 	case bytesKey:
 		b.WriteString("b")
-		b.WriteString(big.NewInt(int64(len(k))).String())
+		b.Write(strconv.AppendInt(buf[:0], int64(len(k)), 10))
 		b.WriteByte(':')
 		b.WriteString(string(k))
 	case tupleKey:

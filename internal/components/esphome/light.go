@@ -295,13 +295,30 @@ func (e *esphomeLight) AddedToHass(context.Context) error {
 }
 
 func (e *esphomeLight) TurnOn(_ context.Context, params *pyval.Dict) error {
+	var (
+		key                 uint32
+		modes               []pb.ColorMode
+		minMireds           float64
+		maxMireds           float64
+		supportsColorMode   bool
+		hasState            bool
+		lastNativeColorMode pb.ColorMode
+	)
+	e.Mutate(func() {
+		key = e.esp.key
+		modes = slices.Clone(e.nativeModes)
+		minMireds = e.minMireds
+		maxMireds = e.maxMireds
+		supportsColorMode = e.supportsColorMode
+		hasState = e.esp.hasState
+		lastNativeColorMode = e.lastNativeColorMode
+	})
 	req := &pb.LightCommandRequest{
-		Key:      e.esp.key,
+		Key:      key,
 		DeviceId: e.esp.deviceID,
 		HasState: true,
 		State:    true,
 	}
-	modes := slices.Clone(e.nativeModes)
 	tryKeepMode := true
 
 	if params != nil {
@@ -380,7 +397,7 @@ func (e *esphomeLight) TurnOn(_ context.Context, params *pyval.Dict) error {
 					if w != 0 && (cw+ww) > 0 {
 						ctRatio := ww / (cw + ww)
 						req.HasColorTemperature = true
-						req.ColorTemperature = float32(e.minMireds + ctRatio*(e.maxMireds-e.minMireds))
+						req.ColorTemperature = float32(minMireds + ctRatio*(maxMireds-minMireds))
 					}
 					modes = filterNativeColorModes(modes, lightCapColorTemp|lightCapWhite)
 				}
@@ -407,7 +424,7 @@ func (e *esphomeLight) TurnOn(_ context.Context, params *pyval.Dict) error {
 				if ctModes := filterNativeColorModes(modes, lightCapColorTemp); len(ctModes) > 0 {
 					modes = ctModes
 				} else {
-					cw, ww := colorTempToColdWarm(e.minMireds, e.maxMireds, ctMired)
+					cw, ww := colorTempToColdWarm(minMireds, maxMireds, ctMired)
 					req.HasColdWhite = true
 					req.ColdWhite = float32(cw)
 					req.HasWarmWhite = true
@@ -432,10 +449,10 @@ func (e *esphomeLight) TurnOn(_ context.Context, params *pyval.Dict) error {
 		}
 	}
 
-	if e.supportsColorMode && len(modes) > 0 {
+	if supportsColorMode && len(modes) > 0 {
 		req.HasColorMode = true
-		if tryKeepMode && e.esp.hasState && slices.Contains(modes, e.lastNativeColorMode) {
-			req.ColorMode = e.lastNativeColorMode
+		if tryKeepMode && hasState && slices.Contains(modes, lastNativeColorMode) {
+			req.ColorMode = lastNativeColorMode
 		} else {
 			req.ColorMode = leastComplexColorMode(modes)
 		}
@@ -446,7 +463,7 @@ func (e *esphomeLight) TurnOn(_ context.Context, params *pyval.Dict) error {
 
 func (e *esphomeLight) TurnOff(_ context.Context, params *pyval.Dict) error {
 	req := &pb.LightCommandRequest{
-		Key:      e.esp.key,
+		Key:      e.esp.currentKey(),
 		DeviceId: e.esp.deviceID,
 		HasState: true,
 		State:    false,

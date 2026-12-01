@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"slices"
 	"strings"
+	"sync/atomic"
 
 	"github.com/gonzalop/hago/internal/components/sidecar/client"
 	"github.com/gonzalop/hago/internal/core"
@@ -19,7 +20,7 @@ type mirroredService struct {
 	domain  string
 	name    string
 	coreSvc *core.Service
-	target  serviceTargetSpec
+	target  atomic.Pointer[serviceTargetSpec]
 }
 
 type serviceTargetSpec struct {
@@ -205,6 +206,10 @@ func (rt *EntryRuntime) callMirroredService(ctx context.Context, ms *mirroredSer
 		}
 	}
 
+	var targetSpec serviceTargetSpec
+	if p := ms.target.Load(); p != nil {
+		targetSpec = *p
+	}
 	hasDomEntities := rt.hasDomainEntities(ms.domain)
 	if v, _ := call.Data.GetStr(entity.KeyEntityID); v == entity.MatchAll {
 		excluded := rt.s.o.Entities.ExtractExcluded(sel, true)
@@ -214,7 +219,7 @@ func (rt *EntryRuntime) callMirroredService(ctx context.Context, ms *mirroredSer
 				continue
 			}
 			entDomain, _, _ := strings.Cut(hagoID, ".")
-			if ms.target.allowsIndirectDomain(ms.domain, entDomain, hasDomEntities) {
+			if targetSpec.allowsIndirectDomain(ms.domain, entDomain, hasDomEntities) {
 				addSidecarEntity(byHago[hagoID])
 			}
 		}
@@ -245,13 +250,13 @@ func (rt *EntryRuntime) callMirroredService(ctx context.Context, ms *mirroredSer
 		for _, hagoID := range indirect {
 			if sidecarID, ok := rt.SidecarEntityID(hagoID); ok {
 				entDomain, _, _ := strings.Cut(hagoID, ".")
-				if ms.target.allowsIndirectDomain(ms.domain, entDomain, hasDomEntities) {
+				if targetSpec.allowsIndirectDomain(ms.domain, entDomain, hasDomEntities) {
 					addSidecarEntity(sidecarID)
 				}
 			}
 		}
 
-		if len(targetEntityIDs) == 0 && (ms.target.hasDeviceTarget || (!ms.target.hasEntityTarget && len(sel.DeviceIDs) > 0)) {
+		if len(targetEntityIDs) == 0 && (targetSpec.hasDeviceTarget || (!targetSpec.hasEntityTarget && len(sel.DeviceIDs) > 0)) {
 			devSrc := sel.DeviceIDs
 			if len(devSrc) == 0 {
 				devSrc = ref.ReferencedDevices
@@ -452,7 +457,8 @@ func (rt *EntryRuntime) reconcileServicesLocked(domains map[string]map[string]js
 			targetSpec := extractTargetSpec(desc)
 
 			if existing != nil && existing.coreSvc.SupportsResponse == supportsResp {
-				existing.target = targetSpec
+				spec := targetSpec
+				existing.target.Store(&spec)
 				if desc != nil {
 					reg.SetDescription(dom, name, desc)
 				}
@@ -463,8 +469,9 @@ func (rt *EntryRuntime) reconcileServicesLocked(domains map[string]map[string]js
 			ms := &mirroredService{
 				domain: dom,
 				name:   name,
-				target: targetSpec,
 			}
+			spec := targetSpec
+			ms.target.Store(&spec)
 			ms.coreSvc = &core.Service{
 				SupportsResponse: supportsResp,
 				Handler: func(ctx context.Context, call *core.ServiceCall) (*pyval.Dict, error) {

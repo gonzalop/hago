@@ -115,13 +115,14 @@ func (l *Loader) parse(name string, data []byte, secrets bool) (*Value, error) {
 		}
 	}
 	d := &doc{
-		l:        l,
-		name:     name,
-		secrets:  secrets,
-		done:     map[*yaml.Node]*Value{},
-		busy:     map[*yaml.Node]bool{},
-		flat:     map[*yaml.Node][]*yaml.Node{},
-		flatBusy: map[*yaml.Node]bool{},
+		l:          l,
+		name:       name,
+		secrets:    secrets,
+		done:       map[*yaml.Node]*Value{},
+		nodeWeight: map[*yaml.Node]int{},
+		busy:       map[*yaml.Node]bool{},
+		flat:       map[*yaml.Node][]*yaml.Node{},
+		flatBusy:   map[*yaml.Node]bool{},
 	}
 	n := &root
 	if n.Kind == yaml.DocumentNode {
@@ -133,18 +134,23 @@ func (l *Loader) parse(name string, data []byte, secrets bool) (*Value, error) {
 	return d.construct(n)
 }
 
-const maxFlattenPairs = 100_000
+const (
+	maxFlattenPairs  = 100_000
+	maxExpandedNodes = 250_000
+)
 
 // doc is the per-file construction state (PyYAML's loader instance).
 type doc struct {
-	l         *Loader
-	name      string
-	secrets   bool
-	done      map[*yaml.Node]*Value // PyYAML constructed_objects: aliases share objects
-	busy      map[*yaml.Node]bool
-	flat      map[*yaml.Node][]*yaml.Node
-	flatBusy  map[*yaml.Node]bool
-	flatPairs int
+	l             *Loader
+	name          string
+	secrets       bool
+	done          map[*yaml.Node]*Value // PyYAML constructed_objects: aliases share objects
+	nodeWeight    map[*yaml.Node]int
+	busy          map[*yaml.Node]bool
+	flat          map[*yaml.Node][]*yaml.Node
+	flatBusy      map[*yaml.Node]bool
+	flatPairs     int
+	expandedNodes int
 }
 
 func (d *doc) pos(n *yaml.Node) Pos { return Pos{d.name, n.Line, n.Column} }
@@ -179,11 +185,21 @@ func (d *doc) construct(n *yaml.Node) (*Value, error) {
 		n = n.Alias
 	}
 	if v, ok := d.done[n]; ok {
+		w := d.nodeWeight[n]
+		if w > maxExpandedNodes-d.expandedNodes {
+			return nil, d.errf(n, "YAML alias expansion exceeds maximum (%d nodes)", maxExpandedNodes)
+		}
+		d.expandedNodes += w
 		return v, nil
 	}
 	if d.busy[n] {
 		return nil, d.errf(n, "found unconstructable recursive node")
 	}
+	if d.expandedNodes >= maxExpandedNodes {
+		return nil, d.errf(n, "YAML document exceeds maximum (%d nodes)", maxExpandedNodes)
+	}
+	before := d.expandedNodes
+	d.expandedNodes++
 	d.busy[n] = true
 	defer delete(d.busy, n)
 
@@ -221,6 +237,7 @@ func (d *doc) construct(n *yaml.Node) (*Value, error) {
 		return nil, err
 	}
 	d.done[n] = v
+	d.nodeWeight[n] = d.expandedNodes - before
 	return v, nil
 }
 

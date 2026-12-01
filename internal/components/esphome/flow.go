@@ -229,7 +229,7 @@ func (f *configFlow) stepMQTT(in *pyval.Dict) (*flow.Result, error) {
 	if _, err := f.cf.SetUniqueID(&mac, true); err != nil {
 		return nil, err
 	}
-	if err := f.abortUniqueIDConfiguredWithDetails(pyval.DictOf(ConfHost, f.host, ConfPort, int64(f.port))); err != nil {
+	if err := f.validateMACAbortConfigured(mac, f.host, f.port); err != nil {
 		return nil, err
 	}
 	return f.stepDiscoveryConfirm(nil)
@@ -266,6 +266,7 @@ func (f *configFlow) validateMACAbortConfigured(formattedMAC, host string, port 
 	if usePort == 0 {
 		usePort = cfgPort
 	}
+	f.deviceMAC = ""
 	_ = f.fetchDeviceInfoRaw(host, usePort, cfgPSK)
 	updates := pyval.NewDict()
 	if f.deviceMAC == formattedMAC {

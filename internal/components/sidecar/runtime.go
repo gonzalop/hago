@@ -247,7 +247,9 @@ func (s *Sidecar) setupEntry(ctx context.Context, entry *configentries.Entry) er
 	if err := rt.syncAndSubscribe(ctx); err != nil {
 		cancel()
 		_ = c.Disconnect()
+		rt.syncMu.Lock()
 		rt.unloadPlatforms(context.Background())
+		rt.syncMu.Unlock()
 		if errors.Is(err, client.ErrAuthFailed) {
 			return &core.ConfigEntryAuthFailed{Msg: err.Error()}
 		}

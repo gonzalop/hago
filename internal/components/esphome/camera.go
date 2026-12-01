@@ -43,9 +43,7 @@ func (e *esphomeCamera) applyState(msg proto.Message, hasState bool) {
 	e.waiters = nil
 	e.waitMu.Unlock()
 
-	if hasState {
-		notifyWaiters(waiters, true)
-	}
+	notifyWaiters(waiters, hasState)
 }
 
 func (e *esphomeCamera) setWaiters(ok bool) {

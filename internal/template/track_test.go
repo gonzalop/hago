@@ -80,3 +80,62 @@ func TestTrackTime(t *testing.T) {
 	clk.Advance(time.Minute)
 	r.expect(t, int64(0), int64(1))
 }
+
+func TestTrackSuperTemplateAndLifecycle(t *testing.T) {
+	h, clk, e := newTrackHass(t)
+	_ = h.States.Set("binary_sensor.avail", "off", nil, core.SetOptions{})
+	_ = h.States.Set("sensor.val", "10", nil, core.SetOptions{})
+
+	var mu sync.Mutex
+	var events [][]TrackResult
+	tr := e.TrackTemplates(h, []TrackTemplate{
+		{Src: "{{ is_state('binary_sensor.avail', 'on') }}"},
+		{Src: "{{ states('sensor.val') }}"},
+	}, true, RenderOptions{}, func(_ *core.Event, rs []TrackResult) {
+		mu.Lock()
+		events = append(events, rs)
+		mu.Unlock()
+	})
+	defer tr.Remove()
+
+	tr.Refresh()
+	// Super template is false, so only index 0 should deliver.
+	mu.Lock()
+	if len(events) != 1 || len(events[0]) != 1 || events[0][0].Index != 0 || events[0][0].Result != false {
+		t.Fatalf("initial super=false events = %+v, want [{Index:0 Result:false}]", events)
+	}
+	mu.Unlock()
+
+	// Updating sensor.val while super is false must not trigger index 1.
+	_ = h.States.Set("sensor.val", "20", nil, core.SetOptions{})
+	mu.Lock()
+	if len(events) != 1 {
+		t.Fatalf("unexpected delivery while super=false: %+v", events)
+	}
+	mu.Unlock()
+
+	// Flipping super to true must re-render both templates.
+	_ = h.States.Set("binary_sensor.avail", "on", nil, core.SetOptions{})
+	mu.Lock()
+	if len(events) != 2 || len(events[1]) != 2 || events[1][0].Result != true || events[1][1].Result != int64(20) {
+		t.Fatalf("super false->true events = %+v, want [true, 20]", events)
+	}
+	mu.Unlock()
+
+	// FilterLifecycle: template using states.light | list only triggers on add/remove, not value change.
+	var r trackRecorder
+	trLife := e.Track(h, "{{ states.light | map(attribute='entity_id') | list | count }}", nil, RenderOptions{}, r.action)
+	defer trLife.Remove()
+	trLife.Refresh()
+	r.expect(t, int64(0))
+
+	_ = h.States.Set("light.a", "on", nil, core.SetOptions{})
+	clk.Advance(time.Second)
+	r.expect(t, int64(0), int64(1))
+	_ = h.States.Set("light.a", "off", nil, core.SetOptions{})
+	clk.Advance(time.Second)
+	r.expect(t, int64(0), int64(1))
+	h.States.Remove("light.a", nil)
+	clk.Advance(time.Second)
+	r.expect(t, int64(0), int64(1), int64(0))
+}

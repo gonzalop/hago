@@ -171,20 +171,27 @@ func TestYAMLBillionLaughsGuards(t *testing.T) {
 		}
 	})
 
-	t.Run("bounds alias DAG in ExtractInputs, Substitute, FromPy, and Dump", func(t *testing.T) {
+	t.Run("rejects exponential alias expansion in Parse", func(t *testing.T) {
 		var sb strings.Builder
-		sb.WriteString("a0: &a0 [!input x, !input x]\n")
+		sb.WriteString("a0: &a0 [x, x]\n")
 		for i := 1; i <= 25; i++ {
 			fmt.Fprintf(&sb, "a%d: &a%d [*a%d, *a%d]\n", i, i, i-1, i-1)
 		}
-		v, err := (&Loader{}).Parse("dag.yaml", []byte(sb.String()))
-		if err != nil {
-			t.Fatalf("Parse failed: %v", err)
+		_, err := (&Loader{}).Parse("alias_bomb.yaml", []byte(sb.String()))
+		if err == nil {
+			t.Fatal("expected error for exponential alias bomb, got nil")
 		}
-		py, err := ToPy(v, nil)
-		if err != nil {
-			t.Fatalf("ToPy failed: %v", err)
+		if !strings.Contains(err.Error(), "alias expansion exceeds maximum") {
+			t.Fatalf("err = %v, want alias expansion error", err)
 		}
+	})
+
+	t.Run("bounds alias DAG in ExtractInputs, Substitute, FromPy, and Dump", func(t *testing.T) {
+		var cur any = InputRef{Name: "x"}
+		for range 25 {
+			cur = &pyval.List{Items: []any{cur, cur}}
+		}
+		py := pyval.DictOf("root", cur)
 
 		inputs := ExtractInputs(py)
 		if !inputs["x"] || len(inputs) != 1 {

@@ -731,13 +731,16 @@ func (b *browser) questions() []dns.Question {
 }
 
 func (b *browser) refreshInterfaces() {
-	b.ifaces = b.interfaces()
-	for i := range b.ifaces {
-		if b.conn4 != nil && b.ifaces[i].v4 {
-			_ = b.conn4.JoinGroup(&b.ifaces[i].Interface, &net.UDPAddr{IP: mdnsIPv4.IP})
+	ifaces := b.interfaces()
+	b.mu.Lock()
+	b.ifaces = ifaces
+	b.mu.Unlock()
+	for i := range ifaces {
+		if b.conn4 != nil && ifaces[i].v4 {
+			_ = b.conn4.JoinGroup(&ifaces[i].Interface, &net.UDPAddr{IP: mdnsIPv4.IP})
 		}
-		if b.conn6 != nil && b.ifaces[i].v6 {
-			_ = b.conn6.JoinGroup(&b.ifaces[i].Interface, &net.UDPAddr{IP: mdnsIPv6.IP})
+		if b.conn6 != nil && ifaces[i].v6 {
+			_ = b.conn6.JoinGroup(&ifaces[i].Interface, &net.UDPAddr{IP: mdnsIPv6.IP})
 		}
 	}
 }
@@ -769,16 +772,19 @@ func (b *browser) query() {
 }
 
 func (b *browser) sendMulticast(buf []byte) {
-	for i := range b.ifaces {
-		idx := b.ifaces[i].Index
-		if b.conn4 != nil && b.ifaces[i].v4 {
+	b.mu.Lock()
+	ifaces := b.ifaces
+	b.mu.Unlock()
+	for i := range ifaces {
+		idx := ifaces[i].Index
+		if b.conn4 != nil && ifaces[i].v4 {
 			if _, err := b.conn4.WriteTo(buf, &ipv4.ControlMessage{IfIndex: idx}, mdnsIPv4); err != nil {
-				b.log.Debug("mDNS send failed", "interface", b.ifaces[i].Name, "error", err)
+				b.log.Debug("mDNS send failed", "interface", ifaces[i].Name, "error", err)
 			}
 		}
-		if b.conn6 != nil && b.ifaces[i].v6 {
+		if b.conn6 != nil && ifaces[i].v6 {
 			if _, err := b.conn6.WriteTo(buf, &ipv6.ControlMessage{IfIndex: idx}, mdnsIPv6); err != nil {
-				b.log.Debug("mDNS send failed", "interface", b.ifaces[i].Name, "error", err)
+				b.log.Debug("mDNS send failed", "interface", ifaces[i].Name, "error", err)
 			}
 		}
 	}

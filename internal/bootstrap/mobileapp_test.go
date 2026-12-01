@@ -158,6 +158,23 @@ func TestMobileAppEndToEndAndPersistence(t *testing.T) {
 	if code != 201 {
 		t.Fatalf("registration status = %d, body=%s", code, rawResp)
 	}
+
+	// 2b. Non-admin user cannot hijack another user's existing app_id+device_id registration.
+	nonAdmin, err := in.Auth.CreateUser("NonAdmin", []string{auth.GroupIDUser}, nil)
+	if err != nil {
+		t.Fatalf("CreateUser nonAdmin: %v", err)
+	}
+	naRT, err := in.Auth.CreateRefreshToken(nonAdmin, auth.RefreshTokenCreate{ClientID: new("https://hago.test/")})
+	if err != nil {
+		t.Fatalf("CreateRefreshToken nonAdmin: %v", err)
+	}
+	naToken, err := in.Auth.CreateAccessToken(naRT, nil)
+	if err != nil {
+		t.Fatalf("CreateAccessToken nonAdmin: %v", err)
+	}
+	if code, _, raw := httpPostJSON(t, base+"/api/mobile_app/registrations", regBody, naToken); code != http.StatusForbidden {
+		t.Errorf("cross-user non-admin re-registration = %d (%s), want 403", code, raw)
+	}
 	whID, _ := regResp["webhook_id"].(string)
 	if whID == "" {
 		t.Fatalf("missing webhook_id: %v", regResp)

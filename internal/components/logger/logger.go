@@ -243,7 +243,7 @@ func Setup(h *core.Hass, cfg *coreconfig.Config, o Options) *Logger {
 		for dom, s := range l.stored {
 			if s.Type == "integration" && !seen[dom] {
 				seen[dom] = true
-				out.Items = append(out.Items, pyval.DictOf("domain", dom, "level", l.effective("homeassistant.components."+dom)))
+				out.Items = append(out.Items, pyval.DictOf("domain", dom, "level", l.effectiveLocked("homeassistant.components."+dom)))
 			}
 		}
 		l.mu.Unlock()
@@ -378,6 +378,10 @@ func (l *Logger) Min() slog.Level {
 func (l *Logger) effective(name string) int64 {
 	l.mu.Lock()
 	defer l.mu.Unlock()
+	return l.effectiveLocked(name)
+}
+
+func (l *Logger) effectiveLocked(name string) int64 {
 	for {
 		if lv := l.overrides[name]; lv != 0 {
 			return lv

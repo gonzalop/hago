@@ -10,6 +10,9 @@ import (
 	"github.com/gonzalop/hago/internal/pyval"
 )
 
+// maxStructSize caps the total packed size of a struct format to prevent OOM.
+const maxStructSize = 1 << 20
+
 // structError is struct.error.
 func structError(format string, args ...any) error {
 	return pyval.Errorf("error", format, args...)
@@ -103,10 +106,19 @@ func parseStruct(s string) (*structFormat, error) {
 		if native && size > 1 && c != 's' && c != 'p' {
 			f.size = (f.size + size - 1) / size * size
 		}
+		if f.size > maxStructSize {
+			return nil, structError("total struct size too long")
+		}
 		it := structItem{code: c, count: count, size: size, offset: f.size}
 		if c == 's' || c == 'p' {
+			if count > maxStructSize-f.size {
+				return nil, structError("total struct size too long")
+			}
 			f.size += count
 		} else {
+			if count > (maxStructSize-f.size)/size {
+				return nil, structError("total struct size too long")
+			}
 			f.size += size * count
 		}
 		f.items = append(f.items, it)

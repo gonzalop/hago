@@ -336,7 +336,11 @@ func (e *esphomeClimate) applyState(msg proto.Message, hasState bool) {
 	}
 	e.AttrNativeTargetTemperatureLow = finitePtr(st.TargetTemperatureLow)
 	e.AttrNativeTargetTemperatureHigh = finitePtr(st.TargetTemperatureHigh)
-	e.AttrTargetHumidity = int64(math.Round(float64(st.TargetHumidity)))
+	if e.featureFlags&climateFeatTargetHumidity != 0 && !math.IsNaN(float64(st.TargetHumidity)) && !math.IsInf(float64(st.TargetHumidity), 0) {
+		e.AttrTargetHumidity = int64(math.Round(float64(st.TargetHumidity)))
+	} else {
+		e.AttrTargetHumidity = nil
+	}
 }
 
 func (e *esphomeClimate) writeOnDeviceUpdate() bool { return false }
@@ -347,8 +351,20 @@ func (e *esphomeClimate) AddedToHass(context.Context) error {
 }
 
 func (e *esphomeClimate) SetTemperature(_ context.Context, kwargs *pyval.Dict) error {
+	var (
+		key          uint32
+		featureFlags uint32
+		curHVACMode  string
+	)
+	e.Mutate(func() {
+		key = e.esp.key
+		featureFlags = e.featureFlags
+		if e.AttrHVACMode != nil {
+			curHVACMode = *e.AttrHVACMode
+		}
+	})
 	req := &pb.ClimateCommandRequest{
-		Key:      e.esp.key,
+		Key:      key,
 		DeviceId: e.esp.deviceID,
 	}
 	if kwargs != nil {
@@ -363,15 +379,13 @@ func (e *esphomeClimate) SetTemperature(_ context.Context, kwargs *pyval.Dict) e
 		}
 		if v, ok := kwargs.GetStr(climate.AttrTemperature); ok && v != nil {
 			temp, _ := pyval.AsFloat(v)
-			if e.featureFlags&(climateFeatRequiresTwoPoint|climateFeatTwoPointTemp) == 0 {
+			if featureFlags&(climateFeatRequiresTwoPoint|climateFeatTwoPointTemp) == 0 {
 				req.HasTargetTemperature = true
 				req.TargetTemperature = float32(temp)
 			} else {
-				var mode string
+				mode := curHVACMode
 				if argMode != nil {
 					mode = *argMode
-				} else if e.AttrHVACMode != nil {
-					mode = *e.AttrHVACMode
 				}
 				switch mode {
 				case climate.HVACHeat:
@@ -409,7 +423,7 @@ func (e *esphomeClimate) SetTemperature(_ context.Context, kwargs *pyval.Dict) e
 
 func (e *esphomeClimate) SetHumidity(_ context.Context, humidity int64) error {
 	return e.esp.sendCommand(&pb.ClimateCommandRequest{
-		Key:               e.esp.key,
+		Key:               e.esp.currentKey(),
 		DeviceId:          e.esp.deviceID,
 		HasTargetHumidity: true,
 		TargetHumidity:    float32(humidity),
@@ -422,7 +436,7 @@ func (e *esphomeClimate) SetHVACMode(_ context.Context, mode string) error {
 		return &core.HomeAssistantError{Msg: fmt.Sprintf("Unsupported HVAC mode %q", mode)}
 	}
 	return e.esp.sendCommand(&pb.ClimateCommandRequest{
-		Key:      e.esp.key,
+		Key:      e.esp.currentKey(),
 		DeviceId: e.esp.deviceID,
 		HasMode:  true,
 		Mode:     cm,
@@ -430,11 +444,19 @@ func (e *esphomeClimate) SetHVACMode(_ context.Context, mode string) error {
 }
 
 func (e *esphomeClimate) SetPresetMode(_ context.Context, mode string) error {
+	var (
+		key      uint32
+		isCustom bool
+	)
+	e.Mutate(func() {
+		key = e.esp.key
+		isCustom = slices.Contains(e.customPresets, mode)
+	})
 	req := &pb.ClimateCommandRequest{
-		Key:      e.esp.key,
+		Key:      key,
 		DeviceId: e.esp.deviceID,
 	}
-	if slices.Contains(e.customPresets, mode) {
+	if isCustom {
 		req.HasCustomPreset = true
 		req.CustomPreset = mode
 	} else if p, ok := haToClimatePresets[mode]; ok {
@@ -445,11 +467,19 @@ func (e *esphomeClimate) SetPresetMode(_ context.Context, mode string) error {
 }
 
 func (e *esphomeClimate) SetFanMode(_ context.Context, mode string) error {
+	var (
+		key      uint32
+		isCustom bool
+	)
+	e.Mutate(func() {
+		key = e.esp.key
+		isCustom = slices.Contains(e.customFans, mode)
+	})
 	req := &pb.ClimateCommandRequest{
-		Key:      e.esp.key,
+		Key:      key,
 		DeviceId: e.esp.deviceID,
 	}
-	if slices.Contains(e.customFans, mode) {
+	if isCustom {
 		req.HasCustomFanMode = true
 		req.CustomFanMode = mode
 	} else if fm, ok := haToClimateFanModes[mode]; ok {
@@ -465,7 +495,7 @@ func (e *esphomeClimate) SetSwingMode(_ context.Context, mode string) error {
 		return &core.HomeAssistantError{Msg: fmt.Sprintf("Unsupported swing mode %q", mode)}
 	}
 	return e.esp.sendCommand(&pb.ClimateCommandRequest{
-		Key:          e.esp.key,
+		Key:          e.esp.currentKey(),
 		DeviceId:     e.esp.deviceID,
 		HasSwingMode: true,
 		SwingMode:    sm,

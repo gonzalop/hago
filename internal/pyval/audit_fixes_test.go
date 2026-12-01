@@ -56,3 +56,21 @@ func TestFloatIsIntegerLargeAndInf(t *testing.T) {
 	check(math.Inf(1), false)
 	check(math.NaN(), false)
 }
+
+func TestSliceOfStepOverflow(t *testing.T) {
+	lst := &List{Items: []any{int64(1), int64(2), int64(3)}}
+	got, err := GetItem(lst, SliceSpec{Start: int64(1), Step: int64(math.MaxInt64)})
+	if err != nil {
+		t.Fatalf("GetItem max step: %v", err)
+	}
+	if !Equal(got, &List{Items: []any{int64(2)}}) {
+		t.Fatalf("got %v, want [2]", got)
+	}
+	got, err = GetItem(lst, SliceSpec{Start: int64(2), Step: int64(math.MinInt64)})
+	if err != nil {
+		t.Fatalf("GetItem min step: %v", err)
+	}
+	if !Equal(got, &List{Items: []any{int64(3)}}) {
+		t.Fatalf("got %v, want [3]", got)
+	}
+}

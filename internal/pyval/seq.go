@@ -89,8 +89,8 @@ type SliceSpec struct {
 // PyType implements Typer.
 func (SliceSpec) PyType() string { return "slice" }
 
-// indices resolves the slice against a sequence of length n.
-func (s SliceSpec) indices(n int) (start, stop, step int, err error) {
+// Indices resolves the slice against a sequence of length n.
+func (s SliceSpec) Indices(n int) (start, stop, step int, err error) {
 	step = 1
 	if s.Step != nil {
 		v, ok := AsIndex(s.Step)
@@ -138,7 +138,7 @@ func (s SliceSpec) indices(n int) (start, stop, step int, err error) {
 }
 
 func sliceOf[T any](items []T, s SliceSpec) ([]T, error) {
-	start, stop, step, err := s.indices(len(items))
+	start, stop, step, err := s.Indices(len(items))
 	if err != nil {
 		return nil, err
 	}
@@ -148,9 +148,23 @@ func sliceOf[T any](items []T, s SliceSpec) ([]T, error) {
 		}
 		return append([]T(nil), items[start:stop]...), nil
 	}
-	var out []T
-	for i := start; (step > 0 && i < stop) || (step < 0 && i > stop); i += step {
-		out = append(out, items[i])
+	var count int
+	if step > 0 {
+		if start < stop {
+			count = int(uint64(stop-start-1)/uint64(step)) + 1
+		}
+	} else if start > stop {
+		count = int(uint64(start-stop-1)/(uint64(0)-uint64(step))) + 1
+	}
+	if count == 0 {
+		return nil, nil
+	}
+	out := make([]T, count)
+	for k, i := 0, start; k < count; k++ {
+		out[k] = items[i]
+		if k+1 < count {
+			i += step
+		}
 	}
 	return out, nil
 }

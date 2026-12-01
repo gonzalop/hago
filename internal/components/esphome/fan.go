@@ -122,15 +122,24 @@ func (e *esphomeFan) setPercentageAndPreset(pct *int64, preset *string) error {
 	if pct != nil && *pct == 0 {
 		return e.TurnOff(context.Background(), nil)
 	}
+	var (
+		key                 uint32
+		supportsSpeedLevels bool
+		count               int64
+	)
+	e.Mutate(func() {
+		key = e.esp.key
+		supportsSpeedLevels = e.supportsSpeedLevels
+		count = e.SpeedCount()
+	})
 	req := &pb.FanCommandRequest{
-		Key:      e.esp.key,
+		Key:      key,
 		DeviceId: e.esp.deviceID,
 		HasState: true,
 		State:    true,
 	}
 	if pct != nil {
-		if e.supportsSpeedLevels {
-			count := e.SpeedCount()
+		if supportsSpeedLevels {
 			if count <= 0 {
 				count = 100
 			}
@@ -176,7 +185,7 @@ func (e *esphomeFan) TurnOn(_ context.Context, params *pyval.Dict) error {
 
 func (e *esphomeFan) TurnOff(context.Context, *pyval.Dict) error {
 	return e.esp.sendCommand(&pb.FanCommandRequest{
-		Key:      e.esp.key,
+		Key:      e.esp.currentKey(),
 		DeviceId: e.esp.deviceID,
 		HasState: true,
 		State:    false,
@@ -185,7 +194,7 @@ func (e *esphomeFan) TurnOff(context.Context, *pyval.Dict) error {
 
 func (e *esphomeFan) Oscillate(_ context.Context, oscillating bool) error {
 	return e.esp.sendCommand(&pb.FanCommandRequest{
-		Key:            e.esp.key,
+		Key:            e.esp.currentKey(),
 		DeviceId:       e.esp.deviceID,
 		HasOscillating: true,
 		Oscillating:    oscillating,
@@ -198,7 +207,7 @@ func (e *esphomeFan) SetDirection(_ context.Context, direction string) error {
 		d = pb.FanDirection_FAN_DIRECTION_REVERSE
 	}
 	return e.esp.sendCommand(&pb.FanCommandRequest{
-		Key:          e.esp.key,
+		Key:          e.esp.currentKey(),
 		DeviceId:     e.esp.deviceID,
 		HasDirection: true,
 		Direction:    d,
@@ -207,7 +216,7 @@ func (e *esphomeFan) SetDirection(_ context.Context, direction string) error {
 
 func (e *esphomeFan) SetPresetMode(_ context.Context, mode string) error {
 	return e.esp.sendCommand(&pb.FanCommandRequest{
-		Key:           e.esp.key,
+		Key:           e.esp.currentKey(),
 		DeviceId:      e.esp.deviceID,
 		HasPresetMode: true,
 		PresetMode:    mode,
