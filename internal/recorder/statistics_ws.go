@@ -981,17 +981,25 @@ func convertTable(ctx context.Context, tx *sql.Tx, table string, metadataID int6
 	if err := rows.Err(); err != nil {
 		return err
 	}
+	if len(all) == 0 {
+		return nil
+	}
+	stmt, err := tx.PrepareContext(ctx, "UPDATE "+table+" SET mean=?, min=?, max=?, state=?, sum=? WHERE "+table+".id = ?")
+	if err != nil {
+		return err
+	}
+	defer func() { _ = stmt.Close() }()
+	var args [6]any
 	for _, x := range all {
-		var args []any
-		for _, v := range x.v {
+		for i, v := range x.v {
 			f := nullF(v)
 			if f != nil {
 				f = conv(f)
 			}
-			args = append(args, pyval.Ptr(f))
+			args[i] = pyval.Ptr(f)
 		}
-		if _, err := tx.ExecContext(ctx, "UPDATE "+table+" SET mean=?, min=?, max=?, state=?, sum=? WHERE "+table+".id = ?",
-			append(args, x.id)...); err != nil {
+		args[5] = x.id
+		if _, err := stmt.ExecContext(ctx, args[:]...); err != nil {
 			return err
 		}
 	}

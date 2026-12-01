@@ -165,6 +165,7 @@ func (s *socket) handle(r *http.Request) {
 	s.mu.Lock()
 	s.closing = true
 	s.mu.Unlock()
+	s.cancel()
 	s.wake()
 	if writerDone != nil {
 		<-writerDone

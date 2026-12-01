@@ -55,6 +55,12 @@ type captureLog struct {
 	dir   string
 }
 
+func (c *captureLog) snapshot() [][3]string {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	return append([][3]string(nil), c.lines...)
+}
+
 func (c *captureLog) Enabled(_ context.Context, l slog.Level) bool { return l >= slog.LevelWarn }
 func (c *captureLog) Handle(_ context.Context, r slog.Record) error {
 	logger := ""

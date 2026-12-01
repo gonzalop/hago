@@ -149,8 +149,15 @@ func (s *serviceSender) sendSQS(ctx context.Context, call notifyCall) error {
 		}
 	}
 
+	postURL := s.endpoint(ServiceSQS) + "/"
 	headers := map[string]string{"X-Amz-Target": "AmazonSQS.SendMessage"}
 	return runConcurrent(ctx, call.targets, func(ctx context.Context, target string) error {
+		if s.endpointURL == nil {
+			u, err := url.Parse(target)
+			if err != nil || u.Scheme != "https" || !isAWSSQSHost(u.Hostname()) {
+				return fmt.Errorf("aws sqs: invalid queue URL host %q", target)
+			}
+		}
 		reqPayload := map[string]any{
 			"QueueUrl":    target,
 			"MessageBody": string(msgBodyBytes),
@@ -162,13 +169,14 @@ func (s *serviceSender) sendSQS(ctx context.Context, call notifyCall) error {
 		if err != nil {
 			return fmt.Errorf("aws sqs: marshal request: %w", err)
 		}
-		postURL := target
-		if s.endpointURL != nil {
-			postURL = s.endpoint(ServiceSQS) + "/"
-		}
 		_, err = s.doSignedPost(ctx, postURL, ServiceSQS, "application/x-amz-json-1.0", headers, body)
 		return err
 	})
+}
+
+func isAWSSQSHost(host string) bool {
+	h := strings.ToLower(host)
+	return strings.HasPrefix(h, "sqs.") && (strings.HasSuffix(h, ".amazonaws.com") || strings.HasSuffix(h, ".amazonaws.com.cn"))
 }
 
 func (s *serviceSender) sendLambda(ctx context.Context, call notifyCall) error {
@@ -348,16 +356,26 @@ func encodeLambdaContext(custom map[string]any) (string, error) {
 	return base64.StdEncoding.EncodeToString(b), nil
 }
 
+const maxAWSConcurrency = 16
+
 func runConcurrent[T any](ctx context.Context, items []T, fn func(context.Context, T) error) error {
 	if len(items) == 1 {
 		return fn(ctx, items[0])
 	}
 	errs := make([]error, len(items))
+	sem := make(chan struct{}, min(len(items), maxAWSConcurrency))
 	var wg sync.WaitGroup
 	for i, item := range items {
+		select {
+		case sem <- struct{}{}:
+		case <-ctx.Done():
+			errs[i] = ctx.Err()
+			continue
+		}
 		wg.Add(1)
 		go func(idx int, it T) {
 			defer wg.Done()
+			defer func() { <-sem }()
 			errs[idx] = fn(ctx, it)
 		}(i, item)
 	}

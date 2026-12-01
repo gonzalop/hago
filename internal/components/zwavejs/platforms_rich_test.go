@@ -380,6 +380,7 @@ func TestRichPlatformsEndToEnd(t *testing.T) {
 	callOpts := core.CallOptions{Blocking: true}
 
 	// Configure custom responses for cover working status & firmware updates.
+	srv.mu.Lock()
 	srv.customHandler = func(cmd string, req map[string]any) (any, bool) {
 		switch cmd {
 		case "node.set_value":
@@ -420,6 +421,7 @@ func TestRichPlatformsEndToEnd(t *testing.T) {
 		}
 		return nil, false
 	}
+	srv.mu.Unlock()
 
 	// 1. LIGHT
 	waitForState(t, hass, "light.living_room_bulb", "on")

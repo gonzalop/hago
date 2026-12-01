@@ -7,6 +7,7 @@ import (
 	"errors"
 	"io"
 	"log/slog"
+	"net"
 	"net/http"
 	"net/netip"
 	"slices"
@@ -167,11 +168,54 @@ type Verifier struct {
 	Log    *slog.Logger
 }
 
+func isPublicIndieAuthIP(ip net.IP) bool {
+	addr, ok := netip.AddrFromSlice(ip)
+	if !ok {
+		return false
+	}
+	addr = addr.Unmap()
+	return addr.IsGlobalUnicast() && !addr.IsPrivate() && !addr.IsLoopback() &&
+		!addr.IsLinkLocalUnicast() && !addr.IsLinkLocalMulticast() && !addr.IsMulticast() && !addr.IsUnspecified()
+}
+
+var defaultIndieAuthClient = &http.Client{
+	Timeout: 5 * time.Second,
+	Transport: &http.Transport{
+		Proxy: http.ProxyFromEnvironment,
+		DialContext: func(ctx context.Context, network, address string) (net.Conn, error) {
+			host, port, err := net.SplitHostPort(address)
+			if err != nil {
+				return nil, err
+			}
+			ips, err := net.DefaultResolver.LookupIPAddr(ctx, host)
+			if err != nil {
+				return nil, err
+			}
+			dialer := &net.Dialer{Timeout: 5 * time.Second}
+			var lastErr error
+			for _, ipAddr := range ips {
+				if !isPublicIndieAuthIP(ipAddr.IP) {
+					return nil, errors.New("indieauth blocked non-public address")
+				}
+				conn, err := dialer.DialContext(ctx, network, net.JoinHostPort(ipAddr.IP.String(), port))
+				if err == nil {
+					return conn, nil
+				}
+				lastErr = err
+			}
+			if lastErr != nil {
+				return nil, lastErr
+			}
+			return nil, errors.New("indieauth: no addresses for host")
+		},
+	},
+}
+
 func (v *Verifier) client() *http.Client {
 	if v.Client != nil {
 		return v.Client
 	}
-	return http.DefaultClient
+	return defaultIndieAuthClient
 }
 
 func (v *Verifier) log() *slog.Logger {
@@ -235,6 +279,9 @@ func (v *Verifier) FetchRedirectURIs(ctx context.Context, url string) []string {
 	inner := c.CheckRedirect
 	c.CheckRedirect = func(r *http.Request, via []*http.Request) error {
 		redirected = true
+		if r.URL.Scheme != "http" && r.URL.Scheme != "https" {
+			return errors.New("unsupported redirect scheme")
+		}
 		if inner != nil {
 			return inner(r, via)
 		}

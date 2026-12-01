@@ -180,6 +180,16 @@ func (m *EntryManager) stop() {
 	m.reconnect = nil
 	zcUnsub := m.zcUnsub
 	m.zcUnsub = nil
+	m.mu.Unlock()
+
+	if zcUnsub != nil {
+		zcUnsub()
+	}
+	if rc != nil {
+		_ = rc.Close()
+	}
+
+	m.mu.Lock()
 	msgUnsub := m.msgUnsub
 	m.msgUnsub = nil
 	cancels := m.disconnectCancels
@@ -194,14 +204,8 @@ func (m *EntryManager) stop() {
 	for _, fn := range cancels {
 		fn()
 	}
-	if zcUnsub != nil {
-		zcUnsub()
-	}
 	for _, svcName := range svcs {
 		m.e.o.Hass.Services.Remove(Domain, svcName)
-	}
-	if rc != nil {
-		_ = rc.Close()
 	}
 }
 
@@ -642,7 +646,7 @@ func (m *EntryManager) handleStateSubscription(conn *api.Conn, req *pb.Subscribe
 					if newSt.Attributes != nil {
 						newAttr, _ = newSt.Attributes.GetStr(attr)
 					}
-					if oldAttr == newAttr {
+					if pyval.Equal(oldAttr, newAttr) {
 						return
 					}
 				}

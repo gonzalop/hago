@@ -102,16 +102,24 @@ func (e *esphomeUpdate) Update(context.Context) error {
 	if !e.esp.rd.isAvailable() {
 		return nil
 	}
+	var key uint32
+	e.Mutate(func() {
+		key = e.esp.key
+	})
 	return e.esp.sendCommand(&pb.UpdateCommandRequest{
-		Key:      e.esp.key,
+		Key:      key,
 		Command:  pb.UpdateCommand_UPDATE_COMMAND_CHECK,
 		DeviceId: e.esp.deviceID,
 	})
 }
 
 func (e *esphomeUpdate) Install(_ context.Context, _ *string, _ bool) error {
+	var key uint32
+	e.Mutate(func() {
+		key = e.esp.key
+	})
 	return e.esp.sendCommand(&pb.UpdateCommandRequest{
-		Key:      e.esp.key,
+		Key:      key,
 		Command:  pb.UpdateCommand_UPDATE_COMMAND_UPDATE,
 		DeviceId: e.esp.deviceID,
 	})

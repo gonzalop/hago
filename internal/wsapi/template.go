@@ -84,7 +84,8 @@ func (a *API) handleRenderTemplate(c *Conn, m *Msg) error {
 	// log_fn, so its undefined-value events arrive one loop step later
 	// than here; the events are the same, only their order differs.
 	if timeout, _ := m.Get("timeout").(float64); timeout > 0 && !math.IsNaN(timeout) && !math.IsInf(timeout, 0) {
-		dur := min(time.Duration(timeout*float64(time.Second)), maxRenderTemplateTimeout)
+		clamped := min(timeout, maxRenderTemplateTimeout.Seconds())
+		dur := time.Duration(clamped * float64(time.Second))
 		o.Timeout = dur
 		if env.WillTimeout(src, vars, o, dur) {
 			c.SendError(id, ErrTemplateError, "Exceeded maximum execution time of "+pyval.Repr(timeout)+"s")

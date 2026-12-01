@@ -5,7 +5,6 @@ import (
 	"fmt"
 	"math"
 	"strings"
-	"sync"
 
 	"github.com/gonzalop/hago/internal/components/binarysensor"
 	"github.com/gonzalop/hago/internal/components/button"
@@ -273,7 +272,6 @@ var (
 
 type hkThermostat struct {
 	climate.Entity
-	mu      sync.Mutex
 	dev     *hkDevice
 	aid     int
 	svcIID  int
@@ -424,16 +422,17 @@ func (e *hkThermostat) watchIDs() []CharID { return e.watch }
 func (e *hkThermostat) pollIDs() []CharID  { return e.poll }
 
 func (e *hkThermostat) setAvailable(avail bool) {
-	e.mu.Lock()
-	e.Attr.Available = entity.Set(avail)
-	e.mu.Unlock()
+	e.Mutate(func() {
+		e.Attr.Available = entity.Set(avail)
+	})
 	e.writeState()
 }
 
 func (e *hkThermostat) applyValues(vals map[CharID]any) {
-	e.mu.Lock()
-	changed := e.applyValuesLocked(vals)
-	e.mu.Unlock()
+	var changed bool
+	e.Mutate(func() {
+		changed = e.applyValuesLocked(vals)
+	})
 	if changed {
 		e.writeState()
 	}
@@ -609,9 +608,10 @@ func (e *hkThermostat) SetTemperature(ctx context.Context, kw *pyval.Dict) error
 // hvac_mode change, then the thresholds and target in heat_cool (target
 // defaulting to their midpoint), else the target alone.
 func (e *hkThermostat) temperatureUpdates(kw *pyval.Dict) []CharValue {
-	e.mu.Lock()
-	mode := e.mode()
-	e.mu.Unlock()
+	var mode string
+	e.Mutate(func() {
+		mode = e.mode()
+	})
 	var updates []CharValue
 	if v, ok := kw.GetStr(climate.AttrHVACMode); ok && e.tgtMode != nil {
 		if m, ok := v.(string); ok && m != mode {
@@ -695,7 +695,6 @@ func (e *hkThermostat) TurnOff(ctx context.Context) error {
 
 type hkSensor struct {
 	sensor.Entity
-	mu     sync.Mutex
 	charID CharID
 	isInt  bool
 	watch  []CharID
@@ -751,18 +750,19 @@ func (e *hkSensor) watchIDs() []CharID { return e.watch }
 func (e *hkSensor) pollIDs() []CharID  { return e.poll }
 
 func (e *hkSensor) setAvailable(avail bool) {
-	e.mu.Lock()
-	e.Attr.Available = entity.Set(avail)
-	e.mu.Unlock()
+	e.Mutate(func() {
+		e.Attr.Available = entity.Set(avail)
+	})
 	if e.Hass() != nil && e.EntityID() != "" {
 		entity.WriteState(e)
 	}
 }
 
 func (e *hkSensor) applyValues(vals map[CharID]any) {
-	e.mu.Lock()
-	changed := e.applyValuesLocked(vals)
-	e.mu.Unlock()
+	var changed bool
+	e.Mutate(func() {
+		changed = e.applyValuesLocked(vals)
+	})
 	if changed && e.Hass() != nil && e.EntityID() != "" {
 		entity.WriteState(e)
 	}
@@ -791,7 +791,6 @@ func (e *hkSensor) applyValuesLocked(vals map[CharID]any) bool {
 
 type hkBinarySensor struct {
 	binarysensor.Entity
-	mu     sync.Mutex
 	charID CharID
 	watch  []CharID
 	poll   []CharID
@@ -835,18 +834,19 @@ func (e *hkBinarySensor) watchIDs() []CharID { return e.watch }
 func (e *hkBinarySensor) pollIDs() []CharID  { return e.poll }
 
 func (e *hkBinarySensor) setAvailable(avail bool) {
-	e.mu.Lock()
-	e.Attr.Available = entity.Set(avail)
-	e.mu.Unlock()
+	e.Mutate(func() {
+		e.Attr.Available = entity.Set(avail)
+	})
 	if e.Hass() != nil && e.EntityID() != "" {
 		entity.WriteState(e)
 	}
 }
 
 func (e *hkBinarySensor) applyValues(vals map[CharID]any) {
-	e.mu.Lock()
-	changed := e.applyValuesLocked(vals)
-	e.mu.Unlock()
+	var changed bool
+	e.Mutate(func() {
+		changed = e.applyValuesLocked(vals)
+	})
 	if changed && e.Hass() != nil && e.EntityID() != "" {
 		entity.WriteState(e)
 	}
@@ -868,7 +868,6 @@ func (e *hkBinarySensor) applyValuesLocked(vals map[CharID]any) bool {
 
 type hkSelect struct {
 	selectent.Entity
-	mu       sync.Mutex
 	dev      *hkDevice
 	readID   CharID
 	writeID  CharID
@@ -931,18 +930,19 @@ func (e *hkSelect) watchIDs() []CharID { return e.watch }
 func (e *hkSelect) pollIDs() []CharID  { return e.poll }
 
 func (e *hkSelect) setAvailable(avail bool) {
-	e.mu.Lock()
-	e.Attr.Available = entity.Set(avail)
-	e.mu.Unlock()
+	e.Mutate(func() {
+		e.Attr.Available = entity.Set(avail)
+	})
 	if e.Hass() != nil && e.EntityID() != "" {
 		entity.WriteState(e)
 	}
 }
 
 func (e *hkSelect) applyValues(vals map[CharID]any) {
-	e.mu.Lock()
-	changed := e.applyValuesLocked(vals)
-	e.mu.Unlock()
+	var changed bool
+	e.Mutate(func() {
+		changed = e.applyValuesLocked(vals)
+	})
 	if changed && e.Hass() != nil && e.EntityID() != "" {
 		entity.WriteState(e)
 	}
@@ -978,7 +978,6 @@ func (e *hkSelect) SelectOption(ctx context.Context, option string) error {
 
 type hkButton struct {
 	button.Entity
-	mu            sync.Mutex
 	dev           *hkDevice
 	charID        CharID
 	ecobeeClearFn bool
@@ -1008,9 +1007,9 @@ func (e *hkButton) applyValues(map[CharID]any) {
 }
 
 func (e *hkButton) setAvailable(avail bool) {
-	e.mu.Lock()
-	e.Attr.Available = entity.Set(avail)
-	e.mu.Unlock()
+	e.Mutate(func() {
+		e.Attr.Available = entity.Set(avail)
+	})
 	if e.Hass() != nil && e.EntityID() != "" {
 		entity.WriteState(e)
 	}

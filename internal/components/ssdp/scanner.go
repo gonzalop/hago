@@ -12,6 +12,7 @@ import (
 	"net"
 	"net/http"
 	"net/netip"
+	"net/url"
 	"slices"
 	"strconv"
 	"strings"
@@ -115,7 +116,12 @@ func newScanner(log *slog.Logger, client *http.Client) *scanner {
 		log = slog.Default()
 	}
 	if client == nil {
-		client = &http.Client{Timeout: 5 * time.Second}
+		client = &http.Client{
+			Timeout: 5 * time.Second,
+			CheckRedirect: func(*http.Request, []*http.Request) error {
+				return http.ErrUseLastResponse
+			},
+		}
 	}
 	return &scanner{
 		multicastAddr: defaultMulticastAddr,
@@ -180,8 +186,8 @@ func (s *scanner) start() error {
 	s.search = search
 	searchConn := ipv4.NewPacketConn(search)
 
-	s.wg.Go(func() { s.readLoop(conn) })
-	s.wg.Go(func() { s.readLoop(search) })
+	s.wg.Go(func() { s.readLoop(ctx, conn) })
+	s.wg.Go(func() { s.readLoop(ctx, search) })
 	s.wg.Go(func() { s.cleanupLoop(ctx) })
 	s.wg.Go(func() { s.searchLoop(ctx, p, searchConn, ifaces, addr) })
 	return nil
@@ -251,10 +257,13 @@ func (s *scanner) listServices(now time.Time) []ServiceInfo {
 	return list
 }
 
-func (s *scanner) readLoop(conn *net.UDPConn) {
+const maxConcurrentXMLFetches = 8
+
+func (s *scanner) readLoop(ctx context.Context, conn *net.UDPConn) {
 	buf := make([]byte, 65535)
+	sem := make(chan struct{}, maxConcurrentXMLFetches)
 	for {
-		n, _, err := conn.ReadFromUDP(buf)
+		n, raddr, err := conn.ReadFromUDP(buf)
 		if err != nil {
 			if errors.Is(err, net.ErrClosed) {
 				return
@@ -262,7 +271,21 @@ func (s *scanner) readLoop(conn *net.UDPConn) {
 			s.log.Debug("SSDP read error", "error", err)
 			continue
 		}
-		s.handlePacket(buf[:n], time.Now())
+		var srcIP net.IP
+		if raddr != nil {
+			srcIP = raddr.IP
+		}
+		pkt := append([]byte(nil), buf[:n]...)
+		now := time.Now()
+		select {
+		case sem <- struct{}{}:
+			s.wg.Go(func() {
+				defer func() { <-sem }()
+				s.handlePacketFrom(ctx, pkt, srcIP, now)
+			})
+		default:
+			s.log.Debug("SSDP worker pool full, dropping packet")
+		}
 	}
 }
 
@@ -312,6 +335,10 @@ func (s *scanner) sendSearch(p *ipv4.PacketConn, ifaces []*net.Interface, group 
 }
 
 func (s *scanner) handlePacket(data []byte, now time.Time) {
+	s.handlePacketFrom(context.Background(), data, nil, now)
+}
+
+func (s *scanner) handlePacketFrom(ctx context.Context, data []byte, srcIP net.IP, now time.Time) {
 	isReply := bytes.HasPrefix(data, []byte("HTTP/"))
 	if !isReply && !bytes.HasPrefix(data, []byte("NOTIFY ")) {
 		return
@@ -388,7 +415,7 @@ func (s *scanner) handlePacket(data []byte, now time.Time) {
 		}
 	}
 
-	upnp := s.fetchXMLCached(location, now)
+	upnp := s.fetchXMLCached(ctx, location, srcIP, now)
 	udn := extractUDN(usn, upnp)
 
 	svc := &ServiceInfo{
@@ -436,8 +463,36 @@ func extractUDN(usn string, upnp map[string]string) string {
 	return usn
 }
 
-func (s *scanner) fetchXMLCached(location string, now time.Time) map[string]string {
-	if location == "" || (!strings.HasPrefix(location, "http://") && !strings.HasPrefix(location, "https://")) {
+func validSSDPLocation(location string, srcIP net.IP) bool {
+	u, err := url.Parse(location)
+	if err != nil || (u.Scheme != "http" && u.Scheme != "https") {
+		return false
+	}
+	if srcIP == nil {
+		return true
+	}
+	srcAddr, ok := netip.AddrFromSlice(srcIP)
+	if !ok {
+		return false
+	}
+	srcAddr = srcAddr.Unmap()
+	hostAddr, err := netip.ParseAddr(u.Hostname())
+	if err != nil {
+		return false
+	}
+	hostAddr = hostAddr.Unmap()
+	if hostAddr != srcAddr {
+		return false
+	}
+	if hostAddr.IsLoopback() || hostAddr.IsLinkLocalUnicast() || hostAddr.IsLinkLocalMulticast() ||
+		hostAddr.IsMulticast() || hostAddr.IsUnspecified() {
+		return false
+	}
+	return true
+}
+
+func (s *scanner) fetchXMLCached(ctx context.Context, location string, srcIP net.IP, now time.Time) map[string]string {
+	if !validSSDPLocation(location, srcIP) {
 		return map[string]string{}
 	}
 	s.mu.Lock()
@@ -447,7 +502,7 @@ func (s *scanner) fetchXMLCached(location string, now time.Time) map[string]stri
 		return entry.upnp
 	}
 
-	req, err := http.NewRequest(http.MethodGet, location, nil)
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, location, nil)
 	if err != nil {
 		return map[string]string{}
 	}

@@ -135,6 +135,36 @@ func New(h *core.Hass, o Options) *Config {
 	return c
 }
 
+// resolvePathSafe resolves symlinks on the deepest existing ancestor of p,
+// failing if any existing path component (including a dangling leaf symlink)
+// cannot be resolved.
+func resolvePathSafe(p string) (string, error) {
+	cur := filepath.Clean(p)
+	var tail []string
+	for {
+		_, err := os.Lstat(cur)
+		if err == nil {
+			resolved, evalErr := filepath.EvalSymlinks(cur)
+			if evalErr != nil {
+				return "", evalErr
+			}
+			for _, t := range slices.Backward(tail) {
+				resolved = filepath.Join(resolved, t)
+			}
+			return resolved, nil
+		}
+		if !os.IsNotExist(err) {
+			return "", err
+		}
+		parent := filepath.Dir(cur)
+		if parent == cur {
+			return cur, nil
+		}
+		tail = append(tail, filepath.Base(cur))
+		cur = parent
+	}
+}
+
 // IsAllowedPath is is_allowed_path: path (or its parent when it does not
 // exist), resolved, is inside an allowlist_external_dirs directory.
 func (c *Config) IsAllowedPath(path string) bool {
@@ -142,17 +172,17 @@ func (c *Config) IsAllowedPath(path string) bool {
 	if err != nil {
 		return false
 	}
-	if _, err := os.Stat(p); err != nil {
-		p = filepath.Dir(p)
-	}
-	// Path.resolve(strict=False) resolves what exists.
-	if r, err := filepath.EvalSymlinks(p); err == nil {
-		p = r
+	p, err = resolvePathSafe(p)
+	if err != nil {
+		return false
 	}
 	c.mu.RLock()
 	defer c.mu.RUnlock()
 	for _, d := range c.allowDirs {
 		d = filepath.Clean(d)
+		if rd, err := filepath.EvalSymlinks(d); err == nil {
+			d = rd
+		}
 		if p == d || strings.HasPrefix(p, d+string(filepath.Separator)) || d == string(filepath.Separator) {
 			return true
 		}

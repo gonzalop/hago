@@ -629,11 +629,21 @@ func (c *Client) pingLoop(ctx context.Context, conn *websocket.Conn) {
 
 func (c *Client) readLoop(ctx context.Context, conn *websocket.Conn, done chan struct{}) {
 	defer func() {
+		var connCancel context.CancelFunc
+		var sameConn bool
 		c.mu.Lock()
 		if c.conn == conn {
 			c.connected = false
+			sameConn = true
+			connCancel = c.connCancel
 		}
 		c.mu.Unlock()
+		if sameConn {
+			if connCancel != nil {
+				connCancel()
+			}
+			_ = conn.CloseNow()
+		}
 		c.failAllPending(ErrConnectionClosed)
 		c.clearSubscriptions()
 		close(done)

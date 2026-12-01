@@ -3,7 +3,6 @@ package recorder
 import (
 	"context"
 	"database/sql"
-	"errors"
 	"strings"
 	"time"
 
@@ -130,11 +129,13 @@ type dbStat struct {
 func scanStats(rows *sql.Rows, cols []statCol) ([]dbStat, error) {
 	defer func() { _ = rows.Close() }()
 	var out []dbStat
+	dest := make([]any, 2+len(cols))
 	for rows.Next() {
 		var x dbStat
-		dest := []any{&x.metadataID, &x.start}
-		for _, c := range cols {
-			dest = append(dest, &x.v[c])
+		dest[0] = &x.metadataID
+		dest[1] = &x.start
+		for i, c := range cols {
+			dest[2+i] = &x.v[c]
 		}
 		if err := rows.Scan(dest...); err != nil {
 			return nil, err
@@ -337,26 +338,16 @@ func (r *Recorder) latestShortTerm(ctx context.Context, db querier, statisticIDs
 		return map[string][]StatisticsRow{}, nil
 	}
 	ids, types := discardImpossible(metadata, types)
-	var latest []int64
-	for _, id := range ids {
-		var x int64
-		err := db.QueryRowContext(ctx, "SELECT statistics_short_term.id FROM statistics_short_term WHERE "+
-			"statistics_short_term.metadata_id = ? ORDER BY statistics_short_term.start_ts DESC LIMIT ? OFFSET ?", id, 1, 0).Scan(&x)
-		if errors.Is(err, sql.ErrNoRows) {
-			continue
-		}
-		if err != nil {
-			return nil, err
-		}
-		latest = append(latest, x)
-	}
-	if len(latest) == 0 {
-		return map[string][]StatisticsRow{}, nil
-	}
 	var stats []dbStat
-	for chunk := range chunks(latest, maxBindVars) {
-		rows, err := db.QueryContext(ctx, "SELECT "+colList("statistics_short_term", queryStatisticsCols)+
-			" FROM statistics_short_term WHERE statistics_short_term.id IN ("+placeholders(len(chunk))+")", anys(chunk)...)
+	for chunk := range chunks(ids, maxBindVars) {
+		q := "SELECT " + colList("statistics_short_term", queryStatisticsCols) +
+			" FROM statistics_short_term JOIN (SELECT max(statistics_short_term.start_ts) AS max_start_ts, " +
+			"statistics_short_term.metadata_id AS max_metadata_id FROM statistics_short_term WHERE " +
+			"statistics_short_term.metadata_id IN (" + placeholders(len(chunk)) +
+			") GROUP BY statistics_short_term.metadata_id) AS anon_1 ON " +
+			"statistics_short_term.start_ts = anon_1.max_start_ts AND " +
+			"statistics_short_term.metadata_id = anon_1.max_metadata_id"
+		rows, err := db.QueryContext(ctx, q, anys(chunk)...)
 		if err != nil {
 			return nil, err
 		}
@@ -365,6 +356,9 @@ func (r *Recorder) latestShortTerm(ctx context.Context, db querier, statisticIDs
 			return nil, err
 		}
 		stats = append(stats, got...)
+	}
+	if len(stats) == 0 {
+		return map[string][]StatisticsRow{}, nil
 	}
 	_, out := r.sortedToDict(stats, queryStatisticsCols, statisticIDs, metadata, false, shortTermDuration.Seconds(), nil,
 		types, nil)

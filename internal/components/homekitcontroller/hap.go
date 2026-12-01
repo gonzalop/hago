@@ -404,6 +404,7 @@ type hapClient struct {
 	reqMu   sync.Mutex // serializes HTTP/1.1 requests over the single HAP socket
 	respCh  chan *hapHTTPMessage
 	errCh   chan error
+	closing chan struct{}
 	closed  chan struct{}
 	closeMu sync.Mutex
 	isClose bool
@@ -535,6 +536,7 @@ func dialHAP(ctx context.Context, p PairingData, onEvent func([]CharValue)) (*ha
 		onEvent: onEvent,
 		respCh:  make(chan *hapHTTPMessage, 1),
 		errCh:   make(chan error, 1),
+		closing: make(chan struct{}),
 		closed:  make(chan struct{}),
 	}
 	go c.readLoop()
@@ -564,7 +566,7 @@ func (c *hapClient) readLoop() {
 		}
 		select {
 		case c.respCh <- msg:
-		case <-c.closed:
+		case <-c.closing:
 			return
 		}
 	}
@@ -723,6 +725,7 @@ func (c *hapClient) Close() error {
 		return nil
 	}
 	c.isClose = true
+	close(c.closing)
 	return c.sess.Close()
 }
 

@@ -323,7 +323,9 @@ func (d TimeDelta) PyBinary(op string, other any, reflected bool) (any, bool, er
 				qb, _ := asBig(q)
 				return deltaFromMicros(qb), true, nil
 			}
-			return d.divFloat(float64(ib.Int64()))
+			r := new(big.Rat).SetFrac(d.Micros(), ib)
+			res := deltaFromMicros(roundHalfEven(r))
+			return res, true, res.check()
 		}
 	case float64:
 		switch {
@@ -346,6 +348,12 @@ func (d TimeDelta) mulFloat(f float64) (any, bool, error) {
 }
 
 func (d TimeDelta) divFloat(f float64) (any, bool, error) {
+	if math.IsNaN(f) {
+		return nil, true, ValueError("cannot convert float NaN to integer")
+	}
+	if math.IsInf(f, 0) {
+		return TimeDelta{}, true, nil
+	}
 	if f == 0 {
 		return nil, true, Errorf("ZeroDivisionError", "division by zero")
 	}
@@ -1012,6 +1020,12 @@ func (dt DateTime) replace(args []any, kwargs []Kwarg) (any, error) {
 		}
 		ntz = z
 	}
-	fold, _ := AsIndex(v[8])
+	fold, ok := AsIndex(v[8])
+	if !ok {
+		return nil, TypeError("'%s' object cannot be interpreted as an integer", QualName(v[8]))
+	}
+	if fold != 0 && fold != 1 {
+		return nil, ValueError("fold must be either 0 or 1")
+	}
 	return DateTime{wall: time.Date(n[0], time.Month(n[1]), n[2], n[3], n[4], n[5], n[6]*1000, time.UTC), TZ: ntz, Fold: fold}, nil
 }

@@ -321,12 +321,13 @@ func queryRows(ctx context.Context, db querier, q string, args []any, noAttribut
 	}
 	defer func() { _ = rows.Close() }()
 	var out []histRow
+	dest := make([]any, 0, 7)
 	for rows.Next() {
 		var x histRow
 		var state, attrs sql.NullString
 		var lc, lr sql.NullFloat64
 		var lu sql.NullFloat64
-		dest := []any{&x.metadataID, &state, &lu}
+		dest = append(dest[:0], &x.metadataID, &state, &lu)
 		if lastChanged {
 			dest = append(dest, &lc)
 		}
@@ -574,12 +575,14 @@ func (r *Recorder) sortedStates(rows []histRow, start *float64, entityIDs []stri
 		}
 		groups = []group{{id, rows}}
 	} else {
-		for _, row := range rows {
-			if n := len(groups); n > 0 && groups[n-1].id == row.metadataID {
-				groups[n-1].rows = append(groups[n-1].rows, row)
-			} else {
-				groups = append(groups, group{row.metadataID, []histRow{row}})
+		for i := 0; i < len(rows); {
+			id := rows[i].metadataID
+			j := i + 1
+			for j < len(rows) && rows[j].metadataID == id {
+				j++
 			}
+			groups = append(groups, group{id, rows[i:j]})
+			i = j
 		}
 	}
 	for _, g := range groups {

@@ -213,10 +213,10 @@ func (c *Conn) unsubscribeAll(keep any) {
 
 // close is async_handle_close.
 func (c *Conn) close() {
-	c.unsubscribeAll(nil)
 	c.mu.Lock()
 	c.closed = true
 	c.mu.Unlock()
+	c.unsubscribeAll(nil)
 }
 
 // handle is async_handle for one decoded message.

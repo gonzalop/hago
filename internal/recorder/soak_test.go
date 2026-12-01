@@ -65,8 +65,9 @@ func TestWALBound(t *testing.T) {
 		fi, _ := os.Stat(dbPath + "-wal")
 		t.Fatalf("WAL was never truncated below %d bytes (final=%v)", limit, fi)
 	}
-	if len(capture.lines) != 0 {
-		t.Errorf("unexpected logs: %v", capture.lines)
+	r.Stop(ctx)
+	if lines := capture.snapshot(); len(lines) != 0 {
+		t.Errorf("unexpected logs: %v", lines)
 	}
 }
 

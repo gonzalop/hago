@@ -129,7 +129,7 @@ func (h *writerHarness) start() {
 	ctx, cancel := context.WithTimeout(context.Background(), time.Minute)
 	defer cancel()
 	if !h.r.WaitReady(ctx) {
-		h.t.Fatalf("recorder not ready: %q", h.capture.lines)
+		h.t.Fatalf("recorder not ready: %q", h.capture.snapshot())
 	}
 	_ = h.bus.Fire(core.EventHomeAssistantStarted, nil, core.OriginLocal, nil)
 	h.flush()

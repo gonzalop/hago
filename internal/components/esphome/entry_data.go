@@ -496,7 +496,7 @@ type RuntimeEntryData struct {
 	staticInfoSubs   map[infoKind]map[uint64]func(context.Context, []proto.Message)
 	keyInfoSubs      map[infoSlot]map[uint64]func(proto.Message)
 	removalSubs      map[infoSlot]map[uint64]func()
-	stateSubs        map[stateSlot]func()
+	stateSubs        map[stateSlot]stateSub
 	deviceUpdateSubs map[uint64]func()
 }
 
@@ -514,7 +514,7 @@ func newRuntimeEntryData(entryID, title string, store *EntryStore) *RuntimeEntry
 		staticInfoSubs:   map[infoKind]map[uint64]func(context.Context, []proto.Message){},
 		keyInfoSubs:      map[infoSlot]map[uint64]func(proto.Message){},
 		removalSubs:      map[infoSlot]map[uint64]func(){},
-		stateSubs:        map[stateSlot]func(){},
+		stateSubs:        map[stateSlot]stateSub{},
 		deviceUpdateSubs: map[uint64]func(){},
 		Store:            store,
 	}
@@ -646,13 +646,20 @@ func (d *RuntimeEntryData) signalEntityRemoval(slot infoSlot) {
 	}
 }
 
+type stateSub struct {
+	id uint64
+	fn func()
+}
+
 func (d *RuntimeEntryData) subscribeStateUpdate(slot stateSlot, fn func()) func() {
 	d.subMu.Lock()
-	d.stateSubs[slot] = fn
+	d.nextSubID++
+	id := d.nextSubID
+	d.stateSubs[slot] = stateSub{id: id, fn: fn}
 	d.subMu.Unlock()
 	return func() {
 		d.subMu.Lock()
-		if cur, ok := d.stateSubs[slot]; ok && fmt.Sprintf("%p", cur) == fmt.Sprintf("%p", fn) {
+		if cur, ok := d.stateSubs[slot]; ok && cur.id == id {
 			delete(d.stateSubs, slot)
 		}
 		d.subMu.Unlock()
@@ -838,7 +845,7 @@ func (d *RuntimeEntryData) updateState(msg proto.Message, log *slog.Logger) {
 	d.mu.Unlock()
 
 	d.subMu.Lock()
-	fn := d.stateSubs[slot]
+	fn := d.stateSubs[slot].fn
 	d.subMu.Unlock()
 	if fn != nil {
 		defer func() {

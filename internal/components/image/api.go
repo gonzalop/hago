@@ -128,6 +128,8 @@ func serveImage(w http.ResponseWriter, r *http.Request, imgEnt Provider) error {
 	}
 	w.Header().Set("Content-Type", img.ContentType)
 	w.Header().Set("Content-Length", strconv.Itoa(len(img.Content)))
+	w.Header().Set("Content-Security-Policy", "default-src 'none'; sandbox")
+	w.Header().Set("X-Content-Type-Options", "nosniff")
 	_, _ = w.Write(img.Content)
 	return nil
 }

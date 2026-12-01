@@ -1,6 +1,7 @@
 package pyval
 
 import (
+	"math"
 	"strings"
 	"unicode"
 	"unicode/utf8"
@@ -22,7 +23,9 @@ func GetAttr(v any, name string) (any, bool) {
 		return setMethod(x, name)
 	case float64:
 		if name == "is_integer" {
-			return method(name, 0, 0, func([]any) (any, error) { return x == float64(int64(x)), nil }), true
+			return method(name, 0, 0, func([]any) (any, error) {
+				return !math.IsInf(x, 0) && math.Trunc(x) == x, nil
+			}), true
 		}
 		if name == "real" {
 			return x, true
@@ -595,9 +598,15 @@ func dictMethod(d *Dict, name string) (any, bool) {
 	return nil, false
 }
 
+var setMethodOps = map[string]string{
+	"union":                "|",
+	"intersection":         "&",
+	"difference":           "-",
+	"symmetric_difference": "^",
+}
+
 func setMethod(s *Set, name string) (any, bool) {
-	ops := map[string]string{"union": "|", "intersection": "&", "difference": "-", "symmetric_difference": "^"}
-	if op, ok := ops[name]; ok {
+	if op, ok := setMethodOps[name]; ok {
 		return &Func{Name: name, Fn: func(args []any, _ []Kwarg) (any, error) {
 			out := s
 			for _, a := range args {

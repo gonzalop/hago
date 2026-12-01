@@ -8,6 +8,7 @@ import (
 	"bytes"
 	"fmt"
 	"log/slog"
+	"math"
 	"net/http"
 	"strconv"
 	"strings"
@@ -148,7 +149,7 @@ func (a *api) mjpeg(w http.ResponseWriter, r *http.Request, cam Camera) error {
 		return nil
 	}
 	interval, err := pyval.ParseFloat(s[0])
-	if err != nil || interval < MinStreamInterval {
+	if err != nil || math.IsNaN(interval) || math.IsInf(interval, 0) || interval < MinStreamInterval || interval > 86400 {
 		return &httpapi.StatusError{Code: http.StatusBadRequest}
 	}
 	stillStream(w, r, cam, interval)

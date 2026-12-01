@@ -391,6 +391,11 @@ func (p *Platform) addEntity(ctx context.Context, e Entity, updateBeforeAdd bool
 	}
 	id := b.EntityID()
 	p.mu.Lock()
+	if _, exists := p.entities[id]; exists {
+		p.mu.Unlock()
+		b.abortAdd()
+		return nil
+	}
 	p.entities[id] = e
 	p.mu.Unlock()
 	p.m.mu.Lock()
@@ -714,17 +719,30 @@ func (b *Base) internalWillRemove() {
 
 func (b *Base) subscribeRegistryUpdates() {
 	b.mu.Lock()
+	if b.pstate == removed || b.removing != nil {
+		b.mu.Unlock()
+		return
+	}
 	p, id, old := b.platform, b.entityID, b.unsubRegistry
+	b.unsubRegistry = nil
 	b.mu.Unlock()
 	if old != nil {
 		old()
 	}
 	unsub := p.m.track(p.m.regTrack, id, b)
 	b.mu.Lock()
-	first := b.unsubRegistry == nil
+	if b.pstate == removed || b.removing != nil {
+		b.mu.Unlock()
+		unsub()
+		return
+	}
+	prev := b.unsubRegistry
 	b.unsubRegistry = unsub
 	b.mu.Unlock()
-	if first && old == nil {
+	if prev != nil {
+		prev()
+	}
+	if prev == nil && old == nil {
 		b.OnRemove(func() {
 			b.mu.Lock()
 			u := b.unsubRegistry
@@ -739,6 +757,10 @@ func (b *Base) subscribeRegistryUpdates() {
 
 func (b *Base) subscribeDeviceUpdates() {
 	b.mu.Lock()
+	if b.pstate == removed || b.removing != nil {
+		b.mu.Unlock()
+		return
+	}
 	p, entry, old := b.platform, b.registryEntry, b.unsubDevice
 	b.unsubDevice = nil
 	b.mu.Unlock()
@@ -750,17 +772,28 @@ func (b *Base) subscribeDeviceUpdates() {
 	}
 	unsub := p.m.track(p.m.devTrack, *entry.DeviceID, b)
 	b.mu.Lock()
+	if b.pstate == removed || b.removing != nil {
+		b.mu.Unlock()
+		unsub()
+		return
+	}
+	prev := b.unsubDevice
 	b.unsubDevice = unsub
 	b.mu.Unlock()
-	b.OnRemove(func() {
-		b.mu.Lock()
-		u := b.unsubDevice
-		b.unsubDevice = nil
-		b.mu.Unlock()
-		if u != nil {
-			u()
-		}
-	})
+	if prev != nil {
+		prev()
+	}
+	if prev == nil && old == nil {
+		b.OnRemove(func() {
+			b.mu.Lock()
+			u := b.unsubDevice
+			b.unsubDevice = nil
+			b.mu.Unlock()
+			if u != nil {
+				u()
+			}
+		})
+	}
 }
 
 // Remove removes the entity from Home Assistant (async_remove). Unless
@@ -944,9 +977,6 @@ func (p *Platform) Reset(ctx context.Context) {
 	p.limitWarned = false
 	p.mu.Unlock()
 	entities := p.Entities()
-	if len(entities) == 0 {
-		return
-	}
 	for _, e := range entities {
 		Remove(ctx, e, false)
 	}
