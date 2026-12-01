@@ -382,14 +382,15 @@ func (c *mqttClimate) floatReceived(tplName, name string, set func(*float64)) fu
 }
 
 // actionReceived is _handle_action_received.
+var climateHVACActionsRepr = pyval.Repr(strs(anys(climate.HVACActions)))
+
 func (c *mqttClimate) actionReceived(msg receiveMessage) error {
 	p, err := c.valueTpl["action_template"].render(msg.Payload, sentinelNone)
 	if err != nil {
 		return err
 	}
-	actions := strs(anys(climate.HVACActions))
 	if !pyval.Truthy(p) {
-		c.m.log.Debug(fmt.Sprintf("Invalid %s action: %s, ignoring", pyval.Repr(actions), pyval.Str(p)))
+		c.m.log.Debug(fmt.Sprintf("Invalid %s action: %s, ignoring", climateHVACActionsRepr, pyval.Str(p)))
 		return nil
 	}
 	if pyval.Equal(p, payloadNone) {
@@ -398,7 +399,7 @@ func (c *mqttClimate) actionReceived(msg receiveMessage) error {
 	}
 	a := pyval.Str(p)
 	if !slices.Contains(climate.HVACActions, a) {
-		c.m.log.Warn(fmt.Sprintf("Invalid %s action: %s", pyval.Repr(actions), a))
+		c.m.log.Warn(fmt.Sprintf("Invalid %s action: %s", climateHVACActionsRepr, a))
 		return nil
 	}
 	c.AttrHVACAction = &a

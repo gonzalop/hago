@@ -216,12 +216,18 @@ func TestUnsubscribe(t *testing.T) {
 	b.expect(t, "1", false)
 	a.none(t)
 	ub()
-	time.Sleep(200 * time.Millisecond) // the unsubscribe cooldown
-	c.mu.Lock()
-	left := len(c.filters) + len(c.unsubs)
-	c.mu.Unlock()
-	if left != 0 {
-		t.Errorf("%d filters or unsubscribes left", left)
+	deadline := time.Now().Add(2 * time.Second)
+	for {
+		c.mu.Lock()
+		left := len(c.filters) + len(c.unsubs)
+		c.mu.Unlock()
+		if left == 0 {
+			break
+		}
+		if time.Now().After(deadline) {
+			t.Fatalf("%d filters or unsubscribes left", left)
+		}
+		time.Sleep(10 * time.Millisecond)
 	}
 	publish(t, p, pre+"x", "2", false)
 	b.none(t)
@@ -231,24 +237,25 @@ func TestSubscribeBatches(t *testing.T) {
 	host, port := brokerAddr(t)
 	pre := prefix()
 	c := start(t, Config{Broker: host, Port: port}, ClientOptions{})
-	var mu sync.Mutex
-	var batches [][]TopicQoS
+	batchCh := make(chan []TopicQoS, 4)
 	c.mu.Lock()
 	c.onDone[-1] = func(done []TopicQoS) {
-		mu.Lock()
-		batches = append(batches, done)
-		mu.Unlock()
+		batchCh <- done
 	}
 	c.mu.Unlock()
 	c.Subscribe(pre+"t", 0, func(Message) {})
 	c.Subscribe(pre+"t", 2, func(Message) {})
 	c.Subscribe(pre+"u", 1, func(Message) {})
 	subscribed(t, c, pre+"u", 1)
-	mu.Lock()
-	defer mu.Unlock()
+	var batch []TopicQoS
+	select {
+	case batch = <-batchCh:
+	case <-time.After(3 * time.Second):
+		t.Fatal("timed out waiting for subscribe batch")
+	}
 	want := []TopicQoS{{pre + "t", 2}, {pre + "u", 1}}
-	if len(batches) != 1 || len(batches[0]) != 2 || batches[0][0] != want[0] || batches[0][1] != want[1] {
-		t.Errorf("batches %v, want one %v", batches, want)
+	if len(batch) != 2 || batch[0] != want[0] || batch[1] != want[1] || len(batchCh) != 0 {
+		t.Errorf("batch %v (extra=%d), want one %v", batch, len(batchCh), want)
 	}
 }
 

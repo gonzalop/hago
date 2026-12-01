@@ -5,7 +5,6 @@ package mqtt
 
 import (
 	"context"
-	"fmt"
 	"math"
 	"slices"
 	"sort"
@@ -424,8 +423,59 @@ func joinInts(c []int64) string {
 }
 
 // lightTrack snapshots the light attributes a subscription tracks.
+type lightStateKey struct {
+	hasIsOn, isOn bool
+	hasBright     bool
+	bright        int64
+	hasColorMode  bool
+	colorMode     string
+	hasColorTemp  bool
+	colorTemp     int64
+	hasEffect     bool
+	effect        string
+	hasHS         bool
+	hs            [2]float64
+	hasRGB        bool
+	rgb           [3]int64
+	hasRGBW       bool
+	rgbw          [4]int64
+	hasRGBWW      bool
+	rgbww         [5]int64
+	hasXY         bool
+	xy            [2]float64
+}
+
 func (l *lightBase) lightTrack() any {
-	return fmt.Sprint(pyval.Ptr(l.AttrIsOn), pyval.Ptr(l.AttrBrightness), pyval.Ptr(l.AttrColorMode), pyval.Ptr(l.AttrColorTempKelvin),
-		pyval.Ptr(l.AttrEffect), pyval.Ptr(l.AttrHSColor), pyval.Ptr(l.AttrRGBColor), pyval.Ptr(l.AttrRGBWColor),
-		pyval.Ptr(l.AttrRGBWWColor), pyval.Ptr(l.AttrXYColor))
+	var k lightStateKey
+	if l.AttrIsOn != nil {
+		k.hasIsOn, k.isOn = true, *l.AttrIsOn
+	}
+	if l.AttrBrightness != nil {
+		k.hasBright, k.bright = true, *l.AttrBrightness
+	}
+	if l.AttrColorMode != nil {
+		k.hasColorMode, k.colorMode = true, *l.AttrColorMode
+	}
+	if l.AttrColorTempKelvin != nil {
+		k.hasColorTemp, k.colorTemp = true, *l.AttrColorTempKelvin
+	}
+	if l.AttrEffect != nil {
+		k.hasEffect, k.effect = true, *l.AttrEffect
+	}
+	if l.AttrHSColor != nil {
+		k.hasHS, k.hs = true, *l.AttrHSColor
+	}
+	if l.AttrRGBColor != nil {
+		k.hasRGB, k.rgb = true, *l.AttrRGBColor
+	}
+	if l.AttrRGBWColor != nil {
+		k.hasRGBW, k.rgbw = true, *l.AttrRGBWColor
+	}
+	if l.AttrRGBWWColor != nil {
+		k.hasRGBWW, k.rgbww = true, *l.AttrRGBWWColor
+	}
+	if l.AttrXYColor != nil {
+		k.hasXY, k.xy = true, *l.AttrXYColor
+	}
+	return k
 }

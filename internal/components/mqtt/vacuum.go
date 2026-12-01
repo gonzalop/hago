@@ -139,6 +139,8 @@ func (v *mqttVacuum) stateMessageReceived(msg receiveMessage) error {
 	switch p := msg.Payload.(type) {
 	case string:
 		raw = []byte(p)
+	case []byte:
+		raw = p
 	case pyval.Bytes:
 		raw = p
 	}

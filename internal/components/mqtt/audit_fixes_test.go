@@ -9,6 +9,7 @@ import (
 
 	"github.com/gonzalop/hago/internal/components/cover"
 	"github.com/gonzalop/hago/internal/components/light"
+	"github.com/gonzalop/hago/internal/components/vacuum"
 	"github.com/gonzalop/hago/internal/configentries"
 	"github.com/gonzalop/hago/internal/pyval"
 )
@@ -326,4 +327,36 @@ func TestConcurrentDiscoveryCallbackAndRemovedFromRegistry(t *testing.T) {
 		})
 	}()
 	wg.Wait()
+}
+
+func TestVacuumStateMessageAcceptsRawBytes(t *testing.T) {
+	_, mq, _, _, _, _ := setupDeviceTriggerTest(t)
+	sc := newSchemas(mq.o.Template, mq.log)
+	_, vacDisc := sc.vacuumPlatform()
+
+	c, err := vacDisc(pyval.DictOf("state_topic", "v/state", "encoding", ""))
+	if err != nil {
+		t.Fatal(err)
+	}
+	v := newVacuum(mq, c.(*pyval.Dict), nil, nil).(*mqttVacuum)
+	if err := v.stateMessageReceived(receiveMessage{
+		Topic:   "v/state",
+		Payload: []byte(`{"state":"cleaning"}`),
+	}); err != nil {
+		t.Fatal(err)
+	}
+	if v.AttrActivity == nil || *v.AttrActivity != vacuum.ActivityCleaning {
+		t.Fatalf("AttrActivity = %v, want %q", v.AttrActivity, vacuum.ActivityCleaning)
+	}
+}
+
+func TestLightTrackDistinguishesNilAndNilString(t *testing.T) {
+	var l lightBase
+	kNil := l.lightTrack()
+	s := "<nil>"
+	l.AttrEffect = &s
+	kStr := l.lightTrack()
+	if kNil == kStr {
+		t.Fatalf("lightTrack collided between nil and \"<nil>\"")
+	}
 }

@@ -67,6 +67,9 @@ func b64val(c byte) (byte, bool) {
 // counts at the end.
 func b64decode(p []byte) ([]byte, error) {
 	var out []byte
+	if n := len(p) / 4 * 3; n > 0 {
+		out = make([]byte, 0, n)
+	}
 	quad, pads := 0, 0
 	var left byte
 	for _, c := range p {

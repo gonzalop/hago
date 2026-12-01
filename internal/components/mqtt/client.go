@@ -417,7 +417,9 @@ func (c *Client) Publish(ctx context.Context, topic string, payload []byte, qos 
 	if c.IsMQTTv5() && cli.ServerCapabilities().TopicAliasMaximum > 0 {
 		opts = append(opts, mq.WithAlias())
 	}
-	c.log.Debug(fmt.Sprintf("Transmitting%s message on %s: '%s', qos: %d", retainedWord(retain), topic, payload, qos))
+	if c.log.Enabled(ctx, slog.LevelDebug) {
+		c.log.Debug(fmt.Sprintf("Transmitting%s message on %s: '%s', qos: %d", retainedWord(retain), topic, payload, qos))
+	}
 	return c.waitAck(ctx, cli.Publish(ctx, topic, payload, opts...), topic)
 }
 
@@ -969,7 +971,9 @@ func (c *Client) deliver(filterTopic string, m mq.Message) {
 		cbs = append(cbs, s.cb)
 	}
 	c.mu.Unlock()
-	c.log.Debug(fmt.Sprintf("Received%s message on %s (qos=%d): %s", retainedWord(m.Retained), m.Topic, m.QoS, truncate(m.Payload)))
+	if c.log.Enabled(context.Background(), slog.LevelDebug) {
+		c.log.Debug(fmt.Sprintf("Received%s message on %s (qos=%d): %s", retainedWord(m.Retained), m.Topic, m.QoS, truncate(m.Payload)))
+	}
 	msg := Message{
 		Topic: m.Topic, Payload: m.Payload, QoS: byte(m.QoS), Retain: m.Retained,
 		SubscribedTopic: filterTopic, Timestamp: time.Now(),

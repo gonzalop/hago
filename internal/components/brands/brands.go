@@ -4,13 +4,13 @@ package brands
 
 import (
 	"crypto/rand"
+	"crypto/subtle"
 	"encoding/hex"
 	"io"
 	"net/http"
 	"os"
 	"path/filepath"
 	"regexp"
-	"slices"
 	"strings"
 	"sync"
 	"time"
@@ -70,9 +70,10 @@ type service struct {
 	cacheDir string
 	offline  bool
 
-	mu     sync.RWMutex
-	tokens []string // up to 2 tokens (previous + current)
-	mem    map[string]cacheEntry
+	mu         sync.RWMutex
+	tokens     []string // up to 2 tokens (previous + current)
+	mem        map[string]cacheEntry
+	refreshing map[string]struct{}
 }
 
 // Setup registers brands/access_token, rotates the token, and when opts.HTTP
@@ -99,13 +100,14 @@ func setup(h *core.Hass, ws *wsapi.API, opts ...Options) *service {
 		cacheDir = filepath.Join(o.ConfigDir, ".cache", Domain)
 	}
 	s := &service{
-		hass:     h,
-		cdnURL:   cdn,
-		client:   client,
-		cacheDir: cacheDir,
-		offline:  o.Offline,
-		tokens:   []string{newToken()},
-		mem:      map[string]cacheEntry{},
+		hass:       h,
+		cdnURL:     cdn,
+		client:     client,
+		cacheDir:   cacheDir,
+		offline:    o.Offline,
+		tokens:     []string{newToken()},
+		mem:        map[string]cacheEntry{},
+		refreshing: map[string]struct{}{},
 	}
 
 	h.TrackTimeInterval(tokenChangeInterval, func(time.Time) {
@@ -177,9 +179,13 @@ func (s *service) authenticate(w http.ResponseWriter, r *http.Request) bool {
 	}
 	if q := r.URL.Query().Get("token"); q != "" {
 		s.mu.RLock()
-		ok := slices.Contains(s.tokens, q)
+		var match int
+		qb := []byte(q)
+		for _, tok := range s.tokens {
+			match |= subtle.ConstantTimeCompare([]byte(tok), qb)
+		}
 		s.mu.RUnlock()
-		if ok {
+		if match == 1 {
 			return true
 		}
 	}
@@ -256,7 +262,7 @@ func (s *service) getImageData(r *http.Request, cdnPath, cacheSubpath string) []
 	now := time.Now()
 	if data, fetchedAt, ok := s.readCache(cacheSubpath); ok {
 		if !s.offline && now.Sub(fetchedAt) > cacheTTL {
-			go s.fetchAndCache(cdnPath, cacheSubpath)
+			s.startRefresh(cdnPath, cacheSubpath)
 		}
 		return data
 	}
@@ -264,6 +270,27 @@ func (s *service) getImageData(r *http.Request, cdnPath, cacheSubpath string) []
 		return nil
 	}
 	return s.fetchAndCacheCtx(r, cdnPath, cacheSubpath)
+}
+
+func (s *service) startRefresh(cdnPath, cacheSubpath string) {
+	s.mu.Lock()
+	if _, ok := s.refreshing[cacheSubpath]; ok {
+		s.mu.Unlock()
+		return
+	}
+	if s.refreshing == nil {
+		s.refreshing = map[string]struct{}{}
+	}
+	s.refreshing[cacheSubpath] = struct{}{}
+	s.mu.Unlock()
+	go func() {
+		defer func() {
+			s.mu.Lock()
+			delete(s.refreshing, cacheSubpath)
+			s.mu.Unlock()
+		}()
+		s.fetchAndCache(cdnPath, cacheSubpath)
+	}()
 }
 
 func (s *service) readCache(cacheSubpath string) (data []byte, fetchedAt time.Time, ok bool) {

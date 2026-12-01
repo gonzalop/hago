@@ -8,8 +8,10 @@ import (
 	"os"
 	"path/filepath"
 	"strconv"
+	"sync"
 	"sync/atomic"
 	"testing"
+	"time"
 
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/httpapi"
@@ -167,5 +169,54 @@ func TestBrandsCacheBoundedOn404Flood(t *testing.T) {
 	}
 	if len(entries) != 0 {
 		t.Fatalf("expected no disk files written for 404 entries, got %d", len(entries))
+	}
+}
+
+func TestBrandsStaleRefreshDeduplicated(t *testing.T) {
+	var hits atomic.Int32
+	started := make(chan struct{})
+	release := make(chan struct{})
+	var startOnce sync.Once
+
+	cdn := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		hits.Add(1)
+		startOnce.Do(func() { close(started) })
+		<-release
+		_, _ = w.Write([]byte("\x89PNG\r\n\x1a\nfresh"))
+	}))
+	defer cdn.Close()
+
+	svc := &service{
+		cdnURL:     cdn.URL,
+		client:     cdn.Client(),
+		mem:        map[string]cacheEntry{"integrations/demo/icon.png": {data: []byte("stale"), fetchedAt: time.Now().Add(-cacheTTL - time.Hour)}},
+		refreshing: map[string]struct{}{},
+	}
+
+	var wg sync.WaitGroup
+	for range 10 {
+		wg.Go(func() {
+			got := svc.getImageData(nil, "demo/icon.png", "integrations/demo/icon.png")
+			if string(got) != "stale" {
+				t.Errorf("got %q, want stale", got)
+			}
+		})
+	}
+	wg.Wait()
+	<-started
+	close(release)
+
+	deadline := time.Now().Add(2 * time.Second)
+	for time.Now().Before(deadline) {
+		svc.mu.RLock()
+		_, busy := svc.refreshing["integrations/demo/icon.png"]
+		svc.mu.RUnlock()
+		if !busy {
+			break
+		}
+		time.Sleep(5 * time.Millisecond)
+	}
+	if got := hits.Load(); got != 1 {
+		t.Fatalf("CDN hits = %d, want 1", got)
 	}
 }
