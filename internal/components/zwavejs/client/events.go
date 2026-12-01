@@ -130,13 +130,21 @@ type rawValueEventArgs struct {
 	HasNewValue      bool           `json:"-"`
 }
 
-func parseValueEventArgs(raw json.RawMessage) (rawValueEventArgs, map[string]any, error) {
+func rawArgsMap(rawMap map[string]any) map[string]any {
+	if rawMap == nil {
+		return nil
+	}
+	m, _ := rawMap["args"].(map[string]any)
+	return m
+}
+
+func parseValueEventArgs(raw json.RawMessage, rawMap map[string]any) (rawValueEventArgs, map[string]any, error) {
 	var args rawValueEventArgs
 	if err := json.Unmarshal(raw, &args); err != nil {
 		return args, nil, err
 	}
-	var m map[string]any
-	if err := json.Unmarshal(raw, &m); err == nil {
+	m := rawArgsMap(rawMap)
+	if m != nil {
 		_, args.HasNewValue = m["newValue"]
 	}
 	return args, m, nil
@@ -353,7 +361,7 @@ func (d *Driver) handleNodeEvent(env rawEventEnvelope, rawMap map[string]any) er
 		d.mu.Unlock()
 
 	case "value added":
-		args, argsMap, err := parseValueEventArgs(env.Args)
+		args, argsMap, err := parseValueEventArgs(env.Args, rawMap)
 		if err != nil {
 			return err
 		}
@@ -385,7 +393,7 @@ func (d *Driver) handleNodeEvent(env rawEventEnvelope, rawMap map[string]any) er
 		d.mu.Unlock()
 
 	case "value updated":
-		args, argsMap, err := parseValueEventArgs(env.Args)
+		args, argsMap, err := parseValueEventArgs(env.Args, rawMap)
 		if err != nil {
 			return err
 		}
@@ -433,7 +441,7 @@ func (d *Driver) handleNodeEvent(env rawEventEnvelope, rawMap map[string]any) er
 		d.mu.Unlock()
 
 	case "value removed":
-		args, argsMap, err := parseValueEventArgs(env.Args)
+		args, argsMap, err := parseValueEventArgs(env.Args, rawMap)
 		if err != nil {
 			return err
 		}
@@ -452,7 +460,7 @@ func (d *Driver) handleNodeEvent(env rawEventEnvelope, rawMap map[string]any) er
 		d.mu.Unlock()
 
 	case "metadata updated":
-		args, argsMap, err := parseValueEventArgs(env.Args)
+		args, argsMap, err := parseValueEventArgs(env.Args, rawMap)
 		if err != nil {
 			return err
 		}
@@ -472,10 +480,7 @@ func (d *Driver) handleNodeEvent(env rawEventEnvelope, rawMap map[string]any) er
 		d.mu.Unlock()
 
 	case "notification":
-		var argsMap map[string]any
-		if len(env.Args) > 0 {
-			_ = json.Unmarshal(env.Args, &argsMap)
-		}
+		argsMap := rawArgsMap(rawMap)
 		ev.Args = argsMap
 		ev.Notification = &NotificationEvent{
 			NodeID:       env.NodeID,
@@ -492,19 +497,12 @@ func (d *Driver) handleNodeEvent(env rawEventEnvelope, rawMap map[string]any) er
 			}
 		}
 		vn.NodeID = env.NodeID
-		var argsMap map[string]any
-		if len(env.Args) > 0 {
-			_ = json.Unmarshal(env.Args, &argsMap)
-		}
-		ev.Args = argsMap
+		ev.Args = rawArgsMap(rawMap)
 		ev.ValueNotification = &vn
 
 	default:
-		if len(env.Args) > 0 {
-			var argsMap map[string]any
-			if err := json.Unmarshal(env.Args, &argsMap); err == nil {
-				ev.Args = argsMap
-			}
+		if argsMap := rawArgsMap(rawMap); argsMap != nil {
+			ev.Args = argsMap
 		}
 	}
 

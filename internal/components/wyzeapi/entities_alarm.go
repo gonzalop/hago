@@ -65,6 +65,7 @@ func (a *wyzeHomeMonitoring) applyMode(mode wyze.HMSMode) {
 		a.mu.Unlock()
 		return
 	}
+	a.mu.Unlock()
 	var state string
 	switch mode {
 	case wyze.HMSModeAway:
@@ -74,11 +75,11 @@ func (a *wyzeHomeMonitoring) applyMode(mode wyze.HMSMode) {
 	case wyze.HMSModeDisarmed, wyze.HMSModeChanging:
 		state = alarmcontrolpanel.StateDisarmed
 	default:
-		a.mu.Unlock()
 		return
 	}
-	a.AttrAlarmState = &state
-	a.mu.Unlock()
+	a.Mutate(func() {
+		a.AttrAlarmState = &state
+	})
 	writeStateIfAdded(a)
 }
 
@@ -87,10 +88,12 @@ func (a *wyzeHomeMonitoring) AlarmDisarm(ctx context.Context, _ *string) error {
 		return fmt.Errorf("wyzeapi: disarm HMS: %w", err)
 	}
 	a.mu.Lock()
-	state := alarmcontrolpanel.StateDisarmed
-	a.AttrAlarmState = &state
 	a.outOfSync = true
 	a.mu.Unlock()
+	state := alarmcontrolpanel.StateDisarmed
+	a.Mutate(func() {
+		a.AttrAlarmState = &state
+	})
 	writeStateIfAdded(a)
 	return nil
 }
@@ -100,10 +103,12 @@ func (a *wyzeHomeMonitoring) AlarmArmHome(ctx context.Context, _ *string) error 
 		return fmt.Errorf("wyzeapi: arm home HMS: %w", err)
 	}
 	a.mu.Lock()
-	state := alarmcontrolpanel.StateArmedHome
-	a.AttrAlarmState = &state
 	a.outOfSync = true
 	a.mu.Unlock()
+	state := alarmcontrolpanel.StateArmedHome
+	a.Mutate(func() {
+		a.AttrAlarmState = &state
+	})
 	writeStateIfAdded(a)
 	return nil
 }
@@ -113,10 +118,12 @@ func (a *wyzeHomeMonitoring) AlarmArmAway(ctx context.Context, _ *string) error 
 		return fmt.Errorf("wyzeapi: arm away HMS: %w", err)
 	}
 	a.mu.Lock()
-	state := alarmcontrolpanel.StateArmedAway
-	a.AttrAlarmState = &state
 	a.outOfSync = true
 	a.mu.Unlock()
+	state := alarmcontrolpanel.StateArmedAway
+	a.Mutate(func() {
+		a.AttrAlarmState = &state
+	})
 	writeStateIfAdded(a)
 	return nil
 }

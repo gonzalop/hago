@@ -422,7 +422,7 @@ func (s *Script) run(ctx context.Context, runVars *pyval.Dict, scope *Variables,
 			trace.SetExecution(ctx, "failed_single", nil)
 			return nil, nil
 		}
-		if s.mode != ModeRestart && s.Runs() == s.maxRuns {
+		if s.mode != ModeRestart && s.Runs() >= s.maxRuns {
 			if s.maxExceeded != "SILENT" {
 				s.log(logSeverity[s.maxExceeded], "Maximum number of runs exceeded")
 			}
@@ -459,7 +459,29 @@ func (s *Script) run(ctx context.Context, runVars *pyval.Dict, scope *Variables,
 	r := &run{s: s, vars: variables, hctx: hctx, logExceptions: s.logExceptions, step: -1,
 		stop: core.NewFuture(), stopped: core.NewFuture(), conversationResponse: Undefined, queued: s.mode == ModeQueued}
 	s.mu.Lock()
+	if s.unloaded {
+		s.mu.Unlock()
+		return nil, &RuntimeError{fmt.Sprintf("Cannot run script '%s' after it has been unloaded", s.Name)}
+	}
 	existing := len(s.runs) > 0
+	if existing {
+		if s.mode == ModeSingle {
+			s.mu.Unlock()
+			if s.maxExceeded != "SILENT" {
+				s.log(logSeverity[s.maxExceeded], "Already running")
+			}
+			trace.SetExecution(ctx, "failed_single", nil)
+			return nil, nil
+		}
+		if s.mode != ModeRestart && len(s.runs) >= s.maxRuns {
+			s.mu.Unlock()
+			if s.maxExceeded != "SILENT" {
+				s.log(logSeverity[s.maxExceeded], "Maximum number of runs exceeded")
+			}
+			trace.SetExecution(ctx, "failed_max_runs", nil)
+			return nil, nil
+		}
+	}
 	s.runs = append(s.runs, r)
 	s.mu.Unlock()
 	if s.mode == ModeRestart && existing {

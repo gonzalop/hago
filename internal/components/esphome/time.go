@@ -50,7 +50,7 @@ func (e *esphomeTime) AddedToHass(context.Context) error {
 
 func (e *esphomeTime) SetValue(_ context.Context, value pyval.Time) error {
 	return e.esp.sendCommand(&pb.TimeCommandRequest{
-		Key:      e.esp.key,
+		Key:      e.esp.currentKey(),
 		Hour:     uint32(value.Hour),
 		Minute:   uint32(value.Minute),
 		Second:   uint32(value.Second),

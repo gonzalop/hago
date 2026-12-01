@@ -67,19 +67,21 @@ func newWyzeSensorBinary(dev wyze.Sensor) *wyzeSensorBinary {
 	_ = extras.Set("mac", uid)
 	s.Attr.ExtraStateAttributes = entity.Set(extras)
 
-	s.syncLocked(dev)
+	s.syncAttrs(dev)
 	return s
 }
 
-func (s *wyzeSensorBinary) syncLocked(dev wyze.Sensor) {
-	s.dev = dev
+func (s *wyzeSensorBinary) syncAttrs(dev wyze.Sensor) {
 	on := dev.Detected
-	s.AttrIsOn = &on
+	s.Mutate(func() {
+		s.AttrIsOn = &on
+	})
 }
 
 func (s *wyzeSensorBinary) applySensor(dev wyze.Sensor) {
 	s.mu.Lock()
-	s.syncLocked(dev)
+	s.dev = dev
 	s.mu.Unlock()
+	s.syncAttrs(dev)
 	writeStateIfAdded(s)
 }

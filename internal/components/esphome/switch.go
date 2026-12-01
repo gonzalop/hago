@@ -50,7 +50,7 @@ func (e *esphomeSwitch) AddedToHass(context.Context) error {
 
 func (e *esphomeSwitch) TurnOn(_ context.Context, _ *pyval.Dict) error {
 	return e.esp.sendCommand(&pb.SwitchCommandRequest{
-		Key:      e.esp.key,
+		Key:      e.esp.currentKey(),
 		State:    true,
 		DeviceId: e.esp.deviceID,
 	})
@@ -58,7 +58,7 @@ func (e *esphomeSwitch) TurnOn(_ context.Context, _ *pyval.Dict) error {
 
 func (e *esphomeSwitch) TurnOff(_ context.Context, _ *pyval.Dict) error {
 	return e.esp.sendCommand(&pb.SwitchCommandRequest{
-		Key:      e.esp.key,
+		Key:      e.esp.currentKey(),
 		State:    false,
 		DeviceId: e.esp.deviceID,
 	})

@@ -439,7 +439,13 @@ func findConfigValueEndpoint(node *Node, endpoint int, param any, bitmask *int) 
 			}
 		case string:
 			if cv.Metadata.Label == p || cv.PropertyName == p || cv.PropertyKeyName == p {
-				matches = append(matches, cv)
+				if bitmask != nil {
+					if cv.PropertyKey != nil && cv.PropertyKey.IsInt && cv.PropertyKey.Int == *bitmask {
+						matches = append(matches, cv)
+					}
+				} else if cv.PropertyKey == nil || !cv.PropertyKey.Valid || cv.PropertyKeyName == p {
+					matches = append(matches, cv)
+				}
 			}
 		}
 	}

@@ -54,7 +54,7 @@ func (e *esphomeDate) AddedToHass(ctx context.Context) error {
 
 func (e *esphomeDate) SetValue(_ context.Context, value pyval.Date) error {
 	return e.esp.sendCommand(&pb.DateCommandRequest{
-		Key:      e.esp.key,
+		Key:      e.esp.currentKey(),
 		Year:     uint32(value.Year),
 		Month:    uint32(value.Month),
 		Day:      uint32(value.Day),

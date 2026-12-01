@@ -399,8 +399,9 @@ func TestDeepSleepStateCachingAndAvailability(t *testing.T) {
 	fn.sendToLatest(&pb.DisconnectRequest{})
 	fn.waitForMsg(t, func(m proto.Message) bool { _, ok := m.(*pb.DisconnectResponse); return ok })
 
-	// Give onDisconnect a moment to persist deep sleep state & update availability.
+	// Wait for onDisconnect to update availability and persist deep-sleep states.
 	deadline := time.Now().Add(2 * time.Second)
+	saved := false
 	for time.Now().Before(deadline) {
 		rd := env1.esp.RuntimeData(entry.EntryID)
 		if rd != nil {
@@ -408,10 +409,16 @@ func TestDeepSleepStateCachingAndAvailability(t *testing.T) {
 			ed, av := rd.ExpectedDisconnect, rd.Available
 			rd.mu.RUnlock()
 			if ed && !av {
-				break
+				if snap, err := rd.Store.Load(); err == nil && snap != nil && snap.ExpectedDisconnect && len(snap.States) >= 2 {
+					saved = true
+					break
+				}
 			}
 		}
 		time.Sleep(10 * time.Millisecond)
+	}
+	if !saved {
+		t.Fatal("timed out waiting for deep-sleep disconnect and store save")
 	}
 
 	if st := env1.hass.States.Get("sensor.garden_sensor_soil_moisture"); st == nil || st.State != "42.0" {

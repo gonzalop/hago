@@ -69,41 +69,31 @@ func newWyzeThermostat(h *hub, dev wyze.Thermostat) *wyzeThermostat {
 	t.AttrFanModes = []string{climate.FanAuto, climateFanOn}
 	t.AttrPresetModes = []string{climatePresetHome, climatePresetAway, climatePresetSlp}
 
-	t.syncLocked(dev)
+	t.syncAttrs(dev)
 	return t
 }
 
-func (t *wyzeThermostat) syncLocked(dev wyze.Thermostat) {
-	t.dev = dev
-	t.Attr.Available = entity.Set(dev.Available)
-
+func (t *wyzeThermostat) syncAttrs(dev wyze.Thermostat) {
 	curTemp := dev.Temperature
-	t.AttrNativeCurrentTemperature = &curTemp
-	t.AttrCurrentHumidity = int64(dev.Humidity)
-
 	high := float64(dev.CoolSetPoint)
 	low := float64(dev.HeatSetPoint)
-	t.AttrNativeTargetTemperatureHigh = &high
-	t.AttrNativeTargetTemperatureLow = &low
 
 	var hvacMode string
+	var targetTemp *float64
 	switch dev.HVACMode {
 	case wyze.ThermostatHVACAuto:
 		hvacMode = climate.HVACAuto
-		t.AttrNativeTargetTemperature = nil
 	case wyze.ThermostatHVACHeat:
 		hvacMode = climate.HVACHeat
 		target := low
-		t.AttrNativeTargetTemperature = &target
+		targetTemp = &target
 	case wyze.ThermostatHVACCool:
 		hvacMode = climate.HVACCool
 		target := high
-		t.AttrNativeTargetTemperature = &target
+		targetTemp = &target
 	default:
 		hvacMode = climate.HVACOff
-		t.AttrNativeTargetTemperature = nil
 	}
-	t.AttrHVACMode = &hvacMode
 
 	var action string
 	switch dev.HVACState {
@@ -116,13 +106,11 @@ func (t *wyzeThermostat) syncLocked(dev wyze.Thermostat) {
 	default:
 		action = "off"
 	}
-	t.AttrHVACAction = &action
 
 	fanMode := climate.FanAuto
 	if dev.FanMode == wyze.ThermostatFanOn {
 		fanMode = climateFanOn
 	}
-	t.AttrFanMode = &fanMode
 
 	preset := climatePresetHome
 	switch dev.Preset {
@@ -131,7 +119,19 @@ func (t *wyzeThermostat) syncLocked(dev wyze.Thermostat) {
 	case wyze.ThermostatPresetSleep:
 		preset = climatePresetSlp
 	}
-	t.AttrPresetMode = &preset
+
+	t.Mutate(func() {
+		t.Attr.Available = entity.Set(dev.Available)
+		t.AttrNativeCurrentTemperature = &curTemp
+		t.AttrCurrentHumidity = int64(dev.Humidity)
+		t.AttrNativeTargetTemperatureHigh = &high
+		t.AttrNativeTargetTemperatureLow = &low
+		t.AttrNativeTargetTemperature = targetTemp
+		t.AttrHVACMode = &hvacMode
+		t.AttrHVACAction = &action
+		t.AttrFanMode = &fanMode
+		t.AttrPresetMode = &preset
+	})
 }
 
 func (t *wyzeThermostat) applyThermostat(dev wyze.Thermostat) {
@@ -141,8 +141,9 @@ func (t *wyzeThermostat) applyThermostat(dev wyze.Thermostat) {
 		t.mu.Unlock()
 		return
 	}
-	t.syncLocked(dev)
+	t.dev = dev
 	t.mu.Unlock()
+	t.syncAttrs(dev)
 	writeStateIfAdded(t)
 }
 
@@ -220,8 +221,9 @@ func (t *wyzeThermostat) SetTemperature(ctx context.Context, kwargs *pyval.Dict)
 
 	t.mu.Lock()
 	t.outOfSync = true
-	t.syncLocked(dev)
+	t.dev = dev
 	t.mu.Unlock()
+	t.syncAttrs(dev)
 	writeStateIfAdded(t)
 	return nil
 }
@@ -251,8 +253,9 @@ func (t *wyzeThermostat) SetHVACMode(ctx context.Context, mode string) error {
 	dev = t.dev
 	dev.HVACMode = wyzeMode
 	t.outOfSync = true
-	t.syncLocked(dev)
+	t.dev = dev
 	t.mu.Unlock()
+	t.syncAttrs(dev)
 	writeStateIfAdded(t)
 	return nil
 }
@@ -278,8 +281,9 @@ func (t *wyzeThermostat) SetFanMode(ctx context.Context, mode string) error {
 	dev = t.dev
 	dev.FanMode = wyzeMode
 	t.outOfSync = true
-	t.syncLocked(dev)
+	t.dev = dev
 	t.mu.Unlock()
+	t.syncAttrs(dev)
 	writeStateIfAdded(t)
 	return nil
 }
@@ -307,8 +311,9 @@ func (t *wyzeThermostat) SetPresetMode(ctx context.Context, mode string) error {
 	dev = t.dev
 	dev.Preset = wyzePreset
 	t.outOfSync = true
-	t.syncLocked(dev)
+	t.dev = dev
 	t.mu.Unlock()
+	t.syncAttrs(dev)
 	writeStateIfAdded(t)
 	return nil
 }

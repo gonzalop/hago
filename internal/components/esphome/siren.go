@@ -61,7 +61,7 @@ func (e *esphomeSiren) AddedToHass(context.Context) error {
 
 func (e *esphomeSiren) TurnOn(_ context.Context, params *pyval.Dict) error {
 	req := &pb.SirenCommandRequest{
-		Key:      e.esp.key,
+		Key:      e.esp.currentKey(),
 		HasState: true,
 		State:    true,
 		DeviceId: e.esp.deviceID,
@@ -91,7 +91,7 @@ func (e *esphomeSiren) TurnOn(_ context.Context, params *pyval.Dict) error {
 
 func (e *esphomeSiren) TurnOff(context.Context, *pyval.Dict) error {
 	return e.esp.sendCommand(&pb.SirenCommandRequest{
-		Key:      e.esp.key,
+		Key:      e.esp.currentKey(),
 		HasState: true,
 		State:    false,
 		DeviceId: e.esp.deviceID,

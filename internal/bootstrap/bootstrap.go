@@ -14,6 +14,7 @@ import (
 	"path/filepath"
 	"runtime"
 	"strings"
+	"sync"
 	"time"
 
 	"github.com/gonzalop/hago/internal/automation/cv"
@@ -364,6 +365,7 @@ func Start(o Options) (*Instance, error) {
 			Notify: notifications.Notify, YAML: httpSection, InvalidYAML: !httpOK,
 			Listen: o.HTTPListen, ListenMode: o.HTTPListenMode})
 		if err != nil {
+			in.Stop(context.Background())
 			return nil, err
 		}
 		in.HTTP, in.HTTPConfig = srv, store
@@ -564,8 +566,11 @@ func Start(o Options) (*Instance, error) {
 		}
 		var extra []string
 		booted := false // extra applied: later setups add their components
+		var templateMu sync.Mutex
 		templateUp := false
 		setupTemplate := func() error {
+			templateMu.Lock()
+			defer templateMu.Unlock()
 			if templateUp {
 				return nil
 			}

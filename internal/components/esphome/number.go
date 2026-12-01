@@ -73,7 +73,7 @@ func (e *esphomeNumber) AddedToHass(ctx context.Context) error {
 
 func (e *esphomeNumber) SetNativeValue(_ context.Context, value float64) error {
 	return e.esp.sendCommand(&pb.NumberCommandRequest{
-		Key:      e.esp.key,
+		Key:      e.esp.currentKey(),
 		State:    float32(value),
 		DeviceId: e.esp.deviceID,
 	})

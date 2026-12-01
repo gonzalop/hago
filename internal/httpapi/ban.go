@@ -171,15 +171,17 @@ func (s *Server) ProcessWrongLogin(r *http.Request) {
 	ri := Info(r)
 	remote := ri.Remote
 	banned := false
-	if s.bans != nil {
+	if s.bans != nil && remote.IsValid() {
 		banned = s.bans.countWrongLogin(remote)
 	}
 	host := remote.String()
-	ctx, cancel := context.WithTimeout(r.Context(), reverseDNSTimeout)
-	if names, err := s.lookupAddr(ctx, host); err == nil && len(names) > 0 {
-		host = trimDot(names[0])
+	if remote.IsValid() {
+		ctx, cancel := context.WithTimeout(r.Context(), reverseDNSTimeout)
+		if names, err := s.lookupAddr(ctx, host); err == nil && len(names) > 0 {
+			host = trimDot(names[0])
+		}
+		cancel()
 	}
-	cancel()
 	base := fmt.Sprintf("Login attempt or request with invalid authentication from %s (%s).", host, remote)
 	s.log.Warn(fmt.Sprintf("%s Requested URL: '%s'. (%s)", base, r.URL.RequestURI(), pyNone(r.Header.Get("User-Agent"))))
 	if s.notify != nil {

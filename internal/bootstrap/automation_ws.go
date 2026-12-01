@@ -167,24 +167,33 @@ func registerAutomationWS(ws *wsapi.API, eng *script.Engine, log *slog.Logger) {
 				c.SendEvent(m.ID, next)
 			}
 
-			unsubState, _ := eng.Hass.Bus.Listen(core.EventStateChanged, func(*core.Event) {
-				evaluate()
-			}, nil)
-			unsubTick := eng.Hass.TrackTimeInterval(time.Second, func(time.Time) {
-				evaluate()
-			})
+			var unsubState, unsubTick func()
 			c.Subscribe(m.ID, func() {
 				mu.Lock()
 				closed = true
+				us, ut := unsubState, unsubTick
+				unsubState, unsubTick = nil, nil
 				mu.Unlock()
-				if unsubState != nil {
-					unsubState()
+				if us != nil {
+					us()
 				}
-				if unsubTick != nil {
-					unsubTick()
+				if ut != nil {
+					ut()
 				}
 			})
+			mu.Lock()
+			if closed {
+				mu.Unlock()
+				return nil
+			}
+			unsubState, _ = eng.Hass.Bus.Listen(core.EventStateChanged, func(*core.Event) {
+				evaluate()
+			}, nil)
+			unsubTick = eng.Hass.TrackTimeInterval(time.Second, func(time.Time) {
+				evaluate()
+			})
 			c.SendResult(m.ID, nil)
+			mu.Unlock()
 			evaluate()
 			return nil
 		},

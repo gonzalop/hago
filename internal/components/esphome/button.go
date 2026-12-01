@@ -39,7 +39,7 @@ func (e *esphomeButton) AddedToHass(ctx context.Context) error {
 
 func (e *esphomeButton) Press(context.Context) error {
 	return e.esp.sendCommand(&pb.ButtonCommandRequest{
-		Key:      e.esp.key,
+		Key:      e.esp.currentKey(),
 		DeviceId: e.esp.deviceID,
 	})
 }

@@ -144,7 +144,8 @@ func statMean(vs []sensorValue) float64 {
 	if !finite(xs) {
 		return pyval.Sum(xs) / float64(len(xs))
 	}
-	f, _ := exactSum(xs).Quo(exactSum(xs), new(big.Rat).SetInt64(int64(len(xs)))).Float64()
+	s := exactSum(xs)
+	f, _ := s.Quo(s, new(big.Rat).SetInt64(int64(len(xs)))).Float64()
 	return f
 }
 

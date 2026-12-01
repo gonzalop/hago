@@ -55,25 +55,26 @@ func newWyzeGarageDoor(h *hub, cam wyze.Camera) *wyzeGarageDoor {
 	g.Attr.ShouldPoll = entity.Set(false)
 	g.Attr.Attribution = &attr
 	g.Attr.DeviceInfo = standardDeviceInfo(cam.MAC, cam.Nickname, cam.ProductModel, true)
-	g.syncLocked(cam)
+	g.syncAttrs(cam)
 	return g
 }
 
-func (g *wyzeGarageDoor) syncLocked(cam wyze.Camera) {
-	g.dev = cam
-	g.Attr.Available = entity.Set(cam.Available)
+func (g *wyzeGarageDoor) syncAttrs(cam wyze.Camera) {
 	closed := !cam.Garage
-	g.AttrIsClosed = &closed
-
 	extras := pyval.NewDict()
 	_ = extras.Set("device model", fmt.Sprintf("%s.%s", cam.ProductModel, garageDoorDongleModel))
-	g.Attr.ExtraStateAttributes = entity.Set(extras)
+	g.Mutate(func() {
+		g.Attr.Available = entity.Set(cam.Available)
+		g.AttrIsClosed = &closed
+		g.Attr.ExtraStateAttributes = entity.Set(extras)
+	})
 }
 
 func (g *wyzeGarageDoor) applyCamera(cam wyze.Camera) {
 	g.mu.Lock()
-	g.syncLocked(cam)
+	g.dev = cam
 	g.mu.Unlock()
+	g.syncAttrs(cam)
 	writeStateIfAdded(g)
 }
 
@@ -88,8 +89,9 @@ func (g *wyzeGarageDoor) OpenCover(ctx context.Context, _ *pyval.Dict) error {
 	g.mu.Lock()
 	cam = g.dev
 	cam.Garage = true
-	g.syncLocked(cam)
+	g.dev = cam
 	g.mu.Unlock()
+	g.syncAttrs(cam)
 	writeStateIfAdded(g)
 	return nil
 }
@@ -105,8 +107,9 @@ func (g *wyzeGarageDoor) CloseCover(ctx context.Context, _ *pyval.Dict) error {
 	g.mu.Lock()
 	cam = g.dev
 	cam.Garage = false
-	g.syncLocked(cam)
+	g.dev = cam
 	g.mu.Unlock()
+	g.syncAttrs(cam)
 	writeStateIfAdded(g)
 	return nil
 }

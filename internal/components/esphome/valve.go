@@ -60,24 +60,24 @@ func (e *esphomeValve) AddedToHass(context.Context) error {
 
 func (e *esphomeValve) OpenValve(context.Context) error {
 	return e.esp.sendCommand(&pb.ValveCommandRequest{
-		Key: e.esp.key, DeviceId: e.esp.deviceID, HasPosition: true, Position: 1.0,
+		Key: e.esp.currentKey(), DeviceId: e.esp.deviceID, HasPosition: true, Position: 1.0,
 	})
 }
 
 func (e *esphomeValve) CloseValve(context.Context) error {
 	return e.esp.sendCommand(&pb.ValveCommandRequest{
-		Key: e.esp.key, DeviceId: e.esp.deviceID, HasPosition: true, Position: 0.0,
+		Key: e.esp.currentKey(), DeviceId: e.esp.deviceID, HasPosition: true, Position: 0.0,
 	})
 }
 
 func (e *esphomeValve) StopValve(context.Context) error {
 	return e.esp.sendCommand(&pb.ValveCommandRequest{
-		Key: e.esp.key, DeviceId: e.esp.deviceID, Stop: true,
+		Key: e.esp.currentKey(), DeviceId: e.esp.deviceID, Stop: true,
 	})
 }
 
 func (e *esphomeValve) SetValvePosition(_ context.Context, position int64) error {
 	return e.esp.sendCommand(&pb.ValveCommandRequest{
-		Key: e.esp.key, DeviceId: e.esp.deviceID, HasPosition: true, Position: float32(float64(position) / 100.0),
+		Key: e.esp.currentKey(), DeviceId: e.esp.deviceID, HasPosition: true, Position: float32(float64(position) / 100.0),
 	})
 }

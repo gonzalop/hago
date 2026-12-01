@@ -78,13 +78,13 @@ func (e *esphomeLock) AddedToHass(ctx context.Context) error {
 
 func (e *esphomeLock) Lock(context.Context, *pyval.Dict) error {
 	return e.esp.sendCommand(&pb.LockCommandRequest{
-		Key: e.esp.key, DeviceId: e.esp.deviceID, Command: pb.LockCommand_LOCK_LOCK,
+		Key: e.esp.currentKey(), DeviceId: e.esp.deviceID, Command: pb.LockCommand_LOCK_LOCK,
 	})
 }
 
 func (e *esphomeLock) Unlock(_ context.Context, params *pyval.Dict) error {
 	req := &pb.LockCommandRequest{
-		Key: e.esp.key, DeviceId: e.esp.deviceID, Command: pb.LockCommand_LOCK_UNLOCK,
+		Key: e.esp.currentKey(), DeviceId: e.esp.deviceID, Command: pb.LockCommand_LOCK_UNLOCK,
 	}
 	if params != nil {
 		if code, ok := params.GetStr(lock.AttrCode); ok && code != nil {
@@ -97,6 +97,6 @@ func (e *esphomeLock) Unlock(_ context.Context, params *pyval.Dict) error {
 
 func (e *esphomeLock) Open(context.Context, *pyval.Dict) error {
 	return e.esp.sendCommand(&pb.LockCommandRequest{
-		Key: e.esp.key, DeviceId: e.esp.deviceID, Command: pb.LockCommand_LOCK_OPEN,
+		Key: e.esp.currentKey(), DeviceId: e.esp.deviceID, Command: pb.LockCommand_LOCK_OPEN,
 	})
 }

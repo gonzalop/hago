@@ -117,7 +117,7 @@ func (e *esphomeAlarmControlPanel) sendAlarmCommand(cmd pb.AlarmControlPanelStat
 		codeStr = *code
 	}
 	return e.esp.sendCommand(&pb.AlarmControlPanelCommandRequest{
-		Key:      e.esp.key,
+		Key:      e.esp.currentKey(),
 		Command:  cmd,
 		Code:     codeStr,
 		DeviceId: e.esp.deviceID,

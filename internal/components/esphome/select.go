@@ -54,7 +54,7 @@ func (e *esphomeSelect) AddedToHass(ctx context.Context) error {
 
 func (e *esphomeSelect) SelectOption(_ context.Context, option string) error {
 	return e.esp.sendCommand(&pb.SelectCommandRequest{
-		Key:      e.esp.key,
+		Key:      e.esp.currentKey(),
 		State:    option,
 		DeviceId: e.esp.deviceID,
 	})

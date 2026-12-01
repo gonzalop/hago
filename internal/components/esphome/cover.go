@@ -107,7 +107,7 @@ func (e *esphomeCover) isLegacyCmd() bool {
 func (e *esphomeCover) OpenCover(context.Context, *pyval.Dict) error {
 	if e.isLegacyCmd() {
 		return e.esp.sendCommand(&pb.CoverCommandRequest{
-			Key: e.esp.key, DeviceId: e.esp.deviceID,
+			Key: e.esp.currentKey(), DeviceId: e.esp.deviceID,
 			//lint:ignore SA1019 legacy pre-1.1 cover command compat
 			HasLegacyCommand: true,
 			//lint:ignore SA1019 legacy pre-1.1 cover command compat
@@ -115,14 +115,14 @@ func (e *esphomeCover) OpenCover(context.Context, *pyval.Dict) error {
 		})
 	}
 	return e.esp.sendCommand(&pb.CoverCommandRequest{
-		Key: e.esp.key, DeviceId: e.esp.deviceID, HasPosition: true, Position: 1.0,
+		Key: e.esp.currentKey(), DeviceId: e.esp.deviceID, HasPosition: true, Position: 1.0,
 	})
 }
 
 func (e *esphomeCover) CloseCover(context.Context, *pyval.Dict) error {
 	if e.isLegacyCmd() {
 		return e.esp.sendCommand(&pb.CoverCommandRequest{
-			Key: e.esp.key, DeviceId: e.esp.deviceID,
+			Key: e.esp.currentKey(), DeviceId: e.esp.deviceID,
 			//lint:ignore SA1019 legacy pre-1.1 cover command compat
 			HasLegacyCommand: true,
 			//lint:ignore SA1019 legacy pre-1.1 cover command compat
@@ -130,14 +130,14 @@ func (e *esphomeCover) CloseCover(context.Context, *pyval.Dict) error {
 		})
 	}
 	return e.esp.sendCommand(&pb.CoverCommandRequest{
-		Key: e.esp.key, DeviceId: e.esp.deviceID, HasPosition: true, Position: 0.0,
+		Key: e.esp.currentKey(), DeviceId: e.esp.deviceID, HasPosition: true, Position: 0.0,
 	})
 }
 
 func (e *esphomeCover) StopCover(context.Context, *pyval.Dict) error {
 	if e.isLegacyCmd() {
 		return e.esp.sendCommand(&pb.CoverCommandRequest{
-			Key: e.esp.key, DeviceId: e.esp.deviceID,
+			Key: e.esp.currentKey(), DeviceId: e.esp.deviceID,
 			//lint:ignore SA1019 legacy pre-1.1 cover command compat
 			HasLegacyCommand: true,
 			//lint:ignore SA1019 legacy pre-1.1 cover command compat
@@ -145,38 +145,38 @@ func (e *esphomeCover) StopCover(context.Context, *pyval.Dict) error {
 		})
 	}
 	return e.esp.sendCommand(&pb.CoverCommandRequest{
-		Key: e.esp.key, DeviceId: e.esp.deviceID, Stop: true,
+		Key: e.esp.currentKey(), DeviceId: e.esp.deviceID, Stop: true,
 	})
 }
 
 func (e *esphomeCover) SetCoverPosition(_ context.Context, params *pyval.Dict) error {
 	pos, _ := pyval.AsFloat(params.Value(cover.AttrPosition))
 	return e.esp.sendCommand(&pb.CoverCommandRequest{
-		Key: e.esp.key, DeviceId: e.esp.deviceID, HasPosition: true, Position: float32(pos / 100.0),
+		Key: e.esp.currentKey(), DeviceId: e.esp.deviceID, HasPosition: true, Position: float32(pos / 100.0),
 	})
 }
 
 func (e *esphomeCover) OpenCoverTilt(context.Context, *pyval.Dict) error {
 	return e.esp.sendCommand(&pb.CoverCommandRequest{
-		Key: e.esp.key, DeviceId: e.esp.deviceID, HasTilt: true, Tilt: 1.0,
+		Key: e.esp.currentKey(), DeviceId: e.esp.deviceID, HasTilt: true, Tilt: 1.0,
 	})
 }
 
 func (e *esphomeCover) CloseCoverTilt(context.Context, *pyval.Dict) error {
 	return e.esp.sendCommand(&pb.CoverCommandRequest{
-		Key: e.esp.key, DeviceId: e.esp.deviceID, HasTilt: true, Tilt: 0.0,
+		Key: e.esp.currentKey(), DeviceId: e.esp.deviceID, HasTilt: true, Tilt: 0.0,
 	})
 }
 
 func (e *esphomeCover) StopCoverTilt(context.Context, *pyval.Dict) error {
 	return e.esp.sendCommand(&pb.CoverCommandRequest{
-		Key: e.esp.key, DeviceId: e.esp.deviceID, StopTilt: true,
+		Key: e.esp.currentKey(), DeviceId: e.esp.deviceID, StopTilt: true,
 	})
 }
 
 func (e *esphomeCover) SetCoverTiltPosition(_ context.Context, params *pyval.Dict) error {
 	tilt, _ := pyval.AsFloat(params.Value(cover.AttrTiltPosition))
 	return e.esp.sendCommand(&pb.CoverCommandRequest{
-		Key: e.esp.key, DeviceId: e.esp.deviceID, HasTilt: true, Tilt: float32(tilt / 100.0),
+		Key: e.esp.currentKey(), DeviceId: e.esp.deviceID, HasTilt: true, Tilt: float32(tilt / 100.0),
 	})
 }

@@ -107,7 +107,7 @@ func (r *run) waitTemplate(ctx context.Context) error {
 	defer tracker.Remove()
 	r.changed()
 	h.Wait(ctx, futures...)
-	if timedOut != nil && timedOut.Done() {
+	if timedOut != nil && timedOut.Done() && !done.Done() && !r.stop.Done() {
 		return r.handleTimeout(ctx, wait)
 	}
 	return nil
@@ -167,7 +167,7 @@ func (r *run) waitForTrigger(ctx context.Context) error {
 	defer remove()
 	r.changed()
 	h.Wait(ctx, futures...)
-	if timedOut != nil && timedOut.Done() {
+	if timedOut != nil && timedOut.Done() && !done.Done() && !r.stop.Done() {
 		return r.handleTimeout(ctx, wait)
 	}
 	return nil

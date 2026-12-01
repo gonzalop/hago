@@ -42,6 +42,18 @@ func (r *run) isStarted() bool {
 	return r.started
 }
 
+func (r *run) setConversationResp(v any) {
+	r.mu.Lock()
+	r.conversationResponse = v
+	r.mu.Unlock()
+}
+
+func (r *run) getConversationResp() any {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	return r.conversationResponse
+}
+
 // changed is _ScriptRun._changed.
 func (r *run) changed() {
 	if !r.stop.Done() {
@@ -116,7 +128,7 @@ func (r *run) execute(ctx context.Context) (*Result, error) {
 				}
 				response = stop.response
 				if stop.conversationResponse != Undefined {
-					r.conversationResponse = stop.conversationResponse
+					r.setConversationResp(stop.conversationResponse)
 				}
 			default:
 				if !errors.Is(err, ErrCancelled) {
@@ -130,7 +142,7 @@ func (r *run) execute(ctx context.Context) (*Result, error) {
 	if finished {
 		trace.SetExecution(ctx, "finished", nil)
 	}
-	return &Result{ConversationResponse: r.conversationResponse, ServiceResponse: response, Variables: r.vars.Local()}, nil
+	return &Result{ConversationResponse: r.getConversationResp(), ServiceResponse: response, Variables: r.vars.Local()}, nil
 }
 
 // finish is _finish.
@@ -400,7 +412,7 @@ func (r *run) runScript(ctx context.Context, sub *Script, parallel bool) error {
 		return err
 	}
 	if res != nil && res.ConversationResponse != Undefined {
-		r.conversationResponse = res.ConversationResponse
+		r.setConversationResp(res.ConversationResponse)
 	}
 	return nil
 }
@@ -426,7 +438,7 @@ func (r *run) stopAction(ctx context.Context) error {
 		}
 		response = v
 	}
-	return &stopScript{msg: msg, response: response, conversationResponse: r.conversationResponse}
+	return &stopScript{msg: msg, response: response, conversationResponse: r.getConversationResp()}
 }
 
 func (r *run) variables() error {
@@ -443,16 +455,16 @@ func (r *run) variables() error {
 func (r *run) setConversationResponse(ctx context.Context) error {
 	r.stepLog("setting conversation response", nil)
 	v, _ := r.action.GetStr("set_conversation_response")
+	var resp any
 	if t, ok := v.(*cv.Template); ok {
 		out, err := t.RenderString(r.vars.Map())
 		if err != nil {
 			return err
 		}
-		r.conversationResponse = out
-	} else {
-		r.conversationResponse = nil
+		resp = out
 	}
-	trace.SetResult(ctx, "conversation_response", r.conversationResponse)
+	r.setConversationResp(resp)
+	trace.SetResult(ctx, "conversation_response", resp)
 	return nil
 }
 

@@ -51,7 +51,7 @@ func (e *esphomeDateTime) AddedToHass(ctx context.Context) error {
 func (e *esphomeDateTime) SetValue(_ context.Context, value pyval.DateTime) error {
 	epoch := max(value.Instant().Unix(), 0)
 	return e.esp.sendCommand(&pb.DateTimeCommandRequest{
-		Key:          e.esp.key,
+		Key:          e.esp.currentKey(),
 		EpochSeconds: uint32(epoch),
 		DeviceId:     e.esp.deviceID,
 	})

@@ -120,11 +120,9 @@ func (t *demoText) SetValue(_ context.Context, v string) error {
 
 type demoButton struct {
 	button.Entity
-	presses int
 }
 
 func (b *demoButton) Press(context.Context) error {
-	b.presses++
 	return nil
 }
 

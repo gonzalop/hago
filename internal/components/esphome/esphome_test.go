@@ -83,6 +83,7 @@ type fakeNode struct {
 	services        []*pb.ListEntitiesServicesResponse
 	initialStates   []proto.Message
 	noisePSK        string
+	password        string
 	apiVersionMinor uint32
 
 	mu       sync.Mutex
@@ -138,17 +139,24 @@ func (fn *fakeNode) acceptLoop() {
 
 func (fn *fakeNode) serveConn(c net.Conn) {
 	defer func() { _ = c.Close() }()
-	// Peek first byte to support plaintext only (or Noise error if noisePSK != "").
+	fn.mu.Lock()
+	psk := fn.noisePSK
+	di := fn.deviceInfo
+	fn.mu.Unlock()
+	if psk != "" {
+		fr, err := api.AcceptServerFramer(c, psk, di.Name, di.MacAddress)
+		if err != nil {
+			return
+		}
+		fn.serveFramed(fr)
+		return
+	}
+	// Peek first byte for plaintext framing.
 	buf := make([]byte, 1)
 	if _, err := io.ReadFull(c, buf); err != nil {
 		return
 	}
 	if buf[0] != 0x00 {
-		// Noise frame: if noisePSK == "", send error? Or handle basic Noise.
-		return
-	}
-	if fn.noisePSK != "" {
-		// Plaintext client connecting to Noise device -> close (triggers ErrRequiresEncryption? No, noise device uses 0x01 preamble).
 		return
 	}
 	for {
@@ -181,8 +189,11 @@ func (fn *fakeNode) serveConn(c net.Conn) {
 			})
 		//lint:ignore SA1019 legacy ESPHome password support
 		case *pb.AuthenticationRequest:
+			fn.mu.Lock()
+			wantPw := fn.password
+			fn.mu.Unlock()
 			//lint:ignore SA1019 legacy ESPHome password support
-			fn.writeMsg(c, &pb.AuthenticationResponse{})
+			fn.writeMsg(c, &pb.AuthenticationResponse{InvalidPassword: wantPw != "" && m.Password != wantPw})
 		case *pb.DeviceInfoRequest:
 			fn.mu.Lock()
 			di := fn.deviceInfo
@@ -233,6 +244,67 @@ func (fn *fakeNode) writeMsg(c net.Conn, msg proto.Message) {
 	fn.writeMu.Lock()
 	defer fn.writeMu.Unlock()
 	_ = writePlaintext(c, msg)
+}
+
+func (fn *fakeNode) serveFramed(fr api.Framer) {
+	write := func(msg proto.Message) {
+		id, payload, err := api.EncodeMessage(msg)
+		if err != nil {
+			return
+		}
+		fn.writeMu.Lock()
+		defer fn.writeMu.Unlock()
+		_ = fr.WritePacket(id, payload)
+	}
+	for {
+		id, payload, err := fr.ReadPacket()
+		if err != nil {
+			return
+		}
+		msg, err := api.DecodeMessage(id, payload)
+		if err != nil {
+			return
+		}
+		fn.mu.Lock()
+		fn.received = append(fn.received, msg)
+		fn.mu.Unlock()
+		select {
+		case fn.msgCh <- msg:
+		default:
+		}
+		switch m := msg.(type) {
+		case *pb.HelloRequest:
+			minor := fn.apiVersionMinor
+			if minor == 0 {
+				minor = 10
+			}
+			write(&pb.HelloResponse{
+				ApiVersionMajor: 1,
+				ApiVersionMinor: minor,
+				ServerInfo:      "fake-esphome",
+				Name:            fn.deviceInfo.Name,
+			})
+		//lint:ignore SA1019 legacy ESPHome password support
+		case *pb.AuthenticationRequest:
+			fn.mu.Lock()
+			wantPw := fn.password
+			fn.mu.Unlock()
+			//lint:ignore SA1019 legacy ESPHome password support
+			write(&pb.AuthenticationResponse{InvalidPassword: wantPw != "" && m.Password != wantPw})
+		case *pb.DeviceInfoRequest:
+			fn.mu.Lock()
+			di := fn.deviceInfo
+			fn.mu.Unlock()
+			write(di)
+		case *pb.ListEntitiesRequest:
+			write(&pb.ListEntitiesDoneResponse{})
+		case *pb.PingRequest:
+			write(&pb.PingResponse{})
+		case *pb.DisconnectRequest:
+			write(&pb.DisconnectResponse{})
+			return
+		}
+	}
 }
 
 func (fn *fakeNode) sendToLatest(msg proto.Message) {

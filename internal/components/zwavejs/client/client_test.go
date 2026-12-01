@@ -4,6 +4,9 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"net"
+	"net/http"
+	"net/http/httptest"
 	"os"
 	"path/filepath"
 	"strings"
@@ -722,5 +725,136 @@ func TestSendCommandInsideEventCallbackNoDeadlock(t *testing.T) {
 		}
 	case <-ctx.Done():
 		t.Fatal("deadlock: SetValue inside event callback timed out")
+	}
+}
+
+func TestFindConfigValueEndpointStringBitmask(t *testing.T) {
+	t.Parallel()
+
+	bm1 := IntKey(0x00ff)
+	bm2 := IntKey(0xff00)
+	node := NewNodeFromState(NodeState{
+		NodeID: 2,
+		Values: []ValueState{
+			{
+				Endpoint:     0,
+				CommandClass: CCConfiguration,
+				Property:     IntKey(10),
+				PropertyName: "Partial Group",
+				PropertyKey:  &bm1,
+				Metadata:     ValueMetadata{Label: "Partial Group"},
+			},
+			{
+				Endpoint:     0,
+				CommandClass: CCConfiguration,
+				Property:     IntKey(10),
+				PropertyName: "Partial Group",
+				PropertyKey:  &bm2,
+				Metadata:     ValueMetadata{Label: "Partial Group"},
+			},
+		},
+	})
+
+	wantMask := 0xff00
+	cv, err := findConfigValueEndpoint(node, 0, "Partial Group", &wantMask)
+	if err != nil {
+		t.Fatalf("findConfigValueEndpoint: %v", err)
+	}
+	if cv.PropertyKey == nil || !cv.PropertyKey.IsInt || cv.PropertyKey.Int != 0xff00 {
+		t.Fatalf("matched wrong bitmask: %+v", cv.PropertyKey)
+	}
+
+	missingMask := 0x0f00
+	if _, err := findConfigValueEndpoint(node, 0, "Partial Group", &missingMask); err == nil {
+		t.Fatal("expected NotFoundError for unmatched bitmask")
+	}
+}
+
+func TestWSUnixDialAndSendCommandFailurePaths(t *testing.T) {
+	t.Parallel()
+
+	// 1. ws+unix:// connect + command round-trip.
+	srv := NewFakeServer(VersionInfo{HomeID: 3245146787}, sampleServerState())
+	defer srv.Close()
+
+	sockPath := filepath.Join(t.TempDir(), "zwave.sock")
+	ln, err := net.Listen("unix", sockPath)
+	if err != nil {
+		t.Fatalf("net.Listen unix: %v", err)
+	}
+	unixSrv := httptest.NewUnstartedServer(http.HandlerFunc(srv.handleWS))
+	unixSrv.Listener = ln
+	unixSrv.Start()
+	defer unixSrv.Close()
+
+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	defer cancel()
+
+	c := New("ws+unix://"+sockPath, Options{})
+	if err := c.Connect(ctx); err != nil {
+		t.Fatalf("ws+unix Connect: %v", err)
+	}
+	if _, err := c.StartListening(ctx); err != nil {
+		t.Fatalf("ws+unix StartListening: %v", err)
+	}
+	_ = c.Disconnect()
+
+	// 2. SendCommand context cancellation while in-flight.
+	blockCh := make(chan struct{})
+	defer close(blockCh)
+	srv.OnCommand("driver.get_log_config", func(_ map[string]any) (any, *FakeCommandError) {
+		<-blockCh
+		return map[string]any{}, nil
+	})
+
+	c2 := New(srv.URL(), Options{})
+	if err := c2.Connect(ctx); err != nil {
+		t.Fatalf("Connect c2: %v", err)
+	}
+	defer func() { _ = c2.Disconnect() }()
+
+	cmdCtx, cmdCancel := context.WithTimeout(ctx, 50*time.Millisecond)
+	defer cmdCancel()
+	if _, err := c2.SendCommand(cmdCtx, "driver.get_log_config", nil); !errors.Is(err, context.DeadlineExceeded) {
+		t.Fatalf("SendCommand ctx timeout = %v, want DeadlineExceeded", err)
+	}
+
+	// 3. SendCommand mid-flight disconnect fails pending caller.
+	srv3 := NewFakeServer(VersionInfo{HomeID: 3245146787}, sampleServerState())
+	started := make(chan struct{}, 1)
+	srv3.OnCommand("driver.get_log_config", func(_ map[string]any) (any, *FakeCommandError) {
+		select {
+		case started <- struct{}{}:
+		default:
+		}
+		<-blockCh
+		return map[string]any{}, nil
+	})
+
+	c3 := New(srv3.URL(), Options{})
+	if err := c3.Connect(ctx); err != nil {
+		t.Fatalf("Connect c3: %v", err)
+	}
+	defer func() { _ = c3.Disconnect() }()
+
+	errCh := make(chan error, 1)
+	go func() {
+		_, err := c3.SendCommand(ctx, "driver.get_log_config", nil)
+		errCh <- err
+	}()
+	select {
+	case <-started:
+	case <-ctx.Done():
+		t.Fatal("timed out waiting for in-flight command")
+	}
+	srv3.Close()
+
+	select {
+	case err := <-errCh:
+		if err == nil {
+			t.Fatal("expected error on mid-flight disconnect")
+		}
+	case <-ctx.Done():
+		t.Fatal("SendCommand hung after mid-flight disconnect")
 	}
 }

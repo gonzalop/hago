@@ -130,6 +130,9 @@ func mergeTarget(p *ServiceParams, err error) {
 	if p.Target.Len() == 0 {
 		return
 	}
+	if errors.Is(err, ErrCancelled) {
+		return
+	}
 	if _, ok := errors.AsType[*core.ServiceNotFound](err); ok {
 		return
 	}

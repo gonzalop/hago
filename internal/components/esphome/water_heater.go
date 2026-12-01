@@ -107,7 +107,7 @@ func (e *esphomeWaterHeater) AddedToHass(context.Context) error {
 
 func (e *esphomeWaterHeater) SetTemperature(_ context.Context, kwargs *pyval.Dict) error {
 	req := &pb.WaterHeaterCommandRequest{
-		Key:      e.esp.key,
+		Key:      e.esp.currentKey(),
 		DeviceId: e.esp.deviceID,
 	}
 	if kwargs != nil {
@@ -126,7 +126,7 @@ func (e *esphomeWaterHeater) SetOperationMode(_ context.Context, mode string) er
 		return &core.HomeAssistantError{Msg: fmt.Sprintf("Unsupported operation mode %q", mode)}
 	}
 	return e.esp.sendCommand(&pb.WaterHeaterCommandRequest{
-		Key:       e.esp.key,
+		Key:       e.esp.currentKey(),
 		DeviceId:  e.esp.deviceID,
 		HasFields: uint32(pb.WaterHeaterCommandHasField_WATER_HEATER_COMMAND_HAS_MODE),
 		Mode:      m,
@@ -135,7 +135,7 @@ func (e *esphomeWaterHeater) SetOperationMode(_ context.Context, mode string) er
 
 func (e *esphomeWaterHeater) TurnOn(context.Context) error {
 	return e.esp.sendCommand(&pb.WaterHeaterCommandRequest{
-		Key:       e.esp.key,
+		Key:       e.esp.currentKey(),
 		DeviceId:  e.esp.deviceID,
 		HasFields: uint32(pb.WaterHeaterCommandHasField_WATER_HEATER_COMMAND_HAS_ON_STATE),
 		State:     whStateFlagOn,
@@ -144,7 +144,7 @@ func (e *esphomeWaterHeater) TurnOn(context.Context) error {
 
 func (e *esphomeWaterHeater) TurnOff(context.Context) error {
 	return e.esp.sendCommand(&pb.WaterHeaterCommandRequest{
-		Key:       e.esp.key,
+		Key:       e.esp.currentKey(),
 		DeviceId:  e.esp.deviceID,
 		HasFields: uint32(pb.WaterHeaterCommandHasField_WATER_HEATER_COMMAND_HAS_ON_STATE),
 		State:     0,
@@ -153,7 +153,7 @@ func (e *esphomeWaterHeater) TurnOff(context.Context) error {
 
 func (e *esphomeWaterHeater) TurnAwayModeOn(context.Context) error {
 	return e.esp.sendCommand(&pb.WaterHeaterCommandRequest{
-		Key:       e.esp.key,
+		Key:       e.esp.currentKey(),
 		DeviceId:  e.esp.deviceID,
 		HasFields: uint32(pb.WaterHeaterCommandHasField_WATER_HEATER_COMMAND_HAS_AWAY_STATE),
 		State:     whStateFlagAway,
@@ -162,7 +162,7 @@ func (e *esphomeWaterHeater) TurnAwayModeOn(context.Context) error {
 
 func (e *esphomeWaterHeater) TurnAwayModeOff(context.Context) error {
 	return e.esp.sendCommand(&pb.WaterHeaterCommandRequest{
-		Key:       e.esp.key,
+		Key:       e.esp.currentKey(),
 		DeviceId:  e.esp.deviceID,
 		HasFields: uint32(pb.WaterHeaterCommandHasField_WATER_HEATER_COMMAND_HAS_AWAY_STATE),
 		State:     0,
