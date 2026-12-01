@@ -356,11 +356,24 @@ func (c *Conn) handleException(d *pyval.Dict, err error) {
 			code, text, tr = ErrHomeAssistantError, err.Error(), t
 		}
 	}
-	if text == "" {
+	unknown := text == ""
+	if unknown {
 		text = "Unknown error"
 	}
 	c.Send(ErrorMessage(id, code, text, tr))
-	c.Log.Error("Error handling message: " + text + " (" + code + ") " + c.description())
+	msg := "Error handling message: " + text + " (" + code + ") " + c.description()
+	if unknown {
+		var attrs []any
+		if typ, ok := d.GetStr("type"); ok {
+			attrs = append(attrs, "type", typ)
+		}
+		if err != nil && err.Error() != "" {
+			attrs = append(attrs, "err", err)
+		}
+		c.Log.Error(msg, attrs...)
+		return
+	}
+	c.Log.Error(msg)
 }
 
 func (c *Conn) description() string {

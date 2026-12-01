@@ -1,7 +1,9 @@
 package wsapi
 
 import (
+	"bytes"
 	"context"
+	"errors"
 	"log/slog"
 	"net/http/httptest"
 	"strings"
@@ -258,5 +260,28 @@ func TestUnknownCommandsBounded(t *testing.T) {
 	e.api.countUnknown("x")
 	if n := len(e.api.UnknownCommands()); n != maxUnknown || e.api.UnknownCommands()["x"] != 2 {
 		t.Fatalf("got %d types", n)
+	}
+}
+
+func TestHandleExceptionLogsUnknownError(t *testing.T) {
+	e := newEnv(t)
+	var buf bytes.Buffer
+	e.api.log = slog.New(slog.NewTextHandler(&buf, nil))
+	e.api.Register(&Command{
+		Type: "boom/cmd",
+		Handler: func(*Conn, *Msg) error {
+			return errors.New("disk full")
+		},
+	})
+	c := e.login(t)
+	c.send(`{"id":7,"type":"boom/cmd"}`)
+	c.expect(`{"id":7,"type":"result","success":false,"error":{"code":"unknown_error","message":"Unknown error"}}`)
+	c.send(`{"id":8,"type":"ping"}`)
+	c.expect(`{"id":8,"type":"pong"}`)
+	got := buf.String()
+	for _, want := range []string{"Unknown error (unknown_error) Paulus", "type=boom/cmd", `err="disk full"`} {
+		if !strings.Contains(got, want) {
+			t.Fatalf("log missing %q:\n%s", want, got)
+		}
 	}
 }
