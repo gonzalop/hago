@@ -2,6 +2,7 @@ package core
 
 import (
 	"context"
+	"errors"
 	"sync"
 	"sync/atomic"
 	"testing"
@@ -75,5 +76,21 @@ func TestHassStopConcurrent(t *testing.T) {
 	}
 	if hookRuns.Load() != 1 {
 		t.Fatalf("finalWriteHooks ran %d times, want 1", hookRuns.Load())
+	}
+}
+
+func TestBusFireEventLoop(t *testing.T) {
+	b := NewBus(nil, nil)
+	var loopErr error
+	b.Listen("loop", func(*Event) {
+		if err := b.Fire("loop", nil, OriginLocal, nil); err != nil {
+			loopErr = err
+		}
+	}, nil)
+	if err := b.Fire("loop", nil, OriginLocal, nil); err != nil {
+		t.Fatalf("top-level Fire err = %v, want nil", err)
+	}
+	if _, ok := errors.AsType[*ErrEventLoop](loopErr); !ok {
+		t.Fatalf("recursive Fire err = %v, want *ErrEventLoop", loopErr)
 	}
 }

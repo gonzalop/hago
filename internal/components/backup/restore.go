@@ -312,14 +312,14 @@ func ApplyPendingRestore(configDir, currentHAVersion string) (bool, error) {
 		writeRestoreResult(configDir, err)
 		return true, err
 	}
+	if inst.RemoveAfterRestore && inst.Path != "" {
+		defer func() { _ = os.Remove(inst.Path) }()
+	}
 	if err := RestoreNow(configDir, currentHAVersion, inst); err != nil {
 		writeRestoreResult(configDir, err)
 		return true, err
 	}
 	writeRestoreResult(configDir, nil)
-	if inst.RemoveAfterRestore {
-		_ = os.Remove(inst.Path)
-	}
 	return true, nil
 }
 
@@ -647,11 +647,11 @@ func applyDirWithRollback(configDir, dataDir, rollbackDir string, keep map[strin
 		if keep[name] {
 			continue
 		}
+		installed = append(installed, name)
 		if err := moveOrCopyEntry(filepath.Join(dataDir, name), filepath.Join(configDir, name)); err != nil {
 			rollback()
 			return err
 		}
-		installed = append(installed, name)
 	}
 	return nil
 }
@@ -683,11 +683,11 @@ func applyFilesWithRollback(configDir, dataDir, rollbackDir string, names []stri
 		if _, err := os.Lstat(src); errors.Is(err, os.ErrNotExist) {
 			continue
 		}
+		installed = append(installed, name)
 		if err := moveOrCopyEntry(src, filepath.Join(configDir, name)); err != nil {
 			rollback()
 			return err
 		}
-		installed = append(installed, name)
 	}
 	return nil
 }

@@ -275,6 +275,124 @@ func TestTrustedNetworks(t *testing.T) {
 	}
 }
 
+func TestTrustedNetworksProxyRejectionAndUserFiltering(t *testing.T) {
+	clk := core.NewManualClock(time.Date(2026, 11, 17, 12, 0, 0, 0, time.UTC))
+	h := core.New(core.Options{ConfigDir: t.TempDir(), Clock: clk, Timers: clk, Log: slog.New(slog.DiscardHandler)})
+
+	// Pre-create users in storage via a manager, then load with trusted_users config.
+	m, err := New(h, Options{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	alice, _ := m.CreateUser("Alice", []string{GroupIDAdmin}, nil)
+	bob, _ := m.CreateUser("Bob", []string{GroupIDUser}, nil)
+	if err := m.store.store.Save(m.store.dataToSave()); err != nil {
+		t.Fatal(err)
+	}
+
+	// Invalid non-UUID4 user ID in trusted_users must be rejected.
+	if _, err := newTrustedNetworksProvider(m, pyval.DictOf(
+		"type", "trusted_networks",
+		"trusted_networks", pyval.NewList("192.168.0.0/24"),
+		"trusted_users", pyval.DictOf("192.168.0.0/24", "not-a-uuid"),
+	)); err == nil {
+		t.Fatal("invalid trusted_users UUID accepted")
+	}
+
+	m2, err := New(h, Options{
+		Providers: []*pyval.Dict{
+			pyval.DictOf(
+				"type", "trusted_networks",
+				"trusted_networks", pyval.NewList("192.168.0.0/24", "10.1.0.0/24", "127.0.0.1"),
+				"trusted_users", pyval.DictOf(
+					"192.168.0.0/24", pyval.NewList(alice.ID),
+					"10.1.0.0/24", pyval.NewList(bob.ID),
+				),
+			),
+		},
+		TrustedProxies: func() []netip.Prefix {
+			return []netip.Prefix{netip.MustParsePrefix("192.168.0.1/32")}
+		},
+	})
+	if err != nil {
+		t.Fatalf("New with trusted_networks: %v", err)
+	}
+	key := ProviderKey{Type: "trusted_networks"}
+	p := m2.Provider(key).(*TrustedNetworksProvider)
+
+	// Proxy IP inside trusted_networks must be rejected.
+	proxyCtx := &FlowContext{IPAddress: netip.MustParseAddr("192.168.0.1")}
+	if p.CanStartLogin(proxyCtx) {
+		t.Fatal("proxy IP allowed to start login")
+	}
+	if err := p.ValidateAccess(proxyCtx.IPAddress); err == nil {
+		t.Fatal("proxy IP accepted by ValidateAccess")
+	}
+	// Non-proxy IP in 192.168.0.0/24 sees only alice.
+	res, err := m2.LoginFlow.Init(key, &FlowContext{IPAddress: netip.MustParseAddr("192.168.0.5")})
+	if err != nil || res.Type != flow.Form {
+		t.Fatalf("192.168.0.5 init: err=%v res=%+v", err, res)
+	}
+	opts := pickerOptions(res)
+	if len(opts.Items) != 1 || opts.Items[0].(pyval.Tuple)[0] != alice.ID {
+		t.Fatalf("192.168.0.5 picker = %v, want only %s", opts.Items, alice.ID)
+	}
+	// IP in 10.1.0.0/24 sees only bob.
+	res, err = m2.LoginFlow.Init(key, &FlowContext{IPAddress: netip.MustParseAddr("10.1.0.9")})
+	if err != nil || res.Type != flow.Form {
+		t.Fatalf("10.1.0.9 init: err=%v res=%+v", err, res)
+	}
+	opts = pickerOptions(res)
+	if len(opts.Items) != 1 || opts.Items[0].(pyval.Tuple)[0] != bob.ID {
+		t.Fatalf("10.1.0.9 picker = %v, want only %s", opts.Items, bob.ID)
+	}
+	// Trusted IP without a trusted_users rule sees both users.
+	res, err = m2.LoginFlow.Init(key, &FlowContext{IPAddress: netip.MustParseAddr("127.0.0.1")})
+	if err != nil || res.Type != flow.Form {
+		t.Fatalf("127.0.0.1 init: err=%v res=%+v", err, res)
+	}
+	if got := len(pickerOptions(res).Items); got != 2 {
+		t.Fatalf("127.0.0.1 picker len = %d, want 2", got)
+	}
+}
+
+func TestRemoveCredentialsRevokesTokensAndAuth(t *testing.T) {
+	m, _ := testManager(t)
+	hp, err := HassProviderOf(m)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := hp.AddAuth("carol", "secret"); err != nil {
+		t.Fatal(err)
+	}
+	cred, err := hp.GetOrCreateCredentials(pyval.DictOf("username", "carol"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	u, err := m.GetOrCreateUser(cred)
+	if err != nil {
+		t.Fatal(err)
+	}
+	rt, err := m.CreateRefreshToken(u, RefreshTokenCreate{ClientID: new("http://c/"), Credential: cred})
+	if err != nil {
+		t.Fatal(err)
+	}
+	revoked := 0
+	m.RegisterRevokeCallback(rt.ID, func() { revoked++ })
+
+	m.RemoveCredentials(cred)
+
+	if len(u.Credentials()) != 0 {
+		t.Fatalf("credentials still linked: %d", len(u.Credentials()))
+	}
+	if revoked != 1 || m.RefreshToken(rt.ID) != nil {
+		t.Fatalf("linked refresh token not revoked: revoked=%d token=%v", revoked, m.RefreshToken(rt.ID))
+	}
+	if err := hp.ValidateLogin("carol", "secret"); !errors.Is(err, ErrInvalidLogin) {
+		t.Fatalf("auth still valid after RemoveCredentials: %v", err)
+	}
+}
+
 func pickerOptions(r *flow.Result) *pyval.List {
 	opts, _ := r.Schema.Serialize().Items[0].(*pyval.Dict).GetStr("options")
 	l, _ := opts.(*pyval.List)

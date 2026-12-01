@@ -5,6 +5,7 @@ import (
 	"maps"
 	"slices"
 	"strings"
+	"sync/atomic"
 
 	"github.com/gonzalop/hago/internal/automation/cv"
 	"github.com/gonzalop/hago/internal/components/binarysensor"
@@ -42,11 +43,10 @@ var defaultNames = func() map[string]string {
 }()
 
 // Template is a template config value (helpers.template.Template). It
-// counts its renders for HA's log messages; the count is guarded by the
-// entity's template lock.
+// counts its renders atomically for HA's log messages.
 type Template struct {
 	Src     string
-	renders int
+	renders atomic.Int64
 }
 
 // static is Template.is_static.
@@ -54,16 +54,17 @@ func (t *Template) static() bool { return !template.IsTemplateString(t.Src) }
 
 // String is Template.__repr__.
 func (t *Template) String() string {
-	return fmt.Sprintf("Template<template=(%s) renders=%d>", t.Src, t.renders)
+	return fmt.Sprintf("Template<template=(%s) renders=%d>", t.Src, t.renders.Load())
 }
 
 // rendered counts an async_render_to_info, which renders twice unless
 // static.
 func (t *Template) renderedToInfo() {
-	t.renders++
-	if !t.static() {
-		t.renders++
+	if t.static() {
+		t.renders.Add(1)
+		return
 	}
+	t.renders.Add(2)
 }
 
 // templateV is cv.template.
@@ -184,7 +185,7 @@ func renderComplexStrict(env *template.Env, v any, vars map[string]any, limited 
 		}
 		return out, nil
 	case *Template:
-		x.renders++
+		x.renders.Add(1)
 		res, _, err := env.RenderHA(x.Src, vars, template.RenderOptions{ParseResult: true, Limited: limited})
 		if err != nil {
 			return nil, err

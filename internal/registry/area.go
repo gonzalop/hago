@@ -345,6 +345,37 @@ func (ar *AreaRegistry) Reorder(ids []string) error {
 	return nil
 }
 
+func (ar *AreaRegistry) clearLabelID(labelID string) {
+	ar.mu.Lock()
+	var updated []string
+	idx := ar.labels[labelID]
+	if len(idx) > 0 {
+		now := ar.r.now()
+		for _, id := range ar.order {
+			if !idx[id] {
+				continue
+			}
+			old := ar.areas[id]
+			if old == nil || !slices.Contains(old.Labels, labelID) {
+				continue
+			}
+			n := *old
+			n.Labels = without(old.Labels, labelID)
+			n.ModifiedAt = now
+			ar.unindex(id)
+			ar.index(&n)
+			updated = append(updated, id)
+		}
+	}
+	ar.mu.Unlock()
+	if len(updated) > 0 {
+		ar.scheduleSave()
+		for _, id := range updated {
+			ar.r.fire(EventAreaRegistryUpdated, "action", "update", "area_id", id)
+		}
+	}
+}
+
 // setupListeners is _async_setup_cleanup.
 func (ar *AreaRegistry) setupListeners() {
 	ar.r.listen(EventFloorRegistryUpdated, func(d *pyval.Dict) {
@@ -353,10 +384,7 @@ func (ar *AreaRegistry) setupListeners() {
 		}
 	}, "remove")
 	ar.r.listen(EventLabelRegistryUpdated, func(d *pyval.Dict) {
-		label := d.Str("label_id")
-		for _, a := range ar.ForLabel(label) {
-			_, _ = ar.Update(a.ID, AreaUpdate{Labels: Set(without(a.Labels, label))})
-		}
+		ar.clearLabelID(d.Str("label_id"))
 	}, "remove")
 	ar.r.listen(EventEntityRegistryUpdated, func(d *pyval.Dict) {
 		oldID := dataNstr(d, "old_entity_id")

@@ -477,8 +477,12 @@ func (a *AuthLib) Refresh(ctx context.Context) error {
 		return err
 	}
 	data, _ := resp["data"].(map[string]any)
+	accessToken := strVal(data["access_token"])
+	if accessToken == "" {
+		return &APIError{Kind: ErrAccessToken, Message: "missing access_token in refresh response"}
+	}
 	tok := Token{
-		AccessToken:  strVal(data["access_token"]),
+		AccessToken:  accessToken,
 		RefreshToken: strVal(data["refresh_token"]),
 		RefreshTime:  a.nowUnixFloat() + RefreshInterval,
 		Expired:      false,
@@ -521,6 +525,11 @@ func (a *AuthLib) PostForm(ctx context.Context, rawURL string, headers map[strin
 // PutJSON sends a JSON PUT request.
 func (a *AuthLib) PutJSON(ctx context.Context, rawURL string, headers map[string]string, body any) (map[string]any, error) {
 	return a.doJSON(ctx, http.MethodPut, rawURL, headers, nil, body)
+}
+
+// PutRaw sends a PUT request with a pre-serialized body string.
+func (a *AuthLib) PutRaw(ctx context.Context, rawURL string, headers map[string]string, body string) (map[string]any, error) {
+	return a.doRaw(ctx, http.MethodPut, rawURL, headers, nil, []byte(body))
 }
 
 // Get sends a GET request with optional headers and query parameters.

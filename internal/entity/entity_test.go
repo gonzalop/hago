@@ -3,6 +3,8 @@ package entity
 import (
 	"context"
 	"errors"
+	"log/slog"
+	"strings"
 	"sync"
 	"sync/atomic"
 	"testing"
@@ -104,16 +106,33 @@ func TestUpdateBeforeAddFailureRejects(t *testing.T) {
 	}
 }
 
+type warnCaptureHandler struct {
+	saw atomic.Bool
+	sub string
+}
+
+func (h *warnCaptureHandler) Enabled(context.Context, slog.Level) bool { return true }
+func (h *warnCaptureHandler) Handle(_ context.Context, r slog.Record) error {
+	if r.Level >= slog.LevelWarn && strings.Contains(r.Message, h.sub) {
+		h.saw.Store(true)
+	}
+	return nil
+}
+func (h *warnCaptureHandler) WithAttrs([]slog.Attr) slog.Handler { return h }
+func (h *warnCaptureHandler) WithGroup(string) slog.Handler      { return h }
+
 func TestOverlappingPollIsSkipped(t *testing.T) {
 	e := newEnv(t, nil)
+	capHandler := &warnCaptureHandler{sub: "took longer than the scheduled update interval"}
 	p := e.m.NewPlatform("sensor", "demo", PlatformOptions{ScanInterval: time.Second})
+	p.log = slog.New(capHandler)
 	ent := &polled{block: make(chan struct{})}
 	ent.Attr.Name = Str("Slow")
 	_ = p.AddEntities(context.Background(), []Entity{ent}, false, nil)
 	e.clock.Advance(time.Second)
 	waitFor(t, func() bool { return ent.updates.Load() == 1 })
 	e.clock.Advance(time.Second) // still updating: skipped with a warning
-	time.Sleep(10 * time.Millisecond)
+	waitFor(t, capHandler.saw.Load)
 	close(ent.block)
 	waitFor(t, func() bool { return state(t, e.hass, "sensor.slow") == "1" })
 	if n := ent.updates.Load(); n != 1 {

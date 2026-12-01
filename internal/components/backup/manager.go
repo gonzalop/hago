@@ -107,6 +107,7 @@ type Manager struct {
 	platformSubs    map[int]func()
 
 	schedMu                  sync.Mutex
+	stopped                  bool
 	scheduleJitterMax        time.Duration
 	cancelSchedule           func()
 	cancelDelete             func()
@@ -1125,15 +1126,28 @@ func (m *Manager) RestoreBackup(ctx context.Context, backupID, agentID, password
 	m.emitEvent(ManagerEvent{ManagerState: StateRestoreBackup, State: &inProg})
 	defer m.emitEvent(ManagerEvent{ManagerState: StateIdle})
 
+	fail := func(err error) error {
+		reason := "unknown_error"
+		switch {
+		case errors.Is(err, ErrIncorrectPassword):
+			reason = "incorrect_password"
+		case errors.Is(err, ErrBackupNotFound):
+			reason = "backup_not_found"
+		}
+		failed := string(RestoreStateFailed)
+		m.emitEvent(ManagerEvent{ManagerState: StateRestoreBackup, Reason: &reason, State: &failed})
+		return err
+	}
+
 	m.agentsMu.RLock()
 	ag, hasAgent := m.agents[agentID]
 	la, isLocal := m.localAgents[agentID]
 	m.agentsMu.RUnlock()
 	if !hasAgent {
-		return fmt.Errorf("%w: invalid agent selected: %s", ErrBackupManager, agentID)
+		return fail(fmt.Errorf("%w: invalid agent selected: %s", ErrBackupManager, agentID))
 	}
 	if _, err := ag.GetBackup(ctx, backupID); err != nil {
-		return err
+		return fail(err)
 	}
 
 	var path string
@@ -1142,20 +1156,20 @@ func (m *Manager) RestoreBackup(ctx context.Context, backupID, agentID, password
 		var err error
 		path, err = la.BackupPath(backupID)
 		if err != nil {
-			return err
+			return fail(err)
 		}
 	} else {
 		if err := os.MkdirAll(m.tempDir, 0o755); err != nil {
-			return err
+			return fail(err)
 		}
 		rc, err := ag.DownloadBackup(ctx, backupID)
 		if err != nil {
-			return err
+			return fail(err)
 		}
 		out, err := os.CreateTemp(m.tempDir, ".restore-*.tar")
 		if err != nil {
 			_ = rc.Close()
-			return err
+			return fail(err)
 		}
 		tmpPath := out.Name()
 		_, copyErr := io.Copy(out, rc)
@@ -1163,7 +1177,7 @@ func (m *Manager) RestoreBackup(ctx context.Context, backupID, agentID, password
 		closeIn := rc.Close()
 		if copyErr != nil || closeOut != nil || closeIn != nil {
 			_ = os.Remove(tmpPath)
-			return errors.Join(copyErr, closeOut, closeIn)
+			return fail(errors.Join(copyErr, closeOut, closeIn))
 		}
 		path = tmpPath
 		removeAfter = true
@@ -1183,14 +1197,14 @@ func (m *Manager) RestoreBackup(ctx context.Context, backupID, agentID, password
 	}
 
 	if applyNow {
+		if removeAfter {
+			defer func() { _ = os.Remove(path) }()
+		}
 		if err := RestoreNow(m.configDir, m.haVersion, inst); err != nil {
 			writeRestoreResult(m.configDir, err)
-			return err
+			return fail(err)
 		}
 		writeRestoreResult(m.configDir, nil)
-		if removeAfter {
-			_ = os.Remove(path)
-		}
 		done := string(RestoreStateCompleted)
 		m.emitEvent(ManagerEvent{ManagerState: StateRestoreBackup, State: &done})
 		return nil
@@ -1200,7 +1214,7 @@ func (m *Manager) RestoreBackup(ctx context.Context, backupID, agentID, password
 		if removeAfter {
 			_ = os.Remove(path)
 		}
-		return err
+		return fail(err)
 	}
 	restarting := string(RestoreStateCoreRestart)
 	m.emitEvent(ManagerEvent{ManagerState: StateRestoreBackup, State: &restarting})
@@ -1348,6 +1362,7 @@ func (m *Manager) ReceiveBackup(ctx context.Context, agentIDs []string, filename
 	m.agentsMu.RUnlock()
 
 	var failedAgents []string
+	succeeded := 0
 	var finalPath = tmpPath
 	wantLocal := slices.Contains(agentIDs, LocalAgentID)
 	if wantLocal && hasLocalAgent {
@@ -1364,6 +1379,7 @@ func (m *Manager) ReceiveBackup(ctx context.Context, agentIDs []string, filename
 		localAgent.RegisterExisting(ab, dest)
 		finalPath = dest
 		keepTmp = true
+		succeeded++
 	}
 
 	for _, id := range agentIDs {
@@ -1379,7 +1395,13 @@ func (m *Manager) ReceiveBackup(ctx context.Context, agentIDs []string, filename
 			return os.Open(finalPath)
 		}, nil); err != nil {
 			failedAgents = append(failedAgents, id)
+			continue
 		}
+		succeeded++
+	}
+
+	if succeeded == 0 {
+		return fail("unknown_error", fmt.Errorf("%w: upload failed on all selected agents", ErrBackupManager))
 	}
 
 	m.Known.Add(KnownBackup{

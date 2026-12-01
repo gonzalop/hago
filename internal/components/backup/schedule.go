@@ -72,6 +72,7 @@ func (m *Manager) NextAutomaticBackup() (*string, bool) {
 // StopTimers cancels scheduled automatic backup and retention timers.
 func (m *Manager) StopTimers() {
 	m.schedMu.Lock()
+	m.stopped = true
 	if m.cancelSchedule != nil {
 		m.cancelSchedule()
 		m.cancelSchedule = nil
@@ -178,6 +179,10 @@ func (m *Manager) applySchedule() {
 
 func (m *Manager) unscheduleNext() {
 	m.schedMu.Lock()
+	if m.stopped {
+		m.schedMu.Unlock()
+		return
+	}
 	if m.cancelSchedule != nil {
 		m.cancelSchedule()
 		m.cancelSchedule = nil
@@ -193,6 +198,10 @@ func (m *Manager) scheduleNextLocked(hour, minute int, hasExplicitTime bool, day
 	now := m.now().In(loc)
 
 	m.schedMu.Lock()
+	if m.stopped {
+		m.schedMu.Unlock()
+		return
+	}
 	if m.cancelSchedule != nil {
 		m.cancelSchedule()
 		m.cancelSchedule = nil
@@ -225,7 +234,12 @@ func (m *Manager) scheduleNextLocked(hour, minute int, hasExplicitTime bool, day
 
 	cancel := m.trackPointInTime(nextTime, func(time.Time) {
 		m.schedMu.Lock()
+		if m.stopped {
+			m.schedMu.Unlock()
+			return
+		}
 		m.cancelSchedule = nil
+		m.bgWG.Add(1)
 		m.schedMu.Unlock()
 
 		// Reschedule the following run immediately if still configured.
@@ -244,6 +258,7 @@ func (m *Manager) scheduleNextLocked(hour, minute int, hasExplicitTime bool, day
 		}
 
 		go func() {
+			defer m.bgWG.Done()
 			if _, err := m.CreateAutomaticBackup(context.Background()); err != nil {
 				m.log.Error("Error creating automatic backup", "error", err)
 			}
@@ -268,6 +283,10 @@ func (m *Manager) applyRetention() {
 	}
 
 	m.schedMu.Lock()
+	if m.stopped {
+		m.schedMu.Unlock()
+		return
+	}
 	if m.cancelDelete != nil {
 		m.cancelDelete()
 		m.cancelDelete = nil
@@ -283,11 +302,20 @@ func (m *Manager) scheduleNextDeleteLocked() {
 		m.cancelDelete()
 		m.cancelDelete = nil
 	}
+	if m.stopped {
+		return
+	}
 	m.cancelDelete = m.callLater(retentionDaysCheckInterval, func(time.Time) {
 		m.schedMu.Lock()
+		if m.stopped {
+			m.schedMu.Unlock()
+			return
+		}
 		m.scheduleNextDeleteLocked()
+		m.bgWG.Add(1)
 		m.schedMu.Unlock()
 		go func() {
+			defer m.bgWG.Done()
 			_ = m.DeleteBackupsExceedingConfiguredDays(context.Background())
 		}()
 	})

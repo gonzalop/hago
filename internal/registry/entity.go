@@ -745,7 +745,7 @@ func (er *EntityRegistry) validateItem(configEntryID, configSubentryID, deviceID
 
 // generateEntityID is _async_generate_entity_id; must hold wmu.
 func (er *EntityRegistry) generateEntityID(areaID *string, currentEntityID string, deviceID *string, domain string, hasEntityName bool, name, objectIDBase *string, platform string, reserved []string, suggestedObjectID *string, uniqueID string) (string, error) {
-	parts := er.idParts
+	parts := er.EntityIDParts()
 	if parts == nil {
 		parts = defaultEntityIDParts
 	}
@@ -1126,8 +1126,12 @@ func (er *EntityRegistry) UpdateEntity(entityID string, u EntityUpdate) (*Entity
 
 // UpdateEntityOptions sets (or with nil removes) the options of a domain.
 func (er *EntityRegistry) UpdateEntityOptions(entityID, domain string, options *pyval.Dict) (*EntityEntry, error) {
-	old := er.Get(entityID)
+	er.wmu.Lock()
+	er.mu.RLock()
+	old := er.entities[entityID]
+	er.mu.RUnlock()
 	if old == nil || old.EntityID != entityID {
+		er.wmu.Unlock()
 		return nil, keyError(entityID)
 	}
 	n := pyval.NewDict()
@@ -1140,7 +1144,10 @@ func (er *EntityRegistry) UpdateEntityOptions(entityID, domain string, options *
 	if options != nil {
 		_ = n.Set(domain, dictCopy(options))
 	}
-	return er.update(entityID, entityUpdate{Options: Set(n)})
+	res, evs, err := er.updateLocked(entityID, entityUpdate{Options: Set(n)})
+	er.wmu.Unlock()
+	er.finish(evs)
+	return res, err
 }
 
 // UpdateEntityPlatform moves an entity to another integration
@@ -1377,7 +1384,16 @@ func (er *EntityRegistry) ClearAreaID(areaID string) {
 // ClearLabelID removes a label from entities and deleted entities.
 func (er *EntityRegistry) ClearLabelID(labelID string) {
 	for _, e := range er.ForLabel(labelID) {
-		_, _ = er.UpdateEntity(e.EntityID, EntityUpdate{Labels: Set(without(e.Labels, labelID))})
+		er.wmu.Lock()
+		er.mu.RLock()
+		old := er.entities[e.EntityID]
+		er.mu.RUnlock()
+		var evs []func()
+		if old != nil && slices.Contains(old.Labels, labelID) {
+			_, evs, _ = er.updateLocked(e.EntityID, entityUpdate{Labels: Set(without(old.Labels, labelID))})
+		}
+		er.wmu.Unlock()
+		er.finish(evs)
 	}
 	er.editDeleted(func(d *DeletedEntityEntry) bool {
 		if !slices.Contains(d.Labels, labelID) {
@@ -1404,9 +1420,21 @@ func withoutCategory(cats *pyval.Dict, scope, categoryID string) (*pyval.Dict, b
 // ClearCategoryID removes a category from entities and deleted entities.
 func (er *EntityRegistry) ClearCategoryID(scope, categoryID string) {
 	for _, e := range er.List() {
-		if cats, ok := withoutCategory(e.Categories, scope, categoryID); ok {
-			_, _ = er.UpdateEntity(e.EntityID, EntityUpdate{Categories: Set(cats)})
+		if _, ok := withoutCategory(e.Categories, scope, categoryID); !ok {
+			continue
 		}
+		er.wmu.Lock()
+		er.mu.RLock()
+		old := er.entities[e.EntityID]
+		er.mu.RUnlock()
+		var evs []func()
+		if old != nil {
+			if cats, ok := withoutCategory(old.Categories, scope, categoryID); ok {
+				_, evs, _ = er.updateLocked(e.EntityID, entityUpdate{Categories: Set(cats)})
+			}
+		}
+		er.wmu.Unlock()
+		er.finish(evs)
 	}
 	er.editDeleted(func(d *DeletedEntityEntry) bool {
 		cats, ok := withoutCategory(d.Categories, scope, categoryID)

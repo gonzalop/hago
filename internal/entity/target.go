@@ -116,11 +116,11 @@ func (s *SelectedEntities) LogMissing(missingEntities IDSet, log *slog.Logger) {
 // members, recursively; includeGroups keeps the group ids as well.
 func (m *Manager) ExpandEntityIDs(ids []string, includeGroups bool) []string {
 	var found []string
-	m.expand(ids, includeGroups, &found, map[string]bool{})
+	m.expand(ids, includeGroups, &found, map[string]struct{}{}, map[string]bool{})
 	return found
 }
 
-func (m *Manager) expand(ids []string, includeGroups bool, found *[]string, seen map[string]bool) {
+func (m *Manager) expand(ids []string, includeGroups bool, found *[]string, emitted map[string]struct{}, seen map[string]bool) {
 	for _, id := range ids {
 		if id == MatchNone || id == MatchAll {
 			continue
@@ -128,20 +128,24 @@ func (m *Manager) expand(ids []string, includeGroups bool, found *[]string, seen
 		id = strings.ToLower(id)
 		members, isGroup := m.groupMembers(id)
 		if !isGroup {
-			if !slices.Contains(*found, id) {
+			if _, ok := emitted[id]; !ok {
+				emitted[id] = struct{}{}
 				*found = append(*found, id)
 			}
 			continue
 		}
-		if includeGroups && !slices.Contains(*found, id) {
-			*found = append(*found, id)
+		if includeGroups {
+			if _, ok := emitted[id]; !ok {
+				emitted[id] = struct{}{}
+				*found = append(*found, id)
+			}
 		}
 		if seen[id] {
 			continue
 		}
 		seen[id] = true
 		members = slices.DeleteFunc(slices.Clone(members), func(s string) bool { return s == id })
-		m.expand(members, includeGroups, found, seen)
+		m.expand(members, includeGroups, found, emitted, seen)
 	}
 }
 

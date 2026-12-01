@@ -494,8 +494,13 @@ func (c *Client) SetToggle(ctx context.Context, dev Device, toggle DeviceMgmtTog
 		},
 		"nonce": nowMS,
 	}
-	sig := OliveCreateSignature(payload, c.auth.AccessToken())
+	body, err := json.Marshal(payload)
+	if err != nil {
+		return err
+	}
+	sig := OliveCreateSignature(string(body), c.auth.AccessToken())
 	headers := map[string]string{
+		"Content-Type": "application/json",
 		"access_token": c.auth.AccessToken(),
 		"timestamp":    nowMS,
 		"appid":        OliveAppID,
@@ -505,7 +510,7 @@ func (c *Client) SetToggle(ctx context.Context, dev Device, toggle DeviceMgmtTog
 		"appversion":   AppVersion,
 		"requestid":    "35374158s4s313b9a2be7c057f2da5d1",
 	}
-	resp, err := c.auth.PutJSON(ctx, c.subscriptionURL+"/v4/subscription-service/toggle-management", headers, payload)
+	resp, err := c.auth.PutRaw(ctx, c.subscriptionURL+"/v4/subscription-service/toggle-management", headers, string(body))
 	if err != nil {
 		return err
 	}

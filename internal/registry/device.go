@@ -1791,13 +1791,18 @@ func pairsOverlap(a, b [][2]string) bool {
 // OrphanedDeviceKeepSeconds.
 func (dr *DeviceRegistry) PurgeExpiredOrphaned() {
 	now := core.Timestamp(dr.r.now())
+	purged := false
 	dr.mu.Lock()
 	for _, id := range slices.Clone(dr.deletedOrder) {
 		if ts, ok := pyval.AsFloat(dr.deleted[id].OrphanedTimestamp); ok && ts+OrphanedDeviceKeepSeconds < now {
 			dr.dropDeleted(id)
+			purged = true
 		}
 	}
 	dr.mu.Unlock()
+	if purged {
+		dr.scheduleSave()
+	}
 }
 
 func (dr *DeviceRegistry) setupListeners() {

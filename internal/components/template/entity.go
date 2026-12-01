@@ -93,6 +93,8 @@ type common struct {
 	groups       []*templateGroup
 	tracked      []*templateGroup // groups in tracker order
 	tracker      *template.Tracker
+	trackerGen   uint64
+	removed      bool
 	cleanupSet   bool
 	selfRefCount int
 	writing      bool
@@ -186,7 +188,7 @@ func (c *common) init(self entity.Entity, env *template.Env, h *core.Hass, conf 
 		if t == nil {
 			continue
 		}
-		t.renders++
+		t.renders.Add(1)
 		if res, _, err := env.RenderHA(t.Src, vars, template.RenderOptions{}); err == nil {
 			o.set(res)
 		}
@@ -318,7 +320,7 @@ func (c *common) renderComplex(v any, vars map[string]any) any {
 		}
 		return out
 	case *Template:
-		x.renders++
+		x.renders.Add(1)
 		res, _, err := c.env.RenderHA(x.Src, vars, template.RenderOptions{ParseResult: true})
 		if err != nil {
 			return err
@@ -566,6 +568,12 @@ func (c *common) restoreLastStateAttributes(last *core.State) {
 // startup is _async_template_startup.
 func (c *common) startup() {
 	c.mu.Lock()
+	if c.removed {
+		c.mu.Unlock()
+		return
+	}
+	c.trackerGen++
+	gen := c.trackerGen
 	vars := c.renderVariables(c.env.StateFromEntityID(c.thisID()))
 	var tts []template.TrackTemplate
 	c.tracked = nil
@@ -594,13 +602,23 @@ func (c *common) startup() {
 	}
 	tr := c.env.TrackTemplates(c.hass, tts, super, o, c.handleResults)
 	c.mu.Lock()
+	if c.removed || c.trackerGen != gen {
+		c.mu.Unlock()
+		tr.Remove()
+		return
+	}
+	prev := c.tracker
 	c.tracker = tr
 	c.mu.Unlock()
+	if prev != nil {
+		prev.Remove()
+	}
 	tr.Refresh()
 }
 
 func (c *common) removeTracker() {
 	c.mu.Lock()
+	c.removed = true
 	tr := c.tracker
 	c.tracker = nil
 	c.mu.Unlock()
@@ -757,7 +775,12 @@ func (c *common) entityIDChanged() {
 		return
 	}
 	c.mu.Lock()
+	if c.removed {
+		c.mu.Unlock()
+		return
+	}
 	tr := c.tracker
+	c.tracker = nil
 	c.mu.Unlock()
 	if tr == nil {
 		return

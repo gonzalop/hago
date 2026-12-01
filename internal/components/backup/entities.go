@@ -148,7 +148,14 @@ func registerConfigEntry(m *Manager, ce *configentries.Manager) {
 			mu.Lock()
 			runtimes[entry.EntryID] = rt
 			mu.Unlock()
-			return ce.ForwardSetups(ctx, entry, []string{sensor.Domain, eventcomp.Domain})
+			if err := ce.ForwardSetups(ctx, entry, []string{sensor.Domain, eventcomp.Domain}); err != nil {
+				mu.Lock()
+				delete(runtimes, entry.EntryID)
+				mu.Unlock()
+				rt.close()
+				return err
+			}
+			return nil
 		},
 		Unload: func(ctx context.Context, entry *configentries.Entry) error {
 			ok := ce.UnloadPlatforms(ctx, entry, []string{sensor.Domain, eventcomp.Domain})

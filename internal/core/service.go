@@ -297,15 +297,16 @@ func (r *ServiceRegistry) Call(ctx context.Context, domain, service string, data
 		return nil, &ServiceNotFound{Domain: strings.ToLower(domain), Service: strings.ToLower(service)}
 	}
 	domain, service = strings.ToLower(domain), strings.ToLower(service)
-	rr := map[string]string{"return_response": "return_response=True"}
 	switch {
 	case o.ReturnResponse && !o.Blocking:
 		return nil, &ServiceValidationError{"homeassistant", "service_should_be_blocking",
 			map[string]string{"return_response": "return_response=True", "non_blocking_argument": "blocking=False"}, nil, ""}
 	case o.ReturnResponse && h.SupportsResponse == ResponseNone:
-		return nil, &ServiceValidationError{"homeassistant", "service_does_not_support_response", rr, nil, ""}
+		return nil, &ServiceValidationError{"homeassistant", "service_does_not_support_response",
+			map[string]string{"return_response": "return_response=True"}, nil, ""}
 	case !o.ReturnResponse && h.SupportsResponse == ResponseOnly:
-		return nil, &ServiceValidationError{"homeassistant", "service_lacks_response_request", rr, nil, ""}
+		return nil, &ServiceValidationError{"homeassistant", "service_lacks_response_request",
+			map[string]string{"return_response": "return_response=True"}, nil, ""}
 	}
 	if o.Target != nil {
 		data = data.Copy()

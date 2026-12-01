@@ -84,8 +84,10 @@ func (m *Manager) handleDownload(w http.ResponseWriter, r *http.Request) error {
 	if filename == "" {
 		filename = "backup"
 	}
-	w.Header().Set("Content-Disposition", mime.FormatMediaType("attachment", map[string]string{"filename": filename + ".tar"}))
-	w.Header().Set("Content-Type", "application/x-tar")
+	setHeaders := func() {
+		w.Header().Set("Content-Disposition", mime.FormatMediaType("attachment", map[string]string{"filename": filename + ".tar"}))
+		w.Header().Set("Content-Type", "application/x-tar")
+	}
 
 	if password == "" || !meta.Protected {
 		if isLocal {
@@ -98,10 +100,12 @@ func (m *Manager) handleDownload(w http.ResponseWriter, r *http.Request) error {
 				return err
 			}
 			defer func() { _ = f.Close() }()
+			setHeaders()
 			w.WriteHeader(http.StatusOK)
 			_, err = io.Copy(w, f)
 			return err
 		}
+		setHeaders()
 		w.WriteHeader(http.StatusOK)
 		_, err = io.Copy(w, rc)
 		return err
@@ -146,6 +150,7 @@ func (m *Manager) handleDownload(w http.ResponseWriter, r *http.Request) error {
 	if _, err := tmp.Seek(0, io.SeekStart); err != nil {
 		return err
 	}
+	setHeaders()
 	w.WriteHeader(http.StatusOK)
 	_, err = io.Copy(w, tmp)
 	return err

@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"sort"
 	"strings"
+	"sync"
 
 	"github.com/gonzalop/hago/internal/dtutil"
 	"github.com/gonzalop/hago/internal/pyval"
@@ -468,14 +469,42 @@ func RegisterWebSocketCommands(m *Manager, ws *wsapi.API) {
 			send := func(ev ManagerEvent) {
 				c.SendEvent(msg.ID, eventToPy(&ev))
 			}
+			var (
+				mu      sync.Mutex
+				ready   bool
+				pending []ManagerEvent
+			)
+			unsub := m.SubscribeEvents(func(ev ManagerEvent) {
+				mu.Lock()
+				if !ready {
+					pending = append(pending, ev)
+					mu.Unlock()
+					return
+				}
+				mu.Unlock()
+				send(ev)
+			})
+			c.Subscribe(msg.ID, unsub)
 			last := m.LastEvent()
 			uploads := m.LastUploadEvents()
-			unsub := m.SubscribeEvents(send)
-			c.Subscribe(msg.ID, unsub)
 			c.SendResult(msg.ID, nil)
 			send(last)
 			for _, uev := range uploads {
 				send(uev)
+			}
+			for {
+				mu.Lock()
+				if len(pending) == 0 {
+					ready = true
+					mu.Unlock()
+					break
+				}
+				queued := pending
+				pending = nil
+				mu.Unlock()
+				for _, ev := range queued {
+					send(ev)
+				}
 			}
 			return nil
 		},

@@ -6,6 +6,7 @@ import (
 	"math"
 	"slices"
 	"strings"
+	"sync/atomic"
 
 	"github.com/gonzalop/hago/internal/color"
 	"github.com/gonzalop/hago/internal/components/light"
@@ -21,7 +22,7 @@ type Light struct {
 	light.Entity
 	entity.Restore
 	common
-	supportsTransition bool
+	supportsTransition atomic.Bool
 	colorSetters       map[string]func(any) // by colour option
 }
 
@@ -398,12 +399,13 @@ func (l *Light) effectInList(res any) any {
 // updateSupportsTransition is _update_supports_transition.
 func (l *Light) updateSupportsTransition(v any) {
 	if v == nil {
-		l.supportsTransition = false
+		l.supportsTransition.Store(false)
 		return
 	}
 	f := *l.Attr.SupportedFeatures &^ light.FeatureTransition
-	l.supportsTransition = v == true
-	if l.supportsTransition {
+	supported := v == true
+	l.supportsTransition.Store(supported)
+	if supported {
 		f |= light.FeatureTransition
 	}
 	l.Attr.SupportedFeatures = &f
@@ -450,7 +452,7 @@ func (l *Light) registeredScript(params *pyval.Dict) (string, *pyval.Dict) {
 		f, _ := pyval.AsFloat(b)
 		_ = vars.Set("brightness_pct", int64(math.RoundToEven(f/255*100)))
 	}
-	if has(light.AttrTransition) && l.supportsTransition {
+	if has(light.AttrTransition) && l.supportsTransition.Load() {
 		_ = vars.Set("transition", get(light.AttrTransition))
 	}
 	for _, c := range []struct{ attr, script string }{
@@ -521,7 +523,7 @@ func (l *Light) TurnOn(ctx context.Context, params *pyval.Dict) error {
 // TurnOff implements entity.TurnOffer (async_turn_off).
 func (l *Light) TurnOff(ctx context.Context, params *pyval.Dict) error {
 	var vars *pyval.Dict
-	if params != nil && l.supportsTransition {
+	if params != nil && l.supportsTransition.Load() {
 		if t, ok := params.GetStr(light.AttrTransition); ok {
 			vars = pyval.DictOf("transition", t)
 		}

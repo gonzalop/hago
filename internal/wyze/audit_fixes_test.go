@@ -4,6 +4,8 @@ import (
 	"context"
 	"encoding/base64"
 	"encoding/json"
+	"errors"
+	"io"
 	"net/http"
 	"net/http/httptest"
 	"strings"
@@ -75,5 +77,88 @@ func TestSanitizeMapSlicesAndFields(t *testing.T) {
 	first := items[0].(map[string]any)
 	if first["enr"] != "**Sanitized**" || first["ok"] != "keep" {
 		t.Fatalf("unexpected sanitized nested slice element: %+v", first)
+	}
+}
+
+func TestRefreshEmptyAccessToken(t *testing.T) {
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		_ = json.NewEncoder(w).Encode(map[string]any{
+			"code": "1",
+			"data": map[string]any{"access_token": "", "refresh_token": ""},
+		})
+	}))
+	defer srv.Close()
+
+	callbackCalled := false
+	a, err := NewAuthLib(
+		WithBaseURLs(srv.URL, srv.URL),
+		WithHTTPClient(srv.Client()),
+		WithTokenCallback(func(context.Context, Token) error {
+			callbackCalled = true
+			return nil
+		}),
+	)
+	if err != nil {
+		t.Fatal(err)
+	}
+	orig := Token{AccessToken: "keep-access", RefreshToken: "keep-refresh"}
+	a.SetToken(orig)
+
+	err = a.Refresh(context.Background())
+	if !errors.Is(err, ErrAccessToken) {
+		t.Fatalf("Refresh err = %v, want ErrAccessToken", err)
+	}
+	if callbackCalled {
+		t.Fatal("tokenCallback was called despite empty access_token")
+	}
+	if got, ok := a.Token(); !ok || got.AccessToken != "keep-access" || got.RefreshToken != "keep-refresh" {
+		t.Fatalf("token overwritten on empty refresh: ok=%v %+v", ok, got)
+	}
+}
+
+func TestSetToggleSignsJSONBody(t *testing.T) {
+	var gotMethod, gotCT, gotSig string
+	var gotBody []byte
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		gotMethod = r.Method
+		gotCT = r.Header.Get("Content-Type")
+		gotSig = r.Header.Get("signature2")
+		gotBody, _ = io.ReadAll(r.Body)
+		w.Header().Set("Content-Type", "application/json")
+		_ = json.NewEncoder(w).Encode(map[string]any{"status": 200})
+	}))
+	defer srv.Close()
+
+	a, err := NewAuthLib(WithBaseURLs(srv.URL, srv.URL), WithHTTPClient(srv.Client()))
+	if err != nil {
+		t.Fatal(err)
+	}
+	a.SetToken(Token{AccessToken: "tok-123", RefreshToken: "ref-123", RefreshTime: a.nowUnixFloat() + 3600})
+	c := NewClient(a)
+	c.subscriptionURL = srv.URL
+
+	err = c.SetToggle(
+		context.Background(),
+		Device{MAC: "AABBCC", ProductModel: "HL_CAM4"},
+		DeviceMgmtToggle{PageID: "page1", ToggleID: "tog1"},
+		"1",
+	)
+	if err != nil {
+		t.Fatalf("SetToggle failed: %v", err)
+	}
+	if gotMethod != http.MethodPut {
+		t.Fatalf("method = %q, want PUT", gotMethod)
+	}
+	if gotCT != "application/json" {
+		t.Fatalf("Content-Type = %q, want application/json", gotCT)
+	}
+	wantSig := OliveCreateSignature(string(gotBody), "tok-123")
+	if gotSig != wantSig {
+		t.Fatalf("signature2 = %q, want %q for body %s", gotSig, wantSig, string(gotBody))
+	}
+	var decoded map[string]any
+	if err := json.Unmarshal(gotBody, &decoded); err != nil {
+		t.Fatalf("body is not valid JSON: %v", err)
 	}
 }
