@@ -477,11 +477,12 @@ func (l *mqttLight) TurnOn(ctx context.Context, params *pyval.Dict) error {
 		cmd        map[string]*commandTemplate
 		opt        map[string]bool
 		optimistic bool
+		ctKelvin   bool
 		bri        *int64
 		cur        [3][]int64 // rgb, rgbw, rgbww
 	)
 	l.Mutate(func() {
-		conf, cmd, opt, optimistic, bri = l.conf, l.cmd, l.opt, l.optimistic, l.AttrBrightness
+		conf, cmd, opt, optimistic, ctKelvin, bri = l.conf, l.cmd, l.opt, l.optimistic, l.ctKelvin, l.AttrBrightness
 		if c := l.AttrRGBColor; c != nil {
 			cur[0] = c[:]
 		}
@@ -636,7 +637,7 @@ func (l *mqttLight) TurnOn(ctx context.Context, params *pyval.Dict) error {
 		}
 	}
 	if k, ok := paramInt(params, light.AttrColorTempKelvin); ok && has("color_temp_command_topic") {
-		p, err := cmd["color_temp_command_template"].render(l.toDeviceTemp(k))
+		p, err := cmd["color_temp_command_template"].render(toDeviceTemp(k, ctKelvin))
 		if err != nil {
 			return err
 		}

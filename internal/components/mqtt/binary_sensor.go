@@ -52,6 +52,14 @@ func newBinarySensor(m *MQTT, conf *pyval.Dict, entry *configentries.Entry, disc
 
 // setupFromConfig is MqttBinarySensor._setup_from_config.
 func (b *mqttBinarySensor) setupFromConfig(conf *pyval.Dict) {
+	if b.expireCancel != nil {
+		b.expireCancel()
+		b.expireCancel = nil
+	}
+	if b.delayCancel != nil {
+		b.delayCancel()
+		b.delayCancel = nil
+	}
 	b.expireAfter, b.expired = nil, nil
 	if v, ok := conf.GetStr("expire_after"); ok {
 		n := v.(int64)
@@ -206,6 +214,10 @@ func (b *mqttBinarySensor) WillRemoveFromHass(context.Context) {
 			b.expireCancel()
 			b.expireCancel = nil
 			b.expired = new(false)
+		}
+		if b.delayCancel != nil {
+			b.delayCancel()
+			b.delayCancel = nil
 		}
 	})
 	b.willRemove()

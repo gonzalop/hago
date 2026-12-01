@@ -265,9 +265,11 @@ func (l *mqttLightTemplate) subscribed() {
 func (l *mqttLightTemplate) TurnOn(ctx context.Context, params *pyval.Dict) error {
 	var conf *pyval.Dict
 	var cmd *commandTemplate
-	var optimistic bool
+	var optimistic, ctKelvin bool
 	var bri *int64
-	l.Mutate(func() { conf, cmd, optimistic, bri = l.conf, l.cmdOn, l.optimistic, l.AttrBrightness })
+	l.Mutate(func() {
+		conf, cmd, optimistic, ctKelvin, bri = l.conf, l.cmdOn, l.optimistic, l.ctKelvin, l.AttrBrightness
+	})
 	values := map[string]any{"state": true}
 	var sets []func()
 	b, hasBri := paramInt(params, light.AttrBrightness)
@@ -276,7 +278,7 @@ func (l *mqttLightTemplate) TurnOn(ctx context.Context, params *pyval.Dict) erro
 		sets = append(sets, func() { l.AttrBrightness = &b })
 	}
 	if k, ok := paramInt(params, light.AttrColorTempKelvin); ok {
-		values["color_temp"] = l.toDeviceTemp(k)
+		values["color_temp"] = toDeviceTemp(k, ctKelvin)
 		sets = append(sets, func() {
 			l.AttrColorTempKelvin = &k
 			l.AttrHSColor = nil

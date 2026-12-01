@@ -154,6 +154,7 @@ func ValidateBackupForRestore(archivePath, password, currentHAVersion string, re
 			InnerMember: innerName,
 		}
 		entries := 0
+		seenSymlinks := map[string]bool{}
 		for {
 			ih, err := itr.Next()
 			if errors.Is(err, io.EOF) {
@@ -168,7 +169,12 @@ func ValidateBackupForRestore(archivePath, password, currentHAVersion string, re
 				_ = closeFn()
 				return nil, fmt.Errorf("%w: %w", ErrBackupReaderWriter, securetar.ErrArchiveTooLarge)
 			}
-			if _, err := cleanSafeJoin("/stage", ih.Name); err != nil {
+			rel, err := cleanSafeRel(ih.Name)
+			if err != nil {
+				_ = closeFn()
+				return nil, err
+			}
+			if err := rejectSeenSymlinkAncestors(seenSymlinks, rel, ih.Typeflag); err != nil {
 				_ = closeFn()
 				return nil, err
 			}
@@ -177,6 +183,7 @@ func ValidateBackupForRestore(archivePath, password, currentHAVersion string, re
 					_ = closeFn()
 					return nil, err
 				}
+				seenSymlinks[rel] = true
 			}
 			cleanInner := path.Clean(ih.Name)
 			if strings.HasPrefix(cleanInner, "data/") && cleanInner != "data" {
@@ -465,10 +472,18 @@ func extractInnerArchiveToDir(archivePath, innerMember string, meta *ArchiveMeta
 				closeAll()
 				return err
 			}
+			if err := rejectSymlinkAncestors(root, rel); err != nil {
+				closeAll()
+				return err
+			}
 			switch ih.Typeflag {
 			case tar.TypeDir:
 				if rel == "." {
 					continue
+				}
+				if fi, err := root.Lstat(rel); err == nil && fi.Mode()&fs.ModeSymlink != 0 {
+					closeAll()
+					return fmt.Errorf("%w: directory entry collides with symlink: %s", ErrBackupReaderWriter, ih.Name)
 				}
 				if err := root.MkdirAll(rel, permOrDefault(ih.Mode, 0o755)); err != nil {
 					closeAll()
@@ -478,6 +493,10 @@ func extractInnerArchiveToDir(archivePath, innerMember string, meta *ArchiveMeta
 				if rel == "." {
 					closeAll()
 					return fmt.Errorf("%w: invalid regular file path: %s", ErrBackupReaderWriter, ih.Name)
+				}
+				if fi, err := root.Lstat(rel); err == nil && fi.Mode()&fs.ModeSymlink != 0 {
+					closeAll()
+					return fmt.Errorf("%w: regular file entry collides with symlink: %s", ErrBackupReaderWriter, ih.Name)
 				}
 				if dir := path.Dir(rel); dir != "." {
 					if err := root.MkdirAll(dir, 0o755); err != nil {
@@ -533,6 +552,58 @@ func permOrDefault(mode int64, def fs.FileMode) fs.FileMode {
 		return def
 	}
 	return p
+}
+
+// rejectSeenSymlinkAncestors checks a tar entry path against previously seen
+// symlink members during pre-validation (before extraction).
+func rejectSeenSymlinkAncestors(seen map[string]bool, rel string, typeflag byte) error {
+	if typeflag != tar.TypeSymlink && seen[rel] {
+		return fmt.Errorf("%w: entry collides with symlink: %s", ErrBackupReaderWriter, rel)
+	}
+	dir := path.Dir(rel)
+	if dir == "." || dir == "" {
+		return nil
+	}
+	cur := ""
+	for part := range strings.SplitSeq(dir, "/") {
+		if cur == "" {
+			cur = part
+		} else {
+			cur += "/" + part
+		}
+		if seen[cur] {
+			return fmt.Errorf("%w: path traverses symlink ancestor %q: %s", ErrBackupReaderWriter, cur, rel)
+		}
+	}
+	return nil
+}
+
+// rejectSymlinkAncestors verifies that no ancestor directory of rel inside root
+// is a symlink, preventing symlink-chain traversal that bypasses lexical checks.
+func rejectSymlinkAncestors(root *os.Root, rel string) error {
+	dir := path.Dir(rel)
+	if dir == "." || dir == "" {
+		return nil
+	}
+	cur := ""
+	for part := range strings.SplitSeq(dir, "/") {
+		if cur == "" {
+			cur = part
+		} else {
+			cur += "/" + part
+		}
+		fi, err := root.Lstat(cur)
+		if errors.Is(err, os.ErrNotExist) {
+			return nil
+		}
+		if err != nil {
+			return err
+		}
+		if fi.Mode()&fs.ModeSymlink != 0 {
+			return fmt.Errorf("%w: path traverses symlink ancestor %q: %s", ErrBackupReaderWriter, cur, rel)
+		}
+	}
+	return nil
 }
 
 // applyDirWithRollback swaps top-level entries of configDir with dataDir

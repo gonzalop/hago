@@ -373,7 +373,7 @@ func replaceTopicBase(p *pyval.Dict) {
 			s = base + s[1:]
 			_ = p.Set(k, s)
 		}
-		if s[len(s)-1] == '~' {
+		if len(s) > 0 && s[len(s)-1] == '~' {
 			_ = p.Set(k, s[:len(s)-1]+base)
 		}
 	}
@@ -392,7 +392,7 @@ func replaceTopicBase(p *pyval.Dict) {
 				topic = base + topic[1:]
 				_ = ad.Set("topic", topic)
 			}
-			if topic[len(topic)-1] == '~' {
+			if len(topic) > 0 && topic[len(topic)-1] == '~' {
 				_ = ad.Set("topic", topic[:len(topic)-1]+base)
 			}
 		}
@@ -747,6 +747,8 @@ func (d *discovery) process(h discoveryHash, p *discoveryPayload, e *configentri
 		d.m.log.Debug(fmt.Sprintf("Component has already been discovered: %s %s, sending update", h.component, h.id))
 		if upd != nil {
 			upd.fn(p)
+		} else {
+			d.done(h, e)
 		}
 	case !p.empty():
 		d.addComponent(p, e)
@@ -808,5 +810,6 @@ func (d *discovery) addComponent(p *discoveryPayload, e *configentries.Entry) {
 		pl.discovered(p)
 		return
 	}
+	d.clearHash(p.hash)
 	d.done(p.hash, e)
 }

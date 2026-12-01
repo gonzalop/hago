@@ -4,14 +4,18 @@ import (
 	"archive/tar"
 	"bytes"
 	"compress/gzip"
+	"context"
 	"encoding/json"
 	"errors"
 	"fmt"
+	"io"
 	"os"
 	"path/filepath"
 	"strings"
 	"testing"
+	"time"
 
+	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/securetar"
 )
 
@@ -134,6 +138,13 @@ func TestRestoreRejectsSymlinkTarSlip(t *testing.T) {
 			name: "relative symlink escaping data dir",
 			entries: []tarEntry{
 				{name: "data/escape", typeflag: tar.TypeSymlink, linkname: "../outside"},
+			},
+		},
+		{
+			name: "symlink chain escaping data dir via symlink ancestor",
+			entries: []tarEntry{
+				{name: "data/a/b/up", typeflag: tar.TypeSymlink, linkname: "../.."},
+				{name: "data/a/b/up/esc", typeflag: tar.TypeSymlink, linkname: "../../.."},
 			},
 		},
 	}
@@ -276,5 +287,132 @@ func TestReadBackupJSONRejectsTraversalSlug(t *testing.T) {
 
 	if _, err := ReadBackupJSON(&buf); !errors.Is(err, ErrInvalidBackupFilename) {
 		t.Fatalf("ReadBackupJSON err = %v, want %v", err, ErrInvalidBackupFilename)
+	}
+}
+
+type captureRemoteAgent struct {
+	id         string
+	lastBackup AgentBackup
+	lastBytes  []byte
+}
+
+func (a *captureRemoteAgent) Domain() string   { return "remote" }
+func (a *captureRemoteAgent) Name() string     { return "Remote" }
+func (a *captureRemoteAgent) UniqueID() string { return "remote" }
+func (a *captureRemoteAgent) AgentID() string  { return a.id }
+func (a *captureRemoteAgent) ListBackups(context.Context) ([]AgentBackup, error) {
+	return nil, nil
+}
+func (a *captureRemoteAgent) GetBackup(context.Context, string) (AgentBackup, error) {
+	return AgentBackup{}, ErrBackupNotFound
+}
+func (a *captureRemoteAgent) DownloadBackup(context.Context, string) (io.ReadCloser, error) {
+	return nil, ErrBackupNotFound
+}
+func (a *captureRemoteAgent) UploadBackup(ctx context.Context, backup AgentBackup, openStream func(context.Context) (io.ReadCloser, error), _ ProgressCallback) error {
+	rc, err := openStream(ctx)
+	if err != nil {
+		return err
+	}
+	defer func() { _ = rc.Close() }()
+	b, err := io.ReadAll(rc)
+	if err != nil {
+		return err
+	}
+	a.lastBackup = backup
+	a.lastBytes = b
+	return nil
+}
+func (a *captureRemoteAgent) DeleteBackup(context.Context, string) error { return nil }
+
+func TestCreateBackupPerAgentProtection(t *testing.T) {
+	dir := t.TempDir()
+	if err := os.WriteFile(filepath.Join(dir, "configuration.yaml"), []byte("homeassistant:\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	h := core.New(core.Options{ConfigDir: dir})
+	defer h.Stop(context.Background())
+
+	nowFixed := time.Date(2026, 11, 23, 20, 15, 30, 0, time.UTC)
+	m := NewManager(ManagerOptions{
+		Hass:      h,
+		ConfigDir: dir,
+		HAVersion: "2026.10.2",
+		Now:       func() time.Time { return nowFixed },
+	})
+	if err := m.Load(); err != nil {
+		t.Fatal(err)
+	}
+	remote := &captureRemoteAgent{id: "remote.s3"}
+	m.RegisterAgent(remote)
+	m.UpdateConfig(func(d *ConfigData) {
+		d.Agents[LocalAgentID] = AgentConfig{Protected: false}
+		d.Agents[remote.id] = AgentConfig{Protected: true}
+	})
+
+	cases := []struct {
+		name           string
+		withAuto       bool
+		wantLocalProt  bool
+		wantRemoteProt bool
+	}{
+		{
+			name:           "manual backup with password protects all agents",
+			withAuto:       false,
+			wantLocalProt:  true,
+			wantRemoteProt: true,
+		},
+		{
+			name:           "automatic backup respects per-agent protection",
+			withAuto:       true,
+			wantLocalProt:  false,
+			wantRemoteProt: true,
+		},
+	}
+
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			remote.lastBackup = AgentBackup{}
+			remote.lastBytes = nil
+
+			mb, err := m.CreateBackup(context.Background(), CreateBackupParams{
+				Name:                  tc.name,
+				AgentIDs:              []string{LocalAgentID, remote.id},
+				IncludeHomeAssistant:  true,
+				Password:              "super-secret-pw",
+				WithAutomaticSettings: tc.withAuto,
+			})
+			if err != nil {
+				t.Fatalf("CreateBackup: %v", err)
+			}
+			if got := mb.Agents[LocalAgentID].Protected; got != tc.wantLocalProt {
+				t.Fatalf("local agent protected = %v, want %v", got, tc.wantLocalProt)
+			}
+			if got := mb.Agents[remote.id].Protected; got != tc.wantRemoteProt {
+				t.Fatalf("remote agent protected = %v, want %v", got, tc.wantRemoteProt)
+			}
+			if remote.lastBackup.Protected != tc.wantRemoteProt {
+				t.Fatalf("uploaded remote backup.Protected = %v, want %v", remote.lastBackup.Protected, tc.wantRemoteProt)
+			}
+			meta, err := ReadBackupJSON(bytes.NewReader(remote.lastBytes))
+			if err != nil {
+				t.Fatalf("ReadBackupJSON(remote): %v", err)
+			}
+			if meta.Protected != tc.wantRemoteProt {
+				t.Fatalf("remote backup.json protected = %v, want %v", meta.Protected, tc.wantRemoteProt)
+			}
+			localRC, err := m.Agents()[LocalAgentID].DownloadBackup(context.Background(), mb.BackupID)
+			if err != nil {
+				t.Fatalf("DownloadBackup(local): %v", err)
+			}
+			localMeta, err := ReadBackupJSON(localRC)
+			_ = localRC.Close()
+			if err != nil {
+				t.Fatalf("ReadBackupJSON(local): %v", err)
+			}
+			if localMeta.Protected != tc.wantLocalProt {
+				t.Fatalf("local backup.json protected = %v, want %v", localMeta.Protected, tc.wantLocalProt)
+			}
+		})
 	}
 }

@@ -10,7 +10,6 @@ import (
 	"io"
 	"os"
 	"path"
-	"path/filepath"
 	"strings"
 	"time"
 
@@ -417,24 +416,6 @@ func cleanSafeRel(tarMember string) (string, error) {
 		return ".", nil
 	}
 	return cleaned, nil
-}
-
-// cleanSafeJoin joins root and tarMember safely, rejecting absolute paths and
-// path traversal ("..").
-func cleanSafeJoin(root, tarMember string) (string, error) {
-	cleaned, err := cleanSafeRel(tarMember)
-	if err != nil {
-		return "", err
-	}
-	if cleaned == "." {
-		return root, nil
-	}
-	joined := filepath.Join(root, filepath.FromSlash(cleaned))
-	rootClean := filepath.Clean(root)
-	if joined != rootClean && !strings.HasPrefix(joined, rootClean+string(filepath.Separator)) {
-		return "", fmt.Errorf("%w: path escapes target directory: %s", ErrBackupReaderWriter, tarMember)
-	}
-	return joined, nil
 }
 
 // validateSymlinkTarget verifies that a tar symlink's target is relative and

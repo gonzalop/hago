@@ -142,8 +142,8 @@ func (l *lightBase) setupCommon(conf *pyval.Dict) {
 }
 
 // toDeviceTemp is the color_temp sent to the device: Kelvin, or mireds.
-func (l *lightBase) toDeviceTemp(kelvin int64) int64 {
-	if l.ctKelvin {
+func toDeviceTemp(kelvin int64, ctKelvin bool) int64 {
+	if ctKelvin {
 		return kelvin
 	}
 	m, _ := color.KelvinToMired(float64(kelvin))

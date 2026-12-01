@@ -74,8 +74,10 @@ func (c *commandTemplate) renderVars(value any, variables map[string]any) (any, 
 	if !c.t.static {
 		vars := map[string]any{"value": value}
 		entityID := c.e.pe.EntityBase().EntityID()
+		var name any
+		c.e.pe.EntityBase().Mutate(func() { name = c.e.nameValue() })
 		vars["entity_id"] = entityID
-		vars["name"] = c.e.nameValue()
+		vars["name"] = name
 		vars["this"] = c.m.o.Template.StateFromEntityID(entityID)
 		maps.Copy(vars, variables)
 		_, s, err := c.m.o.Template.RenderHA(c.t.src, vars, template.RenderOptions{})

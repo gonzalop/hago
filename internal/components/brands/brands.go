@@ -31,6 +31,7 @@ const (
 	tokenChangeInterval = 30 * time.Minute
 	placeholderDomain   = "_placeholder"
 	maxImageBytes       = 4 << 20 // 4 MiB safety cap on CDN responses
+	maxMemEntries       = 1024    // cap in-memory cache entries (including 404s)
 )
 
 var (
@@ -289,17 +290,38 @@ func (s *service) readCache(cacheSubpath string) (data []byte, fetchedAt time.Ti
 		raw = nil // empty file is a cached 404 marker
 	}
 	s.mu.Lock()
-	s.mem[cacheSubpath] = cacheEntry{data: raw, fetchedAt: fi.ModTime()}
+	s.putMemLocked(cacheSubpath, cacheEntry{data: raw, fetchedAt: fi.ModTime()})
 	s.mu.Unlock()
 	return raw, fi.ModTime(), true
 }
 
+func (s *service) putMemLocked(key string, entry cacheEntry) {
+	if _, exists := s.mem[key]; !exists && len(s.mem) >= maxMemEntries {
+		var oldestKey string
+		var oldestTime time.Time
+		first := true
+		for k, v := range s.mem {
+			if first || v.fetchedAt.Before(oldestTime) {
+				oldestKey = k
+				oldestTime = v.fetchedAt
+				first = false
+			}
+		}
+		if !first {
+			delete(s.mem, oldestKey)
+		}
+	}
+	s.mem[key] = entry
+}
+
 func (s *service) writeCache(cacheSubpath string, data []byte) {
 	s.mu.Lock()
-	s.mem[cacheSubpath] = cacheEntry{data: data, fetchedAt: time.Now()}
+	s.putMemLocked(cacheSubpath, cacheEntry{data: data, fetchedAt: time.Now()})
 	s.mu.Unlock()
 
-	if s.cacheDir == "" {
+	// Do not persist 404 markers to disk so arbitrary invalid requests cannot
+	// exhaust filesystem inodes under .cache/brands.
+	if s.cacheDir == "" || len(data) == 0 {
 		return
 	}
 	p := filepath.Join(s.cacheDir, filepath.FromSlash(cacheSubpath))

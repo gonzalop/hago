@@ -348,9 +348,11 @@ func (l *mqttLightJSON) publishJSON(ctx context.Context, conf, msg *pyval.Dict) 
 // TurnOn is async_turn_on.
 func (l *mqttLightJSON) TurnOn(ctx context.Context, params *pyval.Dict) error {
 	var conf *pyval.Dict
-	var optimistic bool
+	var optimistic, ctKelvin bool
 	var modes []string
-	l.Mutate(func() { conf, optimistic, modes = l.conf, l.optimistic, l.AttrSupportedColorModes })
+	l.Mutate(func() {
+		conf, optimistic, ctKelvin, modes = l.conf, l.optimistic, l.ctKelvin, l.AttrSupportedColorModes
+	})
 	supports := func(m string) bool {
 		return slices.Contains(modes, m)
 	}
@@ -402,7 +404,7 @@ func (l *mqttLightJSON) TurnOn(ctx context.Context, params *pyval.Dict) error {
 		sets = append(sets, func() { l.AttrBrightness = &bri })
 	}
 	if k, ok := paramInt(params, light.AttrColorTempKelvin); ok {
-		_ = msg.Set("color_temp", l.toDeviceTemp(k))
+		_ = msg.Set("color_temp", toDeviceTemp(k, ctKelvin))
 		sets = append(sets, func() {
 			l.AttrColorMode = new(light.ColorModeColorTemp)
 			l.AttrColorTempKelvin = &k

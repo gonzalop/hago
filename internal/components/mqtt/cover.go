@@ -428,13 +428,20 @@ func (c *mqttCover) templateVars(conf *pyval.Dict, key string, value any) map[st
 
 // tiltTo is async_open_cover_tilt and async_close_cover_tilt.
 func (c *mqttCover) tiltTo(ctx context.Context, open bool) error {
-	conf := c.snapshot()
+	var (
+		conf       *pyval.Dict
+		setTiltTpl *commandTemplate
+	)
+	c.Mutate(func() {
+		conf = c.conf
+		setTiltTpl = c.setTiltTpl
+	})
 	key := "tilt_closed_value"
 	if open {
 		key = "tilt_opened_value"
 	}
 	value := must(conf.GetStr(key))
-	payload, err := c.setTiltTpl.renderVars(value, c.templateVars(conf, "tilt_position", value))
+	payload, err := setTiltTpl.renderVars(value, c.templateVars(conf, "tilt_position", value))
 	if err != nil {
 		return err
 	}
@@ -462,9 +469,18 @@ func (c *mqttCover) CloseCoverTilt(ctx context.Context, _ *pyval.Dict) error {
 
 // SetCoverTiltPosition is async_set_cover_tilt_position.
 func (c *mqttCover) SetCoverTiltPosition(ctx context.Context, params *pyval.Dict) error {
-	conf := c.snapshot()
+	var (
+		conf       *pyval.Dict
+		setTiltTpl *commandTemplate
+		tiltRange  [2]float64
+	)
+	c.Mutate(func() {
+		conf = c.conf
+		setTiltTpl = c.setTiltTpl
+		tiltRange = c.tiltRange
+	})
 	pct := must(params.GetStr(cover.AttrTiltPosition)).(int64)
-	payload, err := c.setTiltTpl.renderVars(fromPercentage(c.tiltRange, pct), c.templateVars(conf, "tilt_position", pct))
+	payload, err := setTiltTpl.renderVars(fromPercentage(tiltRange, pct), c.templateVars(conf, "tilt_position", pct))
 	if err != nil {
 		return err
 	}
@@ -486,9 +502,18 @@ func (c *mqttCover) StopCoverTilt(ctx context.Context, _ *pyval.Dict) error {
 
 // SetCoverPosition is async_set_cover_position.
 func (c *mqttCover) SetCoverPosition(ctx context.Context, params *pyval.Dict) error {
-	conf := c.snapshot()
+	var (
+		conf      *pyval.Dict
+		setPosTpl *commandTemplate
+		posRange  [2]float64
+	)
+	c.Mutate(func() {
+		conf = c.conf
+		setPosTpl = c.setPosTpl
+		posRange = c.posRange
+	})
 	pct := must(params.GetStr(cover.AttrPosition)).(int64)
-	payload, err := c.setPosTpl.renderVars(fromPercentage(c.posRange, pct), c.templateVars(conf, "position", pct))
+	payload, err := setPosTpl.renderVars(fromPercentage(posRange, pct), c.templateVars(conf, "position", pct))
 	if err != nil {
 		return err
 	}

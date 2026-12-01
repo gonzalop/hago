@@ -152,6 +152,10 @@ func (s *mqttSensor) setupFromConfig(conf *pyval.Dict) {
 	}
 	s.AttrOptions = entity.Set(options)
 	s.AttrStateClass = entity.Set(optStr(conf, "state_class"))
+	if s.expireCancel != nil {
+		s.expireCancel()
+		s.expireCancel = nil
+	}
 	s.expireAfter, s.expired = nil, nil
 	if v, ok := conf.GetStr("expire_after"); ok {
 		n := v.(int64)

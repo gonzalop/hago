@@ -1044,7 +1044,8 @@ func (e *mqttEntity) removedFromRegistry(ctx context.Context) {
 	b := e.pe.EntityBase()
 	b.Mutate(func() {
 		if !e.removedFromHass && e.disc != nil {
-			disc = e.disc
+			cp := *e.disc
+			disc = &cp
 			mainDevID = e.mainDeviceID
 			e.cleanupDiscovery()
 		}
@@ -1087,6 +1088,10 @@ func (e *mqttEntity) discoveryCallback(p *discoveryPayload) {
 	var action func()
 	b := e.pe.EntityBase()
 	b.Mutate(func() {
+		if e.removedFromHass || e.disc == nil {
+			action = e.sendDone
+			return
+		}
 		if p.migrate && e.migrate == "" && e.disc.topic == p.topic {
 			if b.Attr.UniqueID == nil || e.deviceSpecs(e.conf) == nil {
 				e.m.log.Error(fmt.Sprintf("Discovery migration is not possible for for entity %s on topic %s. A unique_id and device "+

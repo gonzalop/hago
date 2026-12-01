@@ -5,6 +5,9 @@ import (
 	"log/slog"
 	"net/http"
 	"net/http/httptest"
+	"os"
+	"path/filepath"
+	"strconv"
 	"sync/atomic"
 	"testing"
 
@@ -135,5 +138,34 @@ func TestBrandsProxyAndCache(t *testing.T) {
 	_ = resp.Body.Close()
 	if resp.StatusCode != http.StatusNotFound {
 		t.Fatalf("invalid image status = %d, want 404", resp.StatusCode)
+	}
+}
+
+func TestBrandsCacheBoundedOn404Flood(t *testing.T) {
+	dir := t.TempDir()
+	svc := &service{
+		cacheDir: dir,
+		mem:      map[string]cacheEntry{},
+	}
+
+	total := maxMemEntries + 50
+	for i := range total {
+		key := filepath.ToSlash(filepath.Join("hardware", "usb", "missing_"+strconv.Itoa(i)+".png"))
+		svc.writeCache(key, nil)
+	}
+
+	svc.mu.RLock()
+	gotMem := len(svc.mem)
+	svc.mu.RUnlock()
+	if gotMem > maxMemEntries {
+		t.Fatalf("mem cache len = %d, want <= %d", gotMem, maxMemEntries)
+	}
+
+	entries, err := os.ReadDir(dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(entries) != 0 {
+		t.Fatalf("expected no disk files written for 404 entries, got %d", len(entries))
 	}
 }

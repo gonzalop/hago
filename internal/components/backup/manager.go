@@ -449,6 +449,7 @@ type preparedCreate struct {
 	now               time.Time
 	availableAgents   []string
 	unavailableAgents []string
+	agentProtected    map[string]bool
 	agentBackup       AgentBackup
 	password          string
 }
@@ -528,8 +529,13 @@ func (m *Manager) prepareCreateBackup(p CreateBackupParams) (*preparedCreate, er
 	backupID := GenerateBackupID(dateStr, name)
 
 	password := p.Password
-	if slices.Contains(available, LocalAgentID) && !m.Config.AgentProtected(LocalAgentID) {
-		password = ""
+	agentProtected := make(map[string]bool, len(available))
+	for _, id := range available {
+		prot := password != ""
+		if p.WithAutomaticSettings && prot {
+			prot = m.Config.AgentProtected(id)
+		}
+		agentProtected[id] = prot
 	}
 	isProtected := password != ""
 
@@ -546,6 +552,7 @@ func (m *Manager) prepareCreateBackup(p CreateBackupParams) (*preparedCreate, er
 		now:               now,
 		availableAgents:   available,
 		unavailableAgents: unavailable,
+		agentProtected:    agentProtected,
 		password:          password,
 		agentBackup: AgentBackup{
 			BaseBackup: BaseBackup{
@@ -591,6 +598,7 @@ func (m *Manager) finishCreateBackup(ctx context.Context, prep *preparedCreate) 
 	m.agentsMu.RUnlock()
 
 	wantLocal := slices.Contains(prep.availableAgents, LocalAgentID)
+	localProtected := prep.agentProtected[LocalAgentID]
 	var localPath string
 	if wantLocal && hasLocalAgent {
 		var err error
@@ -604,24 +612,93 @@ func (m *Manager) finishCreateBackup(ctx context.Context, prep *preparedCreate) 
 		}
 	}
 
+	var needProtected, needUnprotected bool
+	for _, id := range prep.availableAgents {
+		if prep.agentProtected[id] {
+			needProtected = true
+		} else {
+			needUnprotected = true
+		}
+	}
+
 	m.emitEvent(ManagerEvent{ManagerState: StateCreateBackup, Stage: &stageHA, State: &inProg})
 
-	tmpPath, size, err := m.writeBackupTar(ctx, &agentBackup, localPath, prep.password, prep.now)
-	if err != nil {
-		failEvent("backup_reader_writer_error")
-		if prep.params.WithAutomaticSettings {
-			m.createAutomaticBackupFailedIssue("automatic_backup_failed_create", nil)
+	type builtArchive struct {
+		backup AgentBackup
+		path   string
+		size   int64
+	}
+	registeredLocal := false
+	buildArchive := func(protected bool) (*builtArchive, error) {
+		ab := agentBackup
+		ab.Protected = protected
+		pw := ""
+		if protected {
+			pw = prep.password
 		}
-		return nil, err
+		dstPath := ""
+		if localPath != "" && wantLocal && hasLocalAgent && localProtected == protected {
+			dstPath = localPath
+		}
+		p, sz, err := m.writeBackupTar(ctx, &ab, dstPath, pw, prep.now)
+		if err != nil {
+			failEvent("backup_reader_writer_error")
+			if prep.params.WithAutomaticSettings {
+				m.createAutomaticBackupFailedIssue("automatic_backup_failed_create", nil)
+			}
+			return nil, err
+		}
+		ab.Size = sz
+		return &builtArchive{backup: ab, path: p, size: sz}, nil
 	}
-	agentBackup.Size = size
-	if localPath == "" {
-		defer func() { _ = os.Remove(tmpPath) }()
+
+	var protArch, plainArch *builtArchive
+	if needProtected {
+		var err error
+		protArch, err = buildArchive(true)
+		if err != nil {
+			return nil, err
+		}
+		defer func() {
+			if protArch.path != localPath || !registeredLocal {
+				_ = os.Remove(protArch.path)
+			}
+		}()
 	}
+	if needUnprotected {
+		var err error
+		plainArch, err = buildArchive(false)
+		if err != nil {
+			return nil, err
+		}
+		defer func() {
+			if plainArch.path != localPath || !registeredLocal {
+				_ = os.Remove(plainArch.path)
+			}
+		}()
+	}
+
+	archiveFor := func(protected bool) *builtArchive {
+		if protected {
+			return protArch
+		}
+		return plainArch
+	}
+
+	primaryArch := protArch
+	if primaryArch == nil {
+		primaryArch = plainArch
+	}
+	if localPath != "" && wantLocal && hasLocalAgent {
+		primaryArch = archiveFor(localProtected)
+	}
+	size := primaryArch.size
 
 	m.emitEvent(ManagerEvent{ManagerState: StateCreateBackup, Stage: &stageFinish, State: &inProg})
 	if localPath != "" && wantLocal && hasLocalAgent {
-		localAgent.RegisterExisting(agentBackup, localPath)
+		localArch := archiveFor(localProtected)
+		localAgent.RegisterExisting(localArch.backup, localPath)
+		registeredLocal = true
 	}
 
 	m.emitEvent(ManagerEvent{ManagerState: StateCreateBackup, Stage: &stageUpload, State: &inProg})
@@ -636,15 +713,13 @@ func (m *Manager) finishCreateBackup(ctx context.Context, prep *preparedCreate) 
 			failedAgents = append(failedAgents, id)
 			continue
 		}
+		arch := archiveFor(prep.agentProtected[id])
 		if id == LocalAgentID && localPath != "" {
-			agentStatus[id] = AgentBackupStatus{Protected: agentBackup.Protected, Size: size}
+			agentStatus[id] = AgentBackupStatus{Protected: arch.backup.Protected, Size: arch.size}
 			continue
 		}
-		srcPath := tmpPath
-		if localPath != "" {
-			srcPath = localPath
-		}
-		err := ag.UploadBackup(ctx, agentBackup, func(context.Context) (io.ReadCloser, error) {
+		srcPath := arch.path
+		err := ag.UploadBackup(ctx, arch.backup, func(context.Context) (io.ReadCloser, error) {
 			return os.Open(srcPath)
 		}, nil)
 		if err != nil {
@@ -652,7 +727,7 @@ func (m *Manager) finishCreateBackup(ctx context.Context, prep *preparedCreate) 
 			uploadErrs = append(uploadErrs, fmt.Errorf("%s: %w", id, err))
 			continue
 		}
-		agentStatus[id] = AgentBackupStatus{Protected: agentBackup.Protected, Size: size}
+		agentStatus[id] = AgentBackupStatus{Protected: arch.backup.Protected, Size: arch.size}
 	}
 
 	if len(agentStatus) == 0 && len(uploadErrs) > 0 {
