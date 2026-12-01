@@ -309,6 +309,7 @@ type FanValueMappingProvider interface {
 
 // ConfigurableFanValueMappingData is the resolved output of ConfigurableFanValueMappingDataTemplate.
 type ConfigurableFanValueMappingData struct {
+	Node               *client.Node
 	ConfigurationValue *client.Value
 }
 
@@ -322,6 +323,7 @@ type ConfigurableFanValueMappingDataTemplate struct {
 // ResolveData looks up the fan configuration option value on node.
 func (t ConfigurableFanValueMappingDataTemplate) ResolveData(node *client.Node, _ *client.Value) (any, error) {
 	return ConfigurableFanValueMappingData{
+		Node:               node,
 		ConfigurationValue: t.ConfigurationOption.Lookup(node),
 	}, nil
 }
@@ -341,10 +343,19 @@ func (t ConfigurableFanValueMappingDataTemplate) StaticData() any { return t.Sta
 // GetFanValueMapping returns the FanValueMapping selected by the current configuration value.
 func (t ConfigurableFanValueMappingDataTemplate) GetFanValueMapping(resolved any) *FanValueMapping {
 	data, ok := resolved.(ConfigurableFanValueMappingData)
-	if !ok || data.ConfigurationValue == nil || data.ConfigurationValue.Value == nil {
+	if !ok || data.ConfigurationValue == nil {
 		return nil
 	}
-	f, ok := toFloat64(data.ConfigurationValue.Value)
+	val := data.ConfigurationValue
+	if data.Node != nil {
+		if fresh, ok := data.Node.GetValue(val.ID); ok && fresh != nil {
+			val = fresh
+		}
+	}
+	if val.Value == nil {
+		return nil
+	}
+	f, ok := toFloat64(val.Value)
 	if !ok {
 		return nil
 	}

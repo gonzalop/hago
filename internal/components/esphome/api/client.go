@@ -46,6 +46,7 @@ func StartReconnectClient(ctx context.Context, opts ReconnectOptions) *Reconnect
 	if opts.MaxBackoff < opts.MinBackoff {
 		opts.MaxBackoff = opts.MinBackoff
 	}
+	opts.Config = opts.Config.normalize()
 
 	runCtx, cancel := context.WithCancel(ctx)
 	rc := &ReconnectClient{

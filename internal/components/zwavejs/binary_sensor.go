@@ -5,6 +5,7 @@ import (
 	"slices"
 	"sort"
 	"strconv"
+	"sync"
 
 	"github.com/gonzalop/hago/internal/components/binarysensor"
 	"github.com/gonzalop/hago/internal/components/zwavejs/client"
@@ -350,6 +351,7 @@ type openingStateBinarySensor struct {
 
 	mode        string
 	stateKey    int
+	knownMu     sync.Mutex
 	knownStates map[string]struct{}
 }
 
@@ -372,12 +374,16 @@ func newOpeningStateBinarySensor(rt *EntryRuntime, info *DiscoveryInfo) *opening
 
 	e.shouldRediscover = func() bool {
 		tiltKey := strconv.Itoa(openingStateTilted)
+		e.knownMu.Lock()
 		_, hadTilt := e.knownStates[tiltKey]
-		_, hasTilt := e.info.PrimaryValue.Metadata.States[tiltKey]
+		e.knownMu.Unlock()
+		_, hasTilt := e.primaryValue().Metadata.States[tiltKey]
 		return !hadTilt && hasTilt && e.stateKey == openingStateOpen
 	}
 	e.customRediscover = func(val *client.Value) {
+		e.knownMu.Lock()
 		e.knownStates[strconv.Itoa(openingStateTilted)] = struct{}{}
+		e.knownMu.Unlock()
 		e.rt.rediscoverValue(e.info.Node, val)
 	}
 	return e

@@ -164,9 +164,9 @@ func (z *ZWaveJS) wsNetworkStatus(c *wsapi.Conn, msg *wsapi.Msg) error {
 	ctrl := drv.Controller
 	// Best-effort refresh from server; fall back to cached state if unsupported or empty.
 	if fresh, err := rt.client.GetControllerState(context.Background()); err == nil && fresh != nil && fresh.HomeID != 0 {
-		ctrl.State = *fresh
+		ctrl.SetState(*fresh)
 	}
-	st := ctrl.State
+	st := ctrl.StateSnapshot()
 
 	clientState := "disconnected"
 	if rt.client.Connected() {
@@ -239,40 +239,29 @@ func (z *ZWaveJS) wsNetworkStatus(c *wsapi.Conn, msg *wsapi.Msg) error {
 }
 
 func nodeStatusDict(node *client.Node, ownNodeID int) *pyval.Dict {
+	snap := node.StatusSnapshot()
 	d := pyval.NewDict()
-	_ = d.Set("node_id", int64(node.NodeID))
-	if node.IsRouting != nil {
-		_ = d.Set("is_routing", *node.IsRouting)
+	_ = d.Set("node_id", int64(snap.NodeID))
+	if snap.IsRouting != nil {
+		_ = d.Set("is_routing", *snap.IsRouting)
 	} else {
 		_ = d.Set("is_routing", nil)
 	}
-	_ = d.Set("status", int64(node.Status))
-	if node.IsSecure.IsSet {
-		_ = d.Set("is_secure", node.IsSecure.Bool)
+	_ = d.Set("status", int64(snap.Status))
+	if snap.IsSecure.IsSet {
+		_ = d.Set("is_secure", snap.IsSecure.Bool)
 	} else {
 		_ = d.Set("is_secure", nil)
 	}
-	_ = d.Set("ready", node.Ready)
+	_ = d.Set("ready", snap.Ready)
 	_ = d.Set("zwave_plus_version", nil)
-	if node.HighestSecurityClass != nil {
-		_ = d.Set("highest_security_class", int64(*node.HighestSecurityClass))
+	if snap.HighestSecurityClass != nil {
+		_ = d.Set("highest_security_class", int64(*snap.HighestSecurityClass))
 	} else {
 		_ = d.Set("highest_security_class", nil)
 	}
-	_ = d.Set("is_controller_node", node.NodeID == ownNodeID)
-	hasFW := false
-	for _, ep := range node.Endpoints {
-		for _, cc := range ep.CommandClasses {
-			if cc.ID == client.CCFirmwareUpdateMD {
-				hasFW = true
-				break
-			}
-		}
-		if hasFW {
-			break
-		}
-	}
-	_ = d.Set("has_firmware_update_cc", hasFW)
+	_ = d.Set("is_controller_node", snap.NodeID == ownNodeID)
+	_ = d.Set("has_firmware_update_cc", snap.HasFirmwareUpdateCC)
 	return d
 }
 
@@ -281,7 +270,7 @@ func (z *ZWaveJS) wsNodeStatus(c *wsapi.Conn, msg *wsapi.Msg) error {
 	if !ok {
 		return nil
 	}
-	c.SendResult(msg.ID, nodeStatusDict(node, rt.Driver().Controller.State.OwnNodeID))
+	c.SendResult(msg.ID, nodeStatusDict(node, rt.Driver().Controller.StateSnapshot().OwnNodeID))
 	return nil
 }
 

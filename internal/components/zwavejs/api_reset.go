@@ -108,6 +108,7 @@ func (z *ZWaveJS) wsHardResetController(c *wsapi.Conn, msg *wsapi.Msg) error {
 	wait, cancelWait := rt.waitForDriverReady()
 	defer cancelWait()
 	if err := rt.client.HardReset(bg()); err != nil {
+		subs.cancel()
 		return failed(c, id, err)
 	}
 	wait()
@@ -132,6 +133,7 @@ func (z *ZWaveJS) wsRestoreNVM(c *wsapi.Conn, msg *wsapi.Msg) error {
 	}
 	subs := &unsubs{}
 	c.Subscribe(id, subs.cancel)
+	defer subs.cancel()
 	subs.add(ctrl.On("nvm convert progress", forward), ctrl.On("nvm restore progress", forward))
 	wait, cancelWait := rt.waitForDriverReady()
 	defer cancelWait()
@@ -145,7 +147,6 @@ func (z *ZWaveJS) wsRestoreNVM(c *wsapi.Conn, msg *wsapi.Msg) error {
 	}
 	c.SendEvent(id, pyval.DictOf("event", "finished"))
 	c.SendResult(id, nil)
-	subs.cancel()
 	return nil
 }
 
@@ -218,7 +219,7 @@ func (z *ZWaveJS) handleFirmwareUpload(w http.ResponseWriter, r *http.Request) e
 		if vs := r.MultipartForm.Value["target"]; len(vs) > 0 {
 			t, convErr := strconv.Atoi(strings.TrimSpace(vs[0]))
 			if convErr != nil {
-				return convErr
+				return httpapi.Errorf(http.StatusBadRequest, "400: invalid target %q", vs[0])
 			}
 			fw.Target = &t
 		}

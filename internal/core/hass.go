@@ -41,6 +41,7 @@ type Hass struct {
 	trackMu  sync.Mutex
 	keyed    map[*keyedKind]*keyedTracker
 	state    RunState
+	stopping bool
 	sysState SystemState
 	sysSubs  []*func(SystemState)
 	// stopHooks run (in registration order) after homeassistant_stop and
@@ -171,10 +172,12 @@ var (
 // close) are not applied: hago's whole stop fits in the caller's deadline
 // (30 s), and homeassistant_stop listeners run without a timeout.
 func (h *Hass) Stop(ctx context.Context) {
-	if s := h.State(); s == StateStopping || s == StateStopped || s == StateFinalWrite {
+	h.mu.Lock()
+	if h.stopping || h.state == StateStopping || h.state == StateStopped || h.state == StateFinalWrite {
+		h.mu.Unlock()
 		return
 	}
-	h.mu.Lock()
+	h.stopping = true
 	jobs := make([]func(context.Context), 0, len(h.shutdownJobs))
 	for _, j := range h.shutdownJobs {
 		jobs = append(jobs, *j)

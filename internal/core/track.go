@@ -288,6 +288,7 @@ func (h *Hass) TrackStateAddedDomain(domains []string, fn Listener) (cancel func
 func (h *Hass) TrackDomainStates(domains []string, fn Listener) (cancel func()) {
 	var mu sync.Mutex
 	var entities func()
+	var stopped bool
 	setupEntities := func() {
 		var ids []string
 		for _, d := range domains {
@@ -297,6 +298,9 @@ func (h *Hass) TrackDomainStates(domains []string, fn Listener) (cancel func()) 
 		}
 		mu.Lock()
 		defer mu.Unlock()
+		if stopped {
+			return
+		}
 		if entities != nil {
 			entities()
 		}
@@ -310,7 +314,12 @@ func (h *Hass) TrackDomainStates(domains []string, fn Listener) (cancel func()) 
 	return func() {
 		added()
 		mu.Lock()
-		defer mu.Unlock()
-		entities()
+		stopped = true
+		e := entities
+		entities = nil
+		mu.Unlock()
+		if e != nil {
+			e()
+		}
 	}
 }

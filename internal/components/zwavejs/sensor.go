@@ -455,7 +455,7 @@ func (e *zwaveSensor) AddedToHass(_ context.Context) error {
 
 // ResetMeter resets the meter on this sensor's node/endpoint (for zwave_js.reset_meter).
 func (e *zwaveSensor) ResetMeter(ctx context.Context, meterType, targetValue *int) error {
-	return resetMeter(ctx, e.rt, e.info.Node.NodeID, e.info.PrimaryValue.Endpoint, meterType, targetValue)
+	return resetMeter(ctx, e.rt, e.info.Node.NodeID, e.primaryValue().Endpoint, meterType, targetValue)
 }
 
 // Node status sensor.
@@ -471,7 +471,8 @@ func newNodeStatusSensor(rt *EntryRuntime, node *client.Node) *nodeStatusSensor 
 	e.Attr.TranslationKey = entity.Str("node_status")
 	uid := e.baseUniqueID + ".node_status"
 	e.Attr.UniqueID = &uid
-	e.AttrNativeValue = node.Status.String()
+	status, _ := node.GetStatus()
+	e.AttrNativeValue = status.String()
 	return e
 }
 
@@ -479,11 +480,17 @@ func (e *nodeStatusSensor) AddedToHass(_ context.Context) error {
 	e.addedToHass(e)
 	for _, evt := range []string{"wake up", "sleep", "dead", "alive"} {
 		e.OnRemove(e.node.On(evt, func(_ client.Event) {
-			e.AttrNativeValue = e.node.Status.String()
+			status, _ := e.node.GetStatus()
+			e.Mutate(func() {
+				e.AttrNativeValue = status.String()
+			})
 			entity.WriteState(e)
 		}))
 	}
-	e.AttrNativeValue = e.node.Status.String()
+	status, _ := e.node.GetStatus()
+	e.Mutate(func() {
+		e.AttrNativeValue = status.String()
+	})
 	return nil
 }
 
@@ -500,17 +507,23 @@ func newControllerStatusSensor(rt *EntryRuntime, node *client.Node) *controllerS
 	e.Attr.TranslationKey = entity.Str("controller_status")
 	uid := e.baseUniqueID + ".controller_status"
 	e.Attr.UniqueID = &uid
-	e.AttrNativeValue = rt.driver.Controller.State.Status.String()
+	e.AttrNativeValue = rt.driver.Controller.StateSnapshot().Status.String()
 	return e
 }
 
 func (e *controllerStatusSensor) AddedToHass(_ context.Context) error {
 	e.addedToHass(e)
 	e.OnRemove(e.rt.driver.Controller.On("status changed", func(_ client.Event) {
-		e.AttrNativeValue = e.rt.driver.Controller.State.Status.String()
+		st := e.rt.driver.Controller.StateSnapshot().Status.String()
+		e.Mutate(func() {
+			e.AttrNativeValue = st
+		})
 		entity.WriteState(e)
 	}))
-	e.AttrNativeValue = e.rt.driver.Controller.State.Status.String()
+	st := e.rt.driver.Controller.StateSnapshot().Status.String()
+	e.Mutate(func() {
+		e.AttrNativeValue = st
+	})
 	return nil
 }
 
@@ -611,9 +624,9 @@ func newStatisticsSensor(rt *EntryRuntime, node *client.Node, isController bool,
 	e.Attr.UniqueID = &uid
 
 	if isController {
-		e.applyStats(rt.driver.Controller.State.Statistics)
+		e.applyStats(rt.driver.Controller.StatisticsSnapshot())
 	} else {
-		e.applyStats(node.Statistics)
+		e.applyStats(node.StatisticsSnapshot())
 	}
 	return e
 }
@@ -622,53 +635,62 @@ func lookupNestedStat(stats map[string]any, path string) any {
 	if stats == nil {
 		return nil
 	}
-	parts := strings.Split(path, ".")
 	var cur any = stats
-	for _, p := range parts {
+	rem := path
+	for {
+		p, rest, hasDot := strings.Cut(rem, ".")
 		m, ok := cur.(map[string]any)
 		if !ok || m == nil {
 			return nil
 		}
 		cur = m[p]
+		if !hasDot {
+			return cur
+		}
+		rem = rest
 	}
-	return cur
 }
 
 func (e *statisticsSensor) applyStats(stats map[string]any) {
 	raw := lookupNestedStat(stats, e.desc.jsonPath)
-	e.mu.Lock()
-	defer e.mu.Unlock()
+	avail := true
+	var val any
+	updateVal := true
 
 	if e.desc.isRSSI {
 		if n, ok := toInt(raw); ok {
 			switch n {
 			case rssiErrorNotAvailable:
-				e.available = false
-				return
+				avail = false
+				updateVal = false
 			case rssiErrorMaxPowerSaturated, rssiErrorBelowSensitivity:
-				e.available = true
-				e.AttrNativeValue = nil
-				return
+				val = nil
+			default:
+				val = raw
 			}
+		} else {
+			val = raw
+		}
+	} else if raw != nil {
+		if e.desc.isTimestamp {
+			if s, ok := raw.(string); ok && s != "" {
+				if t, err := time.Parse(time.RFC3339Nano, s); err == nil {
+					val = pyval.FromInstant(t, pyval.FixedTZ(0))
+				}
+			}
+		} else {
+			val = raw
 		}
 	}
 
-	e.available = true
-	if raw == nil {
-		e.AttrNativeValue = nil
-		return
+	e.mu.Lock()
+	e.available = avail
+	e.mu.Unlock()
+	if updateVal {
+		e.Mutate(func() {
+			e.AttrNativeValue = val
+		})
 	}
-	if e.desc.isTimestamp {
-		if s, ok := raw.(string); ok && s != "" {
-			if t, err := time.Parse(time.RFC3339Nano, s); err == nil {
-				e.AttrNativeValue = pyval.FromInstant(t, pyval.FixedTZ(0))
-				return
-			}
-		}
-		e.AttrNativeValue = nil
-		return
-	}
-	e.AttrNativeValue = raw
 }
 
 func (e *statisticsSensor) Available() bool {
@@ -684,7 +706,7 @@ func (e *statisticsSensor) AddedToHass(_ context.Context) error {
 			if stats, ok := ev.Args["statistics"].(map[string]any); ok {
 				e.applyStats(stats)
 			} else {
-				e.applyStats(e.rt.driver.Controller.State.Statistics)
+				e.applyStats(e.rt.driver.Controller.StatisticsSnapshot())
 			}
 			entity.WriteState(e)
 		}))
@@ -693,7 +715,7 @@ func (e *statisticsSensor) AddedToHass(_ context.Context) error {
 			if stats, ok := ev.Args["statistics"].(map[string]any); ok {
 				e.applyStats(stats)
 			} else {
-				e.applyStats(e.node.Statistics)
+				e.applyStats(e.node.StatisticsSnapshot())
 			}
 			entity.WriteState(e)
 		}))

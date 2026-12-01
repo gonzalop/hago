@@ -770,6 +770,40 @@ func (n *Node) GetEndpoint(index int) (*Endpoint, bool) {
 	return ep, ok
 }
 
+// NodeStatusSnapshot is a concurrency-safe snapshot of a node's status fields.
+type NodeStatusSnapshot struct {
+	NodeID               int
+	Status               NodeStatus
+	Ready                bool
+	IsRouting            *bool
+	IsSecure             FlexBool
+	HighestSecurityClass *int
+	HasFirmwareUpdateCC  bool
+}
+
+// StatusSnapshot returns a consistent snapshot of status fields under the driver lock.
+func (n *Node) StatusSnapshot() NodeStatusSnapshot {
+	n.driver.mu.RLock()
+	defer n.driver.mu.RUnlock()
+	snap := NodeStatusSnapshot{
+		NodeID:               n.NodeID,
+		Status:               n.Status,
+		Ready:                n.Ready,
+		IsRouting:            n.IsRouting,
+		IsSecure:             n.IsSecure,
+		HighestSecurityClass: n.HighestSecurityClass,
+	}
+	for _, ep := range n.Endpoints {
+		for _, cc := range ep.CommandClasses {
+			if cc.ID == CCFirmwareUpdateMD {
+				snap.HasFirmwareUpdateCC = true
+				return snap
+			}
+		}
+	}
+	return snap
+}
+
 // EndpointsSnapshot returns a shallow copy of the node's endpoints map safely.
 func (n *Node) EndpointsSnapshot() map[int]*Endpoint {
 	n.driver.mu.RLock()
@@ -819,6 +853,24 @@ type Controller struct {
 	// RebuildRoutesProgress is the status of each node's route rebuild
 	// while one runs (rebuild_routes_progress), nil otherwise.
 	RebuildRoutesProgress map[int]string
+}
+
+// StateSnapshot returns a shallow copy of the controller's state safely.
+func (c *Controller) StateSnapshot() ControllerState {
+	c.driver.mu.RLock()
+	defer c.driver.mu.RUnlock()
+	st := c.State
+	if st.SupportedFunctionTypes != nil {
+		st.SupportedFunctionTypes = append([]int(nil), st.SupportedFunctionTypes...)
+	}
+	return st
+}
+
+// SetState replaces the controller's cached state under the driver lock.
+func (c *Controller) SetState(st ControllerState) {
+	c.driver.mu.Lock()
+	c.State = st
+	c.driver.mu.Unlock()
 }
 
 // StatisticsSnapshot returns a copy of the controller's statistics.

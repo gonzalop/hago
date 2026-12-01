@@ -132,6 +132,9 @@ func Pad(plainText string) []byte {
 // Encrypt encrypts text using Wyze's local-control AES-CBC scheme (IV == key).
 func Encrypt(key, text string) (string, error) {
 	keyBytes := []byte(key)
+	if len(keyBytes) != aes.BlockSize {
+		return "", fmt.Errorf("wyze: invalid key length %d, want %d", len(keyBytes), aes.BlockSize)
+	}
 	block, err := aes.NewCipher(keyBytes)
 	if err != nil {
 		return "", err
@@ -154,6 +157,9 @@ func Decrypt(key, enc string) (string, error) {
 		return "", fmt.Errorf("wyze: invalid ciphertext length %d", len(raw))
 	}
 	keyBytes := []byte(key)
+	if len(keyBytes) != aes.BlockSize {
+		return "", fmt.Errorf("wyze: invalid key length %d, want %d", len(keyBytes), aes.BlockSize)
+	}
 	block, err := aes.NewCipher(keyBytes)
 	if err != nil {
 		return "", err

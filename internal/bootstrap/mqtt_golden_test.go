@@ -27,7 +27,7 @@ import (
 
 // mqttLogs keeps the mqtt log records at INFO and above.
 type mqttLogs struct {
-	mu      sync.Mutex
+	mu      *sync.Mutex
 	attrs   []slog.Attr
 	records *[][2]string
 }
@@ -58,7 +58,7 @@ func (l *mqttLogs) Handle(_ context.Context, r slog.Record) error {
 }
 
 func (l *mqttLogs) WithAttrs(as []slog.Attr) slog.Handler {
-	return &mqttLogs{attrs: append(slices.Clone(l.attrs), as...), records: l.records}
+	return &mqttLogs{mu: l.mu, attrs: append(slices.Clone(l.attrs), as...), records: l.records}
 }
 
 func (l *mqttLogs) WithGroup(string) slog.Handler { return l }
@@ -261,7 +261,7 @@ func startMQTT(t *testing.T, yaml string, clk *core.ManualClock) (*Instance, *mq
 		t.Fatal(err)
 	}
 	var records [][2]string
-	logs := &mqttLogs{records: &records}
+	logs := &mqttLogs{mu: &sync.Mutex{}, records: &records}
 	fake := &mqtt.FakeBroker{}
 	o := Options{ConfigDir: dir, HTTP: true, Log: slog.New(logs), MQTTFake: fake}
 	if clk != nil {

@@ -668,7 +668,7 @@ func (z *ZWaveJS) listDeviceTriggers(_ *deviceautomation.Env, deviceID string) [
 	// Central Scene / Basic / Scene Activation / Notification / Entry Control triggers
 	hasNotifCC := false
 	hasEntryControlCC := false
-	for _, ep := range node.Endpoints {
+	for _, ep := range node.EndpointsSnapshot() {
 		for _, cc := range ep.CommandClasses {
 			switch cc.ID {
 			case client.CCNotification:

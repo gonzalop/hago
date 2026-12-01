@@ -207,9 +207,11 @@ func (c *zwaveCoverBase) CurrentCoverTiltPosition() any {
 }
 
 func (c *zwaveCoverBase) clearMovingIfReached() {
-	opening := c.AttrIsOpening != nil && *c.AttrIsOpening
-	closing := c.AttrIsClosing != nil && *c.AttrIsClosing
-	if !opening && !closing {
+	var moving bool
+	c.Mutate(func() {
+		moving = (c.AttrIsOpening != nil && *c.AttrIsOpening) || (c.AttrIsClosing != nil && *c.AttrIsClosing)
+	})
+	if !moving {
 		return
 	}
 	cur := c.freshValue(c.currentPosValue)
@@ -220,9 +222,11 @@ func (c *zwaveCoverBase) clearMovingIfReached() {
 	cv, ok1 := toInt(cur.Value)
 	tv, ok2 := toInt(tgt.Value)
 	if ok1 && ok2 && cv == tv {
-		f := false
-		c.AttrIsOpening = &f
-		c.AttrIsClosing = &f
+		c.Mutate(func() {
+			f := false
+			c.AttrIsOpening = &f
+			c.AttrIsClosing = &f
+		})
 	}
 }
 
@@ -246,16 +250,19 @@ func (c *zwaveCoverBase) setPosAndUpdateMoving(ctx context.Context, self entity.
 	if !ok {
 		return nil
 	}
-	t, f := true, false
-	if targetPos > cv {
-		c.AttrIsOpening = &t
-		c.AttrIsClosing = &f
-	} else if targetPos < cv {
-		c.AttrIsOpening = &f
-		c.AttrIsClosing = &t
-	} else {
+	if targetPos == cv {
 		return nil
 	}
+	c.Mutate(func() {
+		t, f := true, false
+		if targetPos > cv {
+			c.AttrIsOpening = &t
+			c.AttrIsClosing = &f
+		} else {
+			c.AttrIsOpening = &f
+			c.AttrIsClosing = &t
+		}
+	})
 	entity.WriteState(self)
 	return nil
 }
@@ -363,9 +370,11 @@ func (e *zwaveMultilevelSwitchCover) StopCover(ctx context.Context, _ *pyval.Dic
 		return err
 	}
 	if res != nil && (res.Status == client.SetValueStatusSuccess || res.Status == client.SetValueStatusSuccessUnsupervised) {
-		f := false
-		e.AttrIsOpening = &f
-		e.AttrIsClosing = &f
+		e.Mutate(func() {
+			f := false
+			e.AttrIsOpening = &f
+			e.AttrIsClosing = &f
+		})
 		entity.WriteState(e)
 	}
 	return nil
@@ -373,7 +382,9 @@ func (e *zwaveMultilevelSwitchCover) StopCover(ctx context.Context, _ *pyval.Dic
 
 func newZWaveTiltCover(rt *EntryRuntime, info *DiscoveryInfo) *zwaveMultilevelSwitchCover {
 	e := newZWaveMultilevelSwitchCover(rt, info)
-	if td, ok := info.PlatformData.(*CoverTiltData); ok && td != nil && td.CurrentTiltValue != nil {
+	if td, ok := info.PlatformData.(CoverTiltData); ok && td.CurrentTiltValue != nil {
+		e.setTiltValues(td.CurrentTiltValue, td.TargetTiltValue, nil)
+	} else if td, ok := info.PlatformData.(*CoverTiltData); ok && td != nil && td.CurrentTiltValue != nil {
 		e.setTiltValues(td.CurrentTiltValue, td.TargetTiltValue, nil)
 	}
 	return e
@@ -476,9 +487,11 @@ func (e *zwaveWindowCovering) OpenCover(ctx context.Context, _ *pyval.Dict) erro
 		return err
 	}
 	if res != nil && res.Status.Success() && e.Attr.SupportedFeatures != nil && *e.Attr.SupportedFeatures&cover.FeatureSetPosition != 0 && !alreadyOpen {
-		t, f := true, false
-		e.AttrIsOpening = &t
-		e.AttrIsClosing = &f
+		e.Mutate(func() {
+			t, f := true, false
+			e.AttrIsOpening = &t
+			e.AttrIsClosing = &f
+		})
 		entity.WriteState(e)
 	}
 	return nil
@@ -501,9 +514,11 @@ func (e *zwaveWindowCovering) CloseCover(ctx context.Context, _ *pyval.Dict) err
 		return err
 	}
 	if res != nil && res.Status.Success() && e.Attr.SupportedFeatures != nil && *e.Attr.SupportedFeatures&cover.FeatureSetPosition != 0 && !alreadyClosed {
-		t, f := true, false
-		e.AttrIsOpening = &f
-		e.AttrIsClosing = &t
+		e.Mutate(func() {
+			t, f := true, false
+			e.AttrIsOpening = &f
+			e.AttrIsClosing = &t
+		})
 		entity.WriteState(e)
 	}
 	return nil
@@ -526,9 +541,11 @@ func (e *zwaveWindowCovering) StopCover(ctx context.Context, _ *pyval.Dict) erro
 		return err
 	}
 	if res != nil && (res.Status == client.SetValueStatusSuccess || res.Status == client.SetValueStatusSuccessUnsupervised) {
-		f := false
-		e.AttrIsOpening = &f
-		e.AttrIsClosing = &f
+		e.Mutate(func() {
+			f := false
+			e.AttrIsOpening = &f
+			e.AttrIsClosing = &f
+		})
 		entity.WriteState(e)
 	}
 	return nil

@@ -72,7 +72,7 @@ func (e *zwaveEventEntity) AddedToHass(ctx context.Context) error {
 }
 
 func (e *zwaveEventEntity) handleValueNotification(vn *client.ValueNotificationEvent) {
-	pv := e.info.PrimaryValue
+	pv := e.primaryValue()
 	if vn.CommandClass != pv.CommandClass ||
 		vn.Endpoint != pv.Endpoint ||
 		vn.Property != pv.Property ||
@@ -88,7 +88,11 @@ func (e *zwaveEventEntity) handleValueNotification(vn *client.ValueNotificationE
 	}
 	attrs := pyval.NewDict()
 	_ = attrs.Set(AttrValue, vn.Value)
-	if err := e.TriggerEvent(eventName, attrs); err == nil {
+	var err error
+	e.Mutate(func() {
+		err = e.TriggerEvent(eventName, attrs)
+	})
+	if err == nil {
 		entity.WriteState(e)
 	}
 }

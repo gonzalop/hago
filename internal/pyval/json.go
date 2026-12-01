@@ -6,6 +6,7 @@ import (
 	"errors"
 	"io"
 	"math/big"
+	"strconv"
 	"strings"
 )
 
@@ -64,6 +65,9 @@ func decodeJSON(dec *json.Decoder) (any, error) {
 		s := string(t)
 		if strings.ContainsAny(s, ".eE") {
 			return ParseFloat(s)
+		}
+		if n, err := strconv.ParseInt(s, 10, 64); err == nil {
+			return n, nil
 		}
 		b, ok := new(big.Int).SetString(s, 10)
 		if !ok {

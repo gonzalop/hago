@@ -67,7 +67,7 @@ func newConfigParameterNumberEntity(rt *EntryRuntime, info *DiscoveryInfo) *zwav
 }
 
 func (e *zwaveNumberEntity) syncState() {
-	pv := e.info.PrimaryValue
+	pv := e.primaryValue()
 	minVal := 0.0
 	if pv.Metadata.Min != nil {
 		minVal = *pv.Metadata.Min
@@ -76,39 +76,41 @@ func (e *zwaveNumberEntity) syncState() {
 	if pv.Metadata.Max != nil {
 		maxVal = *pv.Metadata.Max
 	}
-	e.AttrNativeMinValue = entity.Set(minVal)
-	e.AttrNativeMaxValue = entity.Set(maxVal)
 
+	var unit *string
 	if pv.Metadata.Unit != "" {
 		u := pv.Metadata.Unit
-		e.AttrNativeUnitOfMeasurement = entity.Set(&u)
-	} else {
-		e.AttrNativeUnitOfMeasurement = entity.Set[*string](nil)
+		unit = &u
 	}
 
-	if pv.Value == nil {
-		e.AttrNativeValue = nil
-	} else if f, ok := toFloat64(pv.Value); ok {
-		e.AttrNativeValue = &f
-	} else {
-		e.AttrNativeValue = nil
-	}
-
-	if e.isConfigParam {
-		if len(pv.Metadata.States) > 0 {
-			reserved := pyval.NewDict()
-			for k, v := range pv.Metadata.States {
-				if ik, err := strconv.Atoi(k); err == nil {
-					_ = reserved.Set(int64(ik), v)
-				}
-			}
-			attrs := pyval.NewDict()
-			_ = attrs.Set(AttrReservedValues, reserved)
-			e.Attr.ExtraStateAttributes = entity.Set(attrs)
-		} else {
-			e.Attr.ExtraStateAttributes = entity.Set[*pyval.Dict](nil)
+	var nativeVal *float64
+	if pv.Value != nil {
+		if f, ok := toFloat64(pv.Value); ok {
+			nativeVal = &f
 		}
 	}
+
+	var attrs *pyval.Dict
+	if e.isConfigParam && len(pv.Metadata.States) > 0 {
+		reserved := pyval.NewDict()
+		for k, v := range pv.Metadata.States {
+			if ik, err := strconv.Atoi(k); err == nil {
+				_ = reserved.Set(int64(ik), v)
+			}
+		}
+		attrs = pyval.NewDict()
+		_ = attrs.Set(AttrReservedValues, reserved)
+	}
+
+	e.Mutate(func() {
+		e.AttrNativeMinValue = entity.Set(minVal)
+		e.AttrNativeMaxValue = entity.Set(maxVal)
+		e.AttrNativeUnitOfMeasurement = entity.Set(unit)
+		e.AttrNativeValue = nativeVal
+		if e.isConfigParam {
+			e.Attr.ExtraStateAttributes = entity.Set(attrs)
+		}
+	})
 }
 
 func (e *zwaveNumberEntity) Available() bool { return e.available() }
@@ -161,16 +163,17 @@ func newVolumeNumberEntity(rt *EntryRuntime, info *DiscoveryInfo) *volumeNumberE
 }
 
 func (e *volumeNumberEntity) syncState() {
-	if e.info.PrimaryValue.Value == nil {
-		e.AttrNativeValue = nil
-		return
+	pv := e.primaryValue()
+	var nativeVal *float64
+	if pv.Value != nil {
+		if f, ok := toFloat64(pv.Value); ok {
+			v := f / e.correctionFactor
+			nativeVal = &v
+		}
 	}
-	if f, ok := toFloat64(e.info.PrimaryValue.Value); ok {
-		v := f / e.correctionFactor
-		e.AttrNativeValue = &v
-	} else {
-		e.AttrNativeValue = nil
-	}
+	e.Mutate(func() {
+		e.AttrNativeValue = nativeVal
+	})
 }
 
 func (e *volumeNumberEntity) Available() bool { return e.available() }
@@ -181,5 +184,5 @@ func (e *volumeNumberEntity) AddedToHass(_ context.Context) error {
 }
 
 func (e *volumeNumberEntity) SetNativeValue(ctx context.Context, value float64) error {
-	return e.setValue(ctx, e.info.PrimaryValue, int(math.Round(value*e.correctionFactor)), nil)
+	return e.setValue(ctx, e.primaryValue(), int(math.Round(value*e.correctionFactor)), nil)
 }

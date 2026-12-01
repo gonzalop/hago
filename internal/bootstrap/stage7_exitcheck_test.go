@@ -420,7 +420,7 @@ func TestStage7ExitCheckBrowser(t *testing.T) {
 			if json.Unmarshal(rb, &msg) != nil {
 				continue
 			}
-			if msg["method"] == "Runtime.exceptionThrown" {
+			if msg["method"] == "Runtime.exceptionThrown" && !isKnownRecorderInfoRejection(msg) {
 				pageExceptions = append(pageExceptions, string(rb))
 			}
 			if rid, ok := msg["id"].(float64); ok && int(rid) == id {

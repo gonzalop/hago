@@ -214,24 +214,16 @@ func (b *Bus) Listen(typ string, fn Listener, filter EventFilter) (remove func()
 
 // ListenOnce registers fn to run for the next matching event only.
 func (b *Bus) ListenOnce(typ string, fn Listener) (remove func()) {
-	l := &listener{fn: fn, once: new(atomic.Bool)}
-	var removeFn func()
-	l.fn = func(e *Event) {
-		removeFn()
-		fn(e)
-	}
-	removeFn = b.add(typ, l)
-	return removeFn
+	return b.add(typ, &listener{fn: fn, once: new(atomic.Bool)})
 }
 
 func (b *Bus) add(typ string, l *listener) func() {
 	b.mu.Lock()
 	b.nextID++
-	l.id = b.nextID
-	b.listeners[typ] = append(b.listeners[typ], l)
-	b.mu.Unlock()
+	id := b.nextID
+	l.id = id
 	var removed atomic.Bool
-	return func() {
+	removeFn := func() {
 		if removed.Swap(true) {
 			return
 		}
@@ -239,7 +231,7 @@ func (b *Bus) add(typ string, l *listener) func() {
 		defer b.mu.Unlock()
 		ls := b.listeners[typ]
 		for i, x := range ls {
-			if x.id == l.id {
+			if x.id == id {
 				// Copy so snapshots taken by an ongoing dispatch stay valid.
 				nl := make([]*listener, 0, len(ls)-1)
 				nl = append(nl, ls[:i]...)
@@ -251,6 +243,16 @@ func (b *Bus) add(typ string, l *listener) func() {
 			delete(b.listeners, typ)
 		}
 	}
+	if l.once != nil {
+		orig := l.fn
+		l.fn = func(e *Event) {
+			removeFn()
+			orig(e)
+		}
+	}
+	b.listeners[typ] = append(b.listeners[typ], l)
+	b.mu.Unlock()
+	return removeFn
 }
 
 // ListenerCounts returns the number of listeners per event type.

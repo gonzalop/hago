@@ -8,6 +8,7 @@ import (
 	"bytes"
 	"compress/gzip"
 	"crypto/rand"
+	"crypto/subtle"
 	"encoding/hex"
 	"errors"
 	"io"
@@ -117,8 +118,13 @@ func (t *MapTiles) authenticate(r *http.Request) error {
 	live := slices.Clone(t.tokens)
 	t.mu.Unlock()
 	for _, tok := range []string{r.Header.Get(tokenHeader), r.URL.Query().Get("token")} {
-		if tok != "" && slices.Contains(live, tok) {
-			return nil
+		if tok == "" {
+			continue
+		}
+		for _, want := range live {
+			if subtle.ConstantTimeCompare([]byte(tok), []byte(want)) == 1 {
+				return nil
+			}
 		}
 	}
 	if r.Header.Get("Authorization") != "" {

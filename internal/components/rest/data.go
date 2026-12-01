@@ -790,6 +790,9 @@ func xmlToJSON(raw string) (string, error) {
 		}
 		switch t := tok.(type) {
 		case xml.StartElement:
+			if len(stack) >= 512 {
+				return "", errors.New("xml nesting depth exceeds limit")
+			}
 			f := &frame{name: t.Name.Local, attrs: map[string]any{}, child: map[string]any{}}
 			for _, a := range t.Attr {
 				f.attrs["@"+a.Name.Local] = a.Value

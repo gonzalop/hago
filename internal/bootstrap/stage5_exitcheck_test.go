@@ -698,7 +698,9 @@ func TestStage5ExitCheckBrowser(t *testing.T) {
 		p, _ := msg["params"].(map[string]any)
 		switch msg["method"] {
 		case "Runtime.exceptionThrown":
-			pageExceptions = append(pageExceptions, fmt.Sprint(p["exceptionDetails"]))
+			if !isKnownRecorderInfoRejection(msg) {
+				pageExceptions = append(pageExceptions, fmt.Sprint(p["exceptionDetails"]))
+			}
 		case "Network.webSocketFrameSent", "Network.webSocketFrameReceived":
 			resp, _ := p["response"].(map[string]any)
 			raw, _ := resp["payloadData"].(string)
@@ -811,6 +813,32 @@ func TestStage5ExitCheckBrowser(t *testing.T) {
 	if len(pageExceptions) > 0 {
 		t.Fatalf("unexpected Chrome page exceptions: %v", pageExceptions)
 	}
+}
+
+// isKnownRecorderInfoRejection matches the upstream HA frontend's
+// preloadWindow.recorderInfoProm unhandled rejection race (core.ts fires
+// recorder/info before home-assistant.ts attaches .catch() for unknown_command)
+// in browser tests where Recorder is not enabled.
+func isKnownRecorderInfoRejection(msg map[string]any) bool {
+	p, _ := msg["params"].(map[string]any)
+	ed, _ := p["exceptionDetails"].(map[string]any)
+	if ed["text"] != "Uncaught (in promise)" {
+		return false
+	}
+	u, _ := ed["url"].(string)
+	if !strings.Contains(u, "/frontend_latest/core.") {
+		return false
+	}
+	ex, _ := ed["exception"].(map[string]any)
+	prev, _ := ex["preview"].(map[string]any)
+	props, _ := prev["properties"].([]any)
+	for _, raw := range props {
+		prop, _ := raw.(map[string]any)
+		if prop["name"] == "code" && prop["value"] == "unknown_command" {
+			return true
+		}
+	}
+	return false
 }
 
 func waitStage5ChromeCDP(t *testing.T, port int) string {

@@ -58,8 +58,12 @@ func (e *esphomeText) AddedToHass(ctx context.Context) error {
 }
 
 func (e *esphomeText) SetValue(_ context.Context, value string) error {
+	var key uint32
+	e.Mutate(func() {
+		key = e.esp.key
+	})
 	return e.esp.sendCommand(&pb.TextCommandRequest{
-		Key:      e.esp.key,
+		Key:      key,
 		State:    value,
 		DeviceId: e.esp.deviceID,
 	})

@@ -282,7 +282,11 @@ func (e *zwaveLight) getNewColors(
 		return colors
 	}
 
-	if rgbw != nil && e.supportsRGBW {
+	var supportsRGBW bool
+	e.Mutate(func() {
+		supportsRGBW = e.supportsRGBW
+	})
+	if rgbw != nil && supportsRGBW {
 		colors := map[int]int{
 			colorComponentRed:   rgbw[0],
 			colorComponentGreen: rgbw[1],
@@ -408,6 +412,14 @@ func (e *zwaveLight) calculateColorValues() {
 		mode = light.ColorModeOnOff
 	}
 
+	var hsColor *[2]float64
+	var setHS bool
+	var colorTempKelvin *int64
+	var setCT bool
+	var rgbwColor *[4]int64
+	var setRGBW bool
+	var setSupportsRGBW bool
+
 	var r, g, b int
 	var hasRGB bool
 	if redVal != nil && greenVal != nil && blueVal != nil {
@@ -417,7 +429,8 @@ func (e *zwaveLight) calculateColorValues() {
 		if okR && okG && okB {
 			r, g, b, hasRGB = rv, gv, bv, true
 			hs := color.RGBToHS(float64(r), float64(g), float64(b))
-			e.AttrHSColor = &[2]float64{hs[0], hs[1]}
+			hsColor = &[2]float64{hs[0], hs[1]}
+			setHS = true
 			mode = light.ColorModeHS
 		}
 	}
@@ -429,26 +442,44 @@ func (e *zwaveLight) calculateColorValues() {
 			mired := float64(lightMaxMireds) - (float64(cw)/255.0)*float64(lightMaxMireds-lightMinMireds)
 			if k, err := color.MiredToKelvin(mired); err == nil {
 				kv := int64(k)
-				e.AttrColorTempKelvin = &kv
+				colorTempKelvin = &kv
+				setCT = true
 			}
 			mode = light.ColorModeColorTemp
 		} else {
-			e.AttrColorTempKelvin = nil
+			colorTempKelvin = nil
+			setCT = true
 		}
 	} else if hasRGB && wwVal != nil {
 		if w, ok := colorChannelInt(multiColor, "warmWhite", wwVal); ok {
-			e.AttrRGBWColor = &[4]int64{int64(r), int64(g), int64(b), int64(w)}
+			rgbwColor = &[4]int64{int64(r), int64(g), int64(b), int64(w)}
+			setRGBW = true
 			mode = light.ColorModeRGBW
 		}
 	} else if cwVal != nil {
-		e.supportsRGBW = true
+		setSupportsRGBW = true
 		if w, ok := colorChannelInt(multiColor, "coldWhite", cwVal); ok && hasRGB {
-			e.AttrRGBWColor = &[4]int64{int64(r), int64(g), int64(b), int64(w)}
+			rgbwColor = &[4]int64{int64(r), int64(g), int64(b), int64(w)}
+			setRGBW = true
 			mode = light.ColorModeRGBW
 		}
 	}
 
-	e.AttrColorMode = &mode
+	e.Mutate(func() {
+		if setHS {
+			e.AttrHSColor = hsColor
+		}
+		if setCT {
+			e.AttrColorTempKelvin = colorTempKelvin
+		}
+		if setRGBW {
+			e.AttrRGBWColor = rgbwColor
+		}
+		if setSupportsRGBW {
+			e.supportsRGBW = true
+		}
+		e.AttrColorMode = &mode
+	})
 }
 
 func colorChannelInt(multiColor map[string]any, key string, fallback *client.Value) (int, bool) {
@@ -538,57 +569,69 @@ func (e *zwaveColorOnOffLight) TurnOn(ctx context.Context, params *pyval.Dict) e
 
 	var newColors map[int]int
 	var scale *float64
-
-	if !hasBrightness && hsColor == nil {
-		if e.lastOnColor != nil {
-			if e.targetBrightness != nil {
-				return e.setBrightness(ctx, e, nil, transPtr)
-			}
-			newColors = e.lastOnColor
-		} else if e.supportsColor {
-			newColors = map[int]int{
-				colorComponentRed:   255,
-				colorComponentGreen: 255,
-				colorComponentBlue:  255,
-			}
-		}
-	} else if hasBrightness {
-		if e.AttrColorMode != nil && *e.AttrColorMode == light.ColorModeHS {
-			s := float64(brightness) / 255.0
-			scale = &s
-		}
-		if e.lastOnColor != nil {
-			oldMax := 0
-			for _, v := range e.lastOnColor {
-				if v > oldMax {
-					oldMax = v
-				}
-			}
-			if oldMax > 0 {
-				ns := float64(brightness) / float64(oldMax)
-				scale = &ns
-				newColors = make(map[int]int, len(e.lastOnColor))
-				for k, v := range e.lastOnColor {
-					newColors[k] = int(math.Round(float64(v) * ns))
-				}
-			}
-		} else if hsColor == nil && e.AttrColorMode != nil && *e.AttrColorMode == light.ColorModeHS && e.AttrHSColor != nil && len(*e.AttrHSColor) == 2 {
-			hs := [2]float64{(*e.AttrHSColor)[0], (*e.AttrHSColor)[1]}
-			hsColor = &hs
-		}
-	} else if hsColor != nil && !hasBrightness {
-		curB := e.Brightness()
-		if curB != nil && *curB == 0 && e.lastBrightness != nil {
-			s := float64(*e.lastBrightness) / 255.0
-			scale = &s
-		} else if curB != nil {
-			s := float64(*curB) / 255.0
-			scale = &s
-		}
+	var curB *int64
+	if hsColor != nil && !hasBrightness {
+		curB = e.Brightness()
 	}
 
-	e.lastOnColor = nil
-	e.lastBrightness = nil
+	var restoreBrightnessOnly bool
+	e.Mutate(func() {
+		if !hasBrightness && hsColor == nil {
+			if e.lastOnColor != nil {
+				if e.targetBrightness != nil {
+					restoreBrightnessOnly = true
+				} else {
+					newColors = e.lastOnColor
+				}
+			} else if e.supportsColor {
+				newColors = map[int]int{
+					colorComponentRed:   255,
+					colorComponentGreen: 255,
+					colorComponentBlue:  255,
+				}
+			}
+		} else if hasBrightness {
+			if e.AttrColorMode != nil && *e.AttrColorMode == light.ColorModeHS {
+				s := float64(brightness) / 255.0
+				scale = &s
+			}
+			if e.lastOnColor != nil {
+				oldMax := 0
+				for _, v := range e.lastOnColor {
+					if v > oldMax {
+						oldMax = v
+					}
+				}
+				if oldMax > 0 {
+					ns := float64(brightness) / float64(oldMax)
+					scale = &ns
+					newColors = make(map[int]int, len(e.lastOnColor))
+					for k, v := range e.lastOnColor {
+						newColors[k] = int(math.Round(float64(v) * ns))
+					}
+				}
+			} else if hsColor == nil && e.AttrColorMode != nil && *e.AttrColorMode == light.ColorModeHS && e.AttrHSColor != nil && len(*e.AttrHSColor) == 2 {
+				hs := [2]float64{(*e.AttrHSColor)[0], (*e.AttrHSColor)[1]}
+				hsColor = &hs
+			}
+		} else if hsColor != nil && !hasBrightness {
+			if curB != nil && *curB == 0 && e.lastBrightness != nil {
+				s := float64(*e.lastBrightness) / 255.0
+				scale = &s
+			} else if curB != nil {
+				s := float64(*curB) / 255.0
+				scale = &s
+			}
+		}
+		if !restoreBrightnessOnly {
+			e.lastOnColor = nil
+			e.lastBrightness = nil
+		}
+	})
+
+	if restoreBrightnessOnly {
+		return e.setBrightness(ctx, e, nil, transPtr)
+	}
 
 	if newColors == nil {
 		newColors = e.getNewColors(hsColor, nil, nil, scale)
@@ -608,12 +651,16 @@ func (e *zwaveColorOnOffLight) TurnOff(ctx context.Context, params *pyval.Dict) 
 		transPtr = &transition
 	}
 
-	if e.lastBrightness == nil {
-		if b := e.Brightness(); b != nil {
-			bv := int(*b)
-			e.lastBrightness = &bv
-		}
+	var curB *int64
+	var needBrightness bool
+	e.Mutate(func() {
+		needBrightness = e.lastBrightness == nil
+	})
+	if needBrightness {
+		curB = e.Brightness()
 	}
+
+	var lastColors map[int]int
 	if cur := e.freshValue(e.currentColor); cur != nil {
 		if m, ok := cur.Value.(map[string]any); ok {
 			last := make(map[int]int)
@@ -633,10 +680,20 @@ func (e *zwaveColorOnOffLight) TurnOff(ctx context.Context, params *pyval.Dict) 
 				}
 			}
 			if maxV > 0 {
-				e.lastOnColor = last
+				lastColors = last
 			}
 		}
 	}
+
+	e.Mutate(func() {
+		if e.lastBrightness == nil && curB != nil {
+			bv := int(*curB)
+			e.lastBrightness = &bv
+		}
+		if lastColors != nil {
+			e.lastOnColor = lastColors
+		}
+	})
 
 	if e.targetBrightness != nil {
 		z := 0

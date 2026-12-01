@@ -122,6 +122,7 @@ func (f *fakeZWaveServer) handleWS(w http.ResponseWriter, r *http.Request) {
 			rec := recordedCommand{Command: cmd, Raw: req}
 			f.mu.Lock()
 			f.cmds = append(f.cmds, rec)
+			customHandler := f.customHandler
 			f.mu.Unlock()
 			notify := func() {
 				select {
@@ -130,8 +131,8 @@ func (f *fakeZWaveServer) handleWS(w http.ResponseWriter, r *http.Request) {
 				}
 			}
 			var res any = map[string]any{}
-			if f.customHandler != nil {
-				if customRes, ok := f.customHandler(cmd, req); ok {
+			if customHandler != nil {
+				if customRes, ok := customHandler(cmd, req); ok {
 					if fail, isFail := customRes.(fakeFailure); isFail {
 						frame := map[string]any{"type": "result", "messageId": msgID, "success": false, "errorCode": fail.code}
 						if fail.zwaveCode != nil {

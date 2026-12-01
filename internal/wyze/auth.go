@@ -418,8 +418,20 @@ func (a *AuthLib) Login2FA(ctx context.Context, verificationCode string) (Token,
 		return Token{}, err
 	}
 
+	if ec, ok := resp["errorCode"]; ok && ec != nil {
+		codeStr := strVal(ec)
+		if codeStr == "1000" {
+			return Token{}, &APIError{Kind: ErrAccessToken, Code: codeStr, Message: strVal(resp["msg"])}
+		}
+		return Token{}, &APIError{Kind: ErrUnknownAPI, Code: codeStr, Message: strVal(resp["msg"])}
+	}
+
+	accessToken := strVal(resp["access_token"])
+	if accessToken == "" {
+		return Token{}, &APIError{Kind: ErrAccessToken, Message: "missing access_token in 2FA response"}
+	}
 	tok := Token{
-		AccessToken:  strVal(resp["access_token"]),
+		AccessToken:  accessToken,
 		RefreshToken: strVal(resp["refresh_token"]),
 		RefreshTime:  a.nowUnixFloat() + RefreshInterval,
 	}
@@ -611,14 +623,33 @@ func (a *AuthLib) doRaw(ctx context.Context, method, rawURL string, headers map[
 }
 
 var sanitizeFields = map[string]struct{}{
-	"email":         {},
-	"password":      {},
-	"access_token":  {},
-	"accessToken":   {},
-	"refresh_token": {},
-	"lat":           {},
-	"lon":           {},
-	"address":       {},
+	"email":          {},
+	"password":       {},
+	"access_token":   {},
+	"accessToken":    {},
+	"refresh_token":  {},
+	"refreshToken":   {},
+	"session_id":     {},
+	"sms_session_id": {},
+	"enr":            {},
+	"lat":            {},
+	"lon":            {},
+	"address":        {},
+}
+
+func sanitizeValue(v any) any {
+	switch x := v.(type) {
+	case map[string]any:
+		return SanitizeMap(x)
+	case []any:
+		out := make([]any, len(x))
+		for i, elem := range x {
+			out[i] = sanitizeValue(elem)
+		}
+		return out
+	default:
+		return v
+	}
 }
 
 // SanitizeMap returns a deep copy of m with sensitive fields replaced by "**Sanitized**".
@@ -632,11 +663,7 @@ func SanitizeMap(m map[string]any) map[string]any {
 			out[k] = "**Sanitized**"
 			continue
 		}
-		if sub, ok := v.(map[string]any); ok {
-			out[k] = SanitizeMap(sub)
-		} else {
-			out[k] = v
-		}
+		out[k] = sanitizeValue(v)
 	}
 	return out
 }

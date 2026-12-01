@@ -421,9 +421,11 @@ func (c *Conn) ListEntities(ctx context.Context) ([]proto.Message, error) {
 
 	select {
 	case <-doneCh:
+		unsub()
 		mu.Lock()
-		defer mu.Unlock()
-		return entities, nil
+		res := append([]proto.Message(nil), entities...)
+		mu.Unlock()
+		return res, nil
 	case <-c.done:
 		if err := c.Err(); err != nil {
 			return nil, err
