@@ -50,6 +50,7 @@ type discovery struct {
 	platforms map[string]*entity.Platform
 
 	mu      sync.Mutex
+	stopped bool
 	unsub   func()
 	devices map[string]*discoveredDevice // keyed by MAC
 	poller  *pollDeduper
@@ -96,11 +97,19 @@ func (d *discovery) start() error {
 
 func (d *discovery) stop() {
 	d.mu.Lock()
+	d.stopped = true
 	unsub := d.unsub
 	d.unsub = nil
-	devs := make([]*discoveredDevice, 0, len(d.devices))
+	var toRemove []map[string]*discoveredEntity
 	for _, dev := range d.devices {
-		devs = append(devs, dev)
+		if len(dev.configEntities) > 0 {
+			toRemove = append(toRemove, dev.configEntities)
+			dev.configEntities = map[string]*discoveredEntity{}
+		}
+		if len(dev.sensorEntities) > 0 {
+			toRemove = append(toRemove, dev.sensorEntities)
+			dev.sensorEntities = map[string]*discoveredEntity{}
+		}
 	}
 	d.devices = map[string]*discoveredDevice{}
 	d.mu.Unlock()
@@ -108,9 +117,8 @@ func (d *discovery) stop() {
 	if unsub != nil {
 		unsub()
 	}
-	for _, dev := range devs {
-		d.removeEntityMap(dev.configEntities)
-		d.removeEntityMap(dev.sensorEntities)
+	for _, m := range toRemove {
+		d.removeEntityMap(m)
 	}
 }
 
@@ -159,6 +167,10 @@ func (d *discovery) handleConfig(mac string, payload []byte) {
 	d.upsertDeviceRegistry(&cfg)
 
 	d.mu.Lock()
+	if d.stopped {
+		d.mu.Unlock()
+		return
+	}
 	dev, ok := d.devices[mac]
 	if !ok {
 		dev = &discoveredDevice{
@@ -201,6 +213,10 @@ func (d *discovery) handleSensors(mac string, payload []byte) {
 	}
 
 	d.mu.Lock()
+	if d.stopped {
+		d.mu.Unlock()
+		return
+	}
 	dev, ok := d.devices[mac]
 	if !ok {
 		dev = &discoveredDevice{
@@ -257,12 +273,17 @@ func (d *discovery) removeDevice(mac string) {
 	d.mu.Lock()
 	dev := d.devices[mac]
 	delete(d.devices, mac)
+	var cfgEnts, snsEnts map[string]*discoveredEntity
+	if dev != nil {
+		cfgEnts = dev.configEntities
+		snsEnts = dev.sensorEntities
+		dev.configEntities = map[string]*discoveredEntity{}
+		dev.sensorEntities = map[string]*discoveredEntity{}
+	}
 	d.mu.Unlock()
 
-	if dev != nil {
-		d.removeEntityMap(dev.configEntities)
-		d.removeEntityMap(dev.sensorEntities)
-	}
+	d.removeEntityMap(cfgEnts)
+	d.removeEntityMap(snsEnts)
 	if d.reg != nil && d.reg.Devices != nil {
 		if de := d.reg.Devices.GetDeviceByConnection([2]string{"mac", normalizeMAC(mac)}, d.entry.EntryID); de != nil {
 			_ = d.reg.Devices.RemoveDevice(de.ID)
@@ -312,6 +333,10 @@ func (d *discovery) reconcileSensorEntities(dev *discoveredDevice, cfg *tasmotaC
 
 func (d *discovery) applyEntitySet(dev *discoveredDevice, isConfig bool, desired map[string]*discoveredEntity, cfg *tasmotaConfig) {
 	d.mu.Lock()
+	if d.stopped || d.devices[dev.mac] != dev {
+		d.mu.Unlock()
+		return
+	}
 	var current map[string]*discoveredEntity
 	if isConfig {
 		current = dev.configEntities

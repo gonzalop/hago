@@ -110,6 +110,7 @@ type SelfUpdate struct {
 	latestRelease *githubRelease
 	applyReason   string
 	cancelPoll    func()
+	installing    bool
 	stopCh        chan struct{}
 	stopOnce      sync.Once
 }
@@ -278,8 +279,12 @@ func (s *SelfUpdate) CheckNow(ctx context.Context) error {
 		return err
 	}
 	req.Header.Set("Accept", "application/vnd.github+json")
-	if v := s.entity.InstalledVersion(); v != nil {
-		req.Header.Set("User-Agent", "hago/"+*v)
+	var installedVer *string
+	s.entity.Mutate(func() {
+		installedVer = s.entity.InstalledVersion()
+	})
+	if installedVer != nil {
+		req.Header.Set("User-Agent", "hago/"+*installedVer)
 	} else {
 		req.Header.Set("User-Agent", "hago")
 	}
@@ -357,8 +362,13 @@ func (s *SelfUpdate) runInitialAndSchedule() {
 			})
 			timerCancel = func() { _ = cancelFn() }
 		}
-		scheduleNext()
 		s.mu.Lock()
+		select {
+		case <-s.stopCh:
+			s.mu.Unlock()
+			return
+		default:
+		}
 		s.cancelPoll = func() {
 			mu.Lock()
 			if timerCancel != nil {
@@ -368,6 +378,7 @@ func (s *SelfUpdate) runInitialAndSchedule() {
 			mu.Unlock()
 		}
 		s.mu.Unlock()
+		scheduleNext()
 		return
 	}
 
@@ -397,6 +408,19 @@ func (s *SelfUpdate) checkSafe(ctx context.Context) error {
 }
 
 func (s *SelfUpdate) install(ctx context.Context, _ *string, takeBackup bool) error {
+	s.mu.Lock()
+	if s.installing {
+		s.mu.Unlock()
+		return errors.New("update installation already in progress")
+	}
+	s.installing = true
+	s.mu.Unlock()
+	defer func() {
+		s.mu.Lock()
+		s.installing = false
+		s.mu.Unlock()
+	}()
+
 	eligible, reason := s.CanSelfApply()
 	if !eligible {
 		return errors.New(reason)

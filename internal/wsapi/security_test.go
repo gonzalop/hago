@@ -6,12 +6,19 @@ import (
 	"fmt"
 	"log/slog"
 	"net/http"
+	"net/http/httptest"
+	"net/netip"
 	"strings"
 	"sync"
 	"testing"
 	"time"
 
 	"github.com/coder/websocket"
+
+	"github.com/gonzalop/hago/internal/auth"
+	"github.com/gonzalop/hago/internal/core"
+	"github.com/gonzalop/hago/internal/coreconfig"
+	"github.com/gonzalop/hago/internal/httpapi"
 )
 
 func TestWSOriginCheck(t *testing.T) {
@@ -109,4 +116,99 @@ func TestWSOutgoingByteBudget(t *testing.T) {
 	if ctx.Err() == nil {
 		t.Fatal("expected socket context to be cancelled when pending bytes exceed budget")
 	}
+}
+
+func TestWSAuthPhaseSecurityGates(t *testing.T) {
+	e := newEnv(t)
+
+	expectClosed := func(t *testing.T, ws *websocket.Conn) {
+		t.Helper()
+		ctx, cancel := context.WithTimeout(context.Background(), 3*time.Second)
+		defer cancel()
+		_, _, err := ws.Read(ctx)
+		if err == nil {
+			t.Fatal("expected connection to be closed")
+		}
+	}
+
+	t.Run("binary_frame", func(t *testing.T) {
+		c := e.dial(t)
+		_ = c.recv() // auth_required
+		_ = c.ws.Write(context.Background(), websocket.MessageBinary, []byte{0x01, 0x02})
+		expectClosed(t, c.ws)
+	})
+
+	t.Run("invalid_json", func(t *testing.T) {
+		c := e.dial(t)
+		_ = c.recv() // auth_required
+		c.send(`{not json`)
+		expectClosed(t, c.ws)
+	})
+
+	t.Run("oversized_auth", func(t *testing.T) {
+		c := e.dial(t)
+		_ = c.recv() // auth_required
+		huge := fmt.Sprintf(`{"type":"auth","access_token":"%s"}`, strings.Repeat("x", httpapi.MaxUnauthenticatedBodySize+128))
+		c.send(huge)
+		expectClosed(t, c.ws)
+	})
+
+	t.Run("local_only_remote_rejected", func(t *testing.T) {
+		h := core.New(core.Options{ConfigDir: t.TempDir(), Log: slog.New(slog.DiscardHandler)})
+		m, err := auth.New(h, auth.Options{})
+		if err != nil {
+			t.Fatal(err)
+		}
+		lo := true
+		u, err := m.CreateUser("LocalUser", []string{auth.GroupIDAdmin}, &lo)
+		if err != nil {
+			t.Fatal(err)
+		}
+		cid := "http://localhost/"
+		rt, err := m.CreateRefreshToken(u, auth.RefreshTokenCreate{ClientID: &cid})
+		if err != nil {
+			t.Fatal(err)
+		}
+		tok, err := m.CreateAccessToken(rt, nil)
+		if err != nil {
+			t.Fatal(err)
+		}
+		conf := &httpapi.ServerConfig{
+			UseXForwardedFor: true,
+			TrustedProxies:   []netip.Prefix{netip.MustParsePrefix("127.0.0.1/32"), netip.MustParsePrefix("::1/128")},
+		}
+		srv := httpapi.NewServer(h, conf, httpapi.Options{Auth: m.HTTPAuth()})
+		cfg := coreconfig.New(h, coreconfig.Options{})
+		if _, err := Setup(h, Options{Auth: m, HTTP: srv, Config: cfg}); err != nil {
+			t.Fatal(err)
+		}
+		h.Start()
+		ts := httptest.NewServer(srv.Handler())
+		t.Cleanup(ts.Close)
+
+		wsURL := "ws" + strings.TrimPrefix(ts.URL, "http") + URL
+		ws, _, err := websocket.Dial(context.Background(), wsURL, &websocket.DialOptions{
+			HTTPHeader: http.Header{"X-Forwarded-For": {"8.8.8.8"}},
+		})
+		if err != nil {
+			t.Fatal(err)
+		}
+		t.Cleanup(func() { _ = ws.CloseNow() })
+		ctx, cancel := context.WithTimeout(context.Background(), 3*time.Second)
+		defer cancel()
+		if _, _, err := ws.Read(ctx); err != nil { // auth_required
+			t.Fatal(err)
+		}
+		if err := ws.Write(ctx, websocket.MessageText, []byte(fmt.Sprintf(`{"type":"auth","access_token":%q}`, tok))); err != nil {
+			t.Fatal(err)
+		}
+		_, msg, err := ws.Read(ctx)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if !strings.Contains(string(msg), `"type":"auth_invalid"`) || !strings.Contains(string(msg), "remotely") {
+			t.Fatalf("got %s, want auth_invalid remote rejection", msg)
+		}
+		expectClosed(t, ws)
+	})
 }

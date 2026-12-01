@@ -1092,11 +1092,14 @@ func (h subentryHooks) FinishFlow(f *flow.Flow, r *flow.Result) (*flow.Result, e
 // *flow.AbortFlow when another subentry has the unique id.
 func (m *Manager) AddSubentry(e *Entry, s Subentry) (bool, error) {
 	m.mu.Lock()
-	subs := slices.Clone(e.subentries)
-	m.mu.Unlock()
+	if m.entries[e.EntryID] != e {
+		m.mu.Unlock()
+		return false, &UnknownEntryError{e.EntryID}
+	}
 	if s.UniqueID != nil {
-		for _, o := range subs {
+		for _, o := range e.subentries {
 			if o.UniqueID != nil && *o.UniqueID == *s.UniqueID {
+				m.mu.Unlock()
 				return false, &flow.AbortFlow{Reason: "already_configured"}
 			}
 		}
@@ -1104,8 +1107,14 @@ func (m *Manager) AddSubentry(e *Entry, s Subentry) (bool, error) {
 	if s.ID == "" {
 		s.ID = ulid.At(m.hass.Now())
 	}
+	subs := slices.Clone(e.subentries)
 	subs = append(subs, &s)
-	return m.Update(e, Update{subentries: &subs})
+	e.subentries = subs
+	e.modifiedAt = m.hass.Now()
+	e.refreshViewLocked()
+	m.mu.Unlock()
+	m.saveAndNotify(e)
+	return true, nil
 }
 
 // activeFlows is async_get_active_flows: the entry's config flows of the

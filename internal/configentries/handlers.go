@@ -147,8 +147,11 @@ func (m *Manager) setupDeviceCleanup() {
 			case "update":
 				cv, _ := d.GetStr("changes")
 				changes, _ := cv.(*pyval.Dict)
+				if changes == nil {
+					return false
+				}
 				_, ok := changes.GetStr("device_id")
-				return changes != nil && ok
+				return ok
 			}
 			return true
 		})

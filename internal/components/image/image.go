@@ -180,13 +180,21 @@ func (e *Entity) SetContentType(ct string) {
 
 // ImageLastUpdated returns _attr_image_last_updated.
 func (e *Entity) ImageLastUpdated() *pyval.DateTime {
-	return e.AttrImageLastUpdated
+	e.imgMu.Lock()
+	defer e.imgMu.Unlock()
+	if e.AttrImageLastUpdated == nil {
+		return nil
+	}
+	dt := *e.AttrImageLastUpdated
+	return &dt
 }
 
 // SetImageLastUpdated records t in UTC as _attr_image_last_updated.
 func (e *Entity) SetImageLastUpdated(t time.Time) {
 	dt := pyval.FromInstant(t.UTC(), pyval.UTC)
+	e.imgMu.Lock()
 	e.AttrImageLastUpdated = &dt
+	e.imgMu.Unlock()
 }
 
 // ImageURL returns _attr_image_url.

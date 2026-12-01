@@ -336,7 +336,7 @@ func (m *Manager) handleStep(f *Flow, stepID string, input *pyval.Dict) (*Result
 	var cancel *Task
 	if r.Type == ShowProgress {
 		if task != nil && task != f.task {
-			f.task = task
+			cancel, f.task = f.task, task
 			w := &watch{task: task, finished: make(chan struct{})}
 			m.watches = append(m.watches, w)
 			go func() {

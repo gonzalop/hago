@@ -115,7 +115,11 @@ func (s *Store) decode(d *pyval.Dict) error {
 	has := map[string]bool{}
 	groupWithoutPolicy := ""
 	for _, item := range f.optList("groups") {
-		g := fields{d: asDict(item)}
+		gd := asDict(item)
+		if gd == nil {
+			return errors.New("groups: expected an object")
+		}
+		g := fields{d: gd}
 		id := g.str("id")
 		var grp *Group
 		if sg := sys[id]; sg != nil {
@@ -124,6 +128,9 @@ func (s *Store) decode(d *pyval.Dict) error {
 		} else {
 			policy, _ := g.d.GetStr("policy")
 			if policy == nil {
+				if g.err != nil {
+					return g.err
+				}
 				groupWithoutPolicy = id
 				continue
 			}
@@ -145,7 +152,11 @@ func (s *Store) decode(d *pyval.Dict) error {
 	}
 
 	for _, item := range f.list("users") {
-		uf := fields{d: asDict(item)}
+		ud := asDict(item)
+		if ud == nil {
+			return errors.New("users: expected an object")
+		}
+		uf := fields{d: ud}
 		u := s.newUser(uf.str("id"))
 		for _, gid := range uf.optList("group_ids") {
 			id, _ := gid.(string)
@@ -176,7 +187,11 @@ func (s *Store) decode(d *pyval.Dict) error {
 
 	creds := map[string]*Credentials{}
 	for _, item := range f.list("credentials") {
-		cf := fields{d: asDict(item)}
+		cd := asDict(item)
+		if cd == nil {
+			return errors.New("credentials: expected an object")
+		}
+		cf := fields{d: cd}
 		c := &Credentials{
 			ID:               cf.str("id"),
 			AuthProviderType: cf.str("auth_provider_type"),
@@ -196,7 +211,11 @@ func (s *Store) decode(d *pyval.Dict) error {
 	}
 
 	for _, item := range f.list("refresh_tokens") {
-		rf := fields{d: asDict(item)}
+		rd := asDict(item)
+		if rd == nil {
+			return errors.New("refresh_tokens: expected an object")
+		}
+		rf := fields{d: rd}
 		if _, ok := rf.d.GetStr("jwt_key"); !ok {
 			continue // pre-0.76
 		}
@@ -517,7 +536,7 @@ type tokenCreate struct {
 	Credential                       *Credentials
 }
 
-func (s *Store) createRefreshToken(u *User, o tokenCreate) *RefreshToken {
+func (s *Store) createRefreshToken(u *User, o tokenCreate) (*RefreshToken, error) {
 	rt := newRefreshToken(u, s.hass.Now())
 	rt.ClientID, rt.TokenType = o.ClientID, o.TokenType
 	rt.AccessTokenExpiration, rt.expireAt, rt.Credential = o.AccessTokenExpiration, o.ExpireAt, o.Credential
@@ -528,11 +547,15 @@ func (s *Store) createRefreshToken(u *User, o tokenCreate) *RefreshToken {
 		rt.ClientIcon = o.ClientIcon
 	}
 	s.mu.Lock()
+	if s.users[u.ID] != u {
+		s.mu.Unlock()
+		return nil, fmt.Errorf("user %s no longer exists", u.ID)
+	}
 	u.addToken(rt)
 	s.tokenToUser[rt.ID] = u.ID
 	s.mu.Unlock()
 	s.scheduleSave()
-	return rt
+	return rt, nil
 }
 
 // removeRefreshToken reports whether the token was known.
@@ -540,7 +563,9 @@ func (s *Store) removeRefreshToken(rt *RefreshToken) bool {
 	s.mu.Lock()
 	uid, ok := s.tokenToUser[rt.ID]
 	if ok {
-		s.users[uid].removeToken(rt.ID)
+		if u := s.users[uid]; u != nil {
+			u.removeToken(rt.ID)
+		}
 		delete(s.tokenToUser, rt.ID)
 	}
 	s.mu.Unlock()
@@ -555,7 +580,9 @@ func (s *Store) RefreshToken(id string) *RefreshToken {
 	s.mu.RLock()
 	defer s.mu.RUnlock()
 	if uid, ok := s.tokenToUser[id]; ok {
-		return s.users[uid].tokens[id]
+		if u := s.users[uid]; u != nil {
+			return u.tokens[id]
+		}
 	}
 	return nil
 }

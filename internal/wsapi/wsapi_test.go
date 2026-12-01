@@ -17,6 +17,7 @@ import (
 	"github.com/gonzalop/hago/internal/coreconfig"
 	"github.com/gonzalop/hago/internal/httpapi"
 	"github.com/gonzalop/hago/internal/pyval"
+	"github.com/gonzalop/hago/internal/schema"
 )
 
 type env struct {
@@ -282,6 +283,181 @@ func TestHandleExceptionLogsUnknownError(t *testing.T) {
 	for _, want := range []string{"Unknown error (unknown_error) Paulus", "type=boom/cmd", `err="disk full"`} {
 		if !strings.Contains(got, want) {
 			t.Fatalf("log missing %q:\n%s", want, got)
+		}
+	}
+}
+
+func TestWSDeferAuthClose(t *testing.T) {
+	t.Run("self_revoke_replies_then_closes", func(t *testing.T) {
+		e := newEnv(t)
+		e.api.Register(&Command{
+			Type: "test/self_revoke",
+			Handler: func(c *Conn, m *Msg) error {
+				c.DeferAuthClose(func() {
+					rt := e.m.RefreshToken(c.RefreshTokenID)
+					if rt != nil {
+						e.m.RemoveRefreshToken(rt)
+					}
+					c.SendResult(m.ID, "bye")
+				})
+				return nil
+			},
+		})
+		c := e.login(t)
+		c.send(`{"id":1,"type":"test/self_revoke"}`)
+		c.expect(`{"id":1,"type":"result","success":true,"result":"bye"}`)
+		ctx, cancel := context.WithTimeout(context.Background(), 3*time.Second)
+		defer cancel()
+		if _, _, err := c.ws.Read(ctx); err == nil {
+			t.Fatal("expected connection to close after deferred self-revocation")
+		}
+	})
+
+	t.Run("panic_decrements_deferring", func(t *testing.T) {
+		e := newEnv(t)
+		e.api.Register(&Command{
+			Type: "test/panic_defer",
+			Handler: func(c *Conn, _ *Msg) error {
+				c.DeferAuthClose(func() {
+					panic("boom")
+				})
+				return nil
+			},
+		})
+		c := e.login(t)
+		c.send(`{"id":1,"type":"test/panic_defer"}`)
+		reply := c.recv()
+		if !strings.Contains(reply, `"code":"unknown_error"`) {
+			t.Fatalf("got %s, want unknown_error", reply)
+		}
+		// Revoking the token now must still close the connection (deferring == 0).
+		for _, rt := range e.user.RefreshTokens() {
+			e.m.RemoveRefreshToken(rt)
+		}
+		ctx, cancel := context.WithTimeout(context.Background(), 3*time.Second)
+		defer cancel()
+		if _, _, err := c.ws.Read(ctx); err == nil {
+			t.Fatal("expected connection to close on revocation after panicked DeferAuthClose")
+		}
+	})
+}
+
+func TestWSCheckUserDenials(t *testing.T) {
+	e := newEnv(t) // Paulus is admin, non-owner, non-system, active
+	cases := []struct {
+		name  string
+		check UserCheck
+		want  string
+	}{
+		{"only_owner", UserCheck{OnlyOwner: true}, `"code":"only_owner"`},
+		{"only_system_user", UserCheck{OnlySystemUser: true}, `"code":"only_system_user"`},
+	}
+	for i, tc := range cases {
+		check := tc.check
+		e.api.Register(&Command{
+			Type:    "test/check_" + tc.name,
+			User:    &check,
+			Handler: func(c *Conn, m *Msg) error { c.SendResult(m.ID, "ok"); return nil },
+		})
+		c := e.login(t)
+		c.send(`{"id":` + pyval.Str(int64(i+1)) + `,"type":"test/check_` + tc.name + `"}`)
+		if got := c.recv(); !strings.Contains(got, tc.want) {
+			t.Fatalf("%s: got %s, want %s", tc.name, got, tc.want)
+		}
+	}
+
+	// NoSystemUser denial with a system-generated user.
+	e.api.Register(&Command{
+		Type:    "test/no_sys",
+		User:    &UserCheck{NoSystemUser: true},
+		Handler: func(c *Conn, m *Msg) error { c.SendResult(m.ID, "ok"); return nil },
+	})
+	sysUser, err := e.m.CreateSystemUser("Sys", []string{auth.GroupIDAdmin}, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	sysRT, err := e.m.CreateRefreshToken(sysUser, auth.RefreshTokenCreate{TokenType: auth.TokenTypeSystem})
+	if err != nil {
+		t.Fatal(err)
+	}
+	sysTok, err := e.m.CreateAccessToken(sysRT, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	sc := e.dial(t)
+	_ = sc.recv()
+	sc.send(`{"type":"auth","access_token":"` + sysTok + `"}`)
+	_ = sc.recv()
+	sc.send(`{"id":1,"type":"test/no_sys"}`)
+	if got := sc.recv(); !strings.Contains(got, `"code":"not_system_user"`) {
+		t.Fatalf("no_system_user: got %s", got)
+	}
+
+	// Inactive user denial via direct checkUser check (active token cannot connect once deactivated).
+	var gotErr []byte
+	inactiveConn := &Conn{
+		User: e.user,
+		local: func(b []byte) {
+			gotErr = append([]byte(nil), b...)
+		},
+	}
+	e.m.UpdateUser(e.user, auth.UserUpdate{IsActive: new(false)})
+	if inactiveConn.checkUser(9, &UserCheck{}) {
+		t.Fatal("expected checkUser to reject inactive user")
+	}
+	if !strings.Contains(string(gotErr), `"code":"only_active_user"`) {
+		t.Fatalf("inactive user: got %s", gotErr)
+	}
+}
+
+func TestWSCallServiceErrors(t *testing.T) {
+	e := newEnv(t)
+	e.h.Services.Register("demo", "child_missing", &core.Service{
+		Handler: func(context.Context, *core.ServiceCall) (*pyval.Dict, error) {
+			return nil, &core.ServiceNotFound{Domain: "demo", Service: "missing"}
+		},
+	})
+	e.h.Services.Register("demo", "invalid_schema", &core.Service{
+		Handler: func(context.Context, *core.ServiceCall) (*pyval.Dict, error) {
+			return nil, &schema.Invalid{Msg: "bad value"}
+		},
+	})
+	e.h.Services.Register("demo", "validation_err", &core.Service{
+		Handler: func(context.Context, *core.ServiceCall) (*pyval.Dict, error) {
+			return nil, &core.ServiceValidationError{Message: "out of range"}
+		},
+	})
+	e.h.Services.Register("demo", "ha_err", &core.Service{
+		Handler: func(context.Context, *core.ServiceCall) (*pyval.Dict, error) {
+			return nil, &core.HomeAssistantError{Msg: "device offline"}
+		},
+	})
+	e.h.Services.Register("demo", "unknown_err", &core.Service{
+		Handler: func(context.Context, *core.ServiceCall) (*pyval.Dict, error) {
+			return nil, errors.New("boom")
+		},
+	})
+
+	c := e.login(t)
+	cases := []struct {
+		id      int
+		service string
+		want    []string
+	}{
+		{1, "no_such", []string{`"code":"not_found"`, `Service demo.no_such not found.`}},
+		{2, "child_missing", []string{`"code":"home_assistant_error"`, `Service demo.missing called service demo.child_missing which was not found.`, `"translation_key":"child_service_not_found"`}},
+		{3, "invalid_schema", []string{`"code":"invalid_format"`, `bad value`}},
+		{4, "validation_err", []string{`"code":"service_validation_error"`, `Validation error: out of range`}},
+		{5, "ha_err", []string{`"code":"home_assistant_error"`, `device offline`}},
+		{6, "unknown_err", []string{`"code":"unknown_error"`, `boom`}},
+	}
+	for _, tc := range cases {
+		c.send(`{"id":` + pyval.Str(int64(tc.id)) + `,"type":"call_service","domain":"demo","service":"` + tc.service + `"}`)
+		got := c.recv()
+		for _, w := range tc.want {
+			if !strings.Contains(got, w) {
+				t.Fatalf("service %s: got %s, missing %q", tc.service, got, w)
+			}
 		}
 	}
 }

@@ -400,10 +400,17 @@ func (b *browser) handleMessage(msg *dns.Msg, now time.Time) {
 	b.mu.Lock()
 	newType := false
 	var goneTypes []string
-	addrs4 := make(map[string][]netip.Addr)
-	addrs6 := make(map[string][]netip.Addr)
-	touchedInst := make(map[string]bool)
-	removedNames := make([]string, 0)
+	var addrs4 map[string][]netip.Addr
+	var addrs6 map[string][]netip.Addr
+	var touchedInst map[string]bool
+	var removedNames []string
+
+	touch := func(key string) {
+		if touchedInst == nil {
+			touchedInst = make(map[string]bool)
+		}
+		touchedInst[key] = true
+	}
 
 	removeInst := func(key string) {
 		if in, ok := b.instances[key]; ok {
@@ -440,7 +447,7 @@ func (b *browser) handleMessage(msg *dns.Msg, now time.Time) {
 						removeInst(key)
 					} else {
 						b.instanceLocked(rr.Ptr, now)
-						touchedInst[key] = true
+						touch(key)
 					}
 				}
 			case *dns.SRV:
@@ -454,7 +461,7 @@ func (b *browser) handleMessage(msg *dns.Msg, now time.Time) {
 				in := b.instanceLocked(h.Name, now)
 				in.hostname = strings.ToLower(rr.Target)
 				in.port = int(rr.Port)
-				touchedInst[name] = true
+				touch(name)
 			case *dns.TXT:
 				if _, t := splitInstance(name); !b.watched(t) {
 					continue
@@ -465,13 +472,16 @@ func (b *browser) handleMessage(msg *dns.Msg, now time.Time) {
 				}
 				in := b.instanceLocked(h.Name, now)
 				in.text = slices.Clone(rr.Txt)
-				touchedInst[name] = true
+				touch(name)
 			case *dns.A:
 				ip, ok := netip.AddrFromSlice(rr.A)
 				if !ok {
 					continue
 				}
 				ip = ip.Unmap()
+				if addrs4 == nil {
+					addrs4 = make(map[string][]netip.Addr)
+				}
 				ips := addrs4[name]
 				if !gone && !slices.Contains(ips, ip) {
 					ips = append(ips, ip)
@@ -483,6 +493,9 @@ func (b *browser) handleMessage(msg *dns.Msg, now time.Time) {
 					continue
 				}
 				ip = ip.Unmap()
+				if addrs6 == nil {
+					addrs6 = make(map[string][]netip.Addr)
+				}
 				ips := addrs6[name]
 				if !gone && !slices.Contains(ips, ip) {
 					ips = append(ips, ip)
@@ -495,29 +508,34 @@ func (b *browser) handleMessage(msg *dns.Msg, now time.Time) {
 		delete(b.types, t)
 	}
 
-	updatedHosts := make(map[string]bool)
-	for name, ips := range addrs4 {
-		b.hostLocked(name, now).ipv4 = ips
-		updatedHosts[name] = true
-	}
-	for name, ips := range addrs6 {
-		b.hostLocked(name, now).ipv6 = ips
-		updatedHosts[name] = true
+	var updatedHosts map[string]bool
+	if len(addrs4) > 0 || len(addrs6) > 0 {
+		updatedHosts = make(map[string]bool, len(addrs4)+len(addrs6))
+		for name, ips := range addrs4 {
+			b.hostLocked(name, now).ipv4 = ips
+			updatedHosts[name] = true
+		}
+		for name, ips := range addrs6 {
+			b.hostLocked(name, now).ipv6 = ips
+			updatedHosts[name] = true
+		}
 	}
 
 	var updates []ServiceInfo
-	for key, in := range b.instances {
-		if !touchedInst[key] && !updatedHosts[in.hostname] {
-			continue
-		}
-		info, ok := b.buildServiceInfoLocked(in, now)
-		if !ok {
-			continue
-		}
-		if in.emitted == nil || !in.emitted.equal(info) {
-			cp := info
-			in.emitted = &cp
-			updates = append(updates, info)
+	if len(touchedInst) > 0 || len(updatedHosts) > 0 {
+		for key, in := range b.instances {
+			if !touchedInst[key] && !updatedHosts[in.hostname] {
+				continue
+			}
+			info, ok := b.buildServiceInfoLocked(in, now)
+			if !ok {
+				continue
+			}
+			if in.emitted == nil || !in.emitted.equal(info) {
+				cp := info
+				in.emitted = &cp
+				updates = append(updates, info)
+			}
 		}
 	}
 
@@ -525,7 +543,10 @@ func (b *browser) handleMessage(msg *dns.Msg, now time.Time) {
 	for hname := range updatedHosts {
 		hostCallbacks = append(hostCallbacks, b.hostWatch[hname]...)
 	}
-	subs := slices.Clone(b.subs)
+	var subs []*subEntry
+	if len(removedNames) > 0 || len(updates) > 0 {
+		subs = slices.Clone(b.subs)
+	}
 	b.mu.Unlock()
 
 	if newType {
@@ -811,7 +832,10 @@ func (b *browser) prune(now time.Time) {
 			delete(b.types, t)
 		}
 	}
-	subs := slices.Clone(b.subs)
+	var subs []*subEntry
+	if len(removed) > 0 {
+		subs = slices.Clone(b.subs)
+	}
 	b.mu.Unlock()
 
 	for _, name := range removed {

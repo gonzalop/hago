@@ -64,6 +64,7 @@ type tasmotaBase struct {
 	name     string
 
 	mu          sync.Mutex
+	stopped     bool
 	cfg         *tasmotaConfig
 	lwtOnline   bool
 	mqttOnline  bool
@@ -165,6 +166,7 @@ func (b *tasmotaBase) currentName() entity.Opt[*string] {
 
 func (b *tasmotaBase) startAvailability(writeState func(), extraSubs func(cfg *tasmotaConfig) []func()) {
 	b.mu.Lock()
+	b.stopped = false
 	b.writeState = writeState
 	b.mqttOnline = b.mqtt != nil && b.mqtt.Connected()
 	b.resubscribe = func() {
@@ -197,6 +199,10 @@ func (b *tasmotaBase) startAvailability(writeState func(), extraSubs func(cfg *t
 
 func (b *tasmotaBase) replaceSubs(extraSubs func(cfg *tasmotaConfig) []func()) {
 	b.mu.Lock()
+	if b.stopped {
+		b.mu.Unlock()
+		return
+	}
 	old := b.unsubs
 	b.unsubs = nil
 	cfg := b.cfg
@@ -222,8 +228,23 @@ func (b *tasmotaBase) replaceSubs(extraSubs func(cfg *tasmotaConfig) []func()) {
 	}
 
 	b.mu.Lock()
+	if b.stopped {
+		b.mu.Unlock()
+		for _, fn := range next {
+			if fn != nil {
+				fn()
+			}
+		}
+		return
+	}
+	prev := b.unsubs
 	b.unsubs = next
 	b.mu.Unlock()
+	for _, fn := range prev {
+		if fn != nil {
+			fn()
+		}
+	}
 }
 
 func (b *tasmotaBase) handleLWT(msg mqtt.Message) {
@@ -261,6 +282,7 @@ func (b *tasmotaBase) handleLWT(msg mqtt.Message) {
 
 func (b *tasmotaBase) stopAll() {
 	b.mu.Lock()
+	b.stopped = true
 	old := b.unsubs
 	b.unsubs = nil
 	cu := b.connUnsub

@@ -3,6 +3,7 @@ package wsapi
 import (
 	"errors"
 	"sort"
+	"strconv"
 	"sync"
 
 	"github.com/gonzalop/hago/internal/auth"
@@ -197,6 +198,7 @@ func handleCallService(c *Conn, m *Msg) error {
 		_, tr := HAError(err)
 		c.SendErrorTr(m.ID, ErrNotFound, "Service "+domain+"."+service+" not found.", tr)
 	case errors.As(err, &snf):
+		// Upstream HA Core swaps child and caller in the fallback message string.
 		c.SendErrorTr(m.ID, ErrHomeAssistantError,
 			"Service "+snf.Domain+"."+snf.Service+" called service "+domain+"."+service+" which was not found.",
 			&core.Translation{Domain: Domain, Key: "child_service_not_found", Placeholders: map[string]string{
@@ -331,8 +333,10 @@ func stateDiffJSON(id int64, ev *core.Event) []byte {
 	if err != nil {
 		return invalidJSONMessage(id)
 	}
-	b := append(body[:len(body)-1:len(body)-1], `,"id":`...)
-	b = append(b, pyval.Str(id)...)
+	b := make([]byte, 0, len(body)+28)
+	b = append(b, body[:len(body)-1]...)
+	b = append(b, `,"id":`...)
+	b = strconv.AppendInt(b, id, 10)
 	return append(b, '}')
 }
 

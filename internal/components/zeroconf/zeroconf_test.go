@@ -217,3 +217,92 @@ func TestMatchDomainsHomeKitController(t *testing.T) {
 		t.Fatalf("matchDomains = %v, want [homekit_controller]", got)
 	}
 }
+
+func TestBrowserHandlePacketFilter(t *testing.T) {
+	b := newBrowser(nil, []string{"_esphomelib._tcp"})
+	var updates []ServiceInfo
+	b.subscribe(func(s ServiceInfo) { updates = append(updates, s) }, nil)
+
+	resp := &dns.Msg{
+		Response: true, Authoritative: true,
+		Answer: []dns.RR{
+			&dns.PTR{
+				Hdr: dns.RR_Header{Name: "_esphomelib._tcp.local.", Rrtype: dns.TypePTR, Class: dns.ClassINET, Ttl: 120},
+				Ptr: "esp2._esphomelib._tcp.local.",
+			},
+			&dns.SRV{
+				Hdr:    dns.RR_Header{Name: "esp2._esphomelib._tcp.local.", Rrtype: dns.TypeSRV, Class: dns.ClassINET, Ttl: 120},
+				Port:   6053,
+				Target: "esp2.local.",
+			},
+			&dns.A{
+				Hdr: dns.RR_Header{Name: "esp2.local.", Rrtype: dns.TypeA, Class: dns.ClassINET, Ttl: 120},
+				A:   net.IPv4(192, 168, 1, 51),
+			},
+		},
+	}
+	wire, err := resp.Pack()
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Non-UDP addr, wrong port, public IP, and malformed DNS must all be dropped.
+	b.handlePacket(wire, &net.TCPAddr{IP: net.IPv4(192, 168, 1, 51), Port: 5353})
+	b.handlePacket(wire, &net.UDPAddr{IP: net.IPv4(192, 168, 1, 51), Port: 5354})
+	b.handlePacket(wire, &net.UDPAddr{IP: net.IPv4(8, 8, 8, 8), Port: 5353})
+	b.handlePacket([]byte{0xff, 0x00, 0x01}, &net.UDPAddr{IP: net.IPv4(192, 168, 1, 51), Port: 5353})
+	if len(updates) != 0 {
+		t.Fatalf("expected 0 updates from rejected packets, got %d", len(updates))
+	}
+
+	// Valid local-IP UDP:5353 packet is accepted.
+	b.handlePacket(wire, &net.UDPAddr{IP: net.IPv4(192, 168, 1, 51), Port: 5353})
+	if len(updates) != 1 || updates[0].Name != "esp2._esphomelib._tcp.local." {
+		t.Fatalf("expected 1 accepted update, got %+v", updates)
+	}
+}
+
+func TestBrowserPrune(t *testing.T) {
+	b := newBrowser(nil, []string{"_esphomelib._tcp"})
+	var removed []string
+	b.subscribe(nil, func(name string) { removed = append(removed, name) })
+
+	t0 := time.Date(2026, 1, 1, 0, 0, 0, 0, time.UTC)
+	resp := &dns.Msg{
+		Response: true,
+		Answer: []dns.RR{
+			&dns.PTR{
+				Hdr: dns.RR_Header{Name: "_esphomelib._tcp.local.", Rrtype: dns.TypePTR, Class: dns.ClassINET, Ttl: 120},
+				Ptr: "esp3._esphomelib._tcp.local.",
+			},
+			&dns.SRV{
+				Hdr:    dns.RR_Header{Name: "esp3._esphomelib._tcp.local.", Rrtype: dns.TypeSRV, Class: dns.ClassINET, Ttl: 120},
+				Port:   6053,
+				Target: "esp3.local.",
+			},
+			&dns.A{
+				Hdr: dns.RR_Header{Name: "esp3.local.", Rrtype: dns.TypeA, Class: dns.ClassINET, Ttl: 120},
+				A:   net.IPv4(192, 168, 1, 52),
+			},
+		},
+	}
+	b.handleMessage(resp, t0)
+	if len(b.services(t0)) != 1 {
+		t.Fatalf("expected 1 active service before prune")
+	}
+
+	// Before staleAfter: nothing pruned.
+	b.prune(t0.Add(staleAfter / 2))
+	if len(removed) != 0 || len(b.services(t0.Add(staleAfter/2))) != 1 {
+		t.Fatalf("pruned too early: removed=%v", removed)
+	}
+
+	// After staleAfter: instance and host pruned, subscriber notified.
+	b.prune(t0.Add(staleAfter + time.Second))
+	if len(removed) != 1 || removed[0] != "esp3._esphomelib._tcp.local." {
+		t.Fatalf("removed = %v, want [esp3._esphomelib._tcp.local.]", removed)
+	}
+	if len(b.lookupHost("esp3.local.")) != 0 {
+		t.Fatalf("expected stale host to be pruned")
+	}
+}

@@ -497,7 +497,10 @@ func TestMirroringLifecycleAndDiffs(t *testing.T) {
 	devices[1]["name"] = "Renamed Bulb"
 	mu.Unlock()
 	fs.EmitEvent("subscribe_events", map[string]any{"action": "update", "device_id": "dev_bulb"})
-	time.Sleep(50 * time.Millisecond)
+	waitFor(t, 2*time.Second, "dev_bulb renamed", func() bool {
+		d := h.reg.Devices.Get(devBulb.ID)
+		return d != nil && d.Name != nil && *d.Name == "Renamed Bulb"
+	})
 	if d := h.reg.Devices.Get(devBulb.ID); d == nil || d.AreaID == nil || *d.AreaID != customArea.ID {
 		t.Fatalf("dev_bulb AreaID after sidecar update = %v, want preserved %q", d.AreaID, customArea.ID)
 	}
@@ -883,7 +886,17 @@ func TestServiceForwardingAndDynamicDescriptions(t *testing.T) {
 		"event_type": core.EventServiceRemoved,
 		"data":       map[string]any{"domain": "light", "service": "turn_on"},
 	})
-	time.Sleep(40 * time.Millisecond)
+	// Emit a sentinel service_registered event on the same WS stream to synchronize.
+	mu.Lock()
+	servicesPayload["sonos"].(map[string]any)["sentinel"] = map[string]any{"name": "Sentinel", "fields": map[string]any{}}
+	mu.Unlock()
+	fs.EmitEvent("subscribe_events", map[string]any{
+		"event_type": core.EventServiceRegistered,
+		"data":       map[string]any{"domain": "sonos", "service": "sentinel"},
+	})
+	waitFor(t, 2*time.Second, "sonos.sentinel registered", func() bool {
+		return h.hass.Services.Has("sonos", "sentinel")
+	})
 	if !h.hass.Services.Has("light", "turn_on") {
 		t.Fatal("native light.turn_on should never be removed by sidecar service_removed")
 	}

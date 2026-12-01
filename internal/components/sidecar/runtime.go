@@ -73,30 +73,9 @@ type compressedAdd struct {
 }
 
 type compressedDiff struct {
-	Plus  *compressedPlus
-	Minus *compressedMinus
-}
-
-func (d *compressedDiff) UnmarshalJSON(data []byte) error {
-	var m map[string]json.RawMessage
-	if err := json.Unmarshal(data, &m); err != nil {
-		return err
-	}
-	if pb, ok := m["+"]; ok && len(pb) > 0 && string(pb) != "null" {
-		plus := &compressedPlus{}
-		if err := json.Unmarshal(pb, plus); err != nil {
-			return err
-		}
-		d.Plus = plus
-	}
-	if mb, ok := m["-"]; ok && len(mb) > 0 && string(mb) != "null" {
-		minus := &compressedMinus{}
-		if err := json.Unmarshal(mb, minus); err != nil {
-			return err
-		}
-		d.Minus = minus
-	}
-	return nil
+	Plus *compressedPlus `json:"+"`
+	//lint:ignore SA5008 encoding/json v1 uses "-," for a literal "-" field name
+	Minus *compressedMinus `json:"-,"`
 }
 
 type compressedPlus struct {
@@ -916,12 +895,16 @@ func (rt *EntryRuntime) handleEntityRegistryEvent(ev *registryUpdatedEvent) {
 		defer rt.syncMu.Unlock()
 		delete(rt.sidecarReg, ev.EntityID)
 		rt.removeRuntimeEntityLocked(rt.runCtx, ev.EntityID)
-		hagoID := rt.HagoEntityID(ev.EntityID)
-		rt.s.o.Registries.Entities.Remove(hagoID)
 		rt.mapMu.Lock()
-		delete(rt.sidecarToHago, ev.EntityID)
-		delete(rt.hagoToSidecar, hagoID)
+		hagoID, mapped := rt.sidecarToHago[ev.EntityID]
+		if mapped {
+			delete(rt.sidecarToHago, ev.EntityID)
+			delete(rt.hagoToSidecar, hagoID)
+		}
 		rt.mapMu.Unlock()
+		if mapped {
+			rt.s.o.Registries.Entities.Remove(hagoID)
+		}
 		return
 	}
 

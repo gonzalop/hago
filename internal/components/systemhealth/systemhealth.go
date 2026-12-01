@@ -169,6 +169,8 @@ func Setup(h *core.Hass, cfg *coreconfig.Config, ws *wsapi.API) *SystemHealth {
 	})
 	ws.Register(&wsapi.Command{Type: "system_health/info", Async: true, Handler: func(c *wsapi.Conn, m *wsapi.Msg) error {
 		ctx, cancel := context.WithCancel(context.Background())
+		defer cancel()
+		// Keep subscription registered until the client sends unsubscribe_events (HA frontend parity).
 		c.Subscribe(m.ID, cancel)
 		data := s.data(ctx)
 		c.SendResult(m.ID, nil)

@@ -67,7 +67,9 @@ func ErrorMessage(id any, code, message string, tr *core.Translation) *pyval.Dic
 
 // resultJSON is construct_result_message.
 func resultJSON(id int64, payload []byte) []byte {
-	b := append([]byte(`{"id":`), strconv.FormatInt(id, 10)...)
+	b := make([]byte, 0, len(payload)+64)
+	b = append(b, `{"id":`...)
+	b = strconv.AppendInt(b, id, 10)
 	b = append(b, `,"type":"result","success":true,"result":`...)
 	b = append(b, payload...)
 	return append(b, '}')
@@ -79,9 +81,11 @@ func cachedEventJSON(id int64, ev *core.Event) []byte {
 	if err != nil {
 		return invalidJSONMessage(id)
 	}
-	b := append([]byte(`{"type":"event","event":`), body...)
+	b := make([]byte, 0, len(body)+48)
+	b = append(b, `{"type":"event","event":`...)
+	b = append(b, body...)
 	b = append(b, `,"id":`...)
-	b = append(b, strconv.FormatInt(id, 10)...)
+	b = strconv.AppendInt(b, id, 10)
 	return append(b, '}')
 }
 

@@ -12,11 +12,15 @@ import (
 // weekdays is WEEKDAYS.
 var weekdays = []string{"mon", "tue", "wed", "thu", "fri", "sat", "sun"}
 
+// maxCalendarOffset bounds calendar.offset to stay safely within time.Duration
+// (math.MaxInt64/time.Hour == 2562047) and avoid signed integer overflow.
+const maxCalendarOffset = 2000000
+
 // periodFields is PERIOD_SCHEMA.
 var periodFields = []schema.Field{
 	schema.F(schema.Exclusive("calendar", "period"), schema.NewDict(schema.PreventExtra,
 		schema.F(schema.Required("period"), schema.AnyLiteral("hour", "day", "week", "month", "year")),
-		schema.F(schema.Optional("offset"), schema.Int),
+		schema.F(schema.Optional("offset"), schema.All(schema.Int, schema.Range(schema.RangeOpts{Min: int64(-maxCalendarOffset), Max: int64(maxCalendarOffset)}))),
 		schema.F(schema.Optional("first_weekday"), schema.AnyLiteral("mon", "tue", "wed", "thu", "fri", "sat", "sun")),
 	).Validate),
 	schema.F(schema.Exclusive("fixed_period", "period"), schema.NewDict(schema.PreventExtra,
@@ -51,6 +55,7 @@ func (a *api) resolvePeriod(m *wsapi.Msg) (*time.Time, *time.Time) {
 		var offset int
 		if v, ok := cal.GetStr("offset"); ok {
 			o, _ := v.(int64)
+			o = max(-maxCalendarOffset, min(maxCalendarOffset, o))
 			offset = int(o)
 		}
 		p, _ := cal.GetStr("period")

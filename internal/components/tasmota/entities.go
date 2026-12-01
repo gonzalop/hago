@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"math"
+	"slices"
 	"strconv"
 	"strings"
 	"sync"
@@ -264,7 +265,6 @@ func newTasmotaLight(m *mqtt.MQTT, cfg *tasmotaConfig, idx int, single bool, lty
 }
 
 func (l *tasmotaLight) configureCapabilities(cfg *tasmotaConfig, ltype int) {
-	l.lightType = ltype
 	var modes []string
 	var defaultMode string
 
@@ -288,18 +288,16 @@ func (l *tasmotaLight) configureCapabilities(cfg *tasmotaConfig, ltype int) {
 		modes = []string{light.ColorModeOnOff}
 		defaultMode = light.ColorModeOnOff
 	}
-	l.AttrSupportedColorModes = modes
-	l.AttrColorMode = &defaultMode
 
 	var feats int64
+	var effects []string
 	if ltype == lightTypeRGB || ltype == lightTypeRGBW || ltype == lightTypeRGBCW {
 		feats |= light.FeatureEffect
-		l.AttrEffectList = []string{"None", "Wake up", "Cycle up", "Cycle down", "Random"}
+		effects = []string{"None", "Wake up", "Cycle up", "Cycle down", "Random"}
 	}
 	if ltype != lightTypeNone {
 		feats |= light.FeatureTransition
 	}
-	l.Attr.SupportedFeatures = &feats
 
 	minMireds, maxMireds := ctMinMiredsDefault, ctMaxMiredsDefault
 	if cfg != nil && cfg.setOption("82") == 1 {
@@ -307,14 +305,113 @@ func (l *tasmotaLight) configureCapabilities(cfg *tasmotaConfig, ltype int) {
 	}
 	minK := int64(math.Round(1_000_000.0 / float64(maxMireds)))
 	maxK := int64(math.Round(1_000_000.0 / float64(minMireds)))
+
+	l.stateMu.Lock()
+	l.lightType = ltype
+	l.AttrSupportedColorModes = modes
+	l.AttrColorMode = &defaultMode
+	l.AttrEffectList = effects
+	l.Attr.SupportedFeatures = &feats
 	l.AttrMinColorTempKelvin = &minK
 	l.AttrMaxColorTempKelvin = &maxK
+	l.stateMu.Unlock()
 }
 
 func (l *tasmotaLight) Name() entity.Opt[*string] { return l.base.currentName() }
 func (l *tasmotaLight) Available() bool           { return l.base.available() }
 func (l *tasmotaLight) DeviceInfo() *registry.DeviceInfo {
 	return l.base.deviceInfo()
+}
+
+func (l *tasmotaLight) Brightness() *int64 {
+	l.stateMu.Lock()
+	defer l.stateMu.Unlock()
+	if l.AttrBrightness == nil {
+		return nil
+	}
+	v := *l.AttrBrightness
+	return &v
+}
+
+func (l *tasmotaLight) ColorMode() *string {
+	l.stateMu.Lock()
+	defer l.stateMu.Unlock()
+	if l.AttrColorMode == nil {
+		return nil
+	}
+	v := *l.AttrColorMode
+	return &v
+}
+
+func (l *tasmotaLight) HSColor() *[2]float64 {
+	l.stateMu.Lock()
+	defer l.stateMu.Unlock()
+	if l.AttrHSColor == nil {
+		return nil
+	}
+	v := *l.AttrHSColor
+	return &v
+}
+
+func (l *tasmotaLight) ColorTempKelvin() *int64 {
+	l.stateMu.Lock()
+	defer l.stateMu.Unlock()
+	if l.AttrColorTempKelvin == nil {
+		return nil
+	}
+	v := *l.AttrColorTempKelvin
+	return &v
+}
+
+func (l *tasmotaLight) MinColorTempKelvin() int64 {
+	l.stateMu.Lock()
+	defer l.stateMu.Unlock()
+	if l.AttrMinColorTempKelvin != nil {
+		return *l.AttrMinColorTempKelvin
+	}
+	return light.DefaultMinKelvin
+}
+
+func (l *tasmotaLight) MaxColorTempKelvin() int64 {
+	l.stateMu.Lock()
+	defer l.stateMu.Unlock()
+	if l.AttrMaxColorTempKelvin != nil {
+		return *l.AttrMaxColorTempKelvin
+	}
+	return light.DefaultMaxKelvin
+}
+
+func (l *tasmotaLight) EffectList() []string {
+	l.stateMu.Lock()
+	defer l.stateMu.Unlock()
+	return slices.Clone(l.AttrEffectList)
+}
+
+func (l *tasmotaLight) Effect() *string {
+	l.stateMu.Lock()
+	defer l.stateMu.Unlock()
+	if l.AttrEffect == nil {
+		return nil
+	}
+	v := *l.AttrEffect
+	return &v
+}
+
+func (l *tasmotaLight) SupportedColorModes() []string {
+	l.stateMu.Lock()
+	defer l.stateMu.Unlock()
+	return slices.Clone(l.AttrSupportedColorModes)
+}
+
+func (l *tasmotaLight) SupportedFeatures() *int64 {
+	l.stateMu.Lock()
+	defer l.stateMu.Unlock()
+	if l.Attr.SupportedFeatures == nil {
+		zero := int64(0)
+		return &zero
+	}
+	v := *l.Attr.SupportedFeatures
+	return &v
 }
 
 func (l *tasmotaLight) IsOn() *bool {
@@ -558,7 +655,7 @@ func (l *tasmotaLight) TurnOn(ctx context.Context, params *pyval.Dict) error {
 		}
 		if v, ok := params.Get(light.AttrEffect); ok {
 			if eff, ok := v.(string); ok {
-				for i, name := range l.AttrEffectList {
+				for i, name := range l.EffectList() {
 					if name == eff {
 						cmds = append(cmds, fmt.Sprintf("Scheme %d", i))
 						break
@@ -808,6 +905,7 @@ type tasmotaBinarySensor struct {
 	isOn     *bool
 	offTimer *time.Timer
 	offDelay time.Duration
+	removed  bool
 }
 
 func newTasmotaBinarySensor(m *mqtt.MQTT, cfg *tasmotaConfig, idx int) *tasmotaBinarySensor {
@@ -829,12 +927,19 @@ func (b *tasmotaBinarySensor) configureFromConfig(cfg *tasmotaConfig) {
 	delay := switchModeOffDelay(cfg, b.idx)
 	b.stateMu.Lock()
 	b.offDelay = delay
-	b.stateMu.Unlock()
 	if delay > 0 {
 		b.Attr.ForceUpdate = entity.Set(true)
 	} else {
 		b.Attr.ForceUpdate = entity.Opt[bool]{}
 	}
+	b.stateMu.Unlock()
+}
+
+func (b *tasmotaBinarySensor) ForceUpdate() bool {
+	b.stateMu.Lock()
+	defer b.stateMu.Unlock()
+	v, _ := b.Attr.ForceUpdate.Get()
+	return v
 }
 
 func (b *tasmotaBinarySensor) Name() entity.Opt[*string] { return b.base.currentName() }
@@ -854,18 +959,22 @@ func (b *tasmotaBinarySensor) IsOn() *bool {
 }
 
 func (b *tasmotaBinarySensor) AddedToHass(context.Context) error {
+	b.stateMu.Lock()
+	b.removed = false
+	b.stateMu.Unlock()
 	b.base.startAvailability(func() { writeEntityState(b) }, b.subscribeTopics)
 	return nil
 }
 
 func (b *tasmotaBinarySensor) WillRemoveFromHass(context.Context) error {
+	b.base.stopAll()
 	b.stateMu.Lock()
+	b.removed = true
 	if b.offTimer != nil {
 		b.offTimer.Stop()
 		b.offTimer = nil
 	}
 	b.stateMu.Unlock()
-	b.base.stopAll()
 	return nil
 }
 
@@ -927,7 +1036,7 @@ func (b *tasmotaBinarySensor) handleMessage(msg mqtt.Message) {
 		b.offTimer.Stop()
 		b.offTimer = nil
 	}
-	if on && b.offDelay > 0 {
+	if on && b.offDelay > 0 && !b.removed {
 		var timer *time.Timer
 		timer = time.AfterFunc(b.offDelay, func() {
 			b.stateMu.Lock()
@@ -1146,13 +1255,67 @@ func (c *tasmotaCover) configureFromConfig(cfg *tasmotaConfig) {
 	if _, _, ok := c.tiltConfig(cfg); ok {
 		feats |= cover.FeatureOpenTilt | cover.FeatureCloseTilt | cover.FeatureStopTilt | cover.FeatureSetTiltPosition
 	}
+	c.stateMu.Lock()
 	c.Attr.SupportedFeatures = &feats
+	c.stateMu.Unlock()
 }
 
 func (c *tasmotaCover) Name() entity.Opt[*string] { return c.base.currentName() }
 func (c *tasmotaCover) Available() bool           { return c.base.available() }
 func (c *tasmotaCover) DeviceInfo() *registry.DeviceInfo {
 	return c.base.deviceInfo()
+}
+
+func (c *tasmotaCover) CurrentCoverPosition() any {
+	c.stateMu.Lock()
+	defer c.stateMu.Unlock()
+	return c.AttrCurrentCoverPosition
+}
+
+func (c *tasmotaCover) CurrentCoverTiltPosition() any {
+	c.stateMu.Lock()
+	defer c.stateMu.Unlock()
+	return c.AttrCurrentCoverTiltPosition
+}
+
+func (c *tasmotaCover) IsClosed() *bool {
+	c.stateMu.Lock()
+	defer c.stateMu.Unlock()
+	if c.AttrIsClosed == nil {
+		return nil
+	}
+	v := *c.AttrIsClosed
+	return &v
+}
+
+func (c *tasmotaCover) IsOpening() *bool {
+	c.stateMu.Lock()
+	defer c.stateMu.Unlock()
+	if c.AttrIsOpening == nil {
+		return nil
+	}
+	v := *c.AttrIsOpening
+	return &v
+}
+
+func (c *tasmotaCover) IsClosing() *bool {
+	c.stateMu.Lock()
+	defer c.stateMu.Unlock()
+	if c.AttrIsClosing == nil {
+		return nil
+	}
+	v := *c.AttrIsClosing
+	return &v
+}
+
+func (c *tasmotaCover) SupportedFeatures() *int64 {
+	c.stateMu.Lock()
+	defer c.stateMu.Unlock()
+	if c.Attr.SupportedFeatures == nil {
+		return nil
+	}
+	v := *c.Attr.SupportedFeatures
+	return &v
 }
 
 func (c *tasmotaCover) AddedToHass(context.Context) error {

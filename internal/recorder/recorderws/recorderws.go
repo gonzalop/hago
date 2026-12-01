@@ -261,12 +261,16 @@ func (c *dbUsageCache) refresh(r *recorder.Recorder) (*pyval.Dict, error) {
 				if c.expire != nil {
 					c.expire.Stop()
 				}
-				c.expire = time.AfterFunc(dbUsageCacheTime, func() {
+				var t *time.Timer
+				t = time.AfterFunc(dbUsageCacheTime, func() {
 					c.mu.Lock()
-					c.usage = nil
-					c.expire = nil
+					if c.expire == t {
+						c.usage = nil
+						c.expire = nil
+					}
 					c.mu.Unlock()
 				})
+				c.expire = t
 			}
 			p.res, p.err = d, err
 			close(p.done)

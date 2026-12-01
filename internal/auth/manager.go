@@ -392,7 +392,7 @@ func (m *Manager) CreateRefreshToken(u *User, o RefreshTokenCreate) (*RefreshTok
 	return m.store.createRefreshToken(u, tokenCreate{
 		ClientID: o.ClientID, ClientName: o.ClientName, ClientIcon: o.ClientIcon,
 		TokenType: typ, AccessTokenExpiration: exp, ExpireAt: expireAt, Credential: o.Credential,
-	}), nil
+	})
 }
 
 // RefreshToken returns a refresh token by id, or nil.

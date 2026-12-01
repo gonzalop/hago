@@ -164,14 +164,16 @@ func (c *Conn) DeferAuthClose(fn func()) {
 	c.mu.Lock()
 	c.deferring++
 	c.mu.Unlock()
+	defer func() {
+		c.mu.Lock()
+		c.deferring--
+		revoked := c.revoked && c.deferring == 0
+		c.mu.Unlock()
+		if revoked && c.sock != nil {
+			c.Hass.CallLater(authCloseDelay, func(time.Time) { c.sock.cancel() })
+		}
+	}()
 	fn()
-	c.mu.Lock()
-	c.deferring--
-	revoked := c.revoked
-	c.mu.Unlock()
-	if revoked && c.sock != nil {
-		c.Hass.CallLater(authCloseDelay, func(time.Time) { c.sock.cancel() })
-	}
 }
 
 // authRevoked closes the connection when its refresh token is removed.

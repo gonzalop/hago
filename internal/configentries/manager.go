@@ -728,7 +728,6 @@ type Update struct {
 	PrefDisableNewEntities *bool
 	PrefDisablePolling     *bool
 	DiscoveryKeys          *pyval.Dict
-	subentries             *[]*Subentry
 }
 
 // Update updates an entry (async_update_entry). It reports whether
@@ -740,7 +739,6 @@ func (m *Manager) Update(e *Entry, u Update) (bool, error) {
 		return false, &UnknownEntryError{e.EntryID}
 	}
 	changed, issues := false, false
-	var removedSubs []string
 	if u.UniqueID != nil && !pyval.Equal(e.uniqueID, *u.UniqueID) {
 		newID := *u.UniqueID
 		if s, ok := newID.(string); ok {
@@ -779,14 +777,6 @@ func (m *Manager) Update(e *Entry, u Update) (bool, error) {
 	if u.Options != nil && !pyval.Equal(e.options, u.Options) {
 		e.options, changed = u.Options, true
 	}
-	if u.subentries != nil && !subentriesEqual(e.subentries, *u.subentries) {
-		for _, s := range e.subentries {
-			if !slices.ContainsFunc(*u.subentries, func(n *Subentry) bool { return n.ID == s.ID }) {
-				removedSubs = append(removedSubs, s.ID)
-			}
-		}
-		e.subentries, changed = *u.subentries, true
-	}
 	if !changed {
 		m.mu.Unlock()
 		return false, nil
@@ -797,22 +787,8 @@ func (m *Manager) Update(e *Entry, u Update) (bool, error) {
 	if issues {
 		m.UpdateIssues()
 	}
-	if r := m.env.Registries; r != nil {
-		domain := e.Domain
-		for _, id := range removedSubs {
-			r.Devices.ClearConfigSubentry(e.EntryID, id, &domain)
-			r.Entities.ClearConfigSubentry(e.EntryID, id)
-			r.Issues.ClearConfigSubentry(e.EntryID, id)
-		}
-	}
 	m.saveAndNotify(e)
 	return true, nil
-}
-
-func subentriesEqual(a, b []*Subentry) bool {
-	return slices.EqualFunc(a, b, func(x, y *Subentry) bool {
-		return x.ID == y.ID && x.Type == y.Type && x.Title == y.Title && pyval.PtrEqual(x.UniqueID, y.UniqueID) && pyval.Equal(x.Data, y.Data)
-	})
 }
 
 func (m *Manager) saveAndNotify(e *Entry) {
@@ -829,14 +805,29 @@ func (m *Manager) saveAndNotify(e *Entry) {
 // RemoveSubentry removes a subentry (async_remove_subentry).
 func (m *Manager) RemoveSubentry(e *Entry, subentryID string) (bool, error) {
 	m.mu.Lock()
-	subs := slices.Clone(e.subentries)
-	m.mu.Unlock()
-	i := slices.IndexFunc(subs, func(s *Subentry) bool { return s.ID == subentryID })
+	if m.entries[e.EntryID] != e {
+		m.mu.Unlock()
+		return false, &UnknownEntryError{e.EntryID}
+	}
+	i := slices.IndexFunc(e.subentries, func(s *Subentry) bool { return s.ID == subentryID })
 	if i < 0 {
+		m.mu.Unlock()
 		return false, &UnknownSubentryError{subentryID}
 	}
+	subs := slices.Clone(e.subentries)
 	subs = slices.Delete(subs, i, i+1)
-	return m.Update(e, Update{subentries: &subs})
+	e.subentries = subs
+	e.modifiedAt = m.hass.Now()
+	e.refreshViewLocked()
+	domain := e.Domain
+	m.mu.Unlock()
+	if r := m.env.Registries; r != nil {
+		r.Devices.ClearConfigSubentry(e.EntryID, subentryID, &domain)
+		r.Entities.ClearConfigSubentry(e.EntryID, subentryID)
+		r.Issues.ClearConfigSubentry(e.EntryID, subentryID)
+	}
+	m.saveAndNotify(e)
+	return true, nil
 }
 
 // SubentryUpdate are the fields UpdateSubentry changes.
