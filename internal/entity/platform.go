@@ -533,7 +533,7 @@ func (p *Platform) addEntityImpl(ctx context.Context, e Entity, updateBeforeAdd 
 		}
 		var hiddenBy *string
 		if !pr.visibleDefault {
-			hiddenBy = Ptr(registry.EntityHiddenIntegration)
+			hiddenBy = new(registry.EntityHiddenIntegration)
 		}
 		if ce := p.opts.ConfigEntry; !disabledBy.IsSet() && registered == "" && ce != nil &&
 			!entityLimitExemptDomains[ce.Domain] && p.enabledCount(ce.EntryID) >= MaxEnabledEntitiesPerConfigEntry {

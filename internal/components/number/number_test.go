@@ -107,10 +107,9 @@ func TestExtraGolden(t *testing.T) {
 		Decimals [][4]float64 `json:"decimals"`
 	}
 	platformtest.LoadExt(t, "number", &g)
-	f := func(x float64) *float64 { return &x }
 	data := []*ExtraStoredData{
-		{NativeMaxValue: f(100), NativeMinValue: f(0)},
-		{NativeMaxValue: f(10.5), NativeMinValue: f(-1), NativeStep: f(0.5), NativeUnitOfMeasurement: new("W"), NativeValue: f(3.25)},
+		{NativeMaxValue: new(100.0), NativeMinValue: new(0.0)},
+		{NativeMaxValue: new(10.5), NativeMinValue: new(-1.0), NativeStep: new(0.5), NativeUnitOfMeasurement: new("W"), NativeValue: new(3.25)},
 	}
 	check := func(label string, got any, want json.RawMessage) {
 		wv, _ := pyval.FromJSON(want)

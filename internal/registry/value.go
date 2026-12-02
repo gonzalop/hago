@@ -31,11 +31,6 @@ func (o Opt[T]) Get() (T, bool) { return o.v, o.set }
 // IsSet reports whether the option is set.
 func (o Opt[T]) IsSet() bool { return o.set }
 
-// Ptr returns a pointer to s.
-//
-//go:fix inline
-func Ptr[T any](v T) *T { return new(v) }
-
 // sameSet reports whether a and b hold the same strings, ignoring order
 // (Python set equality).
 func sameSet(a, b []string) bool {

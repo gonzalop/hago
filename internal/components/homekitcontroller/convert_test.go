@@ -3,11 +3,10 @@ package homekitcontroller
 import "testing"
 
 func TestConvertValue(t *testing.T) {
-	f := func(v float64) *float64 { return &v }
 	// Ecobee TargetTemperature: 7.2..33.3 step 0.1.
-	tgt := Characteristic{Format: "float", MinValue: f(7.2), MaxValue: f(33.3), MinStep: f(0.1)}
-	intCh := Characteristic{Format: "uint8", MinValue: f(0), MaxValue: f(3), MinStep: f(1)}
-	half := Characteristic{Format: "float", MinValue: f(10), MaxValue: f(38), MinStep: f(0.5)}
+	tgt := Characteristic{Format: "float", MinValue: new(7.2), MaxValue: new(33.3), MinStep: new(0.1)}
+	intCh := Characteristic{Format: "uint8", MinValue: new(0.0), MaxValue: new(3.0), MinStep: new(1.0)}
+	half := Characteristic{Format: "float", MinValue: new(10.0), MaxValue: new(38.0), MinStep: new(0.5)}
 	cases := []struct {
 		ch   Characteristic
 		in   any

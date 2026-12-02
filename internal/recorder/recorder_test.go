@@ -12,22 +12,21 @@ import (
 )
 
 func TestParseURL(t *testing.T) {
-	str := func(s string) *string { return &s }
 	for _, c := range []struct {
 		in   string
 		want URL
 		back string
 		drv  string
 	}{
-		{in: "sqlite:////config/home-assistant_v2.db", want: URL{Drivername: "sqlite", Database: str("/config/home-assistant_v2.db")},
+		{in: "sqlite:////config/home-assistant_v2.db", want: URL{Drivername: "sqlite", Database: new("/config/home-assistant_v2.db")},
 			back: "sqlite", drv: "pysqlite"},
 		{in: "mysql://hago:p%40ss@db.lan:3307/ha?charset=utf8mb4",
-			want: URL{Drivername: "mysql", Username: str("hago"), Password: str("p@ss"), Host: "db.lan", Port: 3307, Database: str("ha"),
+			want: URL{Drivername: "mysql", Username: new("hago"), Password: new("p@ss"), Host: "db.lan", Port: 3307, Database: new("ha"),
 				Query: [][2]string{{"charset", "utf8mb4"}}}, back: "mysql", drv: "mysqldb"},
 		{in: "mysql+pymysql://u@[::1]/ha?unix_socket=/run/mysqld/mysqld.sock",
-			want: URL{Drivername: "mysql+pymysql", Username: str("u"), Host: "::1", Database: str("ha"),
+			want: URL{Drivername: "mysql+pymysql", Username: new("u"), Host: "::1", Database: new("ha"),
 				Query: [][2]string{{"unix_socket", "/run/mysqld/mysqld.sock"}}}, back: "mysql", drv: "pymysql"},
-		{in: "postgresql://h/db", want: URL{Drivername: "postgresql", Host: "h", Database: str("db")}, back: "postgresql", drv: "psycopg2"},
+		{in: "postgresql://h/db", want: URL{Drivername: "postgresql", Host: "h", Database: new("db")}, back: "postgresql", drv: "psycopg2"},
 	} {
 		u, err := ParseURL(c.in)
 		if err != nil {

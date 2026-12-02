@@ -397,7 +397,7 @@ func (r *Recorder) StatisticDuringPeriod(ctx context.Context, start, end *time.T
 		}
 	}
 	if types&TypeChange != 0 {
-		oldestSum := tp0()
+		oldestSum := new(0.0)
 		if start != nil {
 			if oldestSum, err = oldestSumStatistic(ctx, db, p, oldest, oldest5, meta.ID); err != nil {
 				return nil, err
@@ -435,8 +435,6 @@ func (r *Recorder) StatisticDuringPeriod(ctx context.Context, start, end *time.T
 	return out, nil
 }
 
-func tp0() *float64 { z := 0.0; return &z }
-
 // convertChange is _convert_change: a change does not get the
 // converter's offset (10 °C more is 18 °F more).
 func convertChange(conv func(*float64) *float64, change *float64) *float64 {
@@ -447,7 +445,7 @@ func convertChange(conv func(*float64) *float64, change *float64) *float64 {
 	if c == nil {
 		return nil
 	}
-	offset := conv(tp0())
+	offset := conv(new(0.0))
 	if offset == nil {
 		// Zero has no value in an inverse unit, such as km/kWh.
 		return c
@@ -491,7 +489,7 @@ func oldestSumStatistic(ctx context.Context, db querier, p statPeriods, oldest, 
 	metadataID int64) (*float64, error) {
 	if !p.tailOnly && p.mainStart != nil && oldest != nil {
 		if p.mainStart.Truncate(time.Hour).Add(-hourDuration).Before(*oldest) {
-			return tp0(), nil
+			return new(0.0), nil
 		}
 	}
 	if p.headStart != nil && oldest5 != nil && (oldest == nil || oldest5.Before(*oldest) || !oldest5.After(*p.headStart)) {
@@ -505,7 +503,7 @@ func oldestSumStatistic(ctx context.Context, db querier, p statPeriods, oldest, 
 		if err != nil || s != nil {
 			return s, err
 		}
-		return tp0(), nil
+		return new(0.0), nil
 	}
 	if p.tailStart != nil {
 		s, err := oldestSumInSubPeriod(ctx, db, p.tailStart, "statistics_short_term", metadataID)
@@ -513,7 +511,7 @@ func oldestSumStatistic(ctx context.Context, db querier, p statPeriods, oldest, 
 			return s, err
 		}
 	}
-	return tp0(), nil
+	return new(0.0), nil
 }
 
 // newestSumStatistic is _get_newest_sum_statistic.

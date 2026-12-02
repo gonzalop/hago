@@ -89,10 +89,10 @@ func TestOverridesAndHelpers(t *testing.T) {
 	env := platformtest.NewEnv(t)
 	c := Setup(env.M)
 	o := &overrider{}
-	o.Attr.Name = entity.Set(entity.Ptr("Over"))
+	o.Attr.Name = entity.Set(new("Over"))
 	o.Attr.ShouldPoll = entity.Set(false)
-	o.AttrIsOn = entity.Ptr(true)
-	o.AttrColorMode = entity.Ptr(ColorModeBrightness)
+	o.AttrIsOn = new(true)
+	o.AttrColorMode = new(ColorModeBrightness)
 	ctx := context.Background()
 	if err := c.AddEntities(ctx, []entity.Entity{o}, false); err != nil {
 		t.Fatal(err)
@@ -134,7 +134,7 @@ func TestInvalidLightErrors(t *testing.T) {
 
 	e := &Entity{}
 	e.SetEntityID("light.bad")
-	e.AttrIsOn = entity.Ptr(true)
+	e.AttrIsOn = new(true)
 	_ = e.CapabilityAttributes()
 	_ = e.StateAttributes()
 	if !strings.Contains(buf.String(), "light.bad (<class 'light.Entity'>) does not set supported color modes") ||

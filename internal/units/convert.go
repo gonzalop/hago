@@ -133,11 +133,6 @@ type Converter struct {
 	kind       kind
 }
 
-// U returns a unit pointer.
-//
-//go:fix inline
-func U(s string) *string { return new(s) }
-
 func key(u *string) string {
 	if u == nil {
 		return "\x00None"

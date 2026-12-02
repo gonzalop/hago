@@ -10,10 +10,9 @@ import (
 // ecobeeThermostat is the thermostat service of the user's ecobee (limits
 // and iids from its pairing's entity map), in the given target mode.
 func ecobeeThermostat(mode, curMode, fanState int) *hkThermostat {
-	f := func(v float64) *float64 { return &v }
 	ch := func(iid int, typ string, v any, lo, hi, step float64) Characteristic {
 		return Characteristic{IID: iid, Type: typ, Value: v, Format: "float", Perms: []string{"pr", "pw", "ev"},
-			MinValue: f(lo), MaxValue: f(hi), MinStep: f(step)}
+			MinValue: new(lo), MaxValue: new(hi), MinStep: new(step)}
 	}
 	svc := Service{IID: 16, Type: "0000004A-0000-1000-8000-0026BB765291", Characteristics: []Characteristic{
 		{IID: 17, Type: CharCurrentHeatingCooling, Value: curMode, Format: "uint8", Perms: []string{"pr", "ev"}, ValidValues: []int{0, 1, 2}},

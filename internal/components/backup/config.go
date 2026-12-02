@@ -179,8 +179,8 @@ func cloneConfigData(d ConfigData) ConfigData {
 		ac := AgentConfig{Protected: v.Protected}
 		if v.Retention != nil {
 			r := RetentionConfig{
-				Copies: cloneIntPtr(v.Retention.Copies),
-				Days:   cloneIntPtr(v.Retention.Days),
+				Copies: clonePtr(v.Retention.Copies),
+				Days:   clonePtr(v.Retention.Days),
 			}
 			ac.Retention = &r
 		}
@@ -193,40 +193,23 @@ func cloneConfigData(d ConfigData) ConfigData {
 	if d.CreateBackup.IncludeFolders != nil {
 		out.CreateBackup.IncludeFolders = append([]Folder{}, d.CreateBackup.IncludeFolders...)
 	}
-	out.CreateBackup.Name = cloneStrPtr(d.CreateBackup.Name)
-	out.CreateBackup.Password = cloneStrPtr(d.CreateBackup.Password)
-	out.LastAttemptedAutomaticBackup = cloneStrPtr(d.LastAttemptedAutomaticBackup)
-	out.LastCompletedAutomaticBackup = cloneStrPtr(d.LastCompletedAutomaticBackup)
-	out.LastCompletedAutomaticBackupSize = cloneInt64Ptr(d.LastCompletedAutomaticBackupSize)
+	out.CreateBackup.Name = clonePtr(d.CreateBackup.Name)
+	out.CreateBackup.Password = clonePtr(d.CreateBackup.Password)
+	out.LastAttemptedAutomaticBackup = clonePtr(d.LastAttemptedAutomaticBackup)
+	out.LastCompletedAutomaticBackup = clonePtr(d.LastCompletedAutomaticBackup)
+	out.LastCompletedAutomaticBackupSize = clonePtr(d.LastCompletedAutomaticBackupSize)
 	out.Retention = RetentionConfig{
-		Copies: cloneIntPtr(d.Retention.Copies),
-		Days:   cloneIntPtr(d.Retention.Days),
+		Copies: clonePtr(d.Retention.Copies),
+		Days:   clonePtr(d.Retention.Days),
 	}
 	out.Schedule.Days = append([]Day{}, d.Schedule.Days...)
-	out.Schedule.Time = cloneStrPtr(d.Schedule.Time)
+	out.Schedule.Time = clonePtr(d.Schedule.Time)
 	return out
 }
 
-func cloneStrPtr(p *string) *string {
+func clonePtr[T any](p *T) *T {
 	if p == nil {
 		return nil
 	}
-	v := *p
-	return &v
-}
-
-func cloneIntPtr(p *int) *int {
-	if p == nil {
-		return nil
-	}
-	v := *p
-	return &v
-}
-
-func cloneInt64Ptr(p *int64) *int64 {
-	if p == nil {
-		return nil
-	}
-	v := *p
-	return &v
+	return new(*p)
 }

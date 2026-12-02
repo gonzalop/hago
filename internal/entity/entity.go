@@ -60,11 +60,6 @@ func Str(s string) Opt[*string] { return registry.Str(s) }
 // None returns an Opt set to None.
 func None() Opt[*string] { return registry.Null() }
 
-// Ptr returns a pointer to v.
-//
-//go:fix inline
-func Ptr[T any](v T) *T { return new(v) }
-
 // Description is HA's EntityDescription. The zero value has HA's defaults
 // except for the two registry defaults, which are inverted so that the zero
 // value means enabled and visible.
