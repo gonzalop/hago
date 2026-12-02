@@ -49,8 +49,8 @@ type lazyRegexp struct {
 	err  error
 }
 
-func (l *lazyRegexp) get(expr string, opts regexp2.RegexOptions) (*regexp2.Regexp, error) {
-	l.once.Do(func() { l.re, l.err = compile(expr, opts) })
+func (l *lazyRegexp) get(prefix, expr, suffix string, opts regexp2.RegexOptions) (*regexp2.Regexp, error) {
+	l.once.Do(func() { l.re, l.err = compile(prefix+expr+suffix, opts) })
 	return l.re, l.err
 }
 
@@ -163,11 +163,11 @@ func (re *Regexp) newMatch(text []rune, rm *regexp2.Match) *Match {
 // at returns the match starting exactly at pos; nonEmpty rejects an
 // empty one (sre's must_advance).
 func (re *Regexp) at(text []rune, pos int, nonEmpty bool) (*Match, error) {
-	l, expr := &re.anchored, `\G(?:`+re.expr+`)`
+	l, suffix := &re.anchored, `)`
 	if nonEmpty {
-		l, expr = &re.advance, `\G(?:`+re.expr+`)(?!\G)`
+		l, suffix = &re.advance, `)(?!\G)`
 	}
-	r, err := l.get(expr, re.opts)
+	r, err := l.get(`\G(?:`, re.expr, suffix, re.opts)
 	if err != nil {
 		return nil, err
 	}
@@ -208,7 +208,10 @@ func (re *Regexp) Search(s string) (*Match, error) {
 // follow a non-empty one, and a match after an empty one is non-empty
 // when it starts at the same position.
 func (re *Regexp) FindAll(s string, n int) ([]*Match, error) {
-	text := []rune(s)
+	return re.findAllRunes([]rune(s), n)
+}
+
+func (re *Regexp) findAllRunes(text []rune, n int) ([]*Match, error) {
 	var out []*Match
 	pos, mustAdvance := 0, false
 	for pos <= len(text) && (n <= 0 || len(out) < n) {
@@ -240,26 +243,36 @@ func (re *Regexp) Sub(repl, s string, count int) (string, error) {
 	if err != nil {
 		return "", err
 	}
-	ms, err := re.FindAll(s, count)
+	text := []rune(s)
+	ms, err := re.findAllRunes(text, count)
 	if err != nil {
 		return "", err
 	}
-	text := []rune(s)
+	if len(ms) == 0 {
+		return s, nil
+	}
 	var b strings.Builder
+	b.Grow(len(s))
 	last := 0
 	for _, m := range ms {
 		start, end := m.Span(0)
-		b.WriteString(string(text[last:start]))
+		for _, r := range text[last:start] {
+			b.WriteRune(r)
+		}
 		for _, part := range tmpl {
 			if part.group < 0 {
 				b.WriteString(part.lit)
-			} else if g, ok := m.Group(part.group); ok {
-				b.WriteString(g)
+			} else if gs, ge := m.Span(part.group); gs >= 0 {
+				for _, r := range text[gs:ge] {
+					b.WriteRune(r)
+				}
 			}
 		}
 		last = end
 	}
-	b.WriteString(string(text[last:]))
+	for _, r := range text[last:] {
+		b.WriteRune(r)
+	}
 	return b.String(), nil
 }
 

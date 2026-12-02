@@ -51,3 +51,26 @@ func TestTransitions(t *testing.T) {
 		}
 	}
 }
+
+func TestUpdateAfterRemoveNoTimer(t *testing.T) {
+	env := platformtest.NewEnv(t)
+	item := pyval.DictOf("id", "week", "name", "Week",
+		"monday", pyval.NewList(pyval.DictOf("from", "07:00:00", "to", "13:00:00")))
+	c := env.M.NewComponent(Domain, 0)
+	e := newSchedule(item, true).(*Schedule)
+	if err := c.AddEntities(context.Background(), []entity.Entity{e}, false); err != nil {
+		t.Fatal(err)
+	}
+	c.RemoveEntity(context.Background(), e.EntityID())
+
+	// Simulate a racing timer callback firing after removal.
+	e.update()
+	var hasCancel bool
+	e.Mutate(func() { hasCancel = e.cancel != nil })
+	if hasCancel {
+		t.Fatal("expected cancel to remain nil after remove + update")
+	}
+	if s := env.Hass.States.Get("schedule.week"); s != nil && s.State != entity.StateUnavailable {
+		t.Fatalf("expected state to stay removed/unavailable, got %v", s)
+	}
+}

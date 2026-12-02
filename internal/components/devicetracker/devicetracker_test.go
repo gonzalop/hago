@@ -1,9 +1,11 @@
 package devicetracker
 
 import (
+	"context"
 	"testing"
 
 	"github.com/gonzalop/hago/internal/components/platformtest"
+	"github.com/gonzalop/hago/internal/entity"
 	"github.com/gonzalop/hago/internal/pyval"
 )
 
@@ -103,4 +105,34 @@ func TestGolden(t *testing.T) {
 		t.Fatalf("unknown class %q", spec.Class)
 		return nil
 	}, platformtest.ExtOptions{})
+}
+
+func TestReadOptionsAfterRemoveNoLeak(t *testing.T) {
+	env := platformtest.NewEnv(t)
+	c := Setup(env.M)
+	e := &BaseScannerEntity{}
+	e.AttrSourceType = SourceRouter
+	e.AttrIsConnected = new(true)
+	e.Attr.UniqueID = new("scanner-1")
+	if err := c.AddEntities(context.Background(), []entity.Entity{e}, false); err != nil {
+		t.Fatal(err)
+	}
+	opts := pyval.DictOf(ConfAssociatedZone, "zone.work")
+	if _, err := env.M.Registries().Entities.UpdateEntityOptions(e.EntityID(), Domain, opts); err != nil {
+		t.Fatal(err)
+	}
+	var hasUnsub bool
+	e.Mutate(func() { hasUnsub = e.unsubZone != nil })
+	if !hasUnsub {
+		t.Fatal("expected zone listener to be registered")
+	}
+
+	c.RemoveEntity(context.Background(), e.EntityID())
+	// Change option and simulate a racing RegistryEntryUpdated after removal.
+	_, _ = env.M.Registries().Entities.UpdateEntityOptions(e.EntityID(), Domain, pyval.DictOf(ConfAssociatedZone, "zone.office"))
+	e.readOptions()
+	e.Mutate(func() { hasUnsub = e.unsubZone != nil })
+	if hasUnsub {
+		t.Fatal("expected unsubZone to stay nil after removal")
+	}
 }

@@ -160,6 +160,7 @@ type Schedule struct {
 	attrs      *pyval.Dict // guarded by the attribute lock
 	unrecorded []string    // guarded by the attribute lock
 	cancel     func()      // guarded by the attribute lock
+	removed    bool        // guarded by the attribute lock
 }
 
 func newSchedule(item *pyval.Dict, editable bool) collection.Entity {
@@ -219,7 +220,12 @@ func (e *Schedule) UnrecordedAttributes() []string { return e.unrecorded }
 
 // AddedToHass computes the state and arms the next update.
 func (e *Schedule) AddedToHass(context.Context) error {
-	e.OnRemove(func() { e.Mutate(e.stop) })
+	e.OnRemove(func() {
+		e.Mutate(func() {
+			e.removed = true
+			e.stop()
+		})
+	})
 	e.update()
 	return nil
 }
@@ -234,14 +240,23 @@ func (e *Schedule) stop() {
 // update is _update: the state now and the next time it may change.
 func (e *Schedule) update() {
 	h := e.Hass()
-	entity.Apply(e, func() {
+	var updated bool
+	e.Mutate(func() {
+		if e.removed || h == nil {
+			return
+		}
+		e.stop()
 		now := pyval.FromInstant(h.Now(), dtutil.Zone(h.TimeZone()))
 		next := e.compute(now)
 		if next != nil {
 			at := next.Instant()
 			e.cancel = h.TrackPointInUTCTime(at, func(time.Time) { e.update() })
 		}
+		updated = true
 	})
+	if updated {
+		entity.WriteState(e)
+	}
 }
 
 // compute sets the state and attributes for now and returns the next

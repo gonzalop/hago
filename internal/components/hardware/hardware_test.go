@@ -155,8 +155,14 @@ func TestHardwareWebSocketAPI(t *testing.T) {
 		t.Fatalf("unexpected status event: %s", evMsg)
 	}
 	c.Handle(pyval.DictOf("id", int64(4), "type", "unsubscribe_events", "subscription", int64(3)))
-	unsub := readMsg()
-	if !strings.Contains(unsub, `"success":true`) {
+	var unsub string
+	for range 10 {
+		unsub = readMsg()
+		if strings.Contains(unsub, `"id":4`) {
+			break
+		}
+	}
+	if !strings.Contains(unsub, `"id":4`) || !strings.Contains(unsub, `"success":true`) {
 		t.Fatalf("unsubscribe failed: %s", unsub)
 	}
 	hw.mu.Lock()

@@ -2,9 +2,12 @@ package update
 
 import (
 	"context"
+	"strings"
+	"sync/atomic"
 	"testing"
 
 	"github.com/gonzalop/hago/internal/components/platformtest"
+	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/entity"
 	"github.com/gonzalop/hago/internal/pyval"
 )
@@ -133,5 +136,58 @@ func TestEntityCategory(t *testing.T) {
 		if got := cat(tc.e); got != tc.want {
 			t.Errorf("%d: %s, want %s", i, got, tc.want)
 		}
+	}
+}
+
+type blockingUpdate struct {
+	Entity
+	started chan struct{}
+	release chan struct{}
+	calls   atomic.Int32
+}
+
+func (b *blockingUpdate) Install(_ context.Context, _ *string, _ bool) error {
+	if b.calls.Add(1) == 1 {
+		close(b.started)
+		<-b.release
+	}
+	return nil
+}
+
+func TestConcurrentInstallWithoutFeatureProgress(t *testing.T) {
+	env := platformtest.NewEnv(t)
+	c := Setup(env.M)
+	b := &blockingUpdate{
+		Entity:  *newUpdate("Fw", "1.0", "2.0", FeatureInstall),
+		started: make(chan struct{}),
+		release: make(chan struct{}),
+	}
+	if err := c.AddEntities(context.Background(), []entity.Entity{b}, false); err != nil {
+		t.Fatal(err)
+	}
+	done := make(chan error, 1)
+	go func() {
+		_, err := env.Hass.Services.Call(context.Background(), Domain, ServiceInstall,
+			pyval.DictOf("entity_id", "update.fw"), core.CallOptions{Blocking: true})
+		done <- err
+	}()
+	<-b.started
+
+	_, err := env.Hass.Services.Call(context.Background(), Domain, ServiceInstall,
+		pyval.DictOf("entity_id", "update.fw"), core.CallOptions{Blocking: true})
+	if err == nil || !strings.Contains(err.Error(), "already in progress") {
+		t.Fatalf("second concurrent install = %v, want already in progress error", err)
+	}
+
+	close(b.release)
+	if err := <-done; err != nil {
+		t.Fatalf("first install = %v, want nil", err)
+	}
+	if got := b.calls.Load(); got != 1 {
+		t.Fatalf("Install called %d times, want 1", got)
+	}
+	s := env.Hass.States.Get("update.fw")
+	if v, _ := s.Attributes.GetStr(AttrInProgress); v != false {
+		t.Fatalf("in_progress after install = %v, want false", v)
 	}
 }

@@ -308,6 +308,7 @@ type BaseScannerEntity struct {
 
 	zoneID    string // "" is zone.home
 	unsubZone func()
+	removed   bool
 }
 
 var _ Scanner = (*BaseScannerEntity)(nil)
@@ -398,7 +399,14 @@ func (e *BaseScannerEntity) WillRemoveFromHass(context.Context) {
 	if e.RegistryEntry() == nil {
 		return
 	}
-	e.stopTracking()
+	var unsub func()
+	e.Mutate(func() {
+		e.removed = true
+		unsub, e.unsubZone = e.unsubZone, nil
+	})
+	if unsub != nil {
+		unsub()
+	}
 	e.clearIssue()
 }
 
@@ -409,14 +417,6 @@ func (e *BaseScannerEntity) RegistryEntryUpdated() { e.readOptions() }
 func (e *BaseScannerEntity) EntityIDChanged(string) {
 	if ir := e.issues(); ir != nil && ir.Get(Domain, e.issueID()) != nil {
 		e.createIssue()
-	}
-}
-
-func (e *BaseScannerEntity) stopTracking() {
-	var unsub func()
-	e.Mutate(func() { unsub, e.unsubZone = e.unsubZone, nil })
-	if unsub != nil {
-		unsub()
 	}
 }
 
@@ -436,20 +436,44 @@ func (e *BaseScannerEntity) readOptions() {
 			}
 		}
 	}
-	var cur string
-	e.Mutate(func() { cur = e.associatedZone() })
-	if next == cur {
+	var unsub func()
+	var changed bool
+	e.Mutate(func() {
+		if e.removed || next == e.associatedZone() {
+			return
+		}
+		unsub, e.unsubZone = e.unsubZone, nil
+		e.zoneID = next
+		changed = true
+	})
+	if !changed {
 		return
 	}
-	e.stopTracking()
+	if unsub != nil {
+		unsub()
+	}
 	e.clearIssue()
-	e.Mutate(func() { e.zoneID = next })
 	if next == zone.HomeEntityID {
 		return
 	}
 	h := e.Hass()
-	unsub := h.TrackStateChangeEvent([]string{next}, e.zoneChanged)
-	e.Mutate(func() { e.unsubZone = unsub })
+	unsub = h.TrackStateChangeEvent([]string{next}, e.zoneChanged)
+	var stale func()
+	var kept bool
+	e.Mutate(func() {
+		if e.removed || e.zoneID != next {
+			stale = unsub
+			return
+		}
+		stale, e.unsubZone = e.unsubZone, unsub
+		kept = true
+	})
+	if stale != nil {
+		stale()
+	}
+	if !kept {
+		return
+	}
 	if h.States.Get(next) == nil {
 		e.createIssue()
 	}

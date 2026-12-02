@@ -382,6 +382,7 @@ func install(ctx context.Context, u Update, call *core.ServiceCall) error {
 	backup := pyval.Truthy(b)
 	e := u.UpdateEntity()
 	var err error
+	var markProgress bool
 	e.Mutate(func() {
 		installed, latest := u.InstalledVersion(), u.LatestVersion()
 		switch {
@@ -392,16 +393,19 @@ func install(ctx context.Context, u Update, call *core.ServiceCall) error {
 		case backup && !supports(u, FeatureBackup):
 			err = translated("backup_not_supported", u)
 		default:
-			if p := u.InProgress(); p == nil || *p {
+			if p := u.InProgress(); e.inProgress || p == nil || *p {
 				err = translated("update_in_progress", u)
+			} else if !supports(u, FeatureProgress) {
+				e.inProgress = true
+				markProgress = true
 			}
 		}
 	})
 	if err != nil {
 		return err
 	}
-	if !supports(u, FeatureProgress) {
-		entity.Apply(u, func() { e.inProgress = true })
+	if markProgress {
+		entity.WriteState(u)
 	}
 	inst, ok := u.(Installer)
 	if ok {
