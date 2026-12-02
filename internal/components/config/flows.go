@@ -7,6 +7,7 @@ import (
 	"log/slog"
 	"net/http"
 	"slices"
+	"sync"
 
 	"github.com/gonzalop/hago/internal/auth"
 	"github.com/gonzalop/hago/internal/configentries"
@@ -232,6 +233,21 @@ func registerFlows(ws *wsapi.API, srv *httpapi.Server, ce *configentries.Manager
 		return nil
 	}})
 	ws.Register(&wsapi.Command{Type: "config_entries/flow/subscribe", Admin: true, Handler: func(c *wsapi.Conn, m *wsapi.Msg) error {
+		var (
+			mu      sync.Mutex
+			ready   bool
+			pending []*pyval.List
+		)
+		emit := func(ev *pyval.List) {
+			mu.Lock()
+			if !ready {
+				pending = append(pending, ev)
+				mu.Unlock()
+				return
+			}
+			mu.Unlock()
+			c.SendEvent(m.ID, ev)
+		}
 		unsubNative := ce.SubscribeFlows(func(change, flowID string) {
 			ev := pyval.DictOf("type", change, "flow_id", flowID)
 			if change == "added" {
@@ -241,7 +257,7 @@ func registerFlows(ws *wsapi.API, srv *httpapi.Server, ce *configentries.Manager
 				}
 				_ = ev.Set("flow", i.Py())
 			}
-			c.SendEvent(m.ID, pyval.NewList(ev))
+			emit(pyval.NewList(ev))
 		})
 		var unsubProxy func()
 		if proxy != nil {
@@ -250,7 +266,7 @@ func registerFlows(ws *wsapi.API, srv *httpapi.Server, ce *configentries.Manager
 				if change == "added" && flow != nil {
 					_ = ev.Set("flow", flow)
 				}
-				c.SendEvent(m.ID, pyval.NewList(ev))
+				emit(pyval.NewList(ev))
 			})
 		}
 		c.Subscribe(m.ID, func() {
@@ -273,6 +289,20 @@ func registerFlows(ws *wsapi.API, srv *httpapi.Server, ce *configentries.Manager
 		}
 		c.SendEvent(m.ID, events)
 		c.SendResult(m.ID, nil)
+		for {
+			mu.Lock()
+			if len(pending) == 0 {
+				ready = true
+				mu.Unlock()
+				break
+			}
+			queued := pending
+			pending = nil
+			mu.Unlock()
+			for _, ev := range queued {
+				c.SendEvent(m.ID, ev)
+			}
+		}
 		return nil
 	}})
 	ws.Register(&wsapi.Command{Type: "config_entries/ignore_flow", Admin: true, Async: true, Fields: []schema.Field{

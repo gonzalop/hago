@@ -124,7 +124,7 @@ func Register(o Options) {
 			maps.Copy(plats, rt.platforms)
 			rt.mu.Unlock()
 
-			disc := newDiscovery(ctx, o.Hass, o.MQTT, o.Registries, entry, prefix, plats, o.Log)
+			disc := newDiscovery(o.Hass, o.MQTT, o.Registries, entry, prefix, plats, o.Log)
 			if err := disc.start(); err != nil {
 				ce.UnloadPlatforms(ctx, entry, tasmotaPlatforms)
 				mu.Lock()

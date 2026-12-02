@@ -524,13 +524,21 @@ func (g *Groups) registerServices() {
 			},
 			Handler: func(ctx context.Context, call *core.ServiceCall) (*pyval.Dict, error) { return nil, fn(ctx, call) }})
 	}
-	reg("reload", schema.NewDict(schema.PreventExtra), func(ctx context.Context, _ *core.ServiceCall) error { return g.reload(ctx) })
+	reg("reload", schema.NewDict(schema.PreventExtra), func(ctx context.Context, _ *core.ServiceCall) error {
+		g.mu.Lock()
+		defer g.mu.Unlock()
+		return g.reload(ctx)
+	})
 	reg("set", setSchema, func(ctx context.Context, call *core.ServiceCall) error {
 		g.mu.Lock()
 		defer g.mu.Unlock()
 		return g.groupsService(ctx, call)
 	})
-	reg("remove", removeSchema, g.groupsService)
+	reg("remove", removeSchema, func(ctx context.Context, call *core.ServiceCall) error {
+		g.mu.Lock()
+		defer g.mu.Unlock()
+		return g.groupsService(ctx, call)
+	})
 }
 
 // groupsService is _async_groups_service.

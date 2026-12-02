@@ -4,13 +4,17 @@ import (
 	"context"
 	"net"
 	"net/netip"
+	"strings"
 	"sync/atomic"
 	"testing"
 	"time"
+	"unicode/utf8"
 
 	"github.com/gonzalop/hago/internal/configentries"
 	"github.com/gonzalop/hago/internal/core"
+	"github.com/gonzalop/hago/internal/coreconfig"
 	"github.com/gonzalop/hago/internal/flow"
+	"github.com/gonzalop/hago/internal/httpapi"
 	"github.com/gonzalop/hago/internal/pyval"
 	"github.com/gonzalop/hago/internal/storage"
 	"github.com/miekg/dns"
@@ -305,4 +309,79 @@ func TestBrowserPrune(t *testing.T) {
 	if len(b.lookupHost("esp3.local.")) != 0 {
 		t.Fatalf("expected stale host to be pruned")
 	}
+}
+
+func TestBuildLocalServiceBoundaries(t *testing.T) {
+	h := core.New(core.Options{ConfigDir: t.TempDir()})
+
+	// Helper to convert TXT "k=v" slice to a map.
+	txtMap := func(txt []string) map[string]string {
+		m := make(map[string]string, len(txt))
+		for _, s := range txt {
+			k, v, _ := strings.Cut(s, "=")
+			m[k] = v
+		}
+		return m
+	}
+
+	t.Run("UTF-8 63-byte truncation and internal URL fallback", func(t *testing.T) {
+		cc := coreconfig.New(h, coreconfig.Options{})
+		intURL := "http://192.168.1.10:8123"
+		if err := cc.Update(pyval.DictOf("internal_url", intURL)); err != nil {
+			t.Fatal(err)
+		}
+		srv := httpapi.NewServer(h, &httpapi.ServerConfig{ServerPort: 8123}, httpapi.Options{Config: cc})
+		// 20 x 3-byte euro runes = 60 bytes + "é" (2 bytes) + "é" (2 bytes) = 64 bytes -> truncates cleanly to 62 bytes.
+		name := strings.Repeat("€", 20) + "éé"
+		z := &Zeroconf{o: Options{
+			Hass:         h,
+			InstanceID:   "inst-1",
+			LocationName: name,
+			HTTP:         srv,
+		}}
+		ls := z.buildLocalService()
+		if ls == nil {
+			t.Fatal("buildLocalService returned nil")
+		}
+		m := txtMap(ls.TXT)
+		loc := m["location_name"]
+		if len(loc) > maxInstanceNameLen || !utf8.ValidString(loc) {
+			t.Fatalf("invalid truncated location_name: len=%d valid=%v %q", len(loc), utf8.ValidString(loc), loc)
+		}
+		if len(loc) != 62 {
+			t.Fatalf("truncated len = %d, want 62", len(loc))
+		}
+		if m["external_url"] != "" || m["internal_url"] != intURL || m["base_url"] != intURL {
+			t.Fatalf("URL fallback mismatch: %v", m)
+		}
+	})
+
+	t.Run("long TXT property suppressed and external URL preferred", func(t *testing.T) {
+		cc := coreconfig.New(h, coreconfig.Options{})
+		extURL := "https://home.example.com/" + strings.Repeat("a", maxPropertyValLen)
+		intURL := "http://192.168.1.10:8123"
+		if err := cc.Update(pyval.DictOf("external_url", extURL, "internal_url", intURL)); err != nil {
+			t.Fatal(err)
+		}
+		srv := httpapi.NewServer(h, &httpapi.ServerConfig{ServerPort: 8123}, httpapi.Options{Config: cc})
+		z := &Zeroconf{o: Options{
+			Hass:       h,
+			InstanceID: "inst-2",
+			HTTP:       srv,
+		}}
+		ls := z.buildLocalService()
+		if ls == nil {
+			t.Fatal("buildLocalService returned nil")
+		}
+		m := txtMap(ls.TXT)
+		if m["location_name"] != "Home" {
+			t.Fatalf("default location_name = %q, want Home", m["location_name"])
+		}
+		if m["external_url"] != "" || m["base_url"] != "" {
+			t.Fatalf("expected >%d-byte external_url/base_url to be suppressed, got %v", maxPropertyValLen, m)
+		}
+		if m["internal_url"] != intURL {
+			t.Fatalf("internal_url = %q, want %q", m["internal_url"], intURL)
+		}
+	})
 }

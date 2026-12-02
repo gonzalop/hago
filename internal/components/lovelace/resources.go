@@ -124,8 +124,11 @@ func (l *Lovelace) loadResources(s *storage.Store) (any, error) {
 		return nil, nil
 	}
 	conf, _ := c.(*pyval.Dict)
+	if conf == nil {
+		return nil, nil
+	}
 	res, ok := conf.GetStr("resources")
-	if conf == nil || !ok {
+	if !ok {
 		return nil, nil
 	}
 	if _, err := schema.ListOf(resourceSchema.Validate)(res); err != nil {

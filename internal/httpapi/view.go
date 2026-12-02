@@ -10,6 +10,7 @@ import (
 	"net/http"
 	"strconv"
 	"strings"
+	"sync"
 
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/pyval"
@@ -179,6 +180,10 @@ func JSONMessage(w http.ResponseWriter, r *http.Request, status int, msg, code s
 	return JSON(w, r, status, d)
 }
 
+var gzipWriterPool = sync.Pool{
+	New: func() any { return gzip.NewWriter(io.Discard) },
+}
+
 // WriteBody writes b with status and content type; bodies over 1 KiB are
 // gzip-compressed when the client accepts it (enable_compression).
 func WriteBody(w http.ResponseWriter, r *http.Request, status int, ctype string, b []byte) error {
@@ -186,9 +191,12 @@ func WriteBody(w http.ResponseWriter, r *http.Request, status int, ctype string,
 	h.Set("Content-Type", ctype)
 	if len(b) > minCompressedResponseSize && acceptsEncoding(r, "gzip") {
 		var buf bytes.Buffer
-		zw := gzip.NewWriter(&buf)
+		zw := gzipWriterPool.Get().(*gzip.Writer)
+		zw.Reset(&buf)
 		_, _ = zw.Write(b)
 		_ = zw.Close()
+		zw.Reset(io.Discard)
+		gzipWriterPool.Put(zw)
 		b = buf.Bytes()
 		h.Set("Content-Encoding", "gzip")
 		h.Add("Vary", "Accept-Encoding")

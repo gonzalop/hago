@@ -6,6 +6,7 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"sync"
 	"testing"
 	"time"
 
@@ -141,6 +142,35 @@ func TestPrefsMove(t *testing.T) {
 		_, ok := p.preload.GetStr("camera.moved")
 		return !ok
 	})
+}
+
+func TestPrefsConcurrentSettingsAndUpdate(t *testing.T) {
+	env := platformtest.NewEnv(t)
+	t.Cleanup(func() { env.Hass.Stop(context.Background()) })
+	p, err := loadPrefs(env.M)
+	if err != nil {
+		t.Fatal(err)
+	}
+	// Populate cache entry first.
+	_ = p.settings("camera.race").asDict()
+
+	var wg sync.WaitGroup
+	for i := range 20 {
+		wg.Add(2)
+		v := i%2 == 0
+		go func() {
+			defer wg.Done()
+			_ = p.settings("camera.race").asDict()
+		}()
+		go func() {
+			defer wg.Done()
+			s, err := p.update("camera.race", &v, nil)
+			if err == nil {
+				_ = s.asDict()
+			}
+		}()
+	}
+	wg.Wait()
 }
 
 func waitFor(t *testing.T, cond func() bool) {

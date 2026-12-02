@@ -3,9 +3,14 @@ package network
 import (
 	"fmt"
 	"net/netip"
+	"os"
+	"path/filepath"
+	"slices"
 	"testing"
 
+	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/pyval"
+	"github.com/gonzalop/hago/internal/storage"
 )
 
 func TestConfigure(t *testing.T) {
@@ -72,5 +77,34 @@ func TestMDNSInterfaces(t *testing.T) {
 		if got := fmt.Sprint(n.MDNSInterfaces()); got != c.want {
 			t.Errorf("%v: %s, want %s", c.configured, got, c.want)
 		}
+	}
+}
+
+func TestNetworkConfigureSaveErrorPreservesMemory(t *testing.T) {
+	dir := t.TempDir()
+	h := core.New(core.Options{ConfigDir: dir})
+	n := &Network{
+		store:      storage.New(h, 1, 1, "core.network", storage.Options{}),
+		adapters:   []*adapter{{name: "eth0", auto: true, enabled: true}, {name: "wlan0"}},
+		configured: []string{"eth0"},
+	}
+
+	// Make .storage/core.network a non-empty directory so Store.Save fails on rename.
+	blocker := filepath.Join(dir, storage.Dir, "core.network", "keep")
+	if err := os.MkdirAll(filepath.Dir(blocker), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(blocker, []byte("x"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+
+	if _, err := n.setConfigured([]string{"wlan0"}); err == nil {
+		t.Fatal("expected Save error from setConfigured")
+	}
+	if !slices.Equal(n.configured, []string{"eth0"}) {
+		t.Fatalf("configured mutated to %v on save error", n.configured)
+	}
+	if !n.adapters[0].enabled || n.adapters[1].enabled {
+		t.Fatalf("adapter enabled flags mutated on save error: eth0=%v wlan0=%v", n.adapters[0].enabled, n.adapters[1].enabled)
 	}
 }

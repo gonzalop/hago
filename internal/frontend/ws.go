@@ -206,10 +206,20 @@ func (f *Frontend) wsGetTranslations(c *wsapi.Conn, m *wsapi.Msg) error {
 	return nil
 }
 
-// translations returns component.<domain>.<category>.* of a domain, from
-// its embedded strings (translations/en.json), the title defaulting to
-// the integration name.
-func translations(domain, category string) [][2]any {
+type transCacheKey struct {
+	domain, category string
+}
+
+var (
+	stringsCache      sync.Map // string (domain) -> *pyval.Dict
+	translationsCache sync.Map // transCacheKey -> [][2]any (only existing categories)
+	iconsCache        sync.Map // string (domain) -> *pyval.Dict
+)
+
+func domainStrings(domain string) *pyval.Dict {
+	if cached, ok := stringsCache.Load(domain); ok {
+		return cached.(*pyval.Dict)
+	}
 	var strs *pyval.Dict
 	if b, ok := metadata.File(domain, "strings.json"); ok {
 		v, _ := pyval.FromJSON(b)
@@ -218,7 +228,7 @@ func translations(domain, category string) [][2]any {
 	if strs == nil {
 		strs = pyval.NewDict()
 	}
-	if _, ok := strs.GetStr("title"); !ok && category == "title" {
+	if _, ok := strs.GetStr("title"); !ok {
 		if b, ok := metadata.File(domain, "manifest.json"); ok {
 			v, _ := pyval.FromJSON(b)
 			if d, ok := v.(*pyval.Dict); ok {
@@ -228,7 +238,19 @@ func translations(domain, category string) [][2]any {
 			}
 		}
 	}
-	v, ok := strs.GetStr(category)
+	stringsCache.Store(domain, strs)
+	return strs
+}
+
+// translations returns component.<domain>.<category>.* of a domain, from
+// its embedded strings (translations/en.json), the title defaulting to
+// the integration name.
+func translations(domain, category string) [][2]any {
+	key := transCacheKey{domain: domain, category: category}
+	if cached, ok := translationsCache.Load(key); ok {
+		return cached.([][2]any)
+	}
+	v, ok := domainStrings(domain).GetStr(category)
 	if !ok {
 		return nil
 	}
@@ -247,7 +269,21 @@ func translations(domain, category string) [][2]any {
 		}
 	}
 	flatten(prefix, v)
+	translationsCache.Store(key, out)
 	return out
+}
+
+func domainIcons(domain string) *pyval.Dict {
+	if cached, ok := iconsCache.Load(domain); ok {
+		return cached.(*pyval.Dict)
+	}
+	var icons *pyval.Dict
+	if b, ok := metadata.File(domain, "icons.json"); ok {
+		v, _ := pyval.FromJSON(b)
+		icons, _ = v.(*pyval.Dict)
+	}
+	iconsCache.Store(domain, icons)
+	return icons
 }
 
 func (f *Frontend) wsGetIcons(c *wsapi.Conn, m *wsapi.Msg) error {
@@ -267,12 +303,7 @@ func (f *Frontend) wsGetIcons(c *wsapi.Conn, m *wsapi.Msg) error {
 			missing = append(missing, d)
 			continue
 		}
-		b, ok := metadata.File(d, "icons.json")
-		if !ok {
-			continue
-		}
-		v, _ := pyval.FromJSON(b)
-		icons, _ := v.(*pyval.Dict)
+		icons := domainIcons(d)
 		if icons == nil {
 			continue
 		}

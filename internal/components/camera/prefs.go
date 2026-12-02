@@ -27,7 +27,7 @@ type streamSettings struct {
 	orientation   int64
 }
 
-func (s *streamSettings) asDict() *pyval.Dict {
+func (s streamSettings) asDict() *pyval.Dict {
 	return pyval.DictOf(prefPreloadStream, s.preloadStream, prefOrientation, s.orientation)
 }
 
@@ -113,10 +113,10 @@ func (p *prefs) moved(ev *core.Event) bool {
 }
 
 // settings is get_dynamic_stream_settings.
-func (p *prefs) settings(entityID string) *streamSettings {
+func (p *prefs) settings(entityID string) streamSettings {
 	p.mu.Lock()
 	defer p.mu.Unlock()
-	return p.settingsLocked(entityID)
+	return *p.settingsLocked(entityID)
 }
 
 func (p *prefs) settingsLocked(entityID string) *streamSettings {
@@ -146,35 +146,34 @@ func (p *prefs) settingsLocked(entityID string) *streamSettings {
 var errOrientation = errors.New("Orientation is only supported on entities set up through config flows")
 
 // update is async_update.
-func (p *prefs) update(entityID string, preload *bool, orientation *int64) (*streamSettings, error) {
+func (p *prefs) update(entityID string, preload *bool, orientation *int64) (streamSettings, error) {
 	p.mu.Lock()
-	s, cached := p.cache[entityID]
 	if preload != nil {
-		if cached {
+		if s, ok := p.cache[entityID]; ok {
 			s.preloadStream = *preload
 		}
 		_ = p.preload.Set(entityID, pyval.DictOf(prefPreloadStream, *preload))
 		data := p.preload.Copy()
 		p.mu.Unlock()
 		if err := p.store.Save(data); err != nil {
-			return nil, err
+			return streamSettings{}, err
 		}
-		p.mu.Lock()
+	} else {
+		p.mu.Unlock()
 	}
-	p.mu.Unlock()
 	if orientation != nil {
 		reg := p.m.Registries().Entities
 		if reg.Get(entityID) == nil {
-			return nil, errOrientation
+			return streamSettings{}, errOrientation
 		}
 		if _, err := reg.UpdateEntityOptions(entityID, Domain, pyval.DictOf(prefOrientation, *orientation)); err != nil {
-			return nil, err
+			return streamSettings{}, err
 		}
-		if cached {
-			p.mu.Lock()
+		p.mu.Lock()
+		if s, ok := p.cache[entityID]; ok {
 			s.orientation = *orientation
-			p.mu.Unlock()
 		}
+		p.mu.Unlock()
 	}
 	return p.settings(entityID), nil
 }

@@ -155,7 +155,7 @@ func (e *LightGroup) updateGroup() {
 		}
 		if m, ok := c.mostCommon(); ok {
 			e.AttrColorMode = &m
-		} else {
+		} else if len(modes) > 0 {
 			// shortcut: next(iter(set)) in HA, the first in sorted order here.
 			e.AttrColorMode = &modes[0]
 		}

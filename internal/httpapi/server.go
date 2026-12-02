@@ -152,9 +152,9 @@ func (s *Server) dispatch(w http.ResponseWriter, r *http.Request) {
 		if m == r.Method {
 			continue
 		}
-		r2 := r.Clone(r.Context())
+		r2 := *r
 		r2.Method = m
-		if _, p := mux.Handler(r2); p != "" {
+		if _, p := mux.Handler(&r2); p != "" {
 			allow = append(allow, m)
 		}
 	}

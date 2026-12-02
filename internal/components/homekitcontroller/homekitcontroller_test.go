@@ -44,13 +44,19 @@ type fakeHAPServer struct {
 	accPub      ed25519.PublicKey
 	accPriv     ed25519.PrivateKey
 
-	mu          sync.Mutex
-	paired      map[string]ed25519.PublicKey
-	accessories []Accessory
-	values      map[CharID]any
-	puts        []CharValue
-	subConns    map[*hapSessionConn]bool
-	closed      bool
+	mu              sync.Mutex
+	paired          map[string]ed25519.PublicKey
+	accessories     []Accessory
+	values          map[CharID]any
+	puts            []CharValue
+	subConns        map[*hapSessionConn]bool
+	closed          bool
+	corruptM4Proof  bool
+	corruptM6Sig    bool
+	corruptM2Sig    bool
+	wrongM2ID       bool
+	pairingsErrByte byte
+	removedPairings []string
 }
 
 func newFakeHAPServer(t *testing.T, setupCode string, accs []Accessory) *fakeHAPServer {
@@ -251,6 +257,9 @@ func (s *fakeHAPServer) handleConn(raw net.Conn) {
 					return
 				}
 				m2 := sha512Sum(A.Bytes(), expM1, srpK)
+				if s.corruptM4Proof {
+					m2[0] ^= 0xff
+				}
 				resp := encodeTLV8(
 					tlvItem{Tag: tlvState, Val: []byte{0x04}},
 					tlvItem{Tag: tlvProof, Val: m2},
@@ -280,6 +289,9 @@ func (s *fakeHAPServer) handleConn(raw net.Conn) {
 				accInfo.WriteString(s.accessoryID)
 				accInfo.Write(s.accPub)
 				accSig := ed25519.Sign(s.accPriv, accInfo.Bytes())
+				if s.corruptM6Sig {
+					accSig[0] ^= 0xff
+				}
 
 				m6Sub := encodeTLV8(
 					tlvItem{Tag: tlvIdentifier, Val: []byte(s.accessoryID)},
@@ -320,9 +332,16 @@ func (s *fakeHAPServer) handleConn(raw net.Conn) {
 				accInfo.WriteString(s.accessoryID)
 				accInfo.Write(pvCliEphPub)
 				accSig := ed25519.Sign(s.accPriv, accInfo.Bytes())
+				if s.corruptM2Sig {
+					accSig[0] ^= 0xff
+				}
+				m2ID := s.accessoryID
+				if s.wrongM2ID {
+					m2ID = "FF:EE:DD:CC:BB:AA"
+				}
 
 				sub := encodeTLV8(
-					tlvItem{Tag: tlvIdentifier, Val: []byte(s.accessoryID)},
+					tlvItem{Tag: tlvIdentifier, Val: []byte(m2ID)},
 					tlvItem{Tag: tlvSignature, Val: accSig},
 				)
 				encM2, _ := hapSeal(pvSessionKey, hapNonceString("PV-Msg02"), sub, nil)
@@ -442,6 +461,27 @@ func (s *fakeHAPServer) serveEncrypted(sess *hapSessionConn) {
 			}
 			s.mu.Unlock()
 			if err := writeHTTPResp(sess, http.StatusNoContent, "", nil); err != nil {
+				return
+			}
+		case method == http.MethodPost && path == "/pairings":
+			tlvs, err := decodeTLV8(body)
+			if err != nil {
+				return
+			}
+			var items []tlvItem
+			items = append(items, tlvItem{Tag: tlvState, Val: []byte{0x02}})
+			s.mu.Lock()
+			errByte := s.pairingsErrByte
+			if errByte == 0 && len(tlvs[tlvMethod]) > 0 && tlvs[tlvMethod][0] == methodRemovePairing {
+				id := string(tlvs[tlvIdentifier])
+				delete(s.paired, id)
+				s.removedPairings = append(s.removedPairings, id)
+			}
+			s.mu.Unlock()
+			if errByte != 0 {
+				items = append(items, tlvItem{Tag: tlvError, Val: []byte{errByte}})
+			}
+			if err := writeHTTPResp(sess, http.StatusOK, "application/pairing+tlv8", encodeTLV8(items...)); err != nil {
 				return
 			}
 		default:
@@ -749,12 +789,140 @@ func TestThermostatAndBridgedSensorEndToEnd(t *testing.T) {
 	waitForState(remoteOccID, "on")
 
 	// Drop connection and verify unavailable -> automatic reconnect -> available.
+	// Subscribe to state_changed before dropping so a fast reconnect cannot be missed by polling.
+	stateCh := make(chan string, 16)
+	unsubState, err := hass.Bus.Listen(core.EventStateChanged, func(ev *core.Event) {
+		if id, _ := ev.Data.GetStr("entity_id"); id != remoteOccID {
+			return
+		}
+		if ns, ok := ev.Data.GetStr("new_state"); ok {
+			if st, ok := ns.(*core.State); ok {
+				select {
+				case stateCh <- st.State:
+				default:
+				}
+			}
+		}
+	}, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer unsubState()
 	srv.dropAllClients()
-	waitForState(remoteOccID, "unavailable")
-	waitForState(remoteOccID, "on")
+	waitEventState := func(want string) {
+		t.Helper()
+		timeout := time.After(5 * time.Second)
+		for {
+			select {
+			case got := <-stateCh:
+				if got == want {
+					return
+				}
+			case <-timeout:
+				t.Fatalf("timed out waiting for %s state_changed == %q (current %v)", remoteOccID, want, hass.States.Get(remoteOccID))
+			}
+		}
+	}
+	waitEventState("unavailable")
+	waitEventState("on")
 
 	// Cleanly unload config entry.
 	if _, err := ce.Unload(ctx, entryID); err != nil {
 		t.Fatalf("unload: %v", err)
 	}
+}
+
+func TestHAPAuthRejections(t *testing.T) {
+	ctx := context.Background()
+
+	t.Run("PairSetup wrong PIN", func(t *testing.T) {
+		srv := newFakeHAPServer(t, "123-45-678", nil)
+		if _, err := PairSetup(ctx, srv.host, srv.port, "000-00-000"); err == nil {
+			t.Fatal("expected PairSetup error for wrong PIN")
+		}
+	})
+
+	t.Run("PairSetup M4 SRP proof mismatch", func(t *testing.T) {
+		srv := newFakeHAPServer(t, "123-45-678", nil)
+		srv.corruptM4Proof = true
+		if _, err := PairSetup(ctx, srv.host, srv.port, "123-45-678"); err == nil || !strings.Contains(err.Error(), "SRP proof mismatch") {
+			t.Fatalf("expected SRP proof mismatch error, got %v", err)
+		}
+	})
+
+	t.Run("PairSetup M6 bad signature", func(t *testing.T) {
+		srv := newFakeHAPServer(t, "123-45-678", nil)
+		srv.corruptM6Sig = true
+		if _, err := PairSetup(ctx, srv.host, srv.port, "123-45-678"); err == nil || !strings.Contains(err.Error(), "signature") {
+			t.Fatalf("expected M6 signature error, got %v", err)
+		}
+	})
+
+	t.Run("dialHAP M2 bad signature", func(t *testing.T) {
+		srv := newFakeHAPServer(t, "123-45-678", nil)
+		pd, err := PairSetup(ctx, srv.host, srv.port, "123-45-678")
+		if err != nil {
+			t.Fatal(err)
+		}
+		srv.corruptM2Sig = true
+		if _, err := dialHAP(ctx, pd, nil); err == nil || !strings.Contains(err.Error(), "signature") {
+			t.Fatalf("expected M2 signature error, got %v", err)
+		}
+	})
+
+	t.Run("dialHAP M2 wrong accessory ID", func(t *testing.T) {
+		srv := newFakeHAPServer(t, "123-45-678", nil)
+		pd, err := PairSetup(ctx, srv.host, srv.port, "123-45-678")
+		if err != nil {
+			t.Fatal(err)
+		}
+		srv.wrongM2ID = true
+		if _, err := dialHAP(ctx, pd, nil); err == nil || !strings.Contains(err.Error(), "accessory ID mismatch") {
+			t.Fatalf("expected M2 accessory ID mismatch error, got %v", err)
+		}
+	})
+}
+
+func TestRemovePairing(t *testing.T) {
+	ctx := context.Background()
+
+	t.Run("success removes pairing on accessory", func(t *testing.T) {
+		srv := newFakeHAPServer(t, "123-45-678", nil)
+		pd, err := PairSetup(ctx, srv.host, srv.port, "123-45-678")
+		if err != nil {
+			t.Fatal(err)
+		}
+		cli, err := dialHAP(ctx, pd, nil)
+		if err != nil {
+			t.Fatal(err)
+		}
+		defer func() { _ = cli.Close() }()
+		if err := cli.RemovePairing(ctx, pd.IOSPairingID); err != nil {
+			t.Fatalf("RemovePairing: %v", err)
+		}
+		srv.mu.Lock()
+		got := append([]string(nil), srv.removedPairings...)
+		_, stillPaired := srv.paired[pd.IOSPairingID]
+		srv.mu.Unlock()
+		if len(got) != 1 || got[0] != pd.IOSPairingID || stillPaired {
+			t.Fatalf("removed=%v stillPaired=%v", got, stillPaired)
+		}
+	})
+
+	t.Run("TLV error propagates", func(t *testing.T) {
+		srv := newFakeHAPServer(t, "123-45-678", nil)
+		pd, err := PairSetup(ctx, srv.host, srv.port, "123-45-678")
+		if err != nil {
+			t.Fatal(err)
+		}
+		srv.pairingsErrByte = tlvErrAuthentication
+		cli, err := dialHAP(ctx, pd, nil)
+		if err != nil {
+			t.Fatal(err)
+		}
+		defer func() { _ = cli.Close() }()
+		if err := cli.RemovePairing(ctx, pd.IOSPairingID); err == nil || !strings.Contains(err.Error(), "0x02") {
+			t.Fatalf("expected TLV auth error 0x02, got %v", err)
+		}
+	})
 }

@@ -2,10 +2,15 @@ package tasmota
 
 import (
 	"context"
+	"log/slog"
 	"sync"
 	"testing"
 
 	"github.com/gonzalop/hago/internal/components/mqtt"
+	"github.com/gonzalop/hago/internal/components/platformtest"
+	switchcomp "github.com/gonzalop/hago/internal/components/switch"
+	"github.com/gonzalop/hago/internal/configentries"
+	"github.com/gonzalop/hago/internal/entity"
 )
 
 func TestTasmotaLightAndCoverConcurrentStateAndConfig(_ *testing.T) {
@@ -81,5 +86,54 @@ func TestTasmotaBinarySensorRemovedSkipsOffTimer(t *testing.T) {
 	if timer != nil {
 		timer.Stop()
 		t.Fatal("offTimer was armed after WillRemoveFromHass")
+	}
+}
+
+func TestDiscoveryIndependentContextAndConcurrentStop(t *testing.T) {
+	env := platformtest.NewEnv(t)
+	t.Cleanup(func() { env.Hass.Stop(context.Background()) })
+	switchcomp.Setup(env.M)
+	plat := env.M.NewPlatform(switchcomp.Domain, Domain, entity.PlatformOptions{})
+	entry := &configentries.Entry{EntryID: "tasmota_e1", Domain: Domain}
+
+	d := newDiscovery(env.Hass, nil, env.Reg, entry, "tasmota/discovery", map[string]*entity.Platform{
+		switchcomp.Domain: plat,
+	}, slog.New(slog.DiscardHandler))
+	if d.ctx.Err() != nil {
+		t.Fatalf("newDiscovery ctx already cancelled: %v", d.ctx.Err())
+	}
+
+	cfg := &tasmotaConfig{
+		MAC:       "AABBCCDDEEFF",
+		Topic:     "tasmota_race_stop",
+		FullTopic: "%prefix%/%topic%/",
+		Relays:    []int{rlRelay},
+	}
+	dev := &discoveredDevice{
+		mac:            cfg.MAC,
+		configEntities: map[string]*discoveredEntity{},
+		sensorEntities: map[string]*discoveredEntity{},
+	}
+	d.mu.Lock()
+	d.devices[dev.mac] = dev
+	d.mu.Unlock()
+
+	var wg sync.WaitGroup
+	wg.Add(2)
+	go func() {
+		defer wg.Done()
+		d.reconcileConfigEntities(dev, cfg)
+	}()
+	go func() {
+		defer wg.Done()
+		d.stop()
+	}()
+	wg.Wait()
+
+	if d.ctx.Err() == nil {
+		t.Fatal("expected discovery ctx to be cancelled after stop")
+	}
+	if got := plat.Entities(); len(got) != 0 {
+		t.Fatalf("leaked %d entities after stop", len(got))
 	}
 }

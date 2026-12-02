@@ -165,10 +165,14 @@ func stillStream(w http.ResponseWriter, r *http.Request, cam Camera, interval fl
 	w.Header().Set("Content-Type", "multipart/x-mixed-replace; boundary=--frameboundary")
 	w.WriteHeader(http.StatusOK)
 	_ = rc.Flush()
+	crlf := []byte("\r\n")
 	write := func(img []byte) bool {
 		_, err := fmt.Fprintf(w, "--frameboundary\r\nContent-Type: %s\r\nContent-Length: %d\r\n\r\n", ct, len(img))
 		if err == nil {
-			_, err = w.Write(append(img, '\r', '\n'))
+			_, err = w.Write(img)
+		}
+		if err == nil {
+			_, err = w.Write(crlf)
 		}
 		return err == nil && rc.Flush() == nil
 	}

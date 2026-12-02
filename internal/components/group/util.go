@@ -93,19 +93,30 @@ func id(v any) any { return v }
 // meanCircle is mean_circle: the circular mean of the hues and the mean
 // saturation of hs pairs.
 func meanCircle(vs []any) any {
-	hues := floats(vs, func(v any) any { return seq(v)[0] })
-	xs, ys := make([]float64, len(hues)), make([]float64, len(hues))
-	for i, h := range hues {
-		xs[i], ys[i] = math.Cos(h*degToRad), math.Sin(h*degToRad)
+	valid := make([][]any, 0, len(vs))
+	for _, v := range vs {
+		if s := seq(v); len(s) >= 2 {
+			valid = append(valid, s)
+		}
 	}
-	sat := pyval.Sum(floats(vs, func(v any) any { return seq(v)[1] }))
+	if len(valid) == 0 {
+		return nil
+	}
+	xs, ys := make([]float64, len(valid)), make([]float64, len(valid))
+	sats := make([]float64, len(valid))
+	for i, s := range valid {
+		h, _ := toFloat(s[0])
+		xs[i], ys[i] = math.Cos(h*degToRad), math.Sin(h*degToRad)
+		sats[i], _ = toFloat(s[1])
+	}
+	sat := pyval.Sum(sats)
 	angle := math.Mod(math.Atan2(pyval.Sum(ys), pyval.Sum(xs))*radToDeg, 360)
 	if angle < 0 {
 		angle += 360
 	} else if angle == 0 {
 		angle = 0 // Python's -0.0 % 360 is 0.0
 	}
-	return pyval.Tuple{angle, sat / float64(len(vs))}
+	return pyval.Tuple{angle, sat / float64(len(valid))}
 }
 
 func reduceMin(vs []any) any { return pick(vs, func(a, b float64) bool { return a < b }) }

@@ -322,15 +322,11 @@ func Setup(h *core.Hass, srv *httpapi.Server, ws *wsapi.API) *Network {
 		n.load()
 		cfg, _ := m.Get("config").(*pyval.Dict)
 		l, _ := cfg.GetStr("configured_adapters")
-		n.mu.Lock()
-		defer n.mu.Unlock()
-		n.configured = pyval.Strings(l)
-		n.configure()
-		// Saved under the lock, so the file always matches memory.
-		if err := n.store.Save(pyval.DictOf("configured_adapters", n.configuredList())); err != nil {
+		res, err := n.setConfigured(pyval.Strings(l))
+		if err != nil {
 			return err
 		}
-		c.SendResult(m.ID, pyval.DictOf("configured_adapters", n.configuredList()))
+		c.SendResult(m.ID, pyval.DictOf("configured_adapters", res))
 		return nil
 	}})
 	ws.Register(&wsapi.Command{Type: "network/url", Handler: func(c *wsapi.Conn, m *wsapi.Msg) error {
@@ -344,4 +340,20 @@ func Setup(h *core.Hass, srv *httpapi.Server, ws *wsapi.API) *Network {
 		return nil
 	}})
 	return n
+}
+
+func (n *Network) setConfigured(next []string) (*pyval.List, error) {
+	nextList := pyval.NewList()
+	for _, s := range next {
+		nextList.Items = append(nextList.Items, s)
+	}
+	n.mu.Lock()
+	defer n.mu.Unlock()
+	// Save under the lock before mutating memory, so a failed save leaves memory matching disk.
+	if err := n.store.Save(pyval.DictOf("configured_adapters", nextList)); err != nil {
+		return nil, err
+	}
+	n.configured = next
+	n.configure()
+	return n.configuredList(), nil
 }

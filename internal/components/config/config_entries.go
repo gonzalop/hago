@@ -5,6 +5,7 @@ import (
 	"errors"
 	"net/http"
 	"slices"
+	"sync"
 
 	"github.com/gonzalop/hago/internal/auth"
 	"github.com/gonzalop/hago/internal/configentries"
@@ -77,7 +78,21 @@ func registerConfigEntries(ws *wsapi.API, srv *httpapi.Server, ce *configentries
 		schema.F(schema.Optional("type_filter"), typeFilter),
 	}, Handler: func(c *wsapi.Conn, m *wsapi.Msg) error {
 		filter := pyval.Strings(m.Get("type_filter"))
-		current := combinedMatchingEntries(context.Background(), ce, proxy, filter, "")
+		var (
+			mu      sync.Mutex
+			ready   bool
+			pending []*pyval.List
+		)
+		emit := func(ev *pyval.List) {
+			mu.Lock()
+			if !ready {
+				pending = append(pending, ev)
+				mu.Unlock()
+				return
+			}
+			mu.Unlock()
+			c.SendEvent(m.ID, ev)
+		}
 		unsubNative := ce.Subscribe(func(change configentries.Change, e *configentries.Entry) {
 			if len(filter) > 0 {
 				t, _ := metadata.IntegrationType(e.Domain)
@@ -85,12 +100,12 @@ func registerConfigEntries(ws *wsapi.API, srv *httpapi.Server, ce *configentries
 					return
 				}
 			}
-			c.SendEvent(m.ID, pyval.NewList(pyval.DictOf("type", string(change), "entry", e.JSON())))
+			emit(pyval.NewList(pyval.DictOf("type", string(change), "entry", e.JSON())))
 		})
 		var unsubProxy func()
 		if proxy != nil {
 			unsubProxy = proxy.SubscribeEntries(context.Background(), filter, func(change configentries.Change, entry *pyval.Dict) {
-				c.SendEvent(m.ID, pyval.NewList(pyval.DictOf("type", string(change), "entry", entry)))
+				emit(pyval.NewList(pyval.DictOf("type", string(change), "entry", entry)))
 			})
 		}
 		c.Subscribe(m.ID, func() {
@@ -99,12 +114,27 @@ func registerConfigEntries(ws *wsapi.API, srv *httpapi.Server, ce *configentries
 				unsubProxy()
 			}
 		})
+		current := combinedMatchingEntries(context.Background(), ce, proxy, filter, "")
 		c.SendResult(m.ID, nil)
 		events := pyval.NewList()
 		for _, e := range current.Items {
 			events.Items = append(events.Items, pyval.DictOf("type", nil, "entry", e))
 		}
 		c.SendEvent(m.ID, events)
+		for {
+			mu.Lock()
+			if len(pending) == 0 {
+				ready = true
+				mu.Unlock()
+				break
+			}
+			queued := pending
+			pending = nil
+			mu.Unlock()
+			for _, ev := range queued {
+				c.SendEvent(m.ID, ev)
+			}
+		}
 		return nil
 	}})
 	get := func(c *wsapi.Conn, m *wsapi.Msg) *configentries.Entry {

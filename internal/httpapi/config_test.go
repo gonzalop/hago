@@ -191,3 +191,82 @@ func TestParseNetwork(t *testing.T) {
 		t.Error("port 0 accepted")
 	}
 }
+
+func TestConfigStoreMigrationV1AndV2(t *testing.T) {
+	writeRaw := func(t *testing.T, h *core.Hass, body string) {
+		t.Helper()
+		path := filepath.Join(h.ConfigDir, storage.Dir, ConfigStorageKey)
+		if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(path, []byte(body), 0o600); err != nil {
+			t.Fatal(err)
+		}
+	}
+
+	t.Run("v1 valid resets intermediate ssl_profile without cert", func(t *testing.T) {
+		h, _ := newHass(t)
+		writeRaw(t, h, `{"version":1,"minor_version":1,"key":"http","data":{"server_port":8124,"ssl_profile":"intermediate"}}`)
+		s, err := LoadConfigStore(h)
+		if err != nil {
+			t.Fatal(err)
+		}
+		conf := s.LoadConfig(nil, false, nil)
+		sc, err := ParseServerConfig(conf)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if sc.ServerPort != 8124 || sc.SSLProfile != DefaultSSLProfile {
+			t.Fatalf("migrated v1 = port:%d ssl:%s, want 8124/%s", sc.ServerPort, sc.SSLProfile, DefaultSSLProfile)
+		}
+		if _, ok := s.Stable().GetStr(keyCreatedAt); !ok {
+			t.Fatal("missing created_at metadata after v1->v3 migration")
+		}
+	})
+
+	t.Run("v1 invalid falls back to defaults", func(t *testing.T) {
+		h, _ := newHass(t)
+		writeRaw(t, h, `{"version":1,"minor_version":1,"key":"http","data":{"server_port":"not_an_int"}}`)
+		s, err := LoadConfigStore(h)
+		if err != nil {
+			t.Fatal(err)
+		}
+		sc, err := ParseServerConfig(s.LoadConfig(nil, false, nil))
+		if err != nil {
+			t.Fatal(err)
+		}
+		if sc.ServerPort != ServerPort {
+			t.Fatalf("invalid v1 fallback port = %d, want %d", sc.ServerPort, ServerPort)
+		}
+	})
+
+	t.Run("v2.1 adds metadata and migrates ssl_profile", func(t *testing.T) {
+		h, _ := newHass(t)
+		writeRaw(t, h, `{"version":2,"minor_version":1,"key":"http","data":{"stable":{"server_port":8125,"ssl_certificate":"/tmp/c.pem","ssl_profile":"modern"},"pending":null,"yaml_migration_done":true}}`)
+		s, err := LoadConfigStore(h)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if _, ok := s.Stable().GetStr(keyCreatedAt); !ok {
+			t.Fatal("missing created_at metadata after v2.1 migration")
+		}
+		if prof, _ := s.Stable().GetStr(ConfSSLProfile); prof != SSLModernV4 {
+			t.Fatalf("v2.1 ssl_profile = %v, want %s", prof, SSLModernV4)
+		}
+	})
+
+	t.Run("v2.2 preserves metadata and migrates ssl_profile", func(t *testing.T) {
+		h, _ := newHass(t)
+		writeRaw(t, h, `{"version":2,"minor_version":2,"key":"http","data":{"stable":{"server_port":8126,"ssl_certificate":"/tmp/c.pem","ssl_profile":"intermediate","created_at":"2026-01-01T00:00:00+00:00","error":null,"error_message":null},"pending":null,"yaml_migration_done":true}}`)
+		s, err := LoadConfigStore(h)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if got, _ := s.Stable().GetStr(keyCreatedAt); got != "2026-01-01T00:00:00+00:00" {
+			t.Fatalf("v2.2 created_at overwritten: %v", got)
+		}
+		if prof, _ := s.Stable().GetStr(ConfSSLProfile); prof != SSLIntermediateV4 {
+			t.Fatalf("v2.2 ssl_profile = %v, want %s", prof, SSLIntermediateV4)
+		}
+	})
+}

@@ -41,6 +41,7 @@ type discoveredDevice struct {
 
 type discovery struct {
 	ctx       context.Context
+	cancel    context.CancelFunc
 	hass      *core.Hass
 	mqtt      *mqtt.MQTT
 	reg       *registry.Registries
@@ -49,6 +50,7 @@ type discovery struct {
 	log       *slog.Logger
 	platforms map[string]*entity.Platform
 
+	opMu    sync.Mutex // serializes applyEntitySet and stop entity teardown
 	mu      sync.Mutex
 	stopped bool
 	unsub   func()
@@ -57,7 +59,6 @@ type discovery struct {
 }
 
 func newDiscovery(
-	ctx context.Context,
 	h *core.Hass,
 	m *mqtt.MQTT,
 	reg *registry.Registries,
@@ -69,8 +70,10 @@ func newDiscovery(
 	if log == nil {
 		log = slog.Default()
 	}
+	ctx, cancel := context.WithCancel(context.Background())
 	return &discovery{
 		ctx:       ctx,
+		cancel:    cancel,
 		hass:      h,
 		mqtt:      m,
 		reg:       reg,
@@ -100,6 +103,18 @@ func (d *discovery) stop() {
 	d.stopped = true
 	unsub := d.unsub
 	d.unsub = nil
+	d.mu.Unlock()
+
+	if unsub != nil {
+		unsub()
+	}
+
+	// Wait for any in-flight applyEntitySet to finish adding entities before
+	// collecting and removing them, so newly added entities cannot leak.
+	d.opMu.Lock()
+	defer d.opMu.Unlock()
+
+	d.mu.Lock()
 	var toRemove []map[string]*discoveredEntity
 	for _, dev := range d.devices {
 		if len(dev.configEntities) > 0 {
@@ -114,12 +129,10 @@ func (d *discovery) stop() {
 	d.devices = map[string]*discoveredDevice{}
 	d.mu.Unlock()
 
-	if unsub != nil {
-		unsub()
-	}
 	for _, m := range toRemove {
 		d.removeEntityMap(m)
 	}
+	d.cancel()
 }
 
 func (d *discovery) handleMessage(msg mqtt.Message) {
@@ -332,6 +345,9 @@ func (d *discovery) reconcileSensorEntities(dev *discoveredDevice, cfg *tasmotaC
 }
 
 func (d *discovery) applyEntitySet(dev *discoveredDevice, isConfig bool, desired map[string]*discoveredEntity, cfg *tasmotaConfig) {
+	d.opMu.Lock()
+	defer d.opMu.Unlock()
+
 	d.mu.Lock()
 	if d.stopped || d.devices[dev.mac] != dev {
 		d.mu.Unlock()

@@ -11,6 +11,7 @@ import (
 	"github.com/gonzalop/hago/internal/config"
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/pyval"
+	"github.com/gonzalop/hago/internal/storage"
 )
 
 // Reading a dashboard while it is saved must not race (go test -race).
@@ -112,5 +113,22 @@ func TestYAMLDashboard(t *testing.T) {
 	}
 	if err := d.save(pyval.NewDict()); err == nil || err.Error() != "Not supported" {
 		t.Fatalf("save %v", err)
+	}
+}
+
+// loadResources must not panic when the default dashboard config is a string.
+func TestLoadResourcesStringDashboardConfig(t *testing.T) {
+	dir := t.TempDir()
+	log := slog.New(slog.DiscardHandler)
+	h := core.New(core.Options{ConfigDir: dir, Log: log})
+	def := newDashboard(h, nil)
+	if err := def.save("title: raw string dashboard"); err != nil {
+		t.Fatal(err)
+	}
+	l := &Lovelace{hass: h, log: log, def: def}
+	store := storage.New(h, 1, 1, "lovelace_resources", storage.Options{})
+	v, err := l.loadResources(store)
+	if err != nil || v != nil {
+		t.Fatalf("loadResources = (%v, %v), want (nil, nil)", v, err)
 	}
 }
