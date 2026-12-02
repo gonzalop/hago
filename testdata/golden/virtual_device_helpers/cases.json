@@ -1,0 +1,1556 @@
+{
+  "cases": [
+    {
+      "helper": "switch_as_x",
+      "invert": false,
+      "name": "switch_as_x_light",
+      "steps": [
+        {
+          "op": "init",
+          "result": {
+            "attributes": {
+              "color_mode": null,
+              "friendly_name": "Test Plug",
+              "supported_color_modes": [
+                "onoff"
+              ],
+              "supported_features": 0
+            },
+            "entity_id": "light.test_plug",
+            "state": "off"
+          },
+          "switch": {
+            "attributes": {
+              "friendly_name": "Test Plug"
+            },
+            "entity_id": "switch.test_plug",
+            "state": "off"
+          }
+        },
+        {
+          "op": "set_switch",
+          "result": {
+            "attributes": {
+              "color_mode": "onoff",
+              "friendly_name": "Test Plug",
+              "supported_color_modes": [
+                "onoff"
+              ],
+              "supported_features": 0
+            },
+            "entity_id": "light.test_plug",
+            "state": "on"
+          },
+          "state": "on",
+          "switch": {
+            "attributes": {
+              "friendly_name": "Test Plug"
+            },
+            "entity_id": "switch.test_plug",
+            "state": "on"
+          }
+        },
+        {
+          "domain": "light",
+          "op": "service",
+          "result": {
+            "attributes": {
+              "color_mode": null,
+              "friendly_name": "Test Plug",
+              "supported_color_modes": [
+                "onoff"
+              ],
+              "supported_features": 0
+            },
+            "entity_id": "light.test_plug",
+            "state": "off"
+          },
+          "service": "turn_off",
+          "switch": {
+            "attributes": {
+              "friendly_name": "Test Plug"
+            },
+            "entity_id": "switch.test_plug",
+            "state": "off"
+          }
+        },
+        {
+          "domain": "light",
+          "op": "service",
+          "result": {
+            "attributes": {
+              "color_mode": "onoff",
+              "friendly_name": "Test Plug",
+              "supported_color_modes": [
+                "onoff"
+              ],
+              "supported_features": 0
+            },
+            "entity_id": "light.test_plug",
+            "state": "on"
+          },
+          "service": "turn_on",
+          "switch": {
+            "attributes": {
+              "friendly_name": "Test Plug"
+            },
+            "entity_id": "switch.test_plug",
+            "state": "on"
+          }
+        },
+        {
+          "op": "set_switch",
+          "result": {
+            "attributes": {
+              "friendly_name": "Test Plug",
+              "supported_color_modes": [
+                "onoff"
+              ],
+              "supported_features": 0
+            },
+            "entity_id": "light.test_plug",
+            "state": "unavailable"
+          },
+          "state": "unavailable",
+          "switch": {
+            "attributes": {
+              "friendly_name": "Test Plug"
+            },
+            "entity_id": "switch.test_plug",
+            "state": "unavailable"
+          }
+        }
+      ],
+      "switch_entity_id": "switch.test_plug",
+      "target": "light.test_plug",
+      "target_domain": "light",
+      "title": "Test Plug"
+    },
+    {
+      "helper": "switch_as_x",
+      "invert": false,
+      "name": "switch_as_x_fan",
+      "steps": [
+        {
+          "op": "init",
+          "result": {
+            "attributes": {
+              "friendly_name": "Test Plug",
+              "supported_features": 48
+            },
+            "entity_id": "fan.test_plug",
+            "state": "off"
+          },
+          "switch": {
+            "attributes": {
+              "friendly_name": "Test Plug"
+            },
+            "entity_id": "switch.test_plug",
+            "state": "off"
+          }
+        },
+        {
+          "domain": "fan",
+          "op": "service",
+          "result": {
+            "attributes": {
+              "friendly_name": "Test Plug",
+              "supported_features": 48
+            },
+            "entity_id": "fan.test_plug",
+            "state": "on"
+          },
+          "service": "turn_on",
+          "switch": {
+            "attributes": {
+              "friendly_name": "Test Plug"
+            },
+            "entity_id": "switch.test_plug",
+            "state": "on"
+          }
+        },
+        {
+          "domain": "fan",
+          "op": "service",
+          "result": {
+            "attributes": {
+              "friendly_name": "Test Plug",
+              "supported_features": 48
+            },
+            "entity_id": "fan.test_plug",
+            "state": "off"
+          },
+          "service": "turn_off",
+          "switch": {
+            "attributes": {
+              "friendly_name": "Test Plug"
+            },
+            "entity_id": "switch.test_plug",
+            "state": "off"
+          }
+        }
+      ],
+      "switch_entity_id": "switch.test_plug",
+      "target": "fan.test_plug",
+      "target_domain": "fan",
+      "title": "Test Plug"
+    },
+    {
+      "helper": "switch_as_x",
+      "invert": false,
+      "name": "switch_as_x_siren",
+      "steps": [
+        {
+          "op": "init",
+          "result": {
+            "attributes": {
+              "friendly_name": "Test Plug",
+              "supported_features": 3
+            },
+            "entity_id": "siren.test_plug",
+            "state": "off"
+          },
+          "switch": {
+            "attributes": {
+              "friendly_name": "Test Plug"
+            },
+            "entity_id": "switch.test_plug",
+            "state": "off"
+          }
+        },
+        {
+          "domain": "siren",
+          "op": "service",
+          "result": {
+            "attributes": {
+              "friendly_name": "Test Plug",
+              "supported_features": 3
+            },
+            "entity_id": "siren.test_plug",
+            "state": "on"
+          },
+          "service": "turn_on",
+          "switch": {
+            "attributes": {
+              "friendly_name": "Test Plug"
+            },
+            "entity_id": "switch.test_plug",
+            "state": "on"
+          }
+        },
+        {
+          "domain": "siren",
+          "op": "service",
+          "result": {
+            "attributes": {
+              "friendly_name": "Test Plug",
+              "supported_features": 3
+            },
+            "entity_id": "siren.test_plug",
+            "state": "off"
+          },
+          "service": "turn_off",
+          "switch": {
+            "attributes": {
+              "friendly_name": "Test Plug"
+            },
+            "entity_id": "switch.test_plug",
+            "state": "off"
+          }
+        }
+      ],
+      "switch_entity_id": "switch.test_plug",
+      "target": "siren.test_plug",
+      "target_domain": "siren",
+      "title": "Test Plug"
+    },
+    {
+      "helper": "switch_as_x",
+      "invert": false,
+      "name": "switch_as_x_cover",
+      "steps": [
+        {
+          "op": "init",
+          "result": {
+            "attributes": {
+              "friendly_name": "Test Plug",
+              "is_closed": true,
+              "supported_features": 3
+            },
+            "entity_id": "cover.test_plug",
+            "state": "closed"
+          },
+          "switch": {
+            "attributes": {
+              "friendly_name": "Test Plug"
+            },
+            "entity_id": "switch.test_plug",
+            "state": "off"
+          }
+        },
+        {
+          "domain": "cover",
+          "op": "service",
+          "result": {
+            "attributes": {
+              "friendly_name": "Test Plug",
+              "is_closed": false,
+              "supported_features": 3
+            },
+            "entity_id": "cover.test_plug",
+            "state": "open"
+          },
+          "service": "open_cover",
+          "switch": {
+            "attributes": {
+              "friendly_name": "Test Plug"
+            },
+            "entity_id": "switch.test_plug",
+            "state": "on"
+          }
+        },
+        {
+          "domain": "cover",
+          "op": "service",
+          "result": {
+            "attributes": {
+              "friendly_name": "Test Plug",
+              "is_closed": true,
+              "supported_features": 3
+            },
+            "entity_id": "cover.test_plug",
+            "state": "closed"
+          },
+          "service": "close_cover",
+          "switch": {
+            "attributes": {
+              "friendly_name": "Test Plug"
+            },
+            "entity_id": "switch.test_plug",
+            "state": "off"
+          }
+        }
+      ],
+      "switch_entity_id": "switch.test_plug",
+      "target": "cover.test_plug",
+      "target_domain": "cover",
+      "title": "Test Plug"
+    },
+    {
+      "helper": "switch_as_x",
+      "invert": true,
+      "name": "switch_as_x_cover_inverted",
+      "steps": [
+        {
+          "op": "init",
+          "result": {
+            "attributes": {
+              "friendly_name": "Test Plug",
+              "is_closed": false,
+              "supported_features": 3
+            },
+            "entity_id": "cover.test_plug",
+            "state": "open"
+          },
+          "switch": {
+            "attributes": {
+              "friendly_name": "Test Plug"
+            },
+            "entity_id": "switch.test_plug",
+            "state": "off"
+          }
+        },
+        {
+          "domain": "cover",
+          "op": "service",
+          "result": {
+            "attributes": {
+              "friendly_name": "Test Plug",
+              "is_closed": false,
+              "supported_features": 3
+            },
+            "entity_id": "cover.test_plug",
+            "state": "open"
+          },
+          "service": "open_cover",
+          "switch": {
+            "attributes": {
+              "friendly_name": "Test Plug"
+            },
+            "entity_id": "switch.test_plug",
+            "state": "off"
+          }
+        },
+        {
+          "domain": "cover",
+          "op": "service",
+          "result": {
+            "attributes": {
+              "friendly_name": "Test Plug",
+              "is_closed": true,
+              "supported_features": 3
+            },
+            "entity_id": "cover.test_plug",
+            "state": "closed"
+          },
+          "service": "close_cover",
+          "switch": {
+            "attributes": {
+              "friendly_name": "Test Plug"
+            },
+            "entity_id": "switch.test_plug",
+            "state": "on"
+          }
+        }
+      ],
+      "switch_entity_id": "switch.test_plug",
+      "target": "cover.test_plug",
+      "target_domain": "cover",
+      "title": "Test Plug"
+    },
+    {
+      "helper": "switch_as_x",
+      "invert": false,
+      "name": "switch_as_x_lock",
+      "steps": [
+        {
+          "op": "init",
+          "result": {
+            "attributes": {
+              "friendly_name": "Test Plug",
+              "supported_features": 0
+            },
+            "entity_id": "lock.test_plug",
+            "state": "locked"
+          },
+          "switch": {
+            "attributes": {
+              "friendly_name": "Test Plug"
+            },
+            "entity_id": "switch.test_plug",
+            "state": "off"
+          }
+        },
+        {
+          "domain": "lock",
+          "op": "service",
+          "result": {
+            "attributes": {
+              "friendly_name": "Test Plug",
+              "supported_features": 0
+            },
+            "entity_id": "lock.test_plug",
+            "state": "unlocked"
+          },
+          "service": "unlock",
+          "switch": {
+            "attributes": {
+              "friendly_name": "Test Plug"
+            },
+            "entity_id": "switch.test_plug",
+            "state": "on"
+          }
+        },
+        {
+          "domain": "lock",
+          "op": "service",
+          "result": {
+            "attributes": {
+              "friendly_name": "Test Plug",
+              "supported_features": 0
+            },
+            "entity_id": "lock.test_plug",
+            "state": "locked"
+          },
+          "service": "lock",
+          "switch": {
+            "attributes": {
+              "friendly_name": "Test Plug"
+            },
+            "entity_id": "switch.test_plug",
+            "state": "off"
+          }
+        }
+      ],
+      "switch_entity_id": "switch.test_plug",
+      "target": "lock.test_plug",
+      "target_domain": "lock",
+      "title": "Test Plug"
+    },
+    {
+      "helper": "switch_as_x",
+      "invert": true,
+      "name": "switch_as_x_lock_inverted",
+      "steps": [
+        {
+          "op": "init",
+          "result": {
+            "attributes": {
+              "friendly_name": "Test Plug",
+              "supported_features": 0
+            },
+            "entity_id": "lock.test_plug",
+            "state": "unlocked"
+          },
+          "switch": {
+            "attributes": {
+              "friendly_name": "Test Plug"
+            },
+            "entity_id": "switch.test_plug",
+            "state": "off"
+          }
+        },
+        {
+          "domain": "lock",
+          "op": "service",
+          "result": {
+            "attributes": {
+              "friendly_name": "Test Plug",
+              "supported_features": 0
+            },
+            "entity_id": "lock.test_plug",
+            "state": "unlocked"
+          },
+          "service": "unlock",
+          "switch": {
+            "attributes": {
+              "friendly_name": "Test Plug"
+            },
+            "entity_id": "switch.test_plug",
+            "state": "off"
+          }
+        },
+        {
+          "domain": "lock",
+          "op": "service",
+          "result": {
+            "attributes": {
+              "friendly_name": "Test Plug",
+              "supported_features": 0
+            },
+            "entity_id": "lock.test_plug",
+            "state": "locked"
+          },
+          "service": "lock",
+          "switch": {
+            "attributes": {
+              "friendly_name": "Test Plug"
+            },
+            "entity_id": "switch.test_plug",
+            "state": "on"
+          }
+        }
+      ],
+      "switch_entity_id": "switch.test_plug",
+      "target": "lock.test_plug",
+      "target_domain": "lock",
+      "title": "Test Plug"
+    },
+    {
+      "helper": "switch_as_x",
+      "invert": false,
+      "name": "switch_as_x_valve",
+      "steps": [
+        {
+          "op": "init",
+          "result": {
+            "attributes": {
+              "friendly_name": "Test Plug",
+              "is_closed": true,
+              "supported_features": 3
+            },
+            "entity_id": "valve.test_plug",
+            "state": "closed"
+          },
+          "switch": {
+            "attributes": {
+              "friendly_name": "Test Plug"
+            },
+            "entity_id": "switch.test_plug",
+            "state": "off"
+          }
+        },
+        {
+          "domain": "valve",
+          "op": "service",
+          "result": {
+            "attributes": {
+              "friendly_name": "Test Plug",
+              "is_closed": false,
+              "supported_features": 3
+            },
+            "entity_id": "valve.test_plug",
+            "state": "open"
+          },
+          "service": "open_valve",
+          "switch": {
+            "attributes": {
+              "friendly_name": "Test Plug"
+            },
+            "entity_id": "switch.test_plug",
+            "state": "on"
+          }
+        },
+        {
+          "domain": "valve",
+          "op": "service",
+          "result": {
+            "attributes": {
+              "friendly_name": "Test Plug",
+              "is_closed": true,
+              "supported_features": 3
+            },
+            "entity_id": "valve.test_plug",
+            "state": "closed"
+          },
+          "service": "close_valve",
+          "switch": {
+            "attributes": {
+              "friendly_name": "Test Plug"
+            },
+            "entity_id": "switch.test_plug",
+            "state": "off"
+          }
+        }
+      ],
+      "switch_entity_id": "switch.test_plug",
+      "target": "valve.test_plug",
+      "target_domain": "valve",
+      "title": "Test Plug"
+    },
+    {
+      "helper": "switch_as_x",
+      "invert": true,
+      "name": "switch_as_x_valve_inverted",
+      "steps": [
+        {
+          "op": "init",
+          "result": {
+            "attributes": {
+              "friendly_name": "Test Plug",
+              "is_closed": false,
+              "supported_features": 3
+            },
+            "entity_id": "valve.test_plug",
+            "state": "open"
+          },
+          "switch": {
+            "attributes": {
+              "friendly_name": "Test Plug"
+            },
+            "entity_id": "switch.test_plug",
+            "state": "off"
+          }
+        },
+        {
+          "domain": "valve",
+          "op": "service",
+          "result": {
+            "attributes": {
+              "friendly_name": "Test Plug",
+              "is_closed": false,
+              "supported_features": 3
+            },
+            "entity_id": "valve.test_plug",
+            "state": "open"
+          },
+          "service": "open_valve",
+          "switch": {
+            "attributes": {
+              "friendly_name": "Test Plug"
+            },
+            "entity_id": "switch.test_plug",
+            "state": "off"
+          }
+        },
+        {
+          "domain": "valve",
+          "op": "service",
+          "result": {
+            "attributes": {
+              "friendly_name": "Test Plug",
+              "is_closed": true,
+              "supported_features": 3
+            },
+            "entity_id": "valve.test_plug",
+            "state": "closed"
+          },
+          "service": "close_valve",
+          "switch": {
+            "attributes": {
+              "friendly_name": "Test Plug"
+            },
+            "entity_id": "switch.test_plug",
+            "state": "on"
+          }
+        }
+      ],
+      "switch_entity_id": "switch.test_plug",
+      "target": "valve.test_plug",
+      "target_domain": "valve",
+      "title": "Test Plug"
+    },
+    {
+      "config": {
+        "away_temp": 16.0,
+        "cold_tolerance": 0.5,
+        "comfort_temp": 22.0,
+        "heater": "switch.heater",
+        "hot_tolerance": 0.5,
+        "initial_hvac_mode": "heat",
+        "max_temp": 30,
+        "min_temp": 10,
+        "name": "Living Room",
+        "platform": "generic_thermostat",
+        "precision": 0.5,
+        "target_sensor": "sensor.room_temp",
+        "target_temp": 20.0
+      },
+      "heater": "switch.heater",
+      "helper": "generic_thermostat",
+      "name": "thermostat_heat_presets",
+      "sensor": "sensor.room_temp",
+      "steps": [
+        {
+          "op": "init",
+          "result": {
+            "attributes": {
+              "current_temperature": null,
+              "friendly_name": "Living Room",
+              "hvac_action": "idle",
+              "hvac_modes": [
+                "heat",
+                "off"
+              ],
+              "max_temp": 30.0,
+              "min_temp": 10.0,
+              "preset_mode": "none",
+              "preset_modes": [
+                "none",
+                "away",
+                "comfort"
+              ],
+              "supported_features": 401,
+              "target_temp_step": 0.5,
+              "temperature": 20.0,
+              "temperature_unit": "\u00b0C"
+            },
+            "entity_id": "climate.living_room",
+            "state": "heat"
+          },
+          "switch": {
+            "attributes": {
+              "friendly_name": "Heater"
+            },
+            "entity_id": "switch.heater",
+            "state": "off"
+          }
+        },
+        {
+          "op": "set_sensor",
+          "result": {
+            "attributes": {
+              "current_temperature": 19.0,
+              "friendly_name": "Living Room",
+              "hvac_action": "heating",
+              "hvac_modes": [
+                "heat",
+                "off"
+              ],
+              "max_temp": 30.0,
+              "min_temp": 10.0,
+              "preset_mode": "none",
+              "preset_modes": [
+                "none",
+                "away",
+                "comfort"
+              ],
+              "supported_features": 401,
+              "target_temp_step": 0.5,
+              "temperature": 20.0,
+              "temperature_unit": "\u00b0C"
+            },
+            "entity_id": "climate.living_room",
+            "state": "heat"
+          },
+          "state": "19.0",
+          "switch": {
+            "attributes": {
+              "friendly_name": "Heater"
+            },
+            "entity_id": "switch.heater",
+            "state": "on"
+          }
+        },
+        {
+          "op": "set_sensor",
+          "result": {
+            "attributes": {
+              "current_temperature": 20.0,
+              "friendly_name": "Living Room",
+              "hvac_action": "heating",
+              "hvac_modes": [
+                "heat",
+                "off"
+              ],
+              "max_temp": 30.0,
+              "min_temp": 10.0,
+              "preset_mode": "none",
+              "preset_modes": [
+                "none",
+                "away",
+                "comfort"
+              ],
+              "supported_features": 401,
+              "target_temp_step": 0.5,
+              "temperature": 20.0,
+              "temperature_unit": "\u00b0C"
+            },
+            "entity_id": "climate.living_room",
+            "state": "heat"
+          },
+          "state": "20.2",
+          "switch": {
+            "attributes": {
+              "friendly_name": "Heater"
+            },
+            "entity_id": "switch.heater",
+            "state": "on"
+          }
+        },
+        {
+          "op": "set_sensor",
+          "result": {
+            "attributes": {
+              "current_temperature": 20.5,
+              "friendly_name": "Living Room",
+              "hvac_action": "idle",
+              "hvac_modes": [
+                "heat",
+                "off"
+              ],
+              "max_temp": 30.0,
+              "min_temp": 10.0,
+              "preset_mode": "none",
+              "preset_modes": [
+                "none",
+                "away",
+                "comfort"
+              ],
+              "supported_features": 401,
+              "target_temp_step": 0.5,
+              "temperature": 20.0,
+              "temperature_unit": "\u00b0C"
+            },
+            "entity_id": "climate.living_room",
+            "state": "heat"
+          },
+          "state": "20.6",
+          "switch": {
+            "attributes": {
+              "friendly_name": "Heater"
+            },
+            "entity_id": "switch.heater",
+            "state": "off"
+          }
+        },
+        {
+          "data": {
+            "preset_mode": "away"
+          },
+          "domain": "climate",
+          "op": "service",
+          "result": {
+            "attributes": {
+              "current_temperature": 20.5,
+              "friendly_name": "Living Room",
+              "hvac_action": "idle",
+              "hvac_modes": [
+                "heat",
+                "off"
+              ],
+              "max_temp": 30.0,
+              "min_temp": 10.0,
+              "preset_mode": "away",
+              "preset_modes": [
+                "none",
+                "away",
+                "comfort"
+              ],
+              "supported_features": 401,
+              "target_temp_step": 0.5,
+              "temperature": 16.0,
+              "temperature_unit": "\u00b0C"
+            },
+            "entity_id": "climate.living_room",
+            "state": "heat"
+          },
+          "service": "set_preset_mode",
+          "switch": {
+            "attributes": {
+              "friendly_name": "Heater"
+            },
+            "entity_id": "switch.heater",
+            "state": "off"
+          }
+        },
+        {
+          "data": {
+            "preset_mode": "none"
+          },
+          "domain": "climate",
+          "op": "service",
+          "result": {
+            "attributes": {
+              "current_temperature": 20.5,
+              "friendly_name": "Living Room",
+              "hvac_action": "idle",
+              "hvac_modes": [
+                "heat",
+                "off"
+              ],
+              "max_temp": 30.0,
+              "min_temp": 10.0,
+              "preset_mode": "none",
+              "preset_modes": [
+                "none",
+                "away",
+                "comfort"
+              ],
+              "supported_features": 401,
+              "target_temp_step": 0.5,
+              "temperature": 20.0,
+              "temperature_unit": "\u00b0C"
+            },
+            "entity_id": "climate.living_room",
+            "state": "heat"
+          },
+          "service": "set_preset_mode",
+          "switch": {
+            "attributes": {
+              "friendly_name": "Heater"
+            },
+            "entity_id": "switch.heater",
+            "state": "off"
+          }
+        },
+        {
+          "data": {
+            "temperature": 22.0
+          },
+          "domain": "climate",
+          "op": "service",
+          "result": {
+            "attributes": {
+              "current_temperature": 20.5,
+              "friendly_name": "Living Room",
+              "hvac_action": "heating",
+              "hvac_modes": [
+                "heat",
+                "off"
+              ],
+              "max_temp": 30.0,
+              "min_temp": 10.0,
+              "preset_mode": "comfort",
+              "preset_modes": [
+                "none",
+                "away",
+                "comfort"
+              ],
+              "supported_features": 401,
+              "target_temp_step": 0.5,
+              "temperature": 22.0,
+              "temperature_unit": "\u00b0C"
+            },
+            "entity_id": "climate.living_room",
+            "state": "heat"
+          },
+          "service": "set_temperature",
+          "switch": {
+            "attributes": {
+              "friendly_name": "Heater"
+            },
+            "entity_id": "switch.heater",
+            "state": "on"
+          }
+        },
+        {
+          "data": {
+            "hvac_mode": "off"
+          },
+          "domain": "climate",
+          "op": "service",
+          "result": {
+            "attributes": {
+              "current_temperature": 20.5,
+              "friendly_name": "Living Room",
+              "hvac_action": "off",
+              "hvac_modes": [
+                "heat",
+                "off"
+              ],
+              "max_temp": 30.0,
+              "min_temp": 10.0,
+              "preset_mode": "comfort",
+              "preset_modes": [
+                "none",
+                "away",
+                "comfort"
+              ],
+              "supported_features": 401,
+              "target_temp_step": 0.5,
+              "temperature": 22.0,
+              "temperature_unit": "\u00b0C"
+            },
+            "entity_id": "climate.living_room",
+            "state": "off"
+          },
+          "service": "set_hvac_mode",
+          "switch": {
+            "attributes": {
+              "friendly_name": "Heater"
+            },
+            "entity_id": "switch.heater",
+            "state": "off"
+          }
+        }
+      ],
+      "target": "climate.living_room"
+    },
+    {
+      "config": {
+        "ac_mode": true,
+        "cold_tolerance": 0.5,
+        "heater": "switch.ac_unit",
+        "hot_tolerance": 0.5,
+        "initial_hvac_mode": "cool",
+        "name": "Office AC",
+        "platform": "generic_thermostat",
+        "target_sensor": "sensor.office_temp",
+        "target_temp": 22.0
+      },
+      "heater": "switch.ac_unit",
+      "helper": "generic_thermostat",
+      "name": "thermostat_ac_mode",
+      "sensor": "sensor.office_temp",
+      "steps": [
+        {
+          "op": "init",
+          "result": {
+            "attributes": {
+              "current_temperature": null,
+              "friendly_name": "Office AC",
+              "hvac_action": "idle",
+              "hvac_modes": [
+                "cool",
+                "off"
+              ],
+              "max_temp": 35,
+              "min_temp": 7,
+              "supported_features": 385,
+              "target_temp_step": 0.1,
+              "temperature": 22.0,
+              "temperature_unit": "\u00b0C"
+            },
+            "entity_id": "climate.office_ac",
+            "state": "cool"
+          },
+          "switch": {
+            "attributes": {
+              "friendly_name": "Ac Unit"
+            },
+            "entity_id": "switch.ac_unit",
+            "state": "off"
+          }
+        },
+        {
+          "op": "set_sensor",
+          "result": {
+            "attributes": {
+              "current_temperature": 23.0,
+              "friendly_name": "Office AC",
+              "hvac_action": "cooling",
+              "hvac_modes": [
+                "cool",
+                "off"
+              ],
+              "max_temp": 35,
+              "min_temp": 7,
+              "supported_features": 385,
+              "target_temp_step": 0.1,
+              "temperature": 22.0,
+              "temperature_unit": "\u00b0C"
+            },
+            "entity_id": "climate.office_ac",
+            "state": "cool"
+          },
+          "state": "23.0",
+          "switch": {
+            "attributes": {
+              "friendly_name": "Ac Unit"
+            },
+            "entity_id": "switch.ac_unit",
+            "state": "on"
+          }
+        },
+        {
+          "op": "set_sensor",
+          "result": {
+            "attributes": {
+              "current_temperature": 22.0,
+              "friendly_name": "Office AC",
+              "hvac_action": "cooling",
+              "hvac_modes": [
+                "cool",
+                "off"
+              ],
+              "max_temp": 35,
+              "min_temp": 7,
+              "supported_features": 385,
+              "target_temp_step": 0.1,
+              "temperature": 22.0,
+              "temperature_unit": "\u00b0C"
+            },
+            "entity_id": "climate.office_ac",
+            "state": "cool"
+          },
+          "state": "22.0",
+          "switch": {
+            "attributes": {
+              "friendly_name": "Ac Unit"
+            },
+            "entity_id": "switch.ac_unit",
+            "state": "on"
+          }
+        },
+        {
+          "op": "set_sensor",
+          "result": {
+            "attributes": {
+              "current_temperature": 21.4,
+              "friendly_name": "Office AC",
+              "hvac_action": "idle",
+              "hvac_modes": [
+                "cool",
+                "off"
+              ],
+              "max_temp": 35,
+              "min_temp": 7,
+              "supported_features": 385,
+              "target_temp_step": 0.1,
+              "temperature": 22.0,
+              "temperature_unit": "\u00b0C"
+            },
+            "entity_id": "climate.office_ac",
+            "state": "cool"
+          },
+          "state": "21.4",
+          "switch": {
+            "attributes": {
+              "friendly_name": "Ac Unit"
+            },
+            "entity_id": "switch.ac_unit",
+            "state": "off"
+          }
+        }
+      ],
+      "target": "climate.office_ac"
+    },
+    {
+      "config": {
+        "away_fixed": true,
+        "away_humidity": 35,
+        "device_class": "humidifier",
+        "dry_tolerance": 3,
+        "humidifier": "switch.humidifier_plug",
+        "initial_state": true,
+        "max_humidity": 80,
+        "min_humidity": 20,
+        "name": "Bedroom Humidifier",
+        "target_humidity": 50,
+        "target_sensor": "sensor.bedroom_humidity",
+        "wet_tolerance": 3
+      },
+      "helper": "generic_hygrostat",
+      "name": "hygrostat_humidifier_away",
+      "sensor": "sensor.bedroom_humidity",
+      "steps": [
+        {
+          "op": "init",
+          "result": {
+            "attributes": {
+              "available_modes": [
+                "normal",
+                "away"
+              ],
+              "device_class": "humidifier",
+              "friendly_name": "Bedroom Humidifier",
+              "max_humidity": 80.0,
+              "min_humidity": 20.0,
+              "supported_features": 1
+            },
+            "entity_id": "humidifier.bedroom_humidifier",
+            "state": "unavailable"
+          },
+          "switch": {
+            "attributes": {
+              "friendly_name": "Humidifier Plug"
+            },
+            "entity_id": "switch.humidifier_plug",
+            "state": "off"
+          }
+        },
+        {
+          "op": "set_sensor",
+          "result": {
+            "attributes": {
+              "action": "humidifying",
+              "available_modes": [
+                "normal",
+                "away"
+              ],
+              "current_humidity": 45.0,
+              "device_class": "humidifier",
+              "friendly_name": "Bedroom Humidifier",
+              "humidity": 50.0,
+              "max_humidity": 80.0,
+              "min_humidity": 20.0,
+              "mode": "normal",
+              "saved_humidity": 35,
+              "supported_features": 1
+            },
+            "entity_id": "humidifier.bedroom_humidifier",
+            "state": "on"
+          },
+          "state": "45",
+          "switch": {
+            "attributes": {
+              "friendly_name": "Humidifier Plug"
+            },
+            "entity_id": "switch.humidifier_plug",
+            "state": "on"
+          }
+        },
+        {
+          "op": "set_sensor",
+          "result": {
+            "attributes": {
+              "action": "humidifying",
+              "available_modes": [
+                "normal",
+                "away"
+              ],
+              "current_humidity": 52.0,
+              "device_class": "humidifier",
+              "friendly_name": "Bedroom Humidifier",
+              "humidity": 50.0,
+              "max_humidity": 80.0,
+              "min_humidity": 20.0,
+              "mode": "normal",
+              "saved_humidity": 35,
+              "supported_features": 1
+            },
+            "entity_id": "humidifier.bedroom_humidifier",
+            "state": "on"
+          },
+          "state": "52",
+          "switch": {
+            "attributes": {
+              "friendly_name": "Humidifier Plug"
+            },
+            "entity_id": "switch.humidifier_plug",
+            "state": "on"
+          }
+        },
+        {
+          "op": "set_sensor",
+          "result": {
+            "attributes": {
+              "action": "idle",
+              "available_modes": [
+                "normal",
+                "away"
+              ],
+              "current_humidity": 54.0,
+              "device_class": "humidifier",
+              "friendly_name": "Bedroom Humidifier",
+              "humidity": 50.0,
+              "max_humidity": 80.0,
+              "min_humidity": 20.0,
+              "mode": "normal",
+              "saved_humidity": 35,
+              "supported_features": 1
+            },
+            "entity_id": "humidifier.bedroom_humidifier",
+            "state": "on"
+          },
+          "state": "54",
+          "switch": {
+            "attributes": {
+              "friendly_name": "Humidifier Plug"
+            },
+            "entity_id": "switch.humidifier_plug",
+            "state": "off"
+          }
+        },
+        {
+          "data": {
+            "mode": "away"
+          },
+          "domain": "humidifier",
+          "op": "service",
+          "result": {
+            "attributes": {
+              "action": "idle",
+              "available_modes": [
+                "normal",
+                "away"
+              ],
+              "current_humidity": 54.0,
+              "device_class": "humidifier",
+              "friendly_name": "Bedroom Humidifier",
+              "humidity": 35,
+              "max_humidity": 80.0,
+              "min_humidity": 20.0,
+              "mode": "away",
+              "saved_humidity": 50.0,
+              "supported_features": 1
+            },
+            "entity_id": "humidifier.bedroom_humidifier",
+            "state": "on"
+          },
+          "service": "set_mode",
+          "switch": {
+            "attributes": {
+              "friendly_name": "Humidifier Plug"
+            },
+            "entity_id": "switch.humidifier_plug",
+            "state": "off"
+          }
+        },
+        {
+          "data": {
+            "humidity": 55
+          },
+          "domain": "humidifier",
+          "op": "service",
+          "result": {
+            "attributes": {
+              "action": "idle",
+              "available_modes": [
+                "normal",
+                "away"
+              ],
+              "current_humidity": 54.0,
+              "device_class": "humidifier",
+              "friendly_name": "Bedroom Humidifier",
+              "humidity": 35,
+              "max_humidity": 80.0,
+              "min_humidity": 20.0,
+              "mode": "away",
+              "saved_humidity": 55,
+              "supported_features": 1
+            },
+            "entity_id": "humidifier.bedroom_humidifier",
+            "state": "on"
+          },
+          "service": "set_humidity",
+          "switch": {
+            "attributes": {
+              "friendly_name": "Humidifier Plug"
+            },
+            "entity_id": "switch.humidifier_plug",
+            "state": "off"
+          }
+        },
+        {
+          "data": {
+            "mode": "normal"
+          },
+          "domain": "humidifier",
+          "op": "service",
+          "result": {
+            "attributes": {
+              "action": "humidifying",
+              "available_modes": [
+                "normal",
+                "away"
+              ],
+              "current_humidity": 54.0,
+              "device_class": "humidifier",
+              "friendly_name": "Bedroom Humidifier",
+              "humidity": 55,
+              "max_humidity": 80.0,
+              "min_humidity": 20.0,
+              "mode": "normal",
+              "saved_humidity": 35,
+              "supported_features": 1
+            },
+            "entity_id": "humidifier.bedroom_humidifier",
+            "state": "on"
+          },
+          "service": "set_mode",
+          "switch": {
+            "attributes": {
+              "friendly_name": "Humidifier Plug"
+            },
+            "entity_id": "switch.humidifier_plug",
+            "state": "on"
+          }
+        },
+        {
+          "domain": "humidifier",
+          "op": "service",
+          "result": {
+            "attributes": {
+              "action": "off",
+              "available_modes": [
+                "normal",
+                "away"
+              ],
+              "current_humidity": 54.0,
+              "device_class": "humidifier",
+              "friendly_name": "Bedroom Humidifier",
+              "humidity": 55,
+              "max_humidity": 80.0,
+              "min_humidity": 20.0,
+              "mode": "normal",
+              "saved_humidity": 35,
+              "supported_features": 1
+            },
+            "entity_id": "humidifier.bedroom_humidifier",
+            "state": "off"
+          },
+          "service": "turn_off",
+          "switch": {
+            "attributes": {
+              "friendly_name": "Humidifier Plug"
+            },
+            "entity_id": "switch.humidifier_plug",
+            "state": "off"
+          }
+        },
+        {
+          "op": "set_sensor",
+          "result": {
+            "attributes": {
+              "available_modes": [
+                "normal",
+                "away"
+              ],
+              "device_class": "humidifier",
+              "friendly_name": "Bedroom Humidifier",
+              "max_humidity": 80.0,
+              "min_humidity": 20.0,
+              "supported_features": 1
+            },
+            "entity_id": "humidifier.bedroom_humidifier",
+            "state": "unavailable"
+          },
+          "state": "unavailable",
+          "switch": {
+            "attributes": {
+              "friendly_name": "Humidifier Plug"
+            },
+            "entity_id": "switch.humidifier_plug",
+            "state": "off"
+          }
+        }
+      ],
+      "switch": "switch.humidifier_plug",
+      "target": "humidifier.bedroom_humidifier"
+    },
+    {
+      "config": {
+        "device_class": "dehumidifier",
+        "dry_tolerance": 3,
+        "humidifier": "switch.dehumidifier_plug",
+        "initial_state": true,
+        "name": "Basement Dehumidifier",
+        "target_humidity": 50,
+        "target_sensor": "sensor.basement_humidity",
+        "wet_tolerance": 3
+      },
+      "helper": "generic_hygrostat",
+      "name": "hygrostat_dehumidifier",
+      "sensor": "sensor.basement_humidity",
+      "steps": [
+        {
+          "op": "init",
+          "result": {
+            "attributes": {
+              "device_class": "dehumidifier",
+              "friendly_name": "Basement Dehumidifier",
+              "max_humidity": 100,
+              "min_humidity": 0,
+              "supported_features": 0
+            },
+            "entity_id": "humidifier.basement_dehumidifier",
+            "state": "unavailable"
+          },
+          "switch": {
+            "attributes": {
+              "friendly_name": "Dehumidifier Plug"
+            },
+            "entity_id": "switch.dehumidifier_plug",
+            "state": "off"
+          }
+        },
+        {
+          "op": "set_sensor",
+          "result": {
+            "attributes": {
+              "action": "drying",
+              "current_humidity": 55.0,
+              "device_class": "dehumidifier",
+              "friendly_name": "Basement Dehumidifier",
+              "humidity": 50.0,
+              "max_humidity": 100,
+              "min_humidity": 0,
+              "saved_humidity": 50.0,
+              "supported_features": 0
+            },
+            "entity_id": "humidifier.basement_dehumidifier",
+            "state": "on"
+          },
+          "state": "55",
+          "switch": {
+            "attributes": {
+              "friendly_name": "Dehumidifier Plug"
+            },
+            "entity_id": "switch.dehumidifier_plug",
+            "state": "on"
+          }
+        },
+        {
+          "op": "set_sensor",
+          "result": {
+            "attributes": {
+              "action": "idle",
+              "current_humidity": 46.0,
+              "device_class": "dehumidifier",
+              "friendly_name": "Basement Dehumidifier",
+              "humidity": 50.0,
+              "max_humidity": 100,
+              "min_humidity": 0,
+              "saved_humidity": 50.0,
+              "supported_features": 0
+            },
+            "entity_id": "humidifier.basement_dehumidifier",
+            "state": "on"
+          },
+          "state": "46",
+          "switch": {
+            "attributes": {
+              "friendly_name": "Dehumidifier Plug"
+            },
+            "entity_id": "switch.dehumidifier_plug",
+            "state": "off"
+          }
+        }
+      ],
+      "switch": "switch.dehumidifier_plug",
+      "target": "humidifier.basement_dehumidifier"
+    }
+  ]
+}

@@ -17,6 +17,7 @@ import (
 	awscomp "github.com/gonzalop/hago/internal/components/aws"
 	"github.com/gonzalop/hago/internal/components/counter"
 	"github.com/gonzalop/hago/internal/components/deviceautomation"
+	"github.com/gonzalop/hago/internal/components/generichygrostat"
 	"github.com/gonzalop/hago/internal/components/group"
 	"github.com/gonzalop/hago/internal/components/inputboolean"
 	"github.com/gonzalop/hago/internal/components/inputbutton"
@@ -149,6 +150,10 @@ var checkers = map[string]func(*config.Config, *slog.Logger) (any, error){
 	utilitymeter.Domain: func(c *config.Config, _ *slog.Logger) (any, error) {
 		raw, _ := c.Data.GetStr(utilitymeter.Domain)
 		return utilitymeter.Check(raw)
+	},
+	generichygrostat.Domain: func(c *config.Config, _ *slog.Logger) (any, error) {
+		raw, _ := c.Data.GetStr(generichygrostat.Domain)
+		return generichygrostat.Check(raw)
 	},
 	sidecar.Domain: func(c *config.Config, _ *slog.Logger) (any, error) { return sidecar.ConfigSchema(c.Data) },
 }

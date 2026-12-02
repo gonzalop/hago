@@ -121,6 +121,9 @@ threshold
 trend
 filter
 tod
+switch_as_x
+generic_thermostat
+generic_hygrostat
 
 # Purpose-specific trigger/condition domains
 battery

@@ -31,6 +31,8 @@ import (
 	"github.com/gonzalop/hago/internal/components/event"
 	"github.com/gonzalop/hago/internal/components/fan"
 	"github.com/gonzalop/hago/internal/components/filter"
+	"github.com/gonzalop/hago/internal/components/generichygrostat"
+	"github.com/gonzalop/hago/internal/components/genericthermostat"
 	"github.com/gonzalop/hago/internal/components/group"
 	"github.com/gonzalop/hago/internal/components/humidifier"
 	"github.com/gonzalop/hago/internal/components/image"
@@ -261,6 +263,26 @@ func Check(c *config.Config, domain string) []Entry {
 			}
 		case e.Platform == tod.Domain:
 			e.Kind = NoModule
+		case e.Platform == genericthermostat.Domain && domain == climate.Domain:
+			pv, err := genericthermostat.ValidatePlatform(e.Config)
+			if err != nil {
+				e.Kind, e.Err = Invalid, err
+			} else {
+				e.Kind = Valid
+				e.Config = pv
+			}
+		case e.Platform == genericthermostat.Domain:
+			e.Kind = NoModule
+		case e.Platform == generichygrostat.Domain && domain == humidifier.Domain:
+			pv, err := generichygrostat.ValidatePlatform(e.Config)
+			if err != nil {
+				e.Kind, e.Err = Invalid, err
+			} else {
+				e.Kind = Valid
+				e.Config = pv
+			}
+		case e.Platform == generichygrostat.Domain:
+			e.Kind = NoModule
 		case e.Platform == switchcomp.Domain && switchcomp.HasPlatform(domain):
 			pv, err := switchcomp.ValidateLightPlatform(e.Config)
 			if err != nil {
@@ -334,6 +356,8 @@ type Options struct {
 	Trend func(ctx context.Context, cfg *pyval.Dict) error
 	// Filter adds a validated filter platform entry, setting up filter if needed.
 	Filter func(ctx context.Context, cfg *pyval.Dict) error
+	// GenericThermostat adds a validated generic_thermostat platform entry, setting up generic_thermostat if needed.
+	GenericThermostat func(ctx context.Context, cfg *pyval.Dict) error
 }
 
 // Setup sets up the entity domains with a section in the config, in
@@ -510,6 +534,29 @@ func setupDomain(o Options, domain string) ([]string, error) {
 					comps = append(comps, tod.Domain)
 				}
 				if full := tod.Domain + "." + domain; !slices.Contains(comps, full) {
+					comps = append(comps, full)
+				}
+				continue
+			}
+			if e.Platform == genericthermostat.Domain {
+				if o.GenericThermostat != nil {
+					if err := o.GenericThermostat(context.Background(), e.Config); err != nil {
+						return nil, err
+					}
+				}
+				if full := genericthermostat.Domain + "." + domain; !slices.Contains(comps, full) {
+					comps = append(comps, full)
+				}
+				continue
+			}
+			if e.Platform == generichygrostat.Domain {
+				if err := generichygrostat.SetupPlatform(context.Background(), o.Entities, e.Config, o.Log); err != nil {
+					return nil, err
+				}
+				if !slices.Contains(comps, generichygrostat.Domain) {
+					comps = append(comps, generichygrostat.Domain)
+				}
+				if full := generichygrostat.Domain + "." + domain; !slices.Contains(comps, full) {
 					comps = append(comps, full)
 				}
 				continue

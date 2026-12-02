@@ -44,6 +44,8 @@ import (
 	"github.com/gonzalop/hago/internal/components/esphome"
 	"github.com/gonzalop/hago/internal/components/fileupload"
 	"github.com/gonzalop/hago/internal/components/filter"
+	"github.com/gonzalop/hago/internal/components/generichygrostat"
+	"github.com/gonzalop/hago/internal/components/genericthermostat"
 	"github.com/gonzalop/hago/internal/components/group"
 	"github.com/gonzalop/hago/internal/components/hardware"
 	"github.com/gonzalop/hago/internal/components/history"
@@ -87,6 +89,7 @@ import (
 	"github.com/gonzalop/hago/internal/components/ssdp"
 	"github.com/gonzalop/hago/internal/components/statistics"
 	suncomp "github.com/gonzalop/hago/internal/components/sun"
+	"github.com/gonzalop/hago/internal/components/switchasx"
 	"github.com/gonzalop/hago/internal/components/systemhealth"
 	"github.com/gonzalop/hago/internal/components/systemlog"
 	"github.com/gonzalop/hago/internal/components/tag"
@@ -999,6 +1002,26 @@ func Start(o Options) (*Instance, error) {
 			}
 			return fi
 		}
+		var genericThermostatHelper *genericthermostat.Integration
+		setupGenericThermostat := func() *genericthermostat.Integration {
+			if genericThermostatHelper != nil {
+				return genericThermostatHelper
+			}
+			gt := genericthermostat.New(genericthermostat.Options{
+				Hass:       h,
+				Entities:   m,
+				CoreConfig: cfg,
+				Load:       loadYAML,
+				Log:        o.Log,
+			})
+			genericThermostatHelper = gt
+			if booted {
+				cfg.Components().Add(genericthermostat.Domain)
+			} else {
+				extra = append(extra, genericthermostat.Domain)
+			}
+			return gt
+		}
 		comps, err := platforms.Setup(platforms.Options{Entities: m, Auth: am, Config: yamlCfg, CoreConfig: cfg, Load: loadYAML,
 			Issues: reg.Issues, Log: o.Log, NotifySetupError: notifications.NotifySetupError, Template: setupTemplate,
 			Rest: func(ctx context.Context, domain string, cfg *pyval.Dict) error {
@@ -1024,6 +1047,9 @@ func Start(o Options) (*Instance, error) {
 			},
 			Filter: func(ctx context.Context, cfg *pyval.Dict) error {
 				return setupFilter().AddPlatform(ctx, cfg)
+			},
+			GenericThermostat: func(ctx context.Context, cfg *pyval.Dict) error {
+				return setupGenericThermostat().AddPlatform(ctx, cfg)
 			}})
 		if err != nil {
 			in.Stop(context.Background())
@@ -1271,6 +1297,33 @@ func Start(o Options) (*Instance, error) {
 			ConfigEntries: entries,
 			Log:           o.Log,
 		})
+		switchasx.Register(switchasx.FlowOptions{
+			Hass:          h,
+			Entities:      m,
+			ConfigEntries: entries,
+			Log:           o.Log,
+		})
+		genericthermostat.Register(genericthermostat.FlowOptions{
+			Hass:          h,
+			Entities:      m,
+			ConfigEntries: entries,
+			CoreConfig:    cfg,
+			Log:           o.Log,
+		})
+		generichygrostat.Register(generichygrostat.FlowOptions{
+			Hass:          h,
+			Entities:      m,
+			ConfigEntries: entries,
+			Log:           o.Log,
+		})
+		if rawGH, ok := yamlCfg.Data.GetStr(generichygrostat.Domain); ok && rawGH != nil {
+			if err := generichygrostat.SetupTopLevel(context.Background(), m, rawGH, o.Log); err != nil {
+				o.Log.Error("generic_hygrostat setup failed", "err", err)
+				notifications.NotifySetupError(generichygrostat.Domain, "")
+			} else {
+				extra = append(extra, generichygrostat.Domain)
+			}
+		}
 		umInt := utilitymeter.New(utilitymeter.Options{
 			Hass:          h,
 			Entities:      m,
