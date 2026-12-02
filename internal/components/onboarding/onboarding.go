@@ -142,8 +142,11 @@ func (o *Onboarding) AddListener(fn func()) {
 // markDone is _async_mark_done; o.mu is held. The listeners run after the
 // caller unlocks, through the returned func.
 func (o *Onboarding) markDoneLocked(step string) (func(), error) {
-	o.appendDone(step)
+	l := o.doneList()
+	prevLen := len(l.Items)
+	l.Items = append(l.Items, step)
 	if err := o.store.Save(o.data); err != nil {
+		l.Items = l.Items[:prevLen]
 		return nil, err
 	}
 	if !o.allDoneLocked() {

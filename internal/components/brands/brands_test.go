@@ -274,3 +274,55 @@ func TestConcurrentDiskCacheWriteAtomic(t *testing.T) {
 		t.Fatalf("disk cache file corrupted/interleaved (len=%d)", len(got))
 	}
 }
+
+func TestMarketplaceEndpoint(t *testing.T) {
+	directPNG := []byte("\x89PNG\r\n\x1a\ndirect")
+	marketPNG := []byte("\x89PNG\r\n\x1a\nmarket")
+	cdn := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		switch r.URL.Path {
+		case "/direct_dom/icon.png":
+			w.Header().Set("Content-Type", "image/png")
+			_, _ = w.Write(directPNG)
+		case "/marketplace/market_dom/icon.png":
+			w.Header().Set("Content-Type", "image/png")
+			_, _ = w.Write(marketPNG)
+		default:
+			http.NotFound(w, r)
+		}
+	}))
+	defer cdn.Close()
+
+	svc := &service{
+		cdnURL:     cdn.URL,
+		client:     cdn.Client(),
+		cacheDir:   t.TempDir(),
+		mem:        map[string]cacheEntry{},
+		refreshing: map[string]struct{}{},
+	}
+
+	// Direct brands repo image wins over marketplace.
+	req1 := httptest.NewRequest(http.MethodGet, "/api/brands/marketplace/direct_dom/icon.png?placeholder=no", nil)
+	req1.SetPathValue("domain", "direct_dom")
+	req1.SetPathValue("image", "icon.png")
+	req1 = httpapi.WithInfo(req1, &httpapi.RequestInfo{Authenticated: true})
+	rec1 := httptest.NewRecorder()
+	if err := svc.handleMarketplace(rec1, req1); err != nil {
+		t.Fatal(err)
+	}
+	if rec1.Code != http.StatusOK || !bytes.Equal(rec1.Body.Bytes(), directPNG) {
+		t.Fatalf("direct marketplace = %d %q, want 200 %q", rec1.Code, rec1.Body.Bytes(), directPNG)
+	}
+
+	// Falls back to marketplace/<domain>/<image> when not in brands repo.
+	req2 := httptest.NewRequest(http.MethodGet, "/api/brands/marketplace/market_dom/icon.png?placeholder=no", nil)
+	req2.SetPathValue("domain", "market_dom")
+	req2.SetPathValue("image", "icon.png")
+	req2 = httpapi.WithInfo(req2, &httpapi.RequestInfo{Authenticated: true})
+	rec2 := httptest.NewRecorder()
+	if err := svc.handleMarketplace(rec2, req2); err != nil {
+		t.Fatal(err)
+	}
+	if rec2.Code != http.StatusOK || !bytes.Equal(rec2.Body.Bytes(), marketPNG) {
+		t.Fatalf("fallback marketplace = %d %q, want 200 %q", rec2.Code, rec2.Body.Bytes(), marketPNG)
+	}
+}

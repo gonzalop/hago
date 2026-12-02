@@ -171,12 +171,20 @@ func (e *InputSelect) svError(key string, kv ...string) error {
 
 // SelectOption implements selectcomp.OptionSelecter.
 func (e *InputSelect) SelectOption(_ context.Context, option string) error {
-	var opts []string
-	e.Mutate(func() { opts = e.AttrOptions })
-	if !slices.Contains(opts, option) {
-		return e.svError("invalid_option", "entity_id", e.EntityID(), "option", option, "options", strings.Join(opts, ", "))
+	var ok bool
+	var badOpts []string
+	e.Mutate(func() {
+		if !slices.Contains(e.AttrOptions, option) {
+			badOpts = slices.Clone(e.AttrOptions)
+			return
+		}
+		e.AttrCurrentOption = &option
+		ok = true
+	})
+	if !ok {
+		return e.svError("invalid_option", "entity_id", e.EntityID(), "option", option, "options", strings.Join(badOpts, ", "))
 	}
-	entity.Apply(e, func() { e.AttrCurrentOption = &option })
+	entity.WriteState(e)
 	return nil
 }
 

@@ -4,6 +4,8 @@ import (
 	"context"
 	"os"
 	"path/filepath"
+	"strconv"
+	"sync"
 	"testing"
 	"time"
 
@@ -414,4 +416,42 @@ func TestStatisticsCharacteristicsCoverage(t *testing.T) {
 			t.Errorf("%s = %#v, want computed numeric value", eid, st)
 		}
 	}
+}
+
+func TestConcurrentWriteStateAndReload(t *testing.T) {
+	dir := t.TempDir()
+	h, m := newTestEnv(t, dir)
+	cfgYAML := `sensor:
+  - platform: statistics
+    name: Concurrent Mean
+    entity_id: sensor.src
+    state_characteristic: mean
+    sampling_size: 10
+`
+	if err := os.WriteFile(filepath.Join(dir, "configuration.yaml"), []byte(cfgYAML), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	si := statistics.Setup(statistics.Options{
+		Entities: m,
+		Load:     func() (*config.Config, error) { return config.Load(dir, nil) },
+	})
+	defer si.Stop()
+
+	// Concurrent Reload calls must not race on in.platform / in.Components.
+	var wg sync.WaitGroup
+	for range 4 {
+		wg.Go(func() {
+			for range 5 {
+				si.Reload(context.Background())
+			}
+		})
+	}
+	// Concurrent state updates + entity.WriteState must not AB-BA deadlock.
+	wg.Go(func() {
+		for i := range 20 {
+			h.States.Set("sensor.src", strconv.Itoa(i), nil, core.SetOptions{})
+		}
+	})
+	wg.Wait()
+	h.BlockTillDone()
 }

@@ -6,6 +6,8 @@ import (
 	"log/slog"
 	"net/http"
 	"net/http/httptest"
+	"os"
+	"path/filepath"
 	"testing"
 
 	"github.com/gonzalop/hago/internal/auth"
@@ -137,5 +139,36 @@ func TestOnboardingUserAfterCallbackNoDeadlock(t *testing.T) {
 	}
 	if !listenerCalled {
 		t.Fatal("expected onboarding listener to be called")
+	}
+}
+
+func TestMarkDoneRollbackOnSaveError(t *testing.T) {
+	dir := t.TempDir()
+	h := core.New(core.Options{ConfigDir: dir, Log: slog.New(slog.DiscardHandler)})
+	am, err := auth.New(h, auth.Options{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	o, err := Load(h, am)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Replace .storage/onboarding with a directory so store.Save fails on rename/write.
+	storagePath := filepath.Join(dir, ".storage", "onboarding")
+	if err := os.MkdirAll(storagePath, 0o755); err != nil {
+		t.Fatal(err)
+	}
+
+	o.mu.Lock()
+	_, err = o.markDoneLocked(StepCoreConfig)
+	done := o.doneLocked(StepCoreConfig)
+	o.mu.Unlock()
+
+	if err == nil {
+		t.Fatal("expected Save error when storage target is a directory")
+	}
+	if done {
+		t.Fatal("step should be rolled back when store.Save fails")
 	}
 }

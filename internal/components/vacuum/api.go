@@ -33,7 +33,13 @@ func RegisterAPI(m *entity.Manager, ws *wsapi.API) {
 					return nil
 				}
 				v, ok := e.(Vacuum)
-				if !ok || e.EntityBase().SupportedFeatures() == nil || v.VacuumEntity().features(v)&FeatureCleanArea == 0 {
+				var hasCleanArea bool
+				if ok {
+					e.EntityBase().Mutate(func() {
+						hasCleanArea = e.EntityBase().SupportedFeatures() != nil && v.VacuumEntity().features(v)&FeatureCleanArea != 0
+					})
+				}
+				if !hasCleanArea {
 					conn.SendError(msg.ID, wsapi.ErrNotSupported, fmt.Sprintf("Entity %s not supported", entityID))
 					return nil
 				}

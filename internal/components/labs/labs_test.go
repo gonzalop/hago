@@ -141,4 +141,18 @@ func TestLabsUpdateCreateBackup(t *testing.T) {
 	if backups != 2 || l.Enabled(f.domain, f.key) {
 		t.Fatalf("backups=%d enabled=%v, want 2 and false", backups, l.Enabled(f.domain, f.key))
 	}
+
+	// Re-enabling the same feature must not duplicate entries in persisted storeData.
+	send(map[string]any{
+		"id": 4, "type": "labs/update",
+		"domain": f.domain, "preview_feature": f.key,
+		"enabled": true,
+	})
+	res = readMsg()
+	if res["success"] != true {
+		t.Fatalf("expected re-enable success, got %v", res)
+	}
+	if got, _ := l.storeData().GetStr("preview_feature_status"); len(got.(*pyval.List).Items) != 1 {
+		t.Fatalf("storeData entries = %d, want 1", len(got.(*pyval.List).Items))
+	}
 }

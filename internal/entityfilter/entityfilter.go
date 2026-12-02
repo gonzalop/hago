@@ -83,7 +83,23 @@ func globs(gs []string) *regexp.Regexp {
 	for i, g := range gs {
 		parts[i] = Translate(g)
 	}
-	return regexp.MustCompile(`^(?:` + strings.Join(parts, "|") + `)`)
+	if re, err := regexp.Compile(`^(?:` + strings.Join(parts, "|") + `)`); err == nil {
+		return re
+	}
+	valid := parts[:0]
+	for _, p := range parts {
+		if _, err := regexp.Compile(p); err == nil {
+			valid = append(valid, p)
+		}
+	}
+	if len(valid) == 0 {
+		return nil
+	}
+	re, err := regexp.Compile(`^(?:` + strings.Join(valid, "|") + `)`)
+	if err != nil {
+		return nil
+	}
+	return re
 }
 
 // Translate is fnmatch.translate: the whole name must match.
@@ -101,6 +117,7 @@ func Translate(pat string) string {
 		case '?':
 			b.WriteByte('.')
 		case '[':
+			start := i
 			j := i + 1
 			if j < len(rs) && rs[j] == '!' {
 				j++
@@ -129,7 +146,12 @@ func Translate(pat string) string {
 				} else if class[0] == '^' {
 					class = `\` + class
 				}
-				b.WriteString("[" + class + "]")
+				expr := "[" + class + "]"
+				if _, err := regexp.Compile(expr); err != nil {
+					b.WriteString(regexp.QuoteMeta(string(rs[start : j+1])))
+				} else {
+					b.WriteString(expr)
+				}
 			}
 		default:
 			b.WriteString(regexp.QuoteMeta(string(c)))

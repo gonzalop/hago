@@ -2,13 +2,17 @@ package weather
 
 import (
 	"context"
+	"encoding/json"
 	"testing"
 
+	"github.com/gonzalop/hago/internal/auth"
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/entity"
+	"github.com/gonzalop/hago/internal/httpapi"
 	"github.com/gonzalop/hago/internal/pyval"
 	"github.com/gonzalop/hago/internal/registry"
 	"github.com/gonzalop/hago/internal/units"
+	"github.com/gonzalop/hago/internal/wsapi"
 )
 
 type testWeather struct {
@@ -197,5 +201,78 @@ func TestWeatherTemperaturePrecisionAndForecastNull(t *testing.T) {
 	units.SetFor(h, units.Metric)
 	if got, _ := tw.StateAttributes().GetStr(AttrTemperature); got != 20.2 {
 		t.Fatalf("°C temperature = %v, want 20.2", got)
+	}
+}
+
+func TestWeatherWSAPI(t *testing.T) {
+	h := core.New(core.Options{ConfigDir: t.TempDir()})
+	am, err := auth.New(h, auth.Options{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	user, err := am.CreateUser("Admin", []string{auth.GroupIDAdmin}, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	srv := httpapi.NewServer(h, &httpapi.ServerConfig{}, httpapi.Options{})
+	ws, err := wsapi.Setup(h, wsapi.Options{HTTP: srv, Auth: am})
+	if err != nil {
+		t.Fatal(err)
+	}
+	m := entity.NewManager(h, registry.New(h, registry.Options{}), entity.Options{})
+	RegisterAPI(m, ws)
+	c := Setup(m)
+	p := c.YAMLPlatform("test", 0, nil, nil)
+
+	tw := &testWeather{
+		hourly: []Forecast{{Datetime: "2026-01-01T00:00:00Z", NativeTemp: new(20.0)}},
+	}
+	tw.Attr.Name = entity.Set(new("Home"))
+	tw.Attr.SupportedFeatures = new(FeatureForecastHourly)
+	tw.Fields = Fields{NativeTemperatureUnit: units.TemperatureCelsius}
+	if err := p.AddEntities(context.Background(), []entity.Entity{tw}, false, nil); err != nil {
+		t.Fatal(err)
+	}
+
+	msgs := make(chan map[string]any, 16)
+	conn := ws.LocalConn(user, func(b []byte) {
+		var m map[string]any
+		if err := json.Unmarshal(b, &m); err == nil {
+			msgs <- m
+		}
+	})
+	defer conn.CancelSubscriptions()
+
+	// weather/convertible_units
+	conn.Handle(pyval.DictOf("id", int64(1), "type", "weather/convertible_units"))
+	res := <-msgs
+	if res["success"] != true {
+		t.Fatalf("convertible_units = %v", res)
+	}
+
+	// subscribe_forecast: unknown entity
+	conn.Handle(pyval.DictOf("id", int64(2), "type", "weather/subscribe_forecast", "entity_id", "weather.nope", "forecast_type", ForecastHourly))
+	res = <-msgs
+	if res["success"] != false || res["error"].(map[string]any)["code"] != "invalid_entity_id" {
+		t.Fatalf("missing entity = %v", res)
+	}
+
+	// subscribe_forecast: unsupported forecast type
+	conn.Handle(pyval.DictOf("id", int64(3), "type", "weather/subscribe_forecast", "entity_id", "weather.home", "forecast_type", ForecastDaily))
+	res = <-msgs
+	if res["success"] != false || res["error"].(map[string]any)["code"] != "forecast_not_supported" {
+		t.Fatalf("unsupported type = %v", res)
+	}
+
+	// subscribe_forecast: valid subscription receives result + initial event + pushed event
+	conn.Handle(pyval.DictOf("id", int64(4), "type", "weather/subscribe_forecast", "entity_id", "weather.home", "forecast_type", ForecastHourly))
+	r1, r2 := <-msgs, <-msgs
+	if r1["type"] != "result" || r1["success"] != true || r2["type"] != "event" {
+		t.Fatalf("subscribe_forecast initial = %v, %v", r1, r2)
+	}
+	tw.NotifyForecastListeners(context.Background(), ForecastHourly)
+	r3 := <-msgs
+	if r3["type"] != "event" {
+		t.Fatalf("expected pushed forecast event, got %v", r3)
 	}
 }

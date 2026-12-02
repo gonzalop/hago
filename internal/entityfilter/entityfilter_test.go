@@ -24,6 +24,8 @@ func TestMatch(t *testing.T) {
 			[]string{"light.a"}, []string{"light.b", "light.c"}},
 		{"class", Config{IncludeGlobs: []string{"sensor.[ab]?", "sensor.[!x]z"}},
 			[]string{"sensor.a1", "sensor.yz"}, []string{"sensor.c1", "sensor.xz", "sensor.a12"}},
+		{"invalid class", Config{IncludeGlobs: []string{"sensor.[z-a]*", "sensor.[[:bogus:]]*"}},
+			[]string{"sensor.[z-a]1", "sensor.[[:bogus:]]x"}, []string{"sensor.a", "sensor.z"}},
 	} {
 		f := New(c.cfg)
 		for _, id := range c.in {

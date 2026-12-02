@@ -50,6 +50,13 @@ func New(h *core.Hass) *Notifications {
 // Create adds or replaces a notification (async_create); an empty id gets
 // a random one.
 func (n *Notifications) Create(message string, title *string, id string) {
+	n.mu.Lock()
+	typ, id, item := n.createLocked(message, title, id)
+	n.mu.Unlock()
+	n.send(typ, pyval.DictOf(id, item))
+}
+
+func (n *Notifications) createLocked(message string, title *string, id string) (string, string, *pyval.Dict) {
 	if id == "" {
 		id = auth.NewID()
 	}
@@ -58,7 +65,6 @@ func (n *Notifications) Create(message string, title *string, id string) {
 		t = *title
 	}
 	item := pyval.DictOf("message", message, "notification_id", id, "title", t, "created_at", n.hass.Now().UTC())
-	n.mu.Lock()
 	typ := Added
 	if _, ok := n.items[id]; ok {
 		typ = Updated
@@ -66,8 +72,7 @@ func (n *Notifications) Create(message string, title *string, id string) {
 		n.order = append(n.order, id)
 	}
 	n.items[id] = item
-	n.mu.Unlock()
-	n.send(typ, pyval.DictOf(id, item))
+	return typ, id, item
 }
 
 // Notify is Create with the httpapi.Notifier signature.
@@ -94,9 +99,11 @@ func (n *Notifications) NotifySetupError(component, link string) {
 		}
 		b.WriteString(" - " + part + " ([Show logs](/config/logs?filter=" + e[0] + "))\n")
 	}
-	n.mu.Unlock()
 	b.WriteString("\nPlease check your config and [logs](/config/logs).")
-	n.Notify(b.String(), "Invalid config", "invalid_config")
+	title := "Invalid config"
+	typ, id, item := n.createLocked(b.String(), &title, "invalid_config")
+	n.mu.Unlock()
+	n.send(typ, pyval.DictOf(id, item))
 }
 
 // Dismiss removes a notification (async_dismiss).

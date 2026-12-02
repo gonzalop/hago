@@ -320,6 +320,10 @@ func (rt *sunRuntime) updateEvents() {
 		rt.posTimer()
 		rt.posTimer = nil
 	}
+	if rt.eventsTimer != nil {
+		rt.eventsTimer()
+		rt.eventsTimer = nil
+	}
 	nextChange := rt.nextChange
 	if delay := nextChange.Sub(now); delay > 0 && delay < 400*24*time.Hour {
 		rt.eventsTimer = rt.hass.TrackPointInUTCTime(nextChange, func(time.Time) {
@@ -364,13 +368,15 @@ func (rt *sunRuntime) updatePosition() {
 	if delta == 0 {
 		delta = 4 * time.Minute
 	}
+	if rt.posTimer != nil {
+		rt.posTimer()
+		rt.posTimer = nil
+	}
 	if !now.Add(delta + delta/4).After(rt.nextChange) {
 		rt.posTimer = rt.hass.TrackPointInUTCTime(now.Add(delta), func(time.Time) {
 			rt.updatePosition()
 			rt.notifyEntities(false)
 		})
-	} else {
-		rt.posTimer = nil
 	}
 	rt.mu.Unlock()
 

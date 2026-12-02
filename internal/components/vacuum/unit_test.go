@@ -2,11 +2,15 @@ package vacuum
 
 import (
 	"context"
+	"sync"
 	"testing"
 
+	"github.com/gonzalop/hago/internal/auth"
 	"github.com/gonzalop/hago/internal/components/platformtest"
 	"github.com/gonzalop/hago/internal/entity"
+	"github.com/gonzalop/hago/internal/httpapi"
 	"github.com/gonzalop/hago/internal/pyval"
+	"github.com/gonzalop/hago/internal/wsapi"
 )
 
 type segVacuum struct {
@@ -71,4 +75,57 @@ func TestSegmentsIssueAndOptions(t *testing.T) {
 	if reg.Issues.Get(Domain, issueSegmentsChanged+"_"+entry.ID) != nil {
 		t.Fatal("expected segments_changed repair issue to be cleared")
 	}
+}
+
+func TestGetSegmentsConcurrentSupportedFeatures(t *testing.T) {
+	env := platformtest.NewEnv(t)
+	am, err := auth.New(env.Hass, auth.Options{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	user, err := am.CreateUser("Admin", []string{auth.GroupIDAdmin}, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	srv := httpapi.NewServer(env.Hass, &httpapi.ServerConfig{}, httpapi.Options{})
+	ws, err := wsapi.Setup(env.Hass, wsapi.Options{HTTP: srv, Auth: am})
+	if err != nil {
+		t.Fatal(err)
+	}
+	RegisterAPI(env.M, ws)
+	c := Setup(env.M)
+
+	v := &segVacuum{segs: []Segment{{ID: "1", Name: "Kitchen"}}}
+	v.Attr.UniqueID = new("v_race_uid")
+	sf := FeatureState | FeatureCleanArea
+	v.Attr.SupportedFeatures = &sf
+	if err := c.AddEntities(context.Background(), []entity.Entity{v}, false); err != nil {
+		t.Fatal(err)
+	}
+
+	var wg sync.WaitGroup
+	wg.Go(func() {
+		for i := range 40 {
+			f := FeatureState
+			if i%2 == 0 {
+				f |= FeatureCleanArea
+			}
+			v.Mutate(func() { v.Attr.SupportedFeatures = &f })
+		}
+	})
+	wg.Go(func() {
+		for range 20 {
+			done := make(chan struct{}, 1)
+			conn := ws.LocalConn(user, func([]byte) {
+				select {
+				case done <- struct{}{}:
+				default:
+				}
+			})
+			conn.Handle(pyval.DictOf("id", int64(1), "type", "vacuum/get_segments", "entity_id", v.EntityID()))
+			<-done
+			conn.CancelSubscriptions()
+		}
+	})
+	wg.Wait()
 }

@@ -4,6 +4,7 @@ package labs
 
 import (
 	"context"
+	"slices"
 	"sync"
 
 	"github.com/gonzalop/hago/internal/core"
@@ -137,7 +138,7 @@ func (l *Labs) Enabled(domain, key string) bool {
 func (l *Labs) update(domain, key string, on bool) error {
 	k := [2]string{domain, key}
 	l.mu.Lock()
-	if on && !l.enabled[k] {
+	if on && !l.enabled[k] && !slices.Contains(l.eorder, k) {
 		l.eorder = append(l.eorder, k)
 	}
 	l.enabled[k] = on

@@ -9,6 +9,7 @@ import (
 	"strconv"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"time"
 
 	"github.com/gonzalop/hago/internal/components/binarysensor"
@@ -109,6 +110,7 @@ type Integration struct {
 	o          Options
 	Components []string
 
+	reloadMu sync.Mutex
 	mu       sync.Mutex
 	sensors  []*Sensor
 	platform *entity.Platform
@@ -143,6 +145,8 @@ func Setup(o Options) *Integration {
 }
 
 func (in *Integration) sensorPlatform() *entity.Platform {
+	in.mu.Lock()
+	defer in.mu.Unlock()
 	if in.platform != nil {
 		return in.platform
 	}
@@ -189,6 +193,8 @@ func (in *Integration) Reload(ctx context.Context) {
 	if in.o.Load == nil {
 		return
 	}
+	in.reloadMu.Lock()
+	defer in.reloadMu.Unlock()
 	cfg, err := in.o.Load()
 	if err != nil {
 		if in.o.Log != nil {
@@ -250,7 +256,7 @@ type Sensor struct {
 
 	mu          sync.Mutex
 	samples     []sample
-	available   bool
+	available   atomic.Bool
 	extraAttrs  map[string]any
 	unsubChange func()
 	unsubReport func()
@@ -322,9 +328,7 @@ func newSensor(conf *pyval.Dict, opts Options) *Sensor {
 
 // Available reports whether the statistics sensor is available.
 func (s *Sensor) Available() bool {
-	s.mu.Lock()
-	defer s.mu.Unlock()
-	return s.available
+	return s.available.Load()
 }
 
 // AddedToHass initializes from recorder history (if available) and subscribes
@@ -452,7 +456,7 @@ func (s *Sensor) handleNewState(st *core.State, ts float64) {
 }
 
 func (s *Sensor) addStateLocked(st *core.State, ts float64) {
-	s.available = st.State != entity.StateUnavailable
+	s.available.Store(st.State != entity.StateUnavailable)
 	if st.State == entity.StateUnavailable {
 		s.extraAttrs[attrSourceValueValid] = nil
 		return

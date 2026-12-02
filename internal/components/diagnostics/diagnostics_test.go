@@ -13,6 +13,7 @@ import (
 	"github.com/gonzalop/hago/internal/configentries"
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/httpapi"
+	"github.com/gonzalop/hago/internal/pyval"
 	"github.com/gonzalop/hago/internal/registry"
 )
 
@@ -154,5 +155,71 @@ func TestDiagnosticsListGetAndDownload(t *testing.T) {
 	var se *httpapi.StatusError
 	if !errors.As(err, &se) || se.Code != http.StatusUnauthorized {
 		t.Fatalf("non-admin err = %v, want 401", err)
+	}
+
+	// Cross-entry device isolation: device from another entry returns 404.
+	entry2, err := entries.Add(context.Background(), configentries.NewEntry{
+		Domain: "sun",
+		Title:  "Sun 2",
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	req4 := httptest.NewRequest(http.MethodGet, "/api/diagnostics/config_entry/"+entry2.EntryID+"/device/"+dev.ID, nil)
+	req4.SetPathValue("d_type", "config_entry")
+	req4.SetPathValue("d_id", entry2.EntryID)
+	req4.SetPathValue("sub_type", "device")
+	req4.SetPathValue("sub_id", dev.ID)
+	req4 = httpapi.WithInfo(req4, &httpapi.RequestInfo{User: &testUser{admin: true}})
+	err = d.httpDownload(httptest.NewRecorder(), req4)
+	if !errors.As(err, &se) || se.Code != http.StatusNotFound {
+		t.Fatalf("cross-entry device err = %v, want 404", err)
+	}
+}
+
+func TestRedactDataPyvalAndSanitizeFilename(t *testing.T) {
+	in := pyval.DictOf(
+		"token", "secret",
+		"empty", "",
+		"nilval", nil,
+		"nested", pyval.DictOf("password", "pw", "keep", "ok"),
+		"list", pyval.NewList(pyval.DictOf("token", "s2"), "plain"),
+	)
+	out := RedactData(in, "token", "password", "empty", "nilval").(*pyval.Dict)
+	if v, _ := out.GetStr("token"); v != Redacted {
+		t.Fatalf("token = %v, want %q", v, Redacted)
+	}
+	if v, _ := out.GetStr("empty"); v != "" {
+		t.Fatalf("empty = %v, want empty string", v)
+	}
+	if v, ok := out.GetStr("nilval"); !ok || v != nil {
+		t.Fatalf("nilval = %v (%v), want nil", v, ok)
+	}
+	nested, _ := out.GetStr("nested")
+	nd := nested.(*pyval.Dict)
+	if v, _ := nd.GetStr("password"); v != Redacted {
+		t.Fatalf("nested.password = %v, want %q", v, Redacted)
+	}
+	if v, _ := nd.GetStr("keep"); v != "ok" {
+		t.Fatalf("nested.keep = %v, want ok", v)
+	}
+	listVal, _ := out.GetStr("list")
+	lst := listVal.(*pyval.List)
+	if v, _ := lst.Items[0].(*pyval.Dict).GetStr("token"); v != Redacted {
+		t.Fatalf("list[0].token = %v, want %q", v, Redacted)
+	}
+	if lst.Items[1] != "plain" {
+		t.Fatalf("list[1] = %v, want plain", lst.Items[1])
+	}
+	if RedactData((*pyval.Dict)(nil), "token") != nil {
+		t.Fatal("nil *pyval.Dict should return nil")
+	}
+	if RedactData((*pyval.List)(nil), "token") != nil {
+		t.Fatal("nil *pyval.List should return nil")
+	}
+
+	got := sanitizeFilename("a\"b\rc\nd/e\\f.json")
+	if got != "a_b_c_d_e_f.json" {
+		t.Fatalf("sanitizeFilename = %q, want a_b_c_d_e_f.json", got)
 	}
 }
