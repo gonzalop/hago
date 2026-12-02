@@ -505,3 +505,112 @@ entities:
 		t.Fatalf("custom profile not loaded properly: %+v", p)
 	}
 }
+
+func TestReadFrame6699Errors(t *testing.T) {
+	key := []byte(testLocalKey)
+	valid, err := encodeFrame6699(key, 1, cmdHeartBeat, []byte("ping"))
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Bad prefix.
+	badPrefix := bytes.Clone(valid)
+	badPrefix[0] ^= 0xff
+	if _, err := readFrame6699(bytes.NewReader(badPrefix), key, false); err == nil {
+		t.Fatal("expected error for bad prefix")
+	}
+
+	// Undersized bodyLen (< ivLen + gcmTagLen).
+	under := make([]byte, 4+headerLen6699)
+	binary.BigEndian.PutUint32(under[0:4], framePrefix6699)
+	binary.BigEndian.PutUint32(under[14:18], ivLen6699+gcmTagLen-1)
+	if _, err := readFrame6699(bytes.NewReader(under), key, false); err == nil {
+		t.Fatal("expected error for undersized bodyLen")
+	}
+
+	// Oversized bodyLen (> maxFrameBody).
+	over := make([]byte, 4+headerLen6699)
+	binary.BigEndian.PutUint32(over[0:4], framePrefix6699)
+	binary.BigEndian.PutUint32(over[14:18], maxFrameBody+1)
+	if _, err := readFrame6699(bytes.NewReader(over), key, false); err == nil {
+		t.Fatal("expected error for oversized bodyLen")
+	}
+
+	// Bad suffix.
+	badSuffix := bytes.Clone(valid)
+	badSuffix[len(badSuffix)-1] ^= 0xff
+	if _, err := readFrame6699(bytes.NewReader(badSuffix), key, false); err == nil {
+		t.Fatal("expected error for bad suffix")
+	}
+
+	// Tampered GCM tag.
+	badTag := bytes.Clone(valid)
+	badTag[len(badTag)-5] ^= 0x01
+	if _, err := readFrame6699(bytes.NewReader(badTag), key, false); err == nil {
+		t.Fatal("expected error for tampered GCM tag")
+	}
+}
+
+func TestHandshakeErrors(t *testing.T) {
+	key := []byte(testLocalKey)
+	cases := []struct {
+		name string
+		resp func(localNonce []byte) (cmd, retcode uint32, payload []byte)
+	}{
+		{
+			name: "bad_cmd",
+			resp: func(localNonce []byte) (uint32, uint32, []byte) {
+				p := append(make([]byte, 16), hmacSHA256(key, localNonce)...)
+				return cmdHeartBeat, 0, p
+			},
+		},
+		{
+			name: "nonzero_retcode",
+			resp: func(localNonce []byte) (uint32, uint32, []byte) {
+				p := append(make([]byte, 16), hmacSHA256(key, localNonce)...)
+				return cmdSessKeyNegResp, 1, p
+			},
+		},
+		{
+			name: "short_payload",
+			resp: func([]byte) (uint32, uint32, []byte) {
+				return cmdSessKeyNegResp, 0, make([]byte, 16)
+			},
+		},
+		{
+			name: "hmac_mismatch",
+			resp: func(localNonce []byte) (uint32, uint32, []byte) {
+				mac := hmacSHA256(key, localNonce)
+				mac[0] ^= 0xff
+				return cmdSessKeyNegResp, 0, append(make([]byte, 16), mac...)
+			},
+		},
+	}
+
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			c1, c2 := net.Pipe()
+			defer func() { _ = c1.Close(); _ = c2.Close() }()
+
+			go func() {
+				f, err := readFrame6699(c2, key, false)
+				if err != nil {
+					return
+				}
+				cmd, retcode, payload := tc.resp(f.payload)
+				plain := make([]byte, 4+len(payload))
+				binary.BigEndian.PutUint32(plain[:4], retcode)
+				copy(plain[4:], payload)
+				frame, err := encodeFrame6699(key, f.seqno, cmd, plain)
+				if err == nil {
+					_, _ = c2.Write(frame)
+				}
+			}()
+
+			cl := &client{conn: c1}
+			if err := cl.handshake(key); err == nil {
+				t.Fatalf("%s: expected handshake error, got nil", tc.name)
+			}
+		})
+	}
+}

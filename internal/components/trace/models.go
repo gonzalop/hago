@@ -136,6 +136,10 @@ func utc(tm time.Time) any {
 func (t *ActionTrace) ShortDict() *pyval.Dict {
 	t.mu.Lock()
 	defer t.mu.Unlock()
+	return t.shortDictLocked()
+}
+
+func (t *ActionTrace) shortDictLocked() *pyval.Dict {
 	if t.short != nil {
 		return t.short
 	}
@@ -169,14 +173,11 @@ func (t *ActionTrace) ShortDict() *pyval.Dict {
 // ExtendedDict is as_extended_dict.
 func (t *ActionTrace) ExtendedDict() *pyval.Dict {
 	t.mu.Lock()
+	defer t.mu.Unlock()
 	if t.ext != nil {
-		defer t.mu.Unlock()
 		return t.ext
 	}
-	t.mu.Unlock()
-	out := t.ShortDict().Copy()
-	t.mu.Lock()
-	defer t.mu.Unlock()
+	out := t.shortDictLocked().Copy()
 	traces := pyval.NewDict()
 	if t.trace != nil {
 		traces = t.trace.AsDict()

@@ -140,10 +140,10 @@ func (in *Integration) Reload() {
 	}
 
 	in.mu.Lock()
+	defer in.mu.Unlock()
+
 	old := in.commands
 	in.commands = nil
-	in.mu.Unlock()
-
 	if in.o.Hass != nil {
 		for _, svc := range old {
 			in.o.Hass.Services.Remove(Domain, svc)
@@ -152,7 +152,7 @@ func (in *Integration) Reload() {
 	if in.o.Issues != nil {
 		in.o.Issues.Delete(Domain, reservedReloadIssueID)
 	}
-	in.registerCommands(cmds)
+	in.registerCommandsLocked(cmds)
 }
 
 // Stop unregisters all shell_command services.
@@ -161,10 +161,10 @@ func (in *Integration) Stop() {
 		return
 	}
 	in.mu.Lock()
+	defer in.mu.Unlock()
+
 	cmds := in.commands
 	in.commands = nil
-	in.mu.Unlock()
-
 	for _, svc := range cmds {
 		in.o.Hass.Services.Remove(Domain, svc)
 	}
@@ -172,11 +172,15 @@ func (in *Integration) Stop() {
 }
 
 func (in *Integration) registerCommands(cmds map[string]string) {
+	in.mu.Lock()
+	defer in.mu.Unlock()
+	in.registerCommandsLocked(cmds)
+}
+
+func (in *Integration) registerCommandsLocked(cmds map[string]string) {
 	if in.o.Hass == nil || len(cmds) == 0 {
 		return
 	}
-	in.mu.Lock()
-	defer in.mu.Unlock()
 
 	for name, cmdStr := range cmds {
 		if name == ServiceReload {

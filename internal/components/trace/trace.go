@@ -86,10 +86,10 @@ type Traces struct {
 	engine *script.Engine
 	store  *storage.Store
 
-	mu       sync.Mutex
-	keys     []string
-	data     map[string]*buckets
-	restored bool
+	mu          sync.Mutex
+	keys        []string
+	data        map[string]*buckets
+	restoreOnce sync.Once
 }
 
 var shared sync.Map // *core.Hass -> *Traces
@@ -114,6 +114,7 @@ func Setup(h *core.Hass, ws *wsapi.API) *Traces {
 		t.registerCommands(ws)
 	}
 	h.Bus.ListenOnce(core.EventHomeAssistantStop, func(*core.Event) {
+		t.restore()
 		h.Log.Debug("Storing traces", "logger", logger)
 		if err := t.store.Save(t.saveData()); err != nil {
 			h.Log.Error("Error storing traces", "err", err, "logger", logger)
@@ -170,46 +171,41 @@ func (t *Traces) Store(tr *ActionTrace, stored int) {
 // restore is async_restore_traces: the saved traces load once, on first
 // use; the newest go first and the item's limit is kept.
 func (t *Traces) restore() {
-	t.mu.Lock()
-	if t.restored {
-		t.mu.Unlock()
-		return
-	}
-	t.restored = true
-	t.mu.Unlock()
-	data, err := t.store.Load()
-	if err != nil {
-		t.h.Log.Error("Error loading traces", "err", err, "logger", logger)
-		data = nil
-	}
-	saved, _ := data.(*pyval.Dict)
-	if saved == nil {
-		return
-	}
-	t.mu.Lock()
-	defer t.mu.Unlock()
-	for i := range saved.Len() {
-		k, v := saved.At(i)
-		key := pyval.Str(k)
-		l, _ := v.(*pyval.List)
-		if l == nil {
-			continue
+	t.restoreOnce.Do(func() {
+		data, err := t.store.Load()
+		if err != nil {
+			t.h.Log.Error("Error loading traces", "err", err, "logger", logger)
+			data = nil
 		}
-		for _, item := range slices.Backward(l.Items) {
-			rt, err := restore(item)
-			if err != nil {
-				t.h.Log.Error("Failed to restore trace", "err", err, "logger", logger)
+		saved, _ := data.(*pyval.Dict)
+		if saved == nil {
+			return
+		}
+		t.mu.Lock()
+		defer t.mu.Unlock()
+		for i := range saved.Len() {
+			k, v := saved.At(i)
+			key := pyval.Str(k)
+			l, _ := v.(*pyval.List)
+			if l == nil {
 				continue
 			}
-			if b, ok := t.data[key]; ok {
-				bk := b.bucket(rt.NotTriggered())
-				if bk.limit > 0 && len(bk.ids) >= bk.limit {
+			for _, item := range slices.Backward(l.Items) {
+				rt, err := restore(item)
+				if err != nil {
+					t.h.Log.Error("Failed to restore trace", "err", err, "logger", logger)
 					continue
 				}
+				if b, ok := t.data[key]; ok {
+					bk := b.bucket(rt.NotTriggered())
+					if bk.limit > 0 && len(bk.ids) >= bk.limit {
+						continue
+					}
+				}
+				t.bucketsLocked(rt.Key(), 0).bucket(rt.NotTriggered()).setFirst(rt)
 			}
-			t.bucketsLocked(rt.Key(), 0).bucket(rt.NotTriggered()).setFirst(rt)
 		}
-	}
+	})
 }
 
 // Get is async_get_trace: nil when there is none.

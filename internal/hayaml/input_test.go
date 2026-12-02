@@ -55,3 +55,30 @@ b:
 		t.Fatalf("Dump(FromPy(py)):\n got:\n%s\nwant:\n%s", dumped, wantDump)
 	}
 }
+
+func TestSubstituteCycleGuard(t *testing.T) {
+	// Cyclic list must return an error.
+	cycList := pyval.NewList()
+	cycList.Items = append(cycList.Items, cycList)
+	if _, err := Substitute(cycList, nil); err == nil {
+		t.Fatal("expected error for cyclic list")
+	}
+
+	// Cyclic dict must return an error.
+	cycDict := pyval.NewDict()
+	_ = cycDict.Set("self", cycDict)
+	if _, err := Substitute(cycDict, nil); err == nil {
+		t.Fatal("expected error for cyclic dict")
+	}
+
+	// Non-cyclic shared DAG alias must still succeed.
+	shared := pyval.NewList(&InputRef{Name: "x"})
+	dag := pyval.DictOf("a", shared, "b", shared)
+	out, err := Substitute(dag, pyval.DictOf("x", "ok"))
+	if err != nil {
+		t.Fatalf("shared non-cyclic DAG failed: %v", err)
+	}
+	if repr := pyval.Repr(out); repr != "{'a': ['ok'], 'b': ['ok']}" {
+		t.Fatalf("DAG Substitute = %s", repr)
+	}
+}

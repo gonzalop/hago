@@ -175,6 +175,7 @@ type Store struct {
 	data       any
 	dataFunc   func() any
 	stopTimer  func() bool
+	timerGen   uint64
 	timerWhen  time.Time
 	nextWrite  time.Time
 	finalHook  bool
@@ -412,8 +413,10 @@ func (s *Store) DelaySave(fn func() any, delay time.Duration) {
 }
 
 func (s *Store) scheduleLocked(when time.Time) {
+	s.timerGen++
+	gen := s.timerGen
 	s.timerWhen = when
-	s.stopTimer = s.afterFunc(when.Sub(s.now()), s.timerFired)
+	s.stopTimer = s.afterFunc(when.Sub(s.now()), func() { s.timerFired(gen) })
 }
 
 func (s *Store) cancelTimerLocked() {
@@ -421,11 +424,13 @@ func (s *Store) cancelTimerLocked() {
 		s.stopTimer()
 		s.stopTimer = nil
 	}
+	s.timerGen++
+	s.nextWrite = time.Time{}
 }
 
-func (s *Store) timerFired() {
+func (s *Store) timerFired(gen uint64) {
 	s.mu.Lock()
-	if s.stopTimer == nil {
+	if s.stopTimer == nil || s.timerGen != gen {
 		s.mu.Unlock()
 		return
 	}
@@ -436,6 +441,7 @@ func (s *Store) timerFired() {
 		return
 	}
 	s.stopTimer = nil
+	s.nextWrite = time.Time{}
 	if s.hass.State() == core.StateStopping {
 		s.ensureFinalWriteLocked()
 		s.mu.Unlock()

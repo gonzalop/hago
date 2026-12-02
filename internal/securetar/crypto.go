@@ -591,6 +591,7 @@ type secretstreamEncryptWriter struct {
 	dst           io.Writer
 	st            *secretstreamState
 	buf           []byte
+	out           []byte
 	plaintextSize uint64
 	closed        bool
 }
@@ -615,14 +616,16 @@ func (w *secretstreamEncryptWriter) Write(p []byte) (int, error) {
 	// Match Python: only flush full chunks when buffer strictly exceeds V3ChunkSize,
 	// preserving any final <=1 MiB tail for Close with tagFinal.
 	for len(w.buf) > V3ChunkSize {
-		ct, err := w.st.push(w.buf[:V3ChunkSize], nil, tagMessage)
+		ct, err := w.st.pushInto(w.out, w.buf[:V3ChunkSize], nil, tagMessage)
 		if err != nil {
 			return 0, err
 		}
+		w.out = ct
 		if _, err := w.dst.Write(ct); err != nil {
 			return 0, err
 		}
-		w.buf = w.buf[V3ChunkSize:]
+		n := copy(w.buf, w.buf[V3ChunkSize:])
+		w.buf = w.buf[:n]
 	}
 	return len(p), nil
 }
@@ -632,8 +635,9 @@ func (w *secretstreamEncryptWriter) Close() error {
 		return nil
 	}
 	w.closed = true
-	ct, err := w.st.push(w.buf, nil, tagFinal)
+	ct, err := w.st.pushInto(w.out, w.buf, nil, tagFinal)
 	w.buf = nil
+	w.out = nil
 	if err != nil {
 		return err
 	}
@@ -677,6 +681,10 @@ func newSecretstreamPush(key []byte) (header [V3HeaderSize]byte, st *secretstrea
 }
 
 func (st *secretstreamState) push(m, ad []byte, tag byte) ([]byte, error) {
+	return st.pushInto(nil, m, ad, tag)
+}
+
+func (st *secretstreamState) pushInto(dst, m, ad []byte, tag byte) ([]byte, error) {
 	c, err := chacha20.NewUnauthenticatedCipher(st.k[:], st.nonce[:])
 	if err != nil {
 		return nil, err
@@ -692,7 +700,13 @@ func (st *secretstreamState) push(m, ad []byte, tag byte) ([]byte, error) {
 	c.XORKeyStream(tagBlock[:], tagBlock[:])
 	encTag := tagBlock[0]
 
-	out := make([]byte, len(m)+V3ABytes)
+	need := len(m) + V3ABytes
+	var out []byte
+	if cap(dst) >= need {
+		out = dst[:need]
+	} else {
+		out = make([]byte, need)
+	}
 	out[0] = encTag
 	ciphertext := out[1 : 1+len(m)]
 	c.XORKeyStream(ciphertext, m)
@@ -801,14 +815,11 @@ func (st *secretstreamState) pull(in, ad []byte) ([]byte, byte, error) {
 }
 
 func (st *secretstreamState) incrementCounter(forceRekey bool) {
-	ctr := binary.LittleEndian.Uint32(st.nonce[:4])
-	ctr++
+	ctr := binary.LittleEndian.Uint32(st.nonce[:4]) + 1
+	binary.LittleEndian.PutUint32(st.nonce[:4], ctr)
 	if ctr == 0 || forceRekey {
 		st.rekey()
-		binary.LittleEndian.PutUint32(st.nonce[:4], 1)
-		return
 	}
-	binary.LittleEndian.PutUint32(st.nonce[:4], ctr)
 }
 
 func (st *secretstreamState) rekey() {

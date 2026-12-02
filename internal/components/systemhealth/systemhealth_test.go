@@ -32,6 +32,8 @@ func TestSystemHealthConcurrentTimeoutAndFormatting(t *testing.T) {
 	// stuck ignores ctx and triggers the 50ms timeout.
 	var active atomic.Int32
 	var maxActive atomic.Int32
+	var arrived atomic.Int32
+	barrier := make(chan struct{})
 	overlap := func(val string) InfoContext {
 		return func(context.Context) (*pyval.Dict, error) {
 			cur := active.Add(1)
@@ -41,7 +43,14 @@ func TestSystemHealthConcurrentTimeoutAndFormatting(t *testing.T) {
 					break
 				}
 			}
-			time.Sleep(25 * time.Millisecond)
+			if arrived.Add(1) == 2 {
+				close(barrier)
+			} else {
+				select {
+				case <-barrier:
+				case <-time.After(time.Second):
+				}
+			}
 			active.Add(-1)
 			return pyval.DictOf("status", val, "at", time.Date(2026, 11, 23, 12, 0, 0, 0, time.UTC)), nil
 		}

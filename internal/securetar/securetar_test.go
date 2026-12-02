@@ -4,6 +4,7 @@ import (
 	"archive/tar"
 	"bytes"
 	"crypto/rand"
+	"encoding/binary"
 	"encoding/hex"
 	"errors"
 	"io"
@@ -424,5 +425,95 @@ for fname, ver, pwd in [("py_v3.tar", 3, "PY-V3-KEY"), ("py_v2.tar", 2, "PY-V2-K
 		if !foundFile {
 			t.Fatalf("%s did not extract data/hello.txt", tc.file)
 		}
+	}
+}
+
+func TestV1DecryptAndV3Rekey(t *testing.T) {
+	// 1) V1 decryption path via OpenDecryptReader.
+	password := "V1-LEGACY-PASS"
+	keyCtx := NewRootKeyContext(password)
+	salt := []byte("0123456789abcdef")
+	rootKey := v2RootKey(password)
+	iv := v2IV(rootKey, salt)
+
+	plaintext := []byte("\x1f\x8b\x08legacy securetar v1 payload with padding")
+	var body bytes.Buffer
+	ew, err := newAESEncryptWriter(&body, rootKey, iv)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := ew.Write(plaintext); err != nil {
+		t.Fatal(err)
+	}
+	if err := ew.Close(); err != nil {
+		t.Fatal(err)
+	}
+
+	// Build v1 header: 16-byte salt (no magic) followed by AES-CBC ciphertext.
+	var v1Stream bytes.Buffer
+	v1Stream.Write(salt)
+	v1Stream.Write(body.Bytes())
+
+	dr, hdr, err := OpenDecryptReader(bytes.NewReader(v1Stream.Bytes()), int64(v1Stream.Len()), keyCtx)
+	if err != nil {
+		t.Fatalf("OpenDecryptReader v1: %v", err)
+	}
+	if hdr.Version != 1 {
+		t.Fatalf("hdr.Version = %d, want 1", hdr.Version)
+	}
+	got, err := io.ReadAll(dr)
+	if err != nil {
+		t.Fatalf("read v1: %v", err)
+	}
+	if !bytes.Equal(got, plaintext) {
+		t.Fatalf("v1 plaintext = %q, want %q", got, plaintext)
+	}
+
+	// 2) V3 secretstream tagRekey round-trip + libsodium counter-before-rekey verification.
+	var key [V3KeySize]byte
+	for i := range key {
+		key[i] = byte(i + 1)
+	}
+	ssHdr, enc, err := newSecretstreamPush(key[:])
+	if err != nil {
+		t.Fatal(err)
+	}
+	dec, err := newSecretstreamPull(ssHdr[:], key[:])
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Capture state right before a rekey push to verify nonce counter is incremented before rekey().
+	c1, err := enc.push([]byte("chunk-before-rekey"), nil, tagRekey)
+	if err != nil {
+		t.Fatal(err)
+	}
+	p1, tag1, err := dec.pull(c1, nil)
+	if err != nil || tag1 != tagRekey || string(p1) != "chunk-before-rekey" {
+		t.Fatalf("pull1: p=%q tag=%d err=%v", p1, tag1, err)
+	}
+	if binary.LittleEndian.Uint32(enc.nonce[:4]) != 1 {
+		t.Fatalf("counter after rekey = %d, want 1", binary.LittleEndian.Uint32(enc.nonce[:4]))
+	}
+	c2, err := enc.push([]byte("chunk-after-rekey"), nil, tagFinal)
+	if err != nil {
+		t.Fatal(err)
+	}
+	p2, tag2, err := dec.pull(c2, nil)
+	if err != nil || tag2 != tagFinal || string(p2) != "chunk-after-rekey" {
+		t.Fatalf("pull2: p=%q tag=%d err=%v", p2, tag2, err)
+	}
+
+	// Verify incrementCounter stores ctr++ in nonce[:4] BEFORE invoking rekey().
+	var st1, st2 secretstreamState
+	st1.k = key
+	binary.LittleEndian.PutUint32(st1.nonce[:4], 5)
+	st2 = st1
+	st1.incrementCounter(true)
+	// Reference libsodium order: store ctr=6, then rekey().
+	binary.LittleEndian.PutUint32(st2.nonce[:4], 6)
+	st2.rekey()
+	if st1.k != st2.k || st1.nonce != st2.nonce {
+		t.Fatalf("incrementCounter(true) did not store ctr++ before rekey()")
 	}
 }

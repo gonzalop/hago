@@ -114,16 +114,56 @@ func Setup(o Options) {
 }
 
 type searcher struct {
-	reg             *registry.Registries
-	entries         *configentries.Manager
-	automations     RefSource
-	scripts         RefSource
-	scenes          EntityMembers
-	groups          EntityMembers
-	persons         EntityMembers
-	includeDisabled bool
-	results         map[string]map[string]struct{}
-	seenScripts     map[string]bool
+	reg              *registry.Registries
+	entries          *configentries.Manager
+	automations      RefSource
+	scripts          RefSource
+	scenes           EntityMembers
+	groups           EntityMembers
+	persons          EntityMembers
+	includeDisabled  bool
+	results          map[string]map[string]struct{}
+	seenScripts      map[string]bool
+	entitiesLoaded   bool
+	allEntities      []*registry.EntityEntry
+	entitiesByArea   map[string][]*registry.EntityEntry
+	entitiesByDevice map[string][]*registry.EntityEntry
+}
+
+func (s *searcher) loadEntities() {
+	if s.entitiesLoaded {
+		return
+	}
+	s.entitiesLoaded = true
+	if s.reg == nil || s.reg.Entities == nil {
+		return
+	}
+	s.allEntities = s.reg.Entities.List()
+	s.entitiesByArea = make(map[string][]*registry.EntityEntry)
+	s.entitiesByDevice = make(map[string][]*registry.EntityEntry)
+	for _, e := range s.allEntities {
+		if e.AreaID != nil {
+			s.entitiesByArea[*e.AreaID] = append(s.entitiesByArea[*e.AreaID], e)
+		}
+		if e.DeviceID != nil {
+			s.entitiesByDevice[*e.DeviceID] = append(s.entitiesByDevice[*e.DeviceID], e)
+		}
+	}
+}
+
+func (s *searcher) entities() []*registry.EntityEntry {
+	s.loadEntities()
+	return s.allEntities
+}
+
+func (s *searcher) entitiesForArea(areaID string) []*registry.EntityEntry {
+	s.loadEntities()
+	return s.entitiesByArea[areaID]
+}
+
+func (s *searcher) entitiesForDevice(deviceID string) []*registry.EntityEntry {
+	s.loadEntities()
+	return s.entitiesByDevice[deviceID]
 }
 
 func (s *searcher) add(typ, id string) {
@@ -295,13 +335,7 @@ func (s *searcher) searchArea(areaID string, entryPoint bool) {
 		s.addAll("script", s.scripts.WithArea(areaID))
 	}
 	var entEntries []*registry.EntityEntry
-	if s.reg.Entities != nil {
-		for _, e := range s.reg.Entities.List() {
-			if e.AreaID != nil && *e.AreaID == areaID {
-				entEntries = append(entEntries, e)
-			}
-		}
-	}
+	entEntries = append(entEntries, s.entitiesForArea(areaID)...)
 	if s.reg.Devices != nil {
 		for _, d := range s.reg.Devices.EntriesForArea(areaID) {
 			s.add("device", d.ID)
@@ -309,19 +343,14 @@ func (s *searcher) searchArea(areaID string, entryPoint bool) {
 				s.add("config_entry", d.ConfigEntryID)
 			}
 			s.addRefsForDevice(d.ID)
-			if s.reg.Entities != nil {
-				for _, e := range s.reg.Entities.List() {
-					if e.DeviceID == nil || *e.DeviceID != d.ID {
-						continue
-					}
-					if !s.includeDisabled && e.DisabledBy != nil {
-						continue
-					}
-					if e.AreaID != nil {
-						continue
-					}
-					entEntries = append(entEntries, e)
+			for _, e := range s.entitiesForDevice(d.ID) {
+				if !s.includeDisabled && e.DisabledBy != nil {
+					continue
 				}
+				if e.AreaID != nil {
+					continue
+				}
+				entEntries = append(entEntries, e)
 			}
 		}
 	}
@@ -373,17 +402,12 @@ func (s *searcher) searchDevice(deviceID string, entryPoint bool) {
 		s.addAll("label", d.Labels)
 	}
 	s.addRefsForDevice(deviceID)
-	if s.reg.Entities != nil {
-		for _, e := range s.reg.Entities.List() {
-			if e.DeviceID == nil || *e.DeviceID != deviceID {
-				continue
-			}
-			if !s.includeDisabled && e.DisabledBy != nil {
-				continue
-			}
-			s.add("entity", e.EntityID)
-			s.searchEntity(e.EntityID, false)
+	for _, e := range s.entitiesForDevice(deviceID) {
+		if !s.includeDisabled && e.DisabledBy != nil {
+			continue
 		}
+		s.add("entity", e.EntityID)
+		s.searchEntity(e.EntityID, false)
 	}
 	if s.reg.Devices != nil {
 		for _, child := range s.reg.Devices.ListChildren() {
@@ -426,12 +450,10 @@ func (s *searcher) searchConfigEntry(entryID string) {
 			}
 		}
 	}
-	if s.reg.Entities != nil {
-		for _, e := range s.reg.Entities.List() {
-			if e.ConfigEntryID != nil && *e.ConfigEntryID == entryID {
-				s.add("entity", e.EntityID)
-				s.searchEntity(e.EntityID, false)
-			}
+	for _, e := range s.entities() {
+		if e.ConfigEntryID != nil && *e.ConfigEntryID == entryID {
+			s.add("entity", e.EntityID)
+			s.searchEntity(e.EntityID, false)
 		}
 	}
 }
@@ -443,12 +465,10 @@ func (s *searcher) searchIntegration(domain string) {
 			s.searchConfigEntry(e.EntryID)
 		}
 	}
-	if s.reg != nil && s.reg.Entities != nil {
-		for _, e := range s.reg.Entities.List() {
-			if e.Platform == domain {
-				s.add("entity", e.EntityID)
-				s.searchEntity(e.EntityID, false)
-			}
+	for _, e := range s.entities() {
+		if e.Platform == domain {
+			s.add("entity", e.EntityID)
+			s.searchEntity(e.EntityID, false)
 		}
 	}
 }
@@ -471,14 +491,12 @@ func (s *searcher) searchLabel(labelID string) {
 				}
 			}
 		}
-		if s.reg.Entities != nil {
-			for _, e := range s.reg.Entities.List() {
-				if slices.Contains(e.Labels, labelID) {
-					s.add("entity", e.EntityID)
-					s.resolveUpEntity(e.EntityID)
-					if dom, _, err := core.SplitEntityID(e.EntityID); err == nil && existAsEntity[dom] {
-						s.add(dom, e.EntityID)
-					}
+		for _, e := range s.entities() {
+			if slices.Contains(e.Labels, labelID) {
+				s.add("entity", e.EntityID)
+				s.resolveUpEntity(e.EntityID)
+				if dom, _, err := core.SplitEntityID(e.EntityID); err == nil && existAsEntity[dom] {
+					s.add(dom, e.EntityID)
 				}
 			}
 		}

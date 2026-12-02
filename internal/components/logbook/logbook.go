@@ -218,17 +218,19 @@ func setup(o Options) (*logbook, error) {
 	return lb, nil
 }
 
+var logMessageSchema = schema.NewDict(schema.PreventExtra,
+	schema.F(schema.Required("name"), schema.String),
+	schema.F(schema.Required("message"), schema.String),
+	schema.F(schema.Optional("domain"), schema.Slug),
+	schema.F(schema.Optional("entity_id"), entity.ID),
+)
+
 // logSchema is LOG_MESSAGE_SCHEMA.
 func logSchema(d *pyval.Dict) (*pyval.Dict, error) {
 	if d == nil {
 		d = pyval.NewDict()
 	}
-	v, err := schema.NewDict(schema.PreventExtra,
-		schema.F(schema.Required("name"), schema.String),
-		schema.F(schema.Required("message"), schema.String),
-		schema.F(schema.Optional("domain"), schema.Slug),
-		schema.F(schema.Optional("entity_id"), entity.ID),
-	).Validate(d)
+	v, err := logMessageSchema.Validate(d)
 	if err != nil {
 		return nil, err
 	}

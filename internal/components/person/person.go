@@ -110,14 +110,16 @@ type Person struct {
 	entity.Restore
 	editable bool
 
-	mu       sync.Mutex
-	config   *pyval.Dict
-	state    any
-	source   any
-	lat, lon any
-	gps      any
-	inZones  *pyval.List
-	unsub    func()
+	mu         sync.Mutex
+	config     *pyval.Dict
+	state      any
+	source     any
+	lat, lon   any
+	gps        any
+	inZones    *pyval.List
+	unsub      func()
+	unsubStart func()
+	removed    bool
 }
 
 // UnrecordedAttributes implements entity.UnrecordedAttributes
@@ -254,17 +256,31 @@ func (p *Person) updateState() {
 // track subscribes to the person's device trackers (_async_update_config).
 func (p *Person) track() {
 	p.mu.Lock()
-	if p.unsub != nil {
-		p.unsub()
-		p.unsub = nil
+	if p.removed {
+		p.mu.Unlock()
+		return
 	}
+	prev := p.unsub
+	p.unsub = nil
 	ids := p.trackerIDs()
 	p.mu.Unlock()
+	if prev != nil {
+		prev()
+	}
 	if len(ids) > 0 {
 		unsub := p.Hass().TrackStateChangeEvent(ids, func(*core.Event) { p.updateState() })
 		p.mu.Lock()
+		if p.removed {
+			p.mu.Unlock()
+			unsub()
+			return
+		}
+		displaced := p.unsub
 		p.unsub = unsub
 		p.mu.Unlock()
+		if displaced != nil {
+			displaced()
+		}
 	}
 	p.updateState()
 }
@@ -280,10 +296,17 @@ func (p *Person) AddedToHass(context.Context) error {
 	}
 	p.OnRemove(func() {
 		p.mu.Lock()
-		defer p.mu.Unlock()
-		if p.unsub != nil {
-			p.unsub()
-			p.unsub = nil
+		p.removed = true
+		unsub := p.unsub
+		p.unsub = nil
+		unsubStart := p.unsubStart
+		p.unsubStart = nil
+		p.mu.Unlock()
+		if unsub != nil {
+			unsub()
+		}
+		if unsubStart != nil {
+			unsubStart()
 		}
 	})
 	// Integrations are set up before hago starts; device trackers are
@@ -291,7 +314,15 @@ func (p *Person) AddedToHass(context.Context) error {
 	if p.Hass().State().IsRunning() {
 		p.track()
 	} else {
-		p.Hass().Bus.ListenOnce(core.EventHomeAssistantStart, func(*core.Event) { p.track() })
+		unsubStart := p.Hass().Bus.ListenOnce(core.EventHomeAssistantStart, func(*core.Event) { p.track() })
+		p.mu.Lock()
+		if p.removed {
+			p.mu.Unlock()
+			unsubStart()
+		} else {
+			p.unsubStart = unsubStart
+			p.mu.Unlock()
+		}
 		entity.Apply(p, p.extraAttrs)
 	}
 	return nil
@@ -488,7 +519,11 @@ func Setup(o Options) (*collection.Collection, error) {
 		uid := ev.Data.Value("user_id")
 		for _, p := range coll.Items() {
 			if p.Value("user_id") == uid {
-				_, _ = coll.Update(pyval.Str(p.Value("id")), pyval.DictOf("user_id", nil))
+				upd := pyval.DictOf("user_id", nil)
+				if dt := p.Value("device_trackers"); dt != nil {
+					_ = upd.Set("device_trackers", dt)
+				}
+				_, _ = coll.Update(pyval.Str(p.Value("id")), upd)
 			}
 		}
 	}, nil); err != nil {

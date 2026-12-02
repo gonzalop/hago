@@ -352,10 +352,28 @@ func (s *service) writeCache(cacheSubpath string, data []byte) {
 		return
 	}
 	p := filepath.Join(s.cacheDir, filepath.FromSlash(cacheSubpath))
-	if err := os.MkdirAll(filepath.Dir(p), 0o755); err != nil {
+	dir := filepath.Dir(p)
+	if err := os.MkdirAll(dir, 0o755); err != nil {
 		return
 	}
-	_ = os.WriteFile(p, data, 0o644)
+	tmp, err := os.CreateTemp(dir, ".brand-*.tmp")
+	if err != nil {
+		return
+	}
+	tmpName := tmp.Name()
+	if _, err := tmp.Write(data); err != nil {
+		_ = tmp.Close()
+		_ = os.Remove(tmpName)
+		return
+	}
+	if err := tmp.Close(); err != nil {
+		_ = os.Remove(tmpName)
+		return
+	}
+	_ = os.Chmod(tmpName, 0o644)
+	if err := os.Rename(tmpName, p); err != nil {
+		_ = os.Remove(tmpName)
+	}
 }
 
 func (s *service) fetchAndCache(cdnPath, cacheSubpath string) {
@@ -378,7 +396,10 @@ func (s *service) fetchAndCacheCtx(r *http.Request, cdnPath, cacheSubpath string
 	if err != nil {
 		return nil
 	}
-	defer func() { _ = resp.Body.Close() }()
+	defer func() {
+		_, _ = io.Copy(io.Discard, io.LimitReader(resp.Body, 4096))
+		_ = resp.Body.Close()
+	}()
 
 	if resp.StatusCode == http.StatusNotFound {
 		s.writeCache(cacheSubpath, nil)
@@ -387,8 +408,8 @@ func (s *service) fetchAndCacheCtx(r *http.Request, cdnPath, cacheSubpath string
 	if resp.StatusCode != http.StatusOK {
 		return nil
 	}
-	data, err := io.ReadAll(io.LimitReader(resp.Body, maxImageBytes))
-	if err != nil || len(data) == 0 {
+	data, err := io.ReadAll(io.LimitReader(resp.Body, maxImageBytes+1))
+	if err != nil || len(data) == 0 || len(data) > maxImageBytes {
 		return nil
 	}
 	s.writeCache(cacheSubpath, data)

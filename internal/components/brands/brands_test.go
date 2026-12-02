@@ -1,6 +1,7 @@
 package brands
 
 import (
+	"bytes"
 	"io"
 	"log/slog"
 	"net/http"
@@ -218,5 +219,58 @@ func TestBrandsStaleRefreshDeduplicated(t *testing.T) {
 	}
 	if got := hits.Load(); got != 1 {
 		t.Fatalf("CDN hits = %d, want 1", got)
+	}
+}
+
+func TestOversizedCDNImageRejected(t *testing.T) {
+	oversized := bytes.Repeat([]byte("A"), maxImageBytes+1)
+	cdn := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		_, _ = w.Write(oversized)
+	}))
+	defer cdn.Close()
+
+	svc := &service{
+		cdnURL:     cdn.URL,
+		client:     cdn.Client(),
+		cacheDir:   t.TempDir(),
+		mem:        map[string]cacheEntry{},
+		refreshing: map[string]struct{}{},
+	}
+	if got := svc.fetchAndCacheCtx(nil, "big/icon.png", "integrations/big/icon.png"); got != nil {
+		t.Fatalf("expected nil for oversized image, got %d bytes", len(got))
+	}
+	if _, ok := svc.mem["integrations/big/icon.png"]; ok {
+		t.Fatal("oversized image should not be cached")
+	}
+}
+
+func TestConcurrentDiskCacheWriteAtomic(t *testing.T) {
+	dir := t.TempDir()
+	svc := &service{
+		cacheDir:   dir,
+		mem:        map[string]cacheEntry{},
+		refreshing: map[string]struct{}{},
+	}
+	payloadA := bytes.Repeat([]byte("A"), 8192)
+	payloadB := bytes.Repeat([]byte("B"), 8192)
+
+	var wg sync.WaitGroup
+	for i := range 16 {
+		p := payloadA
+		if i%2 == 1 {
+			p = payloadB
+		}
+		wg.Go(func() {
+			svc.writeCache("integrations/demo/icon.png", p)
+		})
+	}
+	wg.Wait()
+
+	got, err := os.ReadFile(filepath.Join(dir, "integrations", "demo", "icon.png"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !bytes.Equal(got, payloadA) && !bytes.Equal(got, payloadB) {
+		t.Fatalf("disk cache file corrupted/interleaved (len=%d)", len(got))
 	}
 }

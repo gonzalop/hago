@@ -113,16 +113,15 @@ func (s *substituter) walk(obj any) (any, error) {
 		if x == nil {
 			return nil, nil
 		}
-		if out, ok := s.done[x]; ok {
-			return out, nil
-		}
 		if s.busy[x] {
 			return nil, fmt.Errorf("recursive list in YAML substitution")
+		}
+		if out, ok := s.done[x]; ok {
+			return out, nil
 		}
 		s.busy[x] = true
 		out := pyval.NewList()
 		out.Items = make([]any, len(x.Items))
-		s.done[x] = out
 		for i, v := range x.Items {
 			sv, err := s.walk(v)
 			if err != nil {
@@ -132,20 +131,20 @@ func (s *substituter) walk(obj any) (any, error) {
 			out.Items[i] = sv
 		}
 		delete(s.busy, x)
+		s.done[x] = out
 		return out, nil
 	case *pyval.Dict:
 		if x == nil {
 			return nil, nil
 		}
-		if out, ok := s.done[x]; ok {
-			return out, nil
-		}
 		if s.busy[x] {
 			return nil, fmt.Errorf("recursive dict in YAML substitution")
 		}
+		if out, ok := s.done[x]; ok {
+			return out, nil
+		}
 		s.busy[x] = true
 		out := pyval.NewDict()
-		s.done[x] = out
 		for i := range x.Len() {
 			k, v := x.At(i)
 			sv, err := s.walk(v)
@@ -159,6 +158,7 @@ func (s *substituter) walk(obj any) (any, error) {
 			}
 		}
 		delete(s.busy, x)
+		s.done[x] = out
 		return out, nil
 	}
 	return obj, nil
