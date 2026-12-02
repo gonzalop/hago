@@ -37,6 +37,7 @@ import (
 	"github.com/gonzalop/hago/internal/components/camera"
 	configcomp "github.com/gonzalop/hago/internal/components/config"
 	"github.com/gonzalop/hago/internal/components/counter"
+	"github.com/gonzalop/hago/internal/components/derivative"
 	"github.com/gonzalop/hago/internal/components/deviceautomation"
 	"github.com/gonzalop/hago/internal/components/diagnostics"
 	"github.com/gonzalop/hago/internal/components/energy"
@@ -54,6 +55,7 @@ import (
 	"github.com/gonzalop/hago/internal/components/inputnumber"
 	"github.com/gonzalop/hago/internal/components/inputselect"
 	"github.com/gonzalop/hago/internal/components/inputtext"
+	"github.com/gonzalop/hago/internal/components/integration"
 	"github.com/gonzalop/hago/internal/components/labs"
 	"github.com/gonzalop/hago/internal/components/localcalendar"
 	"github.com/gonzalop/hago/internal/components/logbook"
@@ -91,6 +93,7 @@ import (
 	"github.com/gonzalop/hago/internal/components/timer"
 	tracecomp "github.com/gonzalop/hago/internal/components/trace"
 	"github.com/gonzalop/hago/internal/components/tuyalocal"
+	"github.com/gonzalop/hago/internal/components/utilitymeter"
 	"github.com/gonzalop/hago/internal/components/vacuum"
 	"github.com/gonzalop/hago/internal/components/weather"
 	"github.com/gonzalop/hago/internal/components/webhook"
@@ -892,6 +895,48 @@ func Start(o Options) (*Instance, error) {
 			}
 			return si
 		}
+		var intHelper *integration.Integration
+		setupIntegration := func() *integration.Integration {
+			if intHelper != nil {
+				return intHelper
+			}
+			var nowFn func() time.Time
+			if o.Clock != nil {
+				nowFn = o.Clock.Now
+			}
+			ii := integration.Setup(integration.Options{
+				Entities: m,
+				Log:      o.Log,
+				Now:      nowFn,
+			})
+			intHelper = ii
+			h.Bus.ListenOnce(core.EventHomeAssistantStop, func(*core.Event) { ii.Stop() })
+			if booted {
+				cfg.Components().Add(integration.Domain)
+			} else {
+				extra = append(extra, integration.Domain)
+			}
+			return ii
+		}
+		var derivHelper *derivative.Integration
+		setupDerivative := func() *derivative.Integration {
+			if derivHelper != nil {
+				return derivHelper
+			}
+			di := derivative.Setup(derivative.Options{
+				Entities: m,
+				Load:     loadYAML,
+				Log:      o.Log,
+			})
+			derivHelper = di
+			h.Bus.ListenOnce(core.EventHomeAssistantStop, func(*core.Event) { di.Stop() })
+			if booted {
+				cfg.Components().Add(derivative.Domain)
+			} else {
+				extra = append(extra, derivative.Domain)
+			}
+			return di
+		}
 		comps, err := platforms.Setup(platforms.Options{Entities: m, Auth: am, Config: yamlCfg, Load: loadYAML,
 			Issues: reg.Issues, Log: o.Log, NotifySetupError: notifications.NotifySetupError, Template: setupTemplate,
 			Rest: func(ctx context.Context, domain string, cfg *pyval.Dict) error {
@@ -902,6 +947,12 @@ func Start(o Options) (*Instance, error) {
 			},
 			Statistics: func(ctx context.Context, cfg *pyval.Dict) error {
 				return setupStatistics().AddPlatform(ctx, cfg)
+			},
+			Integration: func(ctx context.Context, cfg *pyval.Dict) error {
+				return setupIntegration().AddPlatform(ctx, cfg)
+			},
+			Derivative: func(ctx context.Context, cfg *pyval.Dict) error {
+				return setupDerivative().AddPlatform(ctx, cfg)
 			}})
 		if err != nil {
 			in.Stop(context.Background())
@@ -1102,6 +1153,40 @@ func Start(o Options) (*Instance, error) {
 			Uploads:       uploads,
 			Log:           o.Log,
 		})
+		var helperNowFn func() time.Time
+		if o.Clock != nil {
+			helperNowFn = o.Clock.Now
+		}
+		integration.Register(integration.FlowOptions{
+			Hass:          h,
+			Entities:      m,
+			ConfigEntries: entries,
+			Log:           o.Log,
+			Now:           helperNowFn,
+		})
+		derivative.Register(derivative.FlowOptions{
+			Hass:          h,
+			Entities:      m,
+			ConfigEntries: entries,
+			Log:           o.Log,
+		})
+		umInt := utilitymeter.New(utilitymeter.Options{
+			Hass:          h,
+			Entities:      m,
+			ConfigEntries: entries,
+			Config:        yamlCfg,
+			Log:           o.Log,
+		})
+		umInt.Register()
+		h.Bus.ListenOnce(core.EventHomeAssistantStop, func(*core.Event) { umInt.Stop() })
+		if utilitymeter.HasConfig(yamlCfg) {
+			if err := umInt.SetupYAML(context.Background()); err != nil {
+				o.Log.Error("utility_meter setup failed", "err", err)
+				notifications.NotifySetupError(utilitymeter.Domain, "")
+			} else {
+				extra = append(extra, utilitymeter.Domain)
+			}
+		}
 		tasmota.Register(tasmota.Options{
 			Hass:          h,
 			MQTT:          in.MQTT,

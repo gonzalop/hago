@@ -26,12 +26,14 @@ import (
 	"github.com/gonzalop/hago/internal/components/cover"
 	"github.com/gonzalop/hago/internal/components/date"
 	"github.com/gonzalop/hago/internal/components/datetime"
+	"github.com/gonzalop/hago/internal/components/derivative"
 	"github.com/gonzalop/hago/internal/components/devicetracker"
 	"github.com/gonzalop/hago/internal/components/event"
 	"github.com/gonzalop/hago/internal/components/fan"
 	"github.com/gonzalop/hago/internal/components/group"
 	"github.com/gonzalop/hago/internal/components/humidifier"
 	"github.com/gonzalop/hago/internal/components/image"
+	"github.com/gonzalop/hago/internal/components/integration"
 	"github.com/gonzalop/hago/internal/components/lawnmower"
 	"github.com/gonzalop/hago/internal/components/light"
 	"github.com/gonzalop/hago/internal/components/lock"
@@ -183,6 +185,26 @@ func Check(c *config.Config, domain string) []Entry {
 			}
 		case e.Platform == statistics.Domain:
 			e.Kind = NoModule
+		case e.Platform == integration.Domain && integration.HasPlatform(domain):
+			pv, err := integration.ValidatePlatform(e.Config)
+			if err != nil {
+				e.Kind, e.Err = Invalid, err
+			} else {
+				e.Kind = Valid
+				e.Config = pv
+			}
+		case e.Platform == integration.Domain:
+			e.Kind = NoModule
+		case e.Platform == derivative.Domain && derivative.HasPlatform(domain):
+			pv, err := derivative.ValidatePlatform(e.Config)
+			if err != nil {
+				e.Kind, e.Err = Invalid, err
+			} else {
+				e.Kind = Valid
+				e.Config = pv
+			}
+		case e.Platform == derivative.Domain:
+			e.Kind = NoModule
 		case e.Platform == switchcomp.Domain && switchcomp.HasPlatform(domain):
 			pv, err := switchcomp.ValidateLightPlatform(e.Config)
 			if err != nil {
@@ -245,6 +267,10 @@ type Options struct {
 	Rest func(ctx context.Context, domain string, cfg *pyval.Dict) error
 	// Statistics adds a validated statistics platform entry, setting up statistics if needed.
 	Statistics func(ctx context.Context, cfg *pyval.Dict) error
+	// Integration adds a validated integration platform entry, setting up integration if needed.
+	Integration func(ctx context.Context, cfg *pyval.Dict) error
+	// Derivative adds a validated derivative platform entry, setting up derivative if needed.
+	Derivative func(ctx context.Context, cfg *pyval.Dict) error
 }
 
 // Setup sets up the entity domains with a section in the config, in
@@ -342,6 +368,28 @@ func setupDomain(o Options, domain string) ([]string, error) {
 					}
 				}
 				if full := statistics.Domain + "." + domain; !slices.Contains(comps, full) {
+					comps = append(comps, full)
+				}
+				continue
+			}
+			if e.Platform == integration.Domain {
+				if o.Integration != nil {
+					if err := o.Integration(context.Background(), e.Config); err != nil {
+						return nil, err
+					}
+				}
+				if full := integration.Domain + "." + domain; !slices.Contains(comps, full) {
+					comps = append(comps, full)
+				}
+				continue
+			}
+			if e.Platform == derivative.Domain {
+				if o.Derivative != nil {
+					if err := o.Derivative(context.Background(), e.Config); err != nil {
+						return nil, err
+					}
+				}
+				if full := derivative.Domain + "." + domain; !slices.Contains(comps, full) {
 					comps = append(comps, full)
 				}
 				continue

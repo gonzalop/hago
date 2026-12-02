@@ -113,6 +113,9 @@ aws
 shell_command
 prometheus
 local_calendar
+integration
+derivative
+utility_meter
 
 # Purpose-specific trigger/condition domains
 battery

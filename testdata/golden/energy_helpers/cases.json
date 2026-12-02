@@ -1,0 +1,671 @@
+{
+  "base_time": "2026-06-15T10:00:00+00:00",
+  "cases": [
+    {
+      "helper": "integration",
+      "name": "integration_trapezoidal_power_kwh",
+      "steps": [
+        {
+          "at_s": 0,
+          "snap": {
+            "attributes": {
+              "device_class": "energy",
+              "friendly_name": "Energy Trapezoidal",
+              "source": "sensor.power",
+              "state_class": "total",
+              "unit_of_measurement": "kWh"
+            },
+            "entity_id": "sensor.energy_trapezoidal",
+            "state": "unknown"
+          }
+        },
+        {
+          "at_s": 1800,
+          "set": "1000",
+          "snap": {
+            "attributes": {
+              "device_class": "energy",
+              "friendly_name": "Energy Trapezoidal",
+              "source": "sensor.power",
+              "state_class": "total",
+              "unit_of_measurement": "kWh"
+            },
+            "entity_id": "sensor.energy_trapezoidal",
+            "state": "0.250"
+          }
+        },
+        {
+          "at_s": 3600,
+          "set": "2000",
+          "snap": {
+            "attributes": {
+              "device_class": "energy",
+              "friendly_name": "Energy Trapezoidal",
+              "source": "sensor.power",
+              "state_class": "total",
+              "unit_of_measurement": "kWh"
+            },
+            "entity_id": "sensor.energy_trapezoidal",
+            "state": "1.000"
+          }
+        },
+        {
+          "at_s": 4500,
+          "set": "unavailable",
+          "snap": {
+            "attributes": {
+              "device_class": "energy",
+              "friendly_name": "Energy Trapezoidal",
+              "state_class": "total",
+              "unit_of_measurement": "kWh"
+            },
+            "entity_id": "sensor.energy_trapezoidal",
+            "state": "unavailable"
+          }
+        },
+        {
+          "at_s": 5400,
+          "set": "500",
+          "snap": {
+            "attributes": {
+              "device_class": "energy",
+              "friendly_name": "Energy Trapezoidal",
+              "source": "sensor.power",
+              "state_class": "total",
+              "unit_of_measurement": "kWh"
+            },
+            "entity_id": "sensor.energy_trapezoidal",
+            "state": "1.000"
+          }
+        },
+        {
+          "at_s": 7200,
+          "set": "500",
+          "snap": {
+            "attributes": {
+              "device_class": "energy",
+              "friendly_name": "Energy Trapezoidal",
+              "source": "sensor.power",
+              "state_class": "total",
+              "unit_of_measurement": "kWh"
+            },
+            "entity_id": "sensor.energy_trapezoidal",
+            "state": "1.250"
+          }
+        }
+      ]
+    },
+    {
+      "helper": "integration",
+      "name": "integration_left_vs_right",
+      "steps": [
+        {
+          "at_s": 3600,
+          "left": {
+            "attributes": {
+              "device_class": "energy",
+              "friendly_name": "Int Left",
+              "source": "sensor.load",
+              "state_class": "total",
+              "unit_of_measurement": "Wh"
+            },
+            "entity_id": "sensor.int_left",
+            "state": "100.000"
+          },
+          "right": {
+            "attributes": {
+              "device_class": "energy",
+              "friendly_name": "Int Right",
+              "source": "sensor.load",
+              "state_class": "total",
+              "unit_of_measurement": "Wh"
+            },
+            "entity_id": "sensor.int_right",
+            "state": "300.000"
+          },
+          "set": "300"
+        },
+        {
+          "at_s": 5400,
+          "left": {
+            "attributes": {
+              "device_class": "energy",
+              "friendly_name": "Int Left",
+              "source": "sensor.load",
+              "state_class": "total",
+              "unit_of_measurement": "Wh"
+            },
+            "entity_id": "sensor.int_left",
+            "state": "250.000"
+          },
+          "right": {
+            "attributes": {
+              "device_class": "energy",
+              "friendly_name": "Int Right",
+              "source": "sensor.load",
+              "state_class": "total",
+              "unit_of_measurement": "Wh"
+            },
+            "entity_id": "sensor.int_right",
+            "state": "300.000"
+          },
+          "set": "0"
+        }
+      ]
+    },
+    {
+      "helper": "integration",
+      "name": "integration_unit_cancellation",
+      "snap": {
+        "attributes": {
+          "friendly_name": "Distance Traveled",
+          "icon": "mdi:chart-histogram",
+          "source": "sensor.speed",
+          "state_class": "total",
+          "unit_of_measurement": "km"
+        },
+        "entity_id": "sensor.distance_traveled",
+        "state": "35.00"
+      }
+    },
+    {
+      "helper": "derivative",
+      "name": "derivative_energy_to_power_window",
+      "steps": [
+        {
+          "at_s": 0,
+          "snap": {
+            "attributes": {
+              "device_class": "power",
+              "friendly_name": "Power From Energy",
+              "source": "sensor.energy",
+              "state_class": "measurement",
+              "unit_of_measurement": "kW"
+            },
+            "entity_id": "sensor.power_from_energy",
+            "state": "0.00"
+          }
+        },
+        {
+          "at_s": 1800,
+          "set": "11",
+          "snap": {
+            "attributes": {
+              "device_class": "power",
+              "friendly_name": "Power From Energy",
+              "source": "sensor.energy",
+              "state_class": "measurement",
+              "unit_of_measurement": "kW"
+            },
+            "entity_id": "sensor.power_from_energy",
+            "state": "1.00"
+          }
+        },
+        {
+          "at_s": 3600,
+          "set": "13",
+          "snap": {
+            "attributes": {
+              "device_class": "power",
+              "friendly_name": "Power From Energy",
+              "source": "sensor.energy",
+              "state_class": "measurement",
+              "unit_of_measurement": "kW"
+            },
+            "entity_id": "sensor.power_from_energy",
+            "state": "3.00"
+          }
+        },
+        {
+          "at_s": 4200,
+          "set": "1",
+          "snap": {
+            "attributes": {
+              "device_class": "power",
+              "friendly_name": "Power From Energy",
+              "source": "sensor.energy",
+              "state_class": "measurement",
+              "unit_of_measurement": "kW"
+            },
+            "entity_id": "sensor.power_from_energy",
+            "state": "3.00"
+          }
+        },
+        {
+          "at_s": 4800,
+          "set": "unavailable",
+          "snap": {
+            "attributes": {
+              "device_class": "power",
+              "friendly_name": "Power From Energy",
+              "state_class": "measurement",
+              "unit_of_measurement": "kW"
+            },
+            "entity_id": "sensor.power_from_energy",
+            "state": "unavailable"
+          }
+        },
+        {
+          "at_s": 5400,
+          "set": "15",
+          "snap": {
+            "attributes": {
+              "device_class": "power",
+              "friendly_name": "Power From Energy",
+              "source": "sensor.energy",
+              "state_class": "measurement",
+              "unit_of_measurement": "kW"
+            },
+            "entity_id": "sensor.power_from_energy",
+            "state": "4.00"
+          }
+        }
+      ]
+    },
+    {
+      "helper": "derivative",
+      "name": "derivative_generic_unit_per_min",
+      "snap": {
+        "attributes": {
+          "friendly_name": "Temp Rate",
+          "source": "sensor.temp",
+          "state_class": "measurement",
+          "unit_of_measurement": "\u00b0C/min"
+        },
+        "entity_id": "sensor.temp_rate",
+        "state": "1.500"
+      }
+    },
+    {
+      "helper": "utility_meter",
+      "name": "utility_meter_single_tariff_daily",
+      "steps": [
+        {
+          "op": "init",
+          "snap": {
+            "attributes": {
+              "friendly_name": "Daily Energy",
+              "last_period": "0",
+              "last_reset": "2026-06-15T10:00:00+00:00",
+              "last_valid_state": "None",
+              "next_reset": "2026-06-16T00:00:00-07:00",
+              "state_class": "total_increasing",
+              "status": "collecting"
+            },
+            "entity_id": "sensor.daily_energy",
+            "state": "unknown"
+          }
+        },
+        {
+          "op": "set_105.5",
+          "snap": {
+            "attributes": {
+              "device_class": "energy",
+              "friendly_name": "Daily Energy",
+              "last_period": "0",
+              "last_reset": "2026-06-15T10:00:00+00:00",
+              "last_valid_state": "105.5",
+              "next_reset": "2026-06-16T00:00:00-07:00",
+              "state_class": "total_increasing",
+              "status": "collecting",
+              "unit_of_measurement": "kWh"
+            },
+            "entity_id": "sensor.daily_energy",
+            "state": "5.5"
+          }
+        },
+        {
+          "op": "set_110.25",
+          "snap": {
+            "attributes": {
+              "device_class": "energy",
+              "friendly_name": "Daily Energy",
+              "last_period": "0",
+              "last_reset": "2026-06-15T10:00:00+00:00",
+              "last_valid_state": "110.25",
+              "next_reset": "2026-06-16T00:00:00-07:00",
+              "state_class": "total_increasing",
+              "status": "collecting",
+              "unit_of_measurement": "kWh"
+            },
+            "entity_id": "sensor.daily_energy",
+            "state": "10.25"
+          }
+        },
+        {
+          "op": "set_108.0",
+          "snap": {
+            "attributes": {
+              "device_class": "energy",
+              "friendly_name": "Daily Energy",
+              "last_period": "0",
+              "last_reset": "2026-06-15T10:00:00+00:00",
+              "last_valid_state": "108.0",
+              "next_reset": "2026-06-16T00:00:00-07:00",
+              "state_class": "total_increasing",
+              "status": "collecting",
+              "unit_of_measurement": "kWh"
+            },
+            "entity_id": "sensor.daily_energy",
+            "state": "10.25"
+          }
+        },
+        {
+          "op": "calibrate",
+          "snap": {
+            "attributes": {
+              "device_class": "energy",
+              "friendly_name": "Daily Energy",
+              "last_period": "0",
+              "last_reset": "2026-06-15T10:00:00+00:00",
+              "last_valid_state": "108.0",
+              "next_reset": "2026-06-16T00:00:00-07:00",
+              "state_class": "total_increasing",
+              "status": "collecting",
+              "unit_of_measurement": "kWh"
+            },
+            "entity_id": "sensor.daily_energy",
+            "state": "200.5"
+          }
+        },
+        {
+          "op": "reset",
+          "snap": {
+            "attributes": {
+              "device_class": "energy",
+              "friendly_name": "Daily Energy",
+              "last_period": "200.5",
+              "last_reset": "2026-06-15T10:00:00+00:00",
+              "last_valid_state": "108.0",
+              "next_reset": "2026-06-16T00:00:00-07:00",
+              "state_class": "total_increasing",
+              "status": "collecting",
+              "unit_of_measurement": "kWh"
+            },
+            "entity_id": "sensor.daily_energy",
+            "state": "0"
+          }
+        }
+      ]
+    },
+    {
+      "helper": "utility_meter",
+      "name": "utility_meter_multi_tariff",
+      "steps": [
+        {
+          "offpeak": {
+            "attributes": {
+              "friendly_name": "Monthly Grid offpeak",
+              "last_period": "0",
+              "last_reset": "2026-06-15T10:00:00+00:00",
+              "last_valid_state": "None",
+              "next_reset": "2026-07-03T00:00:00-07:00",
+              "state_class": "total_increasing",
+              "status": "paused",
+              "tariff": "offpeak"
+            },
+            "entity_id": "sensor.monthly_grid_offpeak",
+            "state": "unknown"
+          },
+          "op": "init",
+          "peak": {
+            "attributes": {
+              "friendly_name": "Monthly Grid peak",
+              "last_period": "0",
+              "last_reset": "2026-06-15T10:00:00+00:00",
+              "last_valid_state": "None",
+              "next_reset": "2026-07-03T00:00:00-07:00",
+              "state_class": "total_increasing",
+              "status": "collecting",
+              "tariff": "peak"
+            },
+            "entity_id": "sensor.monthly_grid_peak",
+            "state": "unknown"
+          },
+          "select": {
+            "attributes": {
+              "friendly_name": "Monthly Grid",
+              "options": [
+                "peak",
+                "offpeak"
+              ]
+            },
+            "entity_id": "select.monthly_grid",
+            "state": "peak"
+          }
+        },
+        {
+          "offpeak": {
+            "attributes": {
+              "device_class": "energy",
+              "friendly_name": "Monthly Grid offpeak",
+              "last_period": "0",
+              "last_reset": "2026-06-15T10:00:00+00:00",
+              "last_valid_state": "None",
+              "next_reset": "2026-07-03T00:00:00-07:00",
+              "state_class": "total_increasing",
+              "status": "paused",
+              "tariff": "offpeak",
+              "unit_of_measurement": "kWh"
+            },
+            "entity_id": "sensor.monthly_grid_offpeak",
+            "state": "0"
+          },
+          "op": "set_55",
+          "peak": {
+            "attributes": {
+              "device_class": "energy",
+              "friendly_name": "Monthly Grid peak",
+              "last_period": "0",
+              "last_reset": "2026-06-15T10:00:00+00:00",
+              "last_valid_state": "55",
+              "next_reset": "2026-07-03T00:00:00-07:00",
+              "state_class": "total_increasing",
+              "status": "collecting",
+              "tariff": "peak",
+              "unit_of_measurement": "kWh"
+            },
+            "entity_id": "sensor.monthly_grid_peak",
+            "state": "5"
+          }
+        },
+        {
+          "offpeak": {
+            "attributes": {
+              "device_class": "energy",
+              "friendly_name": "Monthly Grid offpeak",
+              "last_period": "0",
+              "last_reset": "2026-06-15T10:00:00+00:00",
+              "last_valid_state": "62",
+              "next_reset": "2026-07-03T00:00:00-07:00",
+              "state_class": "total_increasing",
+              "status": "collecting",
+              "tariff": "offpeak",
+              "unit_of_measurement": "kWh"
+            },
+            "entity_id": "sensor.monthly_grid_offpeak",
+            "state": "7"
+          },
+          "op": "switch_offpeak_set_62",
+          "peak": {
+            "attributes": {
+              "device_class": "energy",
+              "friendly_name": "Monthly Grid peak",
+              "last_period": "0",
+              "last_reset": "2026-06-15T10:00:00+00:00",
+              "last_valid_state": "None",
+              "next_reset": "2026-07-03T00:00:00-07:00",
+              "state_class": "total_increasing",
+              "status": "paused",
+              "tariff": "peak",
+              "unit_of_measurement": "kWh"
+            },
+            "entity_id": "sensor.monthly_grid_peak",
+            "state": "5"
+          },
+          "select": {
+            "attributes": {
+              "friendly_name": "Monthly Grid",
+              "options": [
+                "peak",
+                "offpeak"
+              ]
+            },
+            "entity_id": "select.monthly_grid",
+            "state": "offpeak"
+          }
+        },
+        {
+          "offpeak": {
+            "attributes": {
+              "device_class": "energy",
+              "friendly_name": "Monthly Grid offpeak",
+              "last_period": "7",
+              "last_reset": "2026-06-15T10:00:00+00:00",
+              "last_valid_state": "62",
+              "next_reset": "2026-07-03T00:00:00-07:00",
+              "state_class": "total_increasing",
+              "status": "collecting",
+              "tariff": "offpeak",
+              "unit_of_measurement": "kWh"
+            },
+            "entity_id": "sensor.monthly_grid_offpeak",
+            "state": "0"
+          },
+          "op": "reset_select",
+          "peak": {
+            "attributes": {
+              "device_class": "energy",
+              "friendly_name": "Monthly Grid peak",
+              "last_period": "5",
+              "last_reset": "2026-06-15T10:00:00+00:00",
+              "last_valid_state": "None",
+              "next_reset": "2026-07-03T00:00:00-07:00",
+              "state_class": "total_increasing",
+              "status": "paused",
+              "tariff": "peak",
+              "unit_of_measurement": "kWh"
+            },
+            "entity_id": "sensor.monthly_grid_peak",
+            "state": "0"
+          }
+        }
+      ]
+    },
+    {
+      "helper": "utility_meter",
+      "name": "utility_meter_delta_net_cron_always_avail",
+      "steps": [
+        {
+          "op": "delta_4.5",
+          "snap": {
+            "attributes": {
+              "device_class": "energy",
+              "friendly_name": "Net Meter",
+              "last_period": "0",
+              "last_reset": "2026-06-15T10:00:00+00:00",
+              "last_valid_state": "4.5",
+              "next_reset": "2026-07-01T00:00:00-07:00",
+              "state_class": "total",
+              "status": "collecting",
+              "unit_of_measurement": "kWh"
+            },
+            "entity_id": "sensor.net_meter",
+            "state": "4.5"
+          }
+        },
+        {
+          "op": "delta_-1.5",
+          "snap": {
+            "attributes": {
+              "device_class": "energy",
+              "friendly_name": "Net Meter",
+              "last_period": "0",
+              "last_reset": "2026-06-15T10:00:00+00:00",
+              "last_valid_state": "-1.5",
+              "next_reset": "2026-07-01T00:00:00-07:00",
+              "state_class": "total",
+              "status": "collecting",
+              "unit_of_measurement": "kWh"
+            },
+            "entity_id": "sensor.net_meter",
+            "state": "3.0"
+          }
+        },
+        {
+          "op": "unavailable",
+          "snap": {
+            "attributes": {
+              "device_class": "energy",
+              "friendly_name": "Net Meter",
+              "last_period": "0",
+              "last_reset": "2026-06-15T10:00:00+00:00",
+              "last_valid_state": "-1.5",
+              "next_reset": "2026-07-01T00:00:00-07:00",
+              "state_class": "total",
+              "status": "collecting",
+              "unit_of_measurement": "kWh"
+            },
+            "entity_id": "sensor.net_meter",
+            "state": "3.0"
+          }
+        }
+      ]
+    },
+    {
+      "helper": "utility_meter",
+      "name": "utility_meter_periodically_resetting_false",
+      "steps": [
+        {
+          "op": "set_12",
+          "snap": {
+            "attributes": {
+              "device_class": "energy",
+              "friendly_name": "Non Resetting",
+              "last_period": "0",
+              "last_reset": "2026-06-15T10:00:00+00:00",
+              "last_valid_state": "12",
+              "state_class": "total_increasing",
+              "status": "collecting",
+              "unit_of_measurement": "kWh"
+            },
+            "entity_id": "sensor.non_resetting",
+            "state": "2"
+          }
+        },
+        {
+          "op": "unavailable",
+          "snap": {
+            "attributes": {
+              "device_class": "energy",
+              "friendly_name": "Non Resetting",
+              "state_class": "total_increasing",
+              "unit_of_measurement": "kWh"
+            },
+            "entity_id": "sensor.non_resetting",
+            "state": "unavailable"
+          }
+        },
+        {
+          "op": "recover_17",
+          "snap": {
+            "attributes": {
+              "device_class": "energy",
+              "friendly_name": "Non Resetting",
+              "last_period": "0",
+              "last_reset": "2026-06-15T10:00:00+00:00",
+              "last_valid_state": "17",
+              "state_class": "total_increasing",
+              "status": "collecting",
+              "unit_of_measurement": "kWh"
+            },
+            "entity_id": "sensor.non_resetting",
+            "state": "7"
+          }
+        }
+      ]
+    }
+  ],
+  "schema_version": 1,
+  "tz": "America/Los_Angeles"
+}

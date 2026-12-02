@@ -39,6 +39,7 @@ import (
 	"github.com/gonzalop/hago/internal/components/systemlog"
 	templatecomp "github.com/gonzalop/hago/internal/components/template"
 	"github.com/gonzalop/hago/internal/components/timer"
+	"github.com/gonzalop/hago/internal/components/utilitymeter"
 	"github.com/gonzalop/hago/internal/components/zone"
 	"github.com/gonzalop/hago/internal/config"
 	"github.com/gonzalop/hago/internal/configentries"
@@ -145,7 +146,11 @@ var checkers = map[string]func(*config.Config, *slog.Logger) (any, error){
 	awscomp.Domain:      noLog(awscomp.Check),
 	prometheus.Domain:   noLog(prometheus.Check),
 	shellcommand.Domain: noLog(shellcommand.Check),
-	sidecar.Domain:      func(c *config.Config, _ *slog.Logger) (any, error) { return sidecar.ConfigSchema(c.Data) },
+	utilitymeter.Domain: func(c *config.Config, _ *slog.Logger) (any, error) {
+		raw, _ := c.Data.GetStr(utilitymeter.Domain)
+		return utilitymeter.Check(raw)
+	},
+	sidecar.Domain: func(c *config.Config, _ *slog.Logger) (any, error) { return sidecar.ConfigSchema(c.Data) },
 }
 
 func noLog(f func(*config.Config) (any, error)) func(*config.Config, *slog.Logger) (any, error) {
