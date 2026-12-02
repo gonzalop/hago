@@ -196,11 +196,8 @@ func (r *Repairs) registerViews(srv *httpapi.Server) {
 					return err
 				}
 				data, err := httpapi.ReadJSON(w, req, r.log, repairsStepSchema, true)
-				if err != nil {
+				if err != nil || data == nil {
 					return err
-				}
-				if data == nil {
-					data = pyval.NewDict()
 				}
 				res, err := r.fm.Configure(req.PathValue("flow_id"), data)
 				return reply(w, req, res, err)

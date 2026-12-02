@@ -310,9 +310,16 @@ func ScanTag(h *core.Hass, tagID, deviceID string) error {
 				return err
 			}
 		} else {
-			_ = upd.Set("tag_id", tagID)
-			if _, err := t.coll.Create(upd); err != nil {
-				return err
+			create := upd.Copy()
+			_ = create.Set("tag_id", tagID)
+			if _, err := t.coll.Create(create); err != nil {
+				if t.coll.Item(tagID) != nil {
+					if _, uerr := t.coll.Update(tagID, upd); uerr != nil {
+						return uerr
+					}
+				} else {
+					return err
+				}
 			}
 		}
 	}

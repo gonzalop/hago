@@ -349,6 +349,21 @@ func TestRepairCustomHandlerFlow(t *testing.T) {
 		t.Fatalf("GET flow status = %d: %s", w.Code, w.Body.String())
 	}
 
+	// Invalid JSON returns 400 and must NOT advance the flow.
+	badReq := httptest.NewRequest(http.MethodPost, "/api/repairs/issues/fix/"+flowID, strings.NewReader("{bad"))
+	badReq.Header.Set("Authorization", "Bearer "+token)
+	badW := httptest.NewRecorder()
+	srv.Handler().ServeHTTP(badW, badReq)
+	if badW.Code != http.StatusBadRequest {
+		t.Fatalf("invalid JSON status = %d, want 400: %s", badW.Code, badW.Body.String())
+	}
+	if gotSubmitted != "" {
+		t.Fatalf("invalid JSON advanced flow: gotSubmitted = %q", gotSubmitted)
+	}
+	if reg.Issues.Get("custom_dom", "migrate_cfg") == nil {
+		t.Fatal("issue should still exist after invalid JSON POST")
+	}
+
 	// POST submits the answer, finishes the flow, and deletes the issue.
 	w = do(http.MethodPost, "/api/repairs/issues/fix/"+flowID, map[string]any{"answer": "yes"})
 	if w.Code != http.StatusOK {

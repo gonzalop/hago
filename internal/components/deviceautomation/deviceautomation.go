@@ -442,7 +442,11 @@ func (e *Env) CallAction(ctx context.Context, config *pyval.Dict, vars map[strin
 		if e.Sidecar != nil {
 			devID := pyval.Str(config.Value("device_id"))
 			if devs := e.devices(); devs != nil && devID != "" {
-				devID = devs.ResolveDomain(devID, dom)
+				if resolved := devs.ResolveDomain(devID, dom); resolved != devID {
+					devID = resolved
+					config = config.Copy()
+					_ = config.Set("device_id", resolved)
+				}
 			}
 			if devID != "" && e.Sidecar.CanProxyDevice(devID) {
 				handled, err := e.Sidecar.CallDeviceAction(ctx, config, vars, hctx)
@@ -658,7 +662,11 @@ func (e *Env) Capabilities(kind string, cfg *pyval.Dict) *pyval.Dict {
 	if e.Sidecar != nil {
 		if devID := pyval.Str(cfg.Value("device_id")); devID != "" {
 			if devs := e.devices(); devs != nil {
-				devID = devs.ResolveDomain(devID, dom)
+				if resolved := devs.ResolveDomain(devID, dom); resolved != devID {
+					devID = resolved
+					cfg = cfg.Copy()
+					_ = cfg.Set("device_id", resolved)
+				}
 			}
 			if e.Sidecar.CanProxyDevice(devID) {
 				res, handled, err := e.Sidecar.DeviceAutomationCapabilities(context.Background(), kind, cfg)

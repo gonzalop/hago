@@ -297,6 +297,32 @@ with open(out_path, "w") as f:
 	}
 }
 
+func TestMockHACompileErrorDiffNotDoubleCounted(t *testing.T) {
+	dir := t.TempDir()
+	mustWrite(t, filepath.Join(dir, "configuration.yaml"), `homeassistant:
+template:
+  - sensor:
+      - name: BadCompile
+        state: "{{ 1 + }}"
+`)
+	mockPy := filepath.Join(t.TempDir(), "mock-ha-python")
+	mustWriteExec(t, mockPy, `#!/usr/bin/env python3
+import json, sys
+out_path = sys.argv[3]
+tpls = json.loads(sys.stdin.read())
+out = [{"template": s, "result": "ok"} for s in tpls]
+with open(out_path, "w") as f:
+    json.dump({"templates": out}, f)
+`)
+	rep, err := Run(context.Background(), Options{Dir: dir, HAPython: mockPy})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if rep.Templates.CompileErrors != 0 || rep.Templates.HADiffs != 1 {
+		t.Fatalf("CompileErrors=%d HADiffs=%d, want 0 and 1", rep.Templates.CompileErrors, rep.Templates.HADiffs)
+	}
+}
+
 func mustWrite(t *testing.T, path, content string) {
 	t.Helper()
 	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {

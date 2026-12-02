@@ -377,6 +377,20 @@ func (c *Config) update(kw *pyval.Dict, source Source) error {
 		v, ok := kw.GetStr(k)
 		return v, ok && v != nil
 	}
+	var (
+		hasTZ  bool
+		tzName string
+		tzLoc  *time.Location
+	)
+	if v, ok := get("time_zone"); ok {
+		tzName, _ = v.(string)
+		loc, err := LoadTimeZone(tzName)
+		if err != nil {
+			return err
+		}
+		hasTZ = true
+		tzLoc = loc
+	}
 	c.mu.Lock()
 	defer c.mu.Unlock()
 	c.source = source
@@ -410,14 +424,9 @@ func (c *Config) update(kw *pyval.Dict, source Source) error {
 	if v, ok := get("radius"); ok {
 		c.radius = v
 	}
-	if v, ok := get("time_zone"); ok {
-		name, _ := v.(string)
-		loc, err := LoadTimeZone(name)
-		if err != nil {
-			return err
-		}
-		c.timeZone = name
-		c.hass.SetTimeZone(loc)
+	if hasTZ {
+		c.timeZone = tzName
+		c.hass.SetTimeZone(tzLoc)
 	}
 	if v, ok := get("unit_system"); ok {
 		s, _ := v.(string)

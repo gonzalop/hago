@@ -9,6 +9,7 @@ import (
 	"sync"
 	"sync/atomic"
 	"testing"
+	"time"
 
 	"github.com/gonzalop/hago/internal/components/sensor"
 	"github.com/gonzalop/hago/internal/components/weather"
@@ -328,4 +329,211 @@ func TestClientConcurrentFetchForecastRace(t *testing.T) {
 		}(i%2 == 0)
 	}
 	wg.Wait()
+}
+
+func TestNWSPollFailureRetentionAndExpiry(t *testing.T) {
+	var failObs atomic.Bool
+	srv := newFakeNWSServer(t, &failObs)
+
+	h := core.New(core.Options{ConfigDir: t.TempDir()})
+	ce := configentries.New(h, configentries.Options{})
+	regs := registry.New(h, registry.Options{ConfigEntries: ce})
+	opts := Options{
+		Hass:          h,
+		Registries:    regs,
+		ConfigEntries: ce,
+		HTTPClient:    srv.Client(),
+		BaseURL:       srv.URL,
+		Log:           h.Log,
+	}
+	ctx := context.Background()
+	entryData := pyval.DictOf(ConfAPIKey, "user@example.com", ConfLatitude, 42.3601, ConfLongitude, -71.0589, ConfStation, "KBOS")
+	entry, err := ce.Add(ctx, configentries.NewEntry{Domain: Domain, Title: "KBOS", Data: entryData})
+	if err != nil {
+		t.Fatalf("ce.Add: %v", err)
+	}
+	newClient := func(lat, lon float64, apiKey string) *Client {
+		return NewClient(lat, lon, apiKey, srv.Client(), srv.URL)
+	}
+	rt, err := setupRuntime(ctx, opts, entry, newClient)
+	if err != nil {
+		t.Fatalf("setupRuntime: %v", err)
+	}
+	obs, avail := rt.observation()
+	if !avail || obs == nil {
+		t.Fatalf("initial obs = (%v, %v), want available", obs, avail)
+	}
+
+	// Failure within observationValidTime retains stale observation.
+	failObs.Store(true)
+	if ok := rt.refreshAll(ctx); ok {
+		t.Fatal("refreshAll should return false when observations fail")
+	}
+	obs, avail = rt.observation()
+	if !avail || obs == nil {
+		t.Fatalf("stale obs within valid window = (%v, %v), want retained", obs, avail)
+	}
+
+	// Backdate obsLastSuccess past observationValidTime -> obsAvailable becomes false.
+	rt.mu.Lock()
+	rt.obsLastSuccess = time.Now().Add(-observationValidTime - time.Minute)
+	rt.mu.Unlock()
+	if ok := rt.refreshAll(ctx); ok {
+		t.Fatal("refreshAll should still return false while failing")
+	}
+	if _, avail := rt.observation(); avail {
+		t.Fatal("obsAvailable should be false after observationValidTime expiry")
+	}
+
+	// Recovery restores obsAvailable.
+	failObs.Store(false)
+	if ok := rt.refreshAll(ctx); !ok {
+		t.Fatal("refreshAll should succeed after recovery")
+	}
+	if _, avail := rt.observation(); !avail {
+		t.Fatal("obsAvailable should be true after recovery")
+	}
+}
+
+func TestNWSEntityFlowReconfigureAndRelocate(t *testing.T) {
+	var failAll atomic.Bool
+	var srv *httptest.Server
+	srv = httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if failAll.Load() {
+			http.Error(w, "upstream down", http.StatusInternalServerError)
+			return
+		}
+		w.Header().Set("Content-Type", "application/geo+json")
+		switch {
+		case strings.HasPrefix(r.URL.Path, "/points/"):
+			_ = json.NewEncoder(w).Encode(map[string]any{
+				"properties": map[string]any{
+					"observationStations": srv.URL + "/gridpoints/BOX/71,90/stations",
+					"forecast":            srv.URL + "/gridpoints/BOX/71,90/forecast",
+					"forecastHourly":      srv.URL + "/gridpoints/BOX/71,90/forecast/hourly",
+				},
+			})
+		case r.URL.Path == "/gridpoints/BOX/71,90/stations":
+			_ = json.NewEncoder(w).Encode(map[string]any{
+				"features": []map[string]any{
+					{"properties": map[string]any{"stationIdentifier": "KBOS"}},
+				},
+			})
+		case strings.HasPrefix(r.URL.Path, "/stations/"):
+			_ = json.NewEncoder(w).Encode(map[string]any{
+				"features": []map[string]any{
+					{"properties": map[string]any{
+						"timestamp":   "2026-06-15T12:00:00+00:00",
+						"temperature": map[string]any{"value": 20.0, "unitCode": "wmoUnit:degC"},
+					}},
+				},
+			})
+		case r.URL.Path == "/gridpoints/BOX/71,90/forecast" || r.URL.Path == "/gridpoints/BOX/71,90/forecast/hourly":
+			_ = json.NewEncoder(w).Encode(map[string]any{
+				"properties": map[string]any{
+					"periods": []map[string]any{
+						{"startTime": "2026-06-15T12:00:00-04:00", "isDaytime": true, "temperature": 70.0, "temperatureUnit": "F"},
+					},
+				},
+			})
+		default:
+			http.NotFound(w, r)
+		}
+	}))
+	defer srv.Close()
+
+	h := core.New(core.Options{ConfigDir: t.TempDir()})
+	ce := configentries.New(h, configentries.Options{})
+	regs := registry.New(h, registry.Options{ConfigEntries: ce})
+	em := entity.NewManager(h, regs, entity.Options{})
+	weather.Setup(em)
+	sensor.Setup(em)
+	cfg := coreconfig.New(h, coreconfig.Options{})
+	units.SetFor(h, units.USCustomary)
+	ce.Attach(configentries.Env{Entities: em, Registries: regs, Component: em.Component})
+	Register(Options{
+		Hass:          h,
+		Config:        cfg,
+		Registries:    regs,
+		ConfigEntries: ce,
+		HTTPClient:    srv.Client(),
+		BaseURL:       srv.URL,
+	})
+
+	ctx := context.Background()
+	locEnt, err := regs.Entities.GetOrCreate("device_tracker", "test", "phone", registry.EntityCreate{
+		SuggestedObjectID: registry.Str("phone"),
+	})
+	if err != nil {
+		t.Fatalf("GetOrCreate: %v", err)
+	}
+
+	// 1. Start entity flow: missing entity -> entity_not_found; no coords -> entity_no_coordinates.
+	res, err := ce.Flows().Init(Domain, pyval.DictOf("source", configentries.SourceUser), nil)
+	if err != nil {
+		t.Fatalf("Init: %v", err)
+	}
+	res, err = ce.Flows().Configure(res.FlowID, pyval.DictOf("next_step_id", "entity"))
+	if err != nil || res.StepID != "entity" {
+		t.Fatalf("menu->entity: (%v, %v)", res, err)
+	}
+	res, err = ce.Flows().Configure(res.FlowID, pyval.DictOf(ConfAPIKey, "u@example.com", ConfLocationEntity, "device_tracker.missing"))
+	if err != nil || res.Type != flow.Form {
+		t.Fatalf("missing entity: (%v, %v)", res, err)
+	}
+	if e, _ := res.Errors.GetStr("base"); e != "entity_not_found" {
+		t.Fatalf("error = %v, want entity_not_found", e)
+	}
+	res, err = ce.Flows().Configure(res.FlowID, pyval.DictOf(ConfAPIKey, "u@example.com", ConfLocationEntity, locEnt.EntityID))
+	if err != nil || res.Type != flow.Form {
+		t.Fatalf("no coords: (%v, %v)", res, err)
+	}
+	if e, _ := res.Errors.GetStr("base"); e != "entity_no_coordinates" {
+		t.Fatalf("error = %v, want entity_no_coordinates", e)
+	}
+
+	// Set coordinates and submit valid entity flow.
+	_ = h.States.Set(locEnt.EntityID, "home", pyval.DictOf("latitude", 42.3601, "longitude", -71.0589), core.SetOptions{})
+	res, err = ce.Flows().Configure(res.FlowID, pyval.DictOf(ConfAPIKey, "u@example.com", ConfLocationEntity, locEnt.EntityID))
+	if err != nil || res.Type != flow.CreateEntry {
+		t.Fatalf("create entity entry: (%v, %v)", res, err)
+	}
+	entries := ce.Entries(Domain, false, false)
+	if len(entries) != 1 {
+		t.Fatalf("entries = %d, want 1", len(entries))
+	}
+	if st, _ := entries[0].State(); st == configentries.NotLoaded {
+		if _, err := ce.Setup(ctx, entries[0].EntryID); err != nil {
+			t.Fatalf("ce.Setup: %v", err)
+		}
+	}
+	h.BlockTillDone()
+
+	// 2. Relocate: move >500m away (success) and while failing (keeps previous station).
+	_ = h.States.Set(locEnt.EntityID, "not_home", pyval.DictOf("latitude", 42.4000, "longitude", -71.1000), core.SetOptions{})
+	h.BlockTillDone()
+
+	failAll.Store(true)
+	_ = h.States.Set(locEnt.EntityID, "not_home", pyval.DictOf("latitude", 42.5000, "longitude", -71.2000), core.SetOptions{})
+	h.BlockTillDone()
+	failAll.Store(false)
+
+	// 3. Reconfigure flow for entity-tracked entry (show form + submit).
+	recCtx := pyval.DictOf("source", configentries.SourceReconfigure, "entry_id", entries[0].EntryID)
+	rec, err := ce.Flows().Init(Domain, recCtx, nil)
+	if err != nil || rec.Type != flow.Form || rec.StepID != configentries.SourceReconfigure {
+		t.Fatalf("reconfigure init: (%v, %v)", rec, err)
+	}
+
+	// 4. Entity registry disabled_by update triggers ScheduleReload cleanly.
+	_ = h.Bus.Fire(registry.EventEntityRegistryUpdated, pyval.DictOf(
+		"action", "update",
+		"entity_id", locEnt.EntityID,
+		"changes", pyval.DictOf("disabled_by", nil),
+	), core.OriginLocal, nil)
+	h.BlockTillDone()
+
+	if _, err := ce.Unload(ctx, entries[0].EntryID); err != nil {
+		t.Fatalf("Unload: %v", err)
+	}
 }

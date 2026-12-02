@@ -11,14 +11,15 @@ import (
 )
 
 type fakeDevice struct {
-	ln       net.Listener
-	noisePSK string
-	password string
-	name     string
-	mac      string
-	info     *pb.DeviceInfoResponse
-	entities []proto.Message
-	states   []proto.Message
+	ln         net.Listener
+	noisePSK   string
+	password   string
+	name       string
+	mac        string
+	info       *pb.DeviceInfoResponse
+	entities   []proto.Message
+	states     []proto.Message
+	ignorePing bool
 
 	mu      sync.Mutex
 	conns   []net.Conn
@@ -167,7 +168,9 @@ func (d *fakeDevice) handleConn(c net.Conn) {
 				return
 			}
 		case *pb.PingRequest:
-			_ = send(&pb.PingResponse{})
+			if !d.ignorePing {
+				_ = send(&pb.PingResponse{})
+			}
 		case *pb.DisconnectRequest:
 			_ = send(&pb.DisconnectResponse{})
 			return

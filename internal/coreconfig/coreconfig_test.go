@@ -314,3 +314,21 @@ func TestProcessYAMLAllowlists(t *testing.T) {
 		t.Errorf("source %s", c.Source())
 	}
 }
+
+func TestUpdateInvalidTimeZoneAtomic(t *testing.T) {
+	h, _ := newHass(t)
+	c := New(h, Options{})
+	origName, _ := c.AsDict().GetStr("location_name")
+	origTZ, _ := c.AsDict().GetStr("time_zone")
+
+	err := c.Update(pyval.DictOf("location_name", "ShouldNotApply", "time_zone", "Not/A_Zone"))
+	if err == nil {
+		t.Fatal("expected error for invalid time_zone")
+	}
+	if got, _ := c.AsDict().GetStr("location_name"); got != origName {
+		t.Fatalf("location_name mutated to %v on failed Update, want %v", got, origName)
+	}
+	if got, _ := c.AsDict().GetStr("time_zone"); got != origTZ {
+		t.Fatalf("time_zone mutated to %v on failed Update, want %v", got, origTZ)
+	}
+}

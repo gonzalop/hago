@@ -5,6 +5,7 @@ package image
 
 import (
 	"fmt"
+	"io"
 	"log/slog"
 	"net/http"
 	"strconv"
@@ -165,12 +166,15 @@ func stillStream(w http.ResponseWriter, r *http.Request, hass *core.Hass, imgEnt
 		header := fmt.Sprintf("\r\n--%s\r\nContent-Type: %s\r\nContent-Length: %d\r\n\r\n",
 			frameBoundary, imgEnt.ContentType(), len(b))
 		// HA sends each frame twice so Chromium renders the newest frame immediately.
-		frame := make([]byte, 0, (len(header)+len(b))*2)
-		frame = append(frame, header...)
-		frame = append(frame, b...)
-		frame = append(frame, frame...)
-		_, werr := w.Write(frame)
-		return werr == nil && rc.Flush() == nil
+		for range 2 {
+			if _, werr := io.WriteString(w, header); werr != nil {
+				return false
+			}
+			if _, werr := w.Write(b); werr != nil {
+				return false
+			}
+		}
+		return rc.Flush() == nil
 	}
 
 	timer := time.NewTimer(streamKeepalive)

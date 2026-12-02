@@ -132,3 +132,32 @@ func TestLoadResourcesStringDashboardConfig(t *testing.T) {
 		t.Fatalf("loadResources = (%v, %v), want (nil, nil)", v, err)
 	}
 }
+
+// loadResources must not mutate resource dicts inside the cached dashboard config.
+func TestLoadResourcesDoesNotMutateCachedConfig(t *testing.T) {
+	dir := t.TempDir()
+	log := slog.New(slog.DiscardHandler)
+	h := core.New(core.Options{ConfigDir: dir, Log: log})
+	def := newDashboard(h, nil)
+	origRes := pyval.DictOf("url", "/local/card.js", "type", "module")
+	if err := def.save(pyval.DictOf("views", pyval.NewList(), "resources", pyval.NewList(origRes))); err != nil {
+		t.Fatal(err)
+	}
+	l := &Lovelace{hass: h, log: log, def: def}
+	store := storage.New(h, 1, 1, "lovelace_resources", storage.Options{})
+	v, err := l.loadResources(store)
+	if err != nil || v == nil {
+		t.Fatalf("loadResources = (%v, %v), want non-nil data", v, err)
+	}
+	if _, hasID := origRes.GetStr("id"); hasID {
+		t.Fatal("loadResources mutated cached resource dict in place")
+	}
+	itemsVal, _ := v.(*pyval.Dict).GetStr("items")
+	items := itemsVal.(*pyval.List)
+	if len(items.Items) != 1 {
+		t.Fatalf("items len = %d, want 1", len(items.Items))
+	}
+	if id, ok := items.Items[0].(*pyval.Dict).GetStr("id"); !ok || pyval.Str(id) == "" {
+		t.Fatalf("imported resource missing id: %v", items.Items[0])
+	}
+}

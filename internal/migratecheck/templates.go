@@ -132,11 +132,14 @@ func checkTemplates(ctx context.Context, dir string, yamlCfg *config.Config, haP
 					tc.HAError = *ha.Error
 				}
 				if diff := compareHARender(&tc, ha); diff != "" {
-					if tc.Status == TemplateOK {
+					switch tc.Status {
+					case TemplateOK:
 						rep.OK--
-					} else if tc.Status == TemplateNeedsContext {
+					case TemplateCompileError:
+						rep.CompileErrors--
+					case TemplateNeedsContext:
 						rep.NeedsContext--
-					} else if tc.Status == TemplateRenderError {
+					case TemplateRenderError:
 						rep.RenderErrors--
 					}
 					tc.Status = TemplateHADiff

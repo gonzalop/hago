@@ -68,6 +68,7 @@ func initToggleAndSimple() {
 	// light
 	triggerPlatforms["light"] = toggleTriggerPlatform("light")
 	conditionPlatforms["light"] = toggleConditionPlatform("light")
+	lightToggleAct, _ := toggleActionValidate(nil, light.Domain)
 	lightActSch := actionExtend(
 		f(req("entity_id"), cv.EntityIDOrUUID),
 		f(req("domain"), schema.Literal(light.Domain)),
@@ -104,8 +105,7 @@ func initToggleAndSimple() {
 			return callEntityService(ctx, e, light.Domain, "turn_on", config.Value("entity_id"), extra, hctx)
 		},
 		list: func(e *Env, deviceID string) []*pyval.Dict {
-			baseAct, _ := toggleActionValidate(e, light.Domain)
-			actions := baseAct.list(e, deviceID)
+			actions := lightToggleAct.list(e, deviceID)
 			actions = append(actions, listForEntities(e, deviceID, light.Domain, func(entryID, entityID string) []*pyval.Dict {
 				var out []*pyval.Dict
 				modes, ok, _ := light.GetSupportedColorModes(e.Hass, e.entities(), entityID)
@@ -1057,6 +1057,7 @@ func initCover() {
 func initHumidifier() {
 	dom := humidifier.Domain
 	pctDesc := pyval.DictOf("suffix", "%")
+	humToggleTrig := toggleTriggerPlatform(dom)
 	triggerPlatforms[dom] = &triggerPlatform{
 		schema: func(v *cv.V) schema.Validator {
 			curSch := schema.All(triggerExtend(v,
@@ -1088,7 +1089,7 @@ func initHumidifier() {
 			return toggleAttach(te, config, action, info)
 		},
 		list: func(e *Env, deviceID string) []*pyval.Dict {
-			out := toggleTriggerPlatform(dom).list(e, deviceID)
+			out := humToggleTrig.list(e, deviceID)
 			out = append(out, listForEntities(e, deviceID, dom, func(entryID, entityID string) []*pyval.Dict {
 				items := []*pyval.Dict{
 					pyval.DictOf("platform", "device", "device_id", deviceID, "domain", dom, "entity_id", entryID, "type", "target_humidity_changed"),

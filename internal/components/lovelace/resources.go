@@ -135,9 +135,12 @@ func (l *Lovelace) loadResources(s *storage.Store) (any, error) {
 		l.log.Warn("Resource import failed. Data invalid: " + err.Error())
 		return nil, nil
 	}
-	items := res.(*pyval.List)
-	for _, it := range items.Items {
-		_ = it.(*pyval.Dict).Set("id", auth.NewID())
+	rawItems := res.(*pyval.List)
+	items := &pyval.List{Items: make([]any, len(rawItems.Items))}
+	for i, it := range rawItems.Items {
+		d := it.(*pyval.Dict).Copy()
+		_ = d.Set("id", auth.NewID())
+		items.Items[i] = d
 	}
 	conf = conf.Copy()
 	conf.Delete("resources")

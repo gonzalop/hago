@@ -1,6 +1,7 @@
 package auth
 
 import (
+	"math"
 	"time"
 
 	"github.com/gonzalop/hago/internal/auth"
@@ -62,7 +63,12 @@ func (c *Component) wsLongLivedToken(conn *wsapi.Conn, m *wsapi.Msg) error {
 		s := m.Str("client_icon")
 		icon = &s
 	}
+	const maxLifespanDays = int64(math.MaxInt64 / (24 * time.Hour))
 	days := m.Get("lifespan").(int64)
+	if days <= 0 || days > maxLifespanDays {
+		conn.SendError(m.ID, wsapi.ErrInvalidFormat, "lifespan out of range")
+		return nil
+	}
 	rt, err := c.auth.CreateRefreshToken(conn.User, auth.RefreshTokenCreate{
 		ClientName: &name, ClientIcon: icon, TokenType: auth.TokenTypeLongLivedAccessToken,
 		AccessTokenExpiration: time.Duration(days) * 24 * time.Hour,
@@ -149,7 +155,13 @@ func (c *Component) wsDeleteAllRefreshTokens(conn *wsapi.Conn, m *wsapi.Msg) err
 }
 
 func (c *Component) wsSignPath(conn *wsapi.Conn, m *wsapi.Msg) error {
-	exp := time.Duration(m.Get("expires").(int64)) * time.Second
+	const maxSignExpires = int64(math.MaxInt64 / time.Second)
+	secs := m.Get("expires").(int64)
+	if secs < 0 || secs > maxSignExpires {
+		conn.SendError(m.ID, wsapi.ErrInvalidFormat, "expires out of range")
+		return nil
+	}
+	exp := time.Duration(secs) * time.Second
 	conn.SendResult(m.ID, pyval.DictOf("path", c.http.SignPath(m.Str("path"), exp, conn.RefreshTokenID)))
 	return nil
 }

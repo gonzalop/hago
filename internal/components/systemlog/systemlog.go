@@ -494,11 +494,11 @@ func Setup(h *core.Hass, store *Store, ws *wsapi.API, conf *pyval.Dict) {
 			mu.Lock()
 			initial := append(backlog, pending...)
 			pending = nil
-			collecting = false
-			mu.Unlock()
 			if len(initial) > 0 {
 				sendLines(initial)
 			}
+			collecting = false
+			mu.Unlock()
 			return nil
 		},
 	})

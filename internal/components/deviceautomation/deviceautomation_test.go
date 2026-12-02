@@ -1,6 +1,7 @@
 package deviceautomation
 
 import (
+	"context"
 	"log/slog"
 	"os"
 	"path/filepath"
@@ -184,5 +185,116 @@ func TestCompositeDeviceResolution(t *testing.T) {
 	}
 	if !slices.Contains(domains, "switch") || !slices.Contains(domains, "sensor") {
 		t.Fatalf("List composite domains = %v, want switch and sensor", domains)
+	}
+}
+
+type fakeSidecarProxy struct {
+	proxyDevices map[string]bool
+	validateDev  string
+	callDev      string
+	capDev       string
+	listDev      string
+	callHandled  bool
+}
+
+func (f *fakeSidecarProxy) CanProxyDevice(deviceID string) bool {
+	return f.proxyDevices[deviceID]
+}
+
+func (f *fakeSidecarProxy) ListDeviceAutomations(_ context.Context, _ string, deviceID string) (*pyval.List, bool, error) {
+	f.listDev = deviceID
+	return pyval.NewList(pyval.DictOf("domain", "sidecar_dom", "device_id", deviceID, "type", "ping")), true, nil
+}
+
+func (f *fakeSidecarProxy) DeviceAutomationCapabilities(_ context.Context, _ string, cfg *pyval.Dict) (*pyval.Dict, bool, error) {
+	f.capDev = pyval.Str(cfg.Value("device_id"))
+	return pyval.DictOf("extra_fields", pyval.NewList()), true, nil
+}
+
+func (f *fakeSidecarProxy) ValidateDeviceAction(_ context.Context, cfg *pyval.Dict) (*pyval.Dict, bool, error) {
+	f.validateDev = pyval.Str(cfg.Value("device_id"))
+	return cfg, true, nil
+}
+
+func (f *fakeSidecarProxy) CallDeviceAction(_ context.Context, cfg *pyval.Dict, _ map[string]any, _ *core.Context) (bool, error) {
+	f.callDev = pyval.Str(cfg.Value("device_id"))
+	return f.callHandled, nil
+}
+
+func TestSidecarProxyResolvedDeviceID(t *testing.T) {
+	dir := t.TempDir()
+	if err := os.MkdirAll(filepath.Join(dir, ".storage"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	devRegJSON := `{
+		"version": 3, "minor_version": 4, "key": "core.device_registry",
+		"data": {
+			"devices": [{
+				"id": "split_sc", "area_id": null, "config_entry_id": "ce_sc",
+				"config_subentry_id": null, "configuration_url": null, "connections": [],
+				"created_at": "2026-01-01T00:00:00+00:00", "disabled_by": null, "entry_type": null,
+				"hw_version": null, "identifiers": [["sidecar_dom", "d1"]], "labels": [],
+				"composite_device_id": "comp_sc", "composite_primary_config_entry": "ce_sc",
+				"split_at": null, "manufacturer": null, "model": null, "model_id": null,
+				"modified_at": "2026-01-01T00:00:00+00:00", "name_by_user": null,
+				"name": "Sidecar Dev", "has_composite_identifiers": false,
+				"primary_config_entry": "ce_sc", "serial_number": null,
+				"sw_version": null, "via_device_id": null
+			}],
+			"child_devices": [], "deleted_devices": []
+		}
+	}`
+	if err := os.WriteFile(filepath.Join(dir, ".storage", "core.device_registry"), []byte(devRegJSON), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	h := core.New(core.Options{ConfigDir: dir, Log: slog.New(slog.DiscardHandler)})
+	entries := fakeConfigEntries{"ce_sc": {EntryID: "ce_sc", Domain: "sidecar_dom"}}
+	reg := registry.New(h, registry.Options{ConfigEntries: entries})
+	if err := reg.Load(); err != nil {
+		t.Fatal(err)
+	}
+	sc := &fakeSidecarProxy{
+		proxyDevices: map[string]bool{"split_sc": true},
+		callHandled:  true,
+	}
+	da := &Env{
+		Hass:          h,
+		Registries:    func() *registry.Registries { return reg },
+		ConfigEntries: entries,
+		Sidecar:       sc,
+	}
+
+	rawCfg := pyval.DictOf("domain", "sidecar_dom", "device_id", "comp_sc", "type", "ping")
+	out, err := da.ValidateAction(rawCfg)
+	if err != nil {
+		t.Fatalf("ValidateAction: %v", err)
+	}
+	if sc.validateDev != "split_sc" || pyval.Str(out.Value("device_id")) != "split_sc" {
+		t.Fatalf("ValidateAction resolved = (%q, %v), want split_sc", sc.validateDev, out.Value("device_id"))
+	}
+
+	if err := da.CallAction(context.Background(), rawCfg, nil, nil); err != nil {
+		t.Fatalf("CallAction: %v", err)
+	}
+	if sc.callDev != "split_sc" {
+		t.Fatalf("CallAction sidecar device_id = %q, want split_sc", sc.callDev)
+	}
+	if got := pyval.Str(rawCfg.Value("device_id")); got != "comp_sc" {
+		t.Fatalf("CallAction mutated caller config device_id = %q", got)
+	}
+
+	sc.callHandled = false
+	if err := da.CallAction(context.Background(), rawCfg, nil, nil); err == nil {
+		t.Fatal("CallAction with disconnected sidecar should fail")
+	}
+
+	caps := da.Capabilities("action", rawCfg)
+	if sc.capDev != "split_sc" || caps == nil {
+		t.Fatalf("Capabilities sidecar device_id = %q, caps = %v", sc.capDev, caps)
+	}
+
+	listed, err := da.List("action", "split_sc")
+	if err != nil || sc.listDev != "split_sc" || len(listed.Items) != 1 {
+		t.Fatalf("List = (%v, %v), listDev = %q", listed, err, sc.listDev)
 	}
 }

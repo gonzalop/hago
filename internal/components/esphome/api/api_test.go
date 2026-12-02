@@ -243,6 +243,7 @@ func TestReconnectClientAndWakeup(t *testing.T) {
 
 	var connects atomic.Int32
 	connected := make(chan struct{}, 4)
+	disconnected := make(chan struct{}, 4)
 
 	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 	defer cancel()
@@ -261,6 +262,12 @@ func TestReconnectClientAndWakeup(t *testing.T) {
 			default:
 			}
 		},
+		OnDisconnect: func(error) {
+			select {
+			case disconnected <- struct{}{}:
+			default:
+			}
+		},
 	})
 	defer func() { _ = rc.Close() }()
 
@@ -272,7 +279,11 @@ func TestReconnectClientAndWakeup(t *testing.T) {
 
 	// Drop connection; backoff is 5s, so TriggerReconnect must wake it immediately.
 	dev.DropConnections()
-	time.Sleep(50 * time.Millisecond)
+	select {
+	case <-disconnected:
+	case <-ctx.Done():
+		t.Fatal("timed out waiting for disconnect")
+	}
 	rc.TriggerReconnect()
 
 	select {
@@ -282,6 +293,84 @@ func TestReconnectClientAndWakeup(t *testing.T) {
 	}
 	if connects.Load() < 2 {
 		t.Fatalf("connects = %d, want >= 2", connects.Load())
+	}
+}
+
+func TestKeepAliveTimeout(t *testing.T) {
+	dev := startFakeDevice(t, func(d *fakeDevice) {
+		d.ignorePing = true
+	})
+
+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	defer cancel()
+
+	conn, err := Dial(ctx, Config{
+		Address:           dev.Addr(),
+		KeepAliveInterval: 20 * time.Millisecond,
+		KeepAliveTimeout:  30 * time.Millisecond,
+	})
+	if err != nil {
+		t.Fatalf("Dial: %v", err)
+	}
+	defer func() { _ = conn.Close() }()
+
+	select {
+	case <-conn.Done():
+	case <-ctx.Done():
+		t.Fatal("timed out waiting for keepalive timeout shutdown")
+	}
+	if conn.Err() == nil || conn.Err().Error() != "esphome/api: keepalive timeout" {
+		t.Fatalf("conn.Err() = %v, want keepalive timeout", conn.Err())
+	}
+}
+
+func TestReconnectClientDialError(t *testing.T) {
+	dev := startFakeDevice(t, func(d *fakeDevice) {
+		d.noisePSK = randomTestPSK(t)
+	})
+
+	errCh := make(chan error, 4)
+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	defer cancel()
+
+	rc := StartReconnectClient(ctx, ReconnectOptions{
+		Config: Config{
+			Address:  dev.Addr(),
+			NoisePSK: randomTestPSK(t), // mismatched PSK -> fatal ErrInvalidPSK
+		},
+		MinBackoff: 10 * time.Millisecond,
+		MaxBackoff: 60 * time.Millisecond,
+		OnConnectError: func(err error) {
+			select {
+			case errCh <- err:
+			default:
+			}
+		},
+	})
+	defer func() { _ = rc.Close() }()
+
+	t0 := time.Now()
+	select {
+	case err := <-errCh:
+		if !errors.Is(err, ErrInvalidPSK) {
+			t.Fatalf("first OnConnectError = %v, want ErrInvalidPSK", err)
+		}
+	case <-ctx.Done():
+		t.Fatal("timed out waiting for first OnConnectError")
+	}
+
+	// Fatal error jumps immediately to MaxBackoff (60ms), so a second error
+	// arrives after ~MaxBackoff rather than MinBackoff.
+	select {
+	case err := <-errCh:
+		if !errors.Is(err, ErrInvalidPSK) {
+			t.Fatalf("second OnConnectError = %v, want ErrInvalidPSK", err)
+		}
+		if elapsed := time.Since(t0); elapsed < 40*time.Millisecond {
+			t.Fatalf("fatal error retry elapsed = %v, want >= 40ms (MaxBackoff)", elapsed)
+		}
+	case <-ctx.Done():
+		t.Fatal("timed out waiting for second OnConnectError")
 	}
 }
 
