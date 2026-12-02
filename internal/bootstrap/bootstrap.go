@@ -67,6 +67,7 @@ import (
 	"github.com/gonzalop/hago/internal/components/persistentnotification"
 	"github.com/gonzalop/hago/internal/components/person"
 	"github.com/gonzalop/hago/internal/components/platforms"
+	"github.com/gonzalop/hago/internal/components/prometheus"
 	"github.com/gonzalop/hago/internal/components/repairs"
 	"github.com/gonzalop/hago/internal/components/rest"
 	scenecomp "github.com/gonzalop/hago/internal/components/scene"
@@ -842,6 +843,21 @@ func Start(o Options) (*Instance, error) {
 			} else {
 				h.Bus.ListenOnce(core.EventHomeAssistantStop, func(*core.Event) { scInt.Stop() })
 				extra = append(extra, shellcommand.Domain)
+			}
+		}
+		if prometheus.HasConfig(yamlCfg) {
+			if promInt, err := prometheus.Setup(prometheus.Options{
+				Hass:       h,
+				HTTP:       in.HTTP,
+				Registries: reg,
+				Config:     yamlCfg,
+				Log:        o.Log,
+			}); err != nil {
+				o.Log.Error("prometheus setup failed", "err", err)
+				notifications.NotifySetupError(prometheus.Domain, "")
+			} else {
+				h.Bus.ListenOnce(core.EventHomeAssistantStop, func(*core.Event) { promInt.Stop() })
+				extra = append(extra, prometheus.Domain)
 			}
 		}
 		// The entity domains with a section, and their platform entries

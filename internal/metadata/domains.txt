@@ -110,6 +110,7 @@ tasmota
 homekit_controller
 aws
 shell_command
+prometheus
 
 # Purpose-specific trigger/condition domains
 battery

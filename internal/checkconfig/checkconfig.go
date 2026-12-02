@@ -30,6 +30,7 @@ import (
 	"github.com/gonzalop/hago/internal/components/mqtt"
 	"github.com/gonzalop/hago/internal/components/person"
 	"github.com/gonzalop/hago/internal/components/platforms"
+	"github.com/gonzalop/hago/internal/components/prometheus"
 	"github.com/gonzalop/hago/internal/components/rest"
 	"github.com/gonzalop/hago/internal/components/schedule"
 	scriptcomp "github.com/gonzalop/hago/internal/components/script"
@@ -142,6 +143,7 @@ var checkers = map[string]func(*config.Config, *slog.Logger) (any, error){
 	},
 	mqtt.Domain:         noLog(mqtt.Check),
 	awscomp.Domain:      noLog(awscomp.Check),
+	prometheus.Domain:   noLog(prometheus.Check),
 	shellcommand.Domain: noLog(shellcommand.Check),
 	sidecar.Domain:      func(c *config.Config, _ *slog.Logger) (any, error) { return sidecar.ConfigSchema(c.Data) },
 }

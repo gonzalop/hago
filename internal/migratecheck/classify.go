@@ -95,6 +95,7 @@ var supportedYAMLIntegrations = map[string]bool{
 	"onboarding":              true,
 	"persistent_notification": true,
 	"person":                  true,
+	"prometheus":              true,
 	"recorder":                true,
 	"repairs":                 true,
 	"rest":                    true,

@@ -1,0 +1,570 @@
+{
+  "cases": [
+    {
+      "name": "all_domains",
+      "config": {},
+      "pre_steps": [
+        {
+          "op": "set_state",
+          "entity_id": "sensor.seeded_temp",
+          "state": "68",
+          "attributes": {
+            "friendly_name": "Seeded Temp",
+            "device_class": "temperature",
+            "unit_of_measurement": "\u00b0F",
+            "battery_level": 87
+          }
+        }
+      ],
+      "steps": [
+        {
+          "op": "set_state",
+          "entity_id": "binary_sensor.door",
+          "state": "on",
+          "attributes": {
+            "friendly_name": "Front Door"
+          }
+        },
+        {
+          "op": "set_state",
+          "entity_id": "input_boolean.guest_mode",
+          "state": "off",
+          "attributes": {
+            "friendly_name": "Guest Mode"
+          }
+        },
+        {
+          "op": "set_state",
+          "entity_id": "input_number.setpoint",
+          "state": "72",
+          "attributes": {
+            "friendly_name": "Setpoint",
+            "unit_of_measurement": "\u00b0F"
+          }
+        },
+        {
+          "op": "set_state",
+          "entity_id": "number.volume",
+          "state": "45",
+          "attributes": {
+            "friendly_name": "Volume",
+            "unit_of_measurement": "%"
+          }
+        },
+        {
+          "op": "set_state",
+          "entity_id": "device_tracker.phone",
+          "state": "home",
+          "attributes": {
+            "friendly_name": "Phone"
+          }
+        },
+        {
+          "op": "set_state",
+          "entity_id": "person.alice",
+          "state": "not_home",
+          "attributes": {
+            "friendly_name": "Alice"
+          }
+        },
+        {
+          "op": "set_state",
+          "entity_id": "geo_location.quake",
+          "state": "12.5",
+          "attributes": {
+            "friendly_name": "Quake",
+            "source": "usgs",
+            "unit_of_measurement": "km",
+            "latitude": 37.7749,
+            "longitude": -122.4194
+          }
+        },
+        {
+          "op": "set_state",
+          "entity_id": "lock.front",
+          "state": "locked",
+          "attributes": {
+            "friendly_name": "Front Lock"
+          }
+        },
+        {
+          "op": "set_state",
+          "entity_id": "cover.blinds",
+          "state": "open",
+          "attributes": {
+            "friendly_name": "Blinds",
+            "current_position": 75,
+            "current_tilt_position": 30
+          }
+        },
+        {
+          "op": "set_state",
+          "entity_id": "light.lamp",
+          "state": "on",
+          "attributes": {
+            "friendly_name": "Lamp",
+            "brightness": 128
+          }
+        },
+        {
+          "op": "set_state",
+          "entity_id": "light.porch",
+          "state": "off",
+          "attributes": {
+            "friendly_name": "Porch"
+          }
+        },
+        {
+          "op": "set_state",
+          "entity_id": "climate.thermostat",
+          "state": "heat_cool",
+          "attributes": {
+            "friendly_name": "Thermostat",
+            "temperature_unit": "\u00b0F",
+            "temperature": 70,
+            "target_temp_high": 74,
+            "target_temp_low": 66,
+            "current_temperature": 68,
+            "hvac_action": "heating",
+            "hvac_modes": [
+              "off",
+              "heat",
+              "cool",
+              "heat_cool"
+            ],
+            "preset_mode": "home",
+            "preset_modes": [
+              "home",
+              "away"
+            ],
+            "fan_mode": "auto",
+            "fan_modes": [
+              "auto",
+              "on"
+            ]
+          }
+        },
+        {
+          "op": "set_state",
+          "entity_id": "humidifier.bedroom",
+          "state": "on",
+          "attributes": {
+            "friendly_name": "Bedroom Humidifier",
+            "humidity": 50,
+            "mode": "eco",
+            "available_modes": [
+              "normal",
+              "eco"
+            ]
+          }
+        },
+        {
+          "op": "set_state",
+          "entity_id": "water_heater.tank",
+          "state": "eco",
+          "attributes": {
+            "friendly_name": "Water Tank",
+            "temperature_unit": "\u00b0F",
+            "temperature": 120,
+            "current_temperature": 115,
+            "target_temp_high": 130,
+            "target_temp_low": 110,
+            "min_temp": 95,
+            "max_temp": 140,
+            "operation_mode": "eco",
+            "operation_list": [
+              "eco",
+              "electric",
+              "off"
+            ],
+            "away_mode": "on"
+          }
+        },
+        {
+          "op": "set_state",
+          "entity_id": "switch.plug",
+          "state": "on",
+          "attributes": {
+            "friendly_name": "Desk Plug",
+            "current_power_w": 42.5,
+            "is_standby": false,
+            "notes": "not-a-number"
+          }
+        },
+        {
+          "op": "set_state",
+          "entity_id": "fan.ceiling",
+          "state": "on",
+          "attributes": {
+            "friendly_name": "Ceiling Fan",
+            "percentage": 66,
+            "oscillating": true,
+            "preset_mode": "breeze",
+            "preset_modes": [
+              "breeze",
+              "sleep"
+            ],
+            "direction": "reverse"
+          }
+        },
+        {
+          "op": "set_state",
+          "entity_id": "zwave.node2",
+          "state": "ready",
+          "attributes": {
+            "friendly_name": "Node 2",
+            "battery_level": 91
+          }
+        },
+        {
+          "op": "set_state",
+          "entity_id": "automation.morning",
+          "state": "on",
+          "attributes": {
+            "friendly_name": "Morning"
+          }
+        },
+        {
+          "op": "set_state",
+          "entity_id": "counter.clicks",
+          "state": "7",
+          "attributes": {
+            "friendly_name": "Clicks"
+          }
+        },
+        {
+          "op": "set_state",
+          "entity_id": "update.firmware",
+          "state": "on",
+          "attributes": {
+            "friendly_name": "Firmware"
+          }
+        },
+        {
+          "op": "set_state",
+          "entity_id": "alarm_control_panel.home",
+          "state": "armed_away",
+          "attributes": {
+            "friendly_name": "Home Alarm"
+          }
+        },
+        {
+          "op": "set_state",
+          "entity_id": "sensor.last_boot",
+          "state": "2026-11-20T10:30:00+00:00",
+          "attributes": {
+            "friendly_name": "Last Boot",
+            "device_class": "timestamp"
+          }
+        },
+        {
+          "op": "set_state",
+          "entity_id": "sensor.pm25",
+          "state": "12.3",
+          "attributes": {
+            "friendly_name": "PM2.5",
+            "unit_of_measurement": "\u03bcg/m\u00b3"
+          }
+        },
+        {
+          "op": "set_state",
+          "entity_id": "sensor.no_friendly",
+          "state": "99",
+          "attributes": {}
+        },
+        {
+          "op": "snapshot",
+          "label": "after_all_domains"
+        },
+        {
+          "op": "advance_time",
+          "seconds": 30
+        },
+        {
+          "op": "set_state",
+          "entity_id": "binary_sensor.door",
+          "state": "off",
+          "attributes": {
+            "friendly_name": "Main Door"
+          }
+        },
+        {
+          "op": "set_state",
+          "entity_id": "light.lamp",
+          "state": "unavailable",
+          "attributes": {
+            "friendly_name": "Lamp"
+          }
+        }
+      ],
+      "requires_auth": true,
+      "snapshots": [
+        {
+          "label": "after_all_domains",
+          "body": "# HELP homeassistant_state_change_total The number of state changes\n# TYPE homeassistant_state_change_total counter\nhomeassistant_state_change_total{domain=\"sensor\",entity=\"sensor.seeded_temp\",friendly_name=\"Seeded Temp\"} 1.0\nhomeassistant_state_change_total{domain=\"binary_sensor\",entity=\"binary_sensor.door\",friendly_name=\"Front Door\"} 1.0\nhomeassistant_state_change_total{domain=\"input_boolean\",entity=\"input_boolean.guest_mode\",friendly_name=\"Guest Mode\"} 1.0\nhomeassistant_state_change_total{domain=\"input_number\",entity=\"input_number.setpoint\",friendly_name=\"Setpoint\"} 1.0\nhomeassistant_state_change_total{domain=\"number\",entity=\"number.volume\",friendly_name=\"Volume\"} 1.0\nhomeassistant_state_change_total{domain=\"device_tracker\",entity=\"device_tracker.phone\",friendly_name=\"Phone\"} 1.0\nhomeassistant_state_change_total{domain=\"person\",entity=\"person.alice\",friendly_name=\"Alice\"} 1.0\nhomeassistant_state_change_total{domain=\"geo_location\",entity=\"geo_location.quake\",friendly_name=\"Quake\"} 1.0\nhomeassistant_state_change_total{domain=\"lock\",entity=\"lock.front\",friendly_name=\"Front Lock\"} 1.0\nhomeassistant_state_change_total{domain=\"cover\",entity=\"cover.blinds\",friendly_name=\"Blinds\"} 1.0\nhomeassistant_state_change_total{domain=\"light\",entity=\"light.lamp\",friendly_name=\"Lamp\"} 1.0\nhomeassistant_state_change_total{domain=\"light\",entity=\"light.porch\",friendly_name=\"Porch\"} 1.0\nhomeassistant_state_change_total{domain=\"climate\",entity=\"climate.thermostat\",friendly_name=\"Thermostat\"} 1.0\nhomeassistant_state_change_total{domain=\"humidifier\",entity=\"humidifier.bedroom\",friendly_name=\"Bedroom Humidifier\"} 1.0\nhomeassistant_state_change_total{domain=\"water_heater\",entity=\"water_heater.tank\",friendly_name=\"Water Tank\"} 1.0\nhomeassistant_state_change_total{domain=\"switch\",entity=\"switch.plug\",friendly_name=\"Desk Plug\"} 1.0\nhomeassistant_state_change_total{domain=\"fan\",entity=\"fan.ceiling\",friendly_name=\"Ceiling Fan\"} 1.0\nhomeassistant_state_change_total{domain=\"zwave\",entity=\"zwave.node2\",friendly_name=\"Node 2\"} 1.0\nhomeassistant_state_change_total{domain=\"automation\",entity=\"automation.morning\",friendly_name=\"Morning\"} 1.0\nhomeassistant_state_change_total{domain=\"counter\",entity=\"counter.clicks\",friendly_name=\"Clicks\"} 1.0\nhomeassistant_state_change_total{domain=\"update\",entity=\"update.firmware\",friendly_name=\"Firmware\"} 1.0\nhomeassistant_state_change_total{domain=\"alarm_control_panel\",entity=\"alarm_control_panel.home\",friendly_name=\"Home Alarm\"} 1.0\nhomeassistant_state_change_total{domain=\"sensor\",entity=\"sensor.last_boot\",friendly_name=\"Last Boot\"} 1.0\nhomeassistant_state_change_total{domain=\"sensor\",entity=\"sensor.pm25\",friendly_name=\"PM2.5\"} 1.0\nhomeassistant_state_change_total{domain=\"sensor\",entity=\"sensor.no_friendly\",friendly_name=\"None\"} 1.0\n# HELP homeassistant_state_change_created The number of state changes\n# TYPE homeassistant_state_change_created gauge\nhomeassistant_state_change_created{domain=\"sensor\",entity=\"sensor.seeded_temp\",friendly_name=\"Seeded Temp\"} 1.795176e+09\nhomeassistant_state_change_created{domain=\"binary_sensor\",entity=\"binary_sensor.door\",friendly_name=\"Front Door\"} 1.795176e+09\nhomeassistant_state_change_created{domain=\"input_boolean\",entity=\"input_boolean.guest_mode\",friendly_name=\"Guest Mode\"} 1.795176e+09\nhomeassistant_state_change_created{domain=\"input_number\",entity=\"input_number.setpoint\",friendly_name=\"Setpoint\"} 1.795176e+09\nhomeassistant_state_change_created{domain=\"number\",entity=\"number.volume\",friendly_name=\"Volume\"} 1.795176e+09\nhomeassistant_state_change_created{domain=\"device_tracker\",entity=\"device_tracker.phone\",friendly_name=\"Phone\"} 1.795176e+09\nhomeassistant_state_change_created{domain=\"person\",entity=\"person.alice\",friendly_name=\"Alice\"} 1.795176e+09\nhomeassistant_state_change_created{domain=\"geo_location\",entity=\"geo_location.quake\",friendly_name=\"Quake\"} 1.795176e+09\nhomeassistant_state_change_created{domain=\"lock\",entity=\"lock.front\",friendly_name=\"Front Lock\"} 1.795176e+09\nhomeassistant_state_change_created{domain=\"cover\",entity=\"cover.blinds\",friendly_name=\"Blinds\"} 1.795176e+09\nhomeassistant_state_change_created{domain=\"light\",entity=\"light.lamp\",friendly_name=\"Lamp\"} 1.795176e+09\nhomeassistant_state_change_created{domain=\"light\",entity=\"light.porch\",friendly_name=\"Porch\"} 1.795176e+09\nhomeassistant_state_change_created{domain=\"climate\",entity=\"climate.thermostat\",friendly_name=\"Thermostat\"} 1.795176e+09\nhomeassistant_state_change_created{domain=\"humidifier\",entity=\"humidifier.bedroom\",friendly_name=\"Bedroom Humidifier\"} 1.795176e+09\nhomeassistant_state_change_created{domain=\"water_heater\",entity=\"water_heater.tank\",friendly_name=\"Water Tank\"} 1.795176e+09\nhomeassistant_state_change_created{domain=\"switch\",entity=\"switch.plug\",friendly_name=\"Desk Plug\"} 1.795176e+09\nhomeassistant_state_change_created{domain=\"fan\",entity=\"fan.ceiling\",friendly_name=\"Ceiling Fan\"} 1.795176e+09\nhomeassistant_state_change_created{domain=\"zwave\",entity=\"zwave.node2\",friendly_name=\"Node 2\"} 1.795176e+09\nhomeassistant_state_change_created{domain=\"automation\",entity=\"automation.morning\",friendly_name=\"Morning\"} 1.795176e+09\nhomeassistant_state_change_created{domain=\"counter\",entity=\"counter.clicks\",friendly_name=\"Clicks\"} 1.795176e+09\nhomeassistant_state_change_created{domain=\"update\",entity=\"update.firmware\",friendly_name=\"Firmware\"} 1.795176e+09\nhomeassistant_state_change_created{domain=\"alarm_control_panel\",entity=\"alarm_control_panel.home\",friendly_name=\"Home Alarm\"} 1.795176e+09\nhomeassistant_state_change_created{domain=\"sensor\",entity=\"sensor.last_boot\",friendly_name=\"Last Boot\"} 1.795176e+09\nhomeassistant_state_change_created{domain=\"sensor\",entity=\"sensor.pm25\",friendly_name=\"PM2.5\"} 1.795176e+09\nhomeassistant_state_change_created{domain=\"sensor\",entity=\"sensor.no_friendly\",friendly_name=\"None\"} 1.795176e+09\n# HELP homeassistant_entity_available Entity is available (not in the unavailable or unknown state)\n# TYPE homeassistant_entity_available gauge\nhomeassistant_entity_available{domain=\"sensor\",entity=\"sensor.seeded_temp\",friendly_name=\"Seeded Temp\"} 1.0\nhomeassistant_entity_available{domain=\"binary_sensor\",entity=\"binary_sensor.door\",friendly_name=\"Front Door\"} 1.0\nhomeassistant_entity_available{domain=\"input_boolean\",entity=\"input_boolean.guest_mode\",friendly_name=\"Guest Mode\"} 1.0\nhomeassistant_entity_available{domain=\"input_number\",entity=\"input_number.setpoint\",friendly_name=\"Setpoint\"} 1.0\nhomeassistant_entity_available{domain=\"number\",entity=\"number.volume\",friendly_name=\"Volume\"} 1.0\nhomeassistant_entity_available{domain=\"device_tracker\",entity=\"device_tracker.phone\",friendly_name=\"Phone\"} 1.0\nhomeassistant_entity_available{domain=\"person\",entity=\"person.alice\",friendly_name=\"Alice\"} 1.0\nhomeassistant_entity_available{domain=\"geo_location\",entity=\"geo_location.quake\",friendly_name=\"Quake\"} 1.0\nhomeassistant_entity_available{domain=\"lock\",entity=\"lock.front\",friendly_name=\"Front Lock\"} 1.0\nhomeassistant_entity_available{domain=\"cover\",entity=\"cover.blinds\",friendly_name=\"Blinds\"} 1.0\nhomeassistant_entity_available{domain=\"light\",entity=\"light.lamp\",friendly_name=\"Lamp\"} 1.0\nhomeassistant_entity_available{domain=\"light\",entity=\"light.porch\",friendly_name=\"Porch\"} 1.0\nhomeassistant_entity_available{domain=\"climate\",entity=\"climate.thermostat\",friendly_name=\"Thermostat\"} 1.0\nhomeassistant_entity_available{domain=\"humidifier\",entity=\"humidifier.bedroom\",friendly_name=\"Bedroom Humidifier\"} 1.0\nhomeassistant_entity_available{domain=\"water_heater\",entity=\"water_heater.tank\",friendly_name=\"Water Tank\"} 1.0\nhomeassistant_entity_available{domain=\"switch\",entity=\"switch.plug\",friendly_name=\"Desk Plug\"} 1.0\nhomeassistant_entity_available{domain=\"fan\",entity=\"fan.ceiling\",friendly_name=\"Ceiling Fan\"} 1.0\nhomeassistant_entity_available{domain=\"zwave\",entity=\"zwave.node2\",friendly_name=\"Node 2\"} 1.0\nhomeassistant_entity_available{domain=\"automation\",entity=\"automation.morning\",friendly_name=\"Morning\"} 1.0\nhomeassistant_entity_available{domain=\"counter\",entity=\"counter.clicks\",friendly_name=\"Clicks\"} 1.0\nhomeassistant_entity_available{domain=\"update\",entity=\"update.firmware\",friendly_name=\"Firmware\"} 1.0\nhomeassistant_entity_available{domain=\"alarm_control_panel\",entity=\"alarm_control_panel.home\",friendly_name=\"Home Alarm\"} 1.0\nhomeassistant_entity_available{domain=\"sensor\",entity=\"sensor.last_boot\",friendly_name=\"Last Boot\"} 1.0\nhomeassistant_entity_available{domain=\"sensor\",entity=\"sensor.pm25\",friendly_name=\"PM2.5\"} 1.0\nhomeassistant_entity_available{domain=\"sensor\",entity=\"sensor.no_friendly\",friendly_name=\"None\"} 1.0\n# HELP homeassistant_last_updated_time_seconds The last_updated timestamp\n# TYPE homeassistant_last_updated_time_seconds gauge\nhomeassistant_last_updated_time_seconds{domain=\"sensor\",entity=\"sensor.seeded_temp\",friendly_name=\"Seeded Temp\"} 1.795176e+09\nhomeassistant_last_updated_time_seconds{domain=\"binary_sensor\",entity=\"binary_sensor.door\",friendly_name=\"Front Door\"} 1.795176e+09\nhomeassistant_last_updated_time_seconds{domain=\"input_boolean\",entity=\"input_boolean.guest_mode\",friendly_name=\"Guest Mode\"} 1.795176e+09\nhomeassistant_last_updated_time_seconds{domain=\"input_number\",entity=\"input_number.setpoint\",friendly_name=\"Setpoint\"} 1.795176e+09\nhomeassistant_last_updated_time_seconds{domain=\"number\",entity=\"number.volume\",friendly_name=\"Volume\"} 1.795176e+09\nhomeassistant_last_updated_time_seconds{domain=\"device_tracker\",entity=\"device_tracker.phone\",friendly_name=\"Phone\"} 1.795176e+09\nhomeassistant_last_updated_time_seconds{domain=\"person\",entity=\"person.alice\",friendly_name=\"Alice\"} 1.795176e+09\nhomeassistant_last_updated_time_seconds{domain=\"geo_location\",entity=\"geo_location.quake\",friendly_name=\"Quake\"} 1.795176e+09\nhomeassistant_last_updated_time_seconds{domain=\"lock\",entity=\"lock.front\",friendly_name=\"Front Lock\"} 1.795176e+09\nhomeassistant_last_updated_time_seconds{domain=\"cover\",entity=\"cover.blinds\",friendly_name=\"Blinds\"} 1.795176e+09\nhomeassistant_last_updated_time_seconds{domain=\"light\",entity=\"light.lamp\",friendly_name=\"Lamp\"} 1.795176e+09\nhomeassistant_last_updated_time_seconds{domain=\"light\",entity=\"light.porch\",friendly_name=\"Porch\"} 1.795176e+09\nhomeassistant_last_updated_time_seconds{domain=\"climate\",entity=\"climate.thermostat\",friendly_name=\"Thermostat\"} 1.795176e+09\nhomeassistant_last_updated_time_seconds{domain=\"humidifier\",entity=\"humidifier.bedroom\",friendly_name=\"Bedroom Humidifier\"} 1.795176e+09\nhomeassistant_last_updated_time_seconds{domain=\"water_heater\",entity=\"water_heater.tank\",friendly_name=\"Water Tank\"} 1.795176e+09\nhomeassistant_last_updated_time_seconds{domain=\"switch\",entity=\"switch.plug\",friendly_name=\"Desk Plug\"} 1.795176e+09\nhomeassistant_last_updated_time_seconds{domain=\"fan\",entity=\"fan.ceiling\",friendly_name=\"Ceiling Fan\"} 1.795176e+09\nhomeassistant_last_updated_time_seconds{domain=\"zwave\",entity=\"zwave.node2\",friendly_name=\"Node 2\"} 1.795176e+09\nhomeassistant_last_updated_time_seconds{domain=\"automation\",entity=\"automation.morning\",friendly_name=\"Morning\"} 1.795176e+09\nhomeassistant_last_updated_time_seconds{domain=\"counter\",entity=\"counter.clicks\",friendly_name=\"Clicks\"} 1.795176e+09\nhomeassistant_last_updated_time_seconds{domain=\"update\",entity=\"update.firmware\",friendly_name=\"Firmware\"} 1.795176e+09\nhomeassistant_last_updated_time_seconds{domain=\"alarm_control_panel\",entity=\"alarm_control_panel.home\",friendly_name=\"Home Alarm\"} 1.795176e+09\nhomeassistant_last_updated_time_seconds{domain=\"sensor\",entity=\"sensor.last_boot\",friendly_name=\"Last Boot\"} 1.795176e+09\nhomeassistant_last_updated_time_seconds{domain=\"sensor\",entity=\"sensor.pm25\",friendly_name=\"PM2.5\"} 1.795176e+09\nhomeassistant_last_updated_time_seconds{domain=\"sensor\",entity=\"sensor.no_friendly\",friendly_name=\"None\"} 1.795176e+09\n# HELP homeassistant_sensor_temperature_celsius Sensor data measured in celsius\n# TYPE homeassistant_sensor_temperature_celsius gauge\nhomeassistant_sensor_temperature_celsius{domain=\"sensor\",entity=\"sensor.seeded_temp\",friendly_name=\"Seeded Temp\"} 20.0\n# HELP homeassistant_battery_level_percent Battery level as a percentage of its capacity\n# TYPE homeassistant_battery_level_percent gauge\nhomeassistant_battery_level_percent{domain=\"sensor\",entity=\"sensor.seeded_temp\",friendly_name=\"Seeded Temp\"} 87.0\nhomeassistant_battery_level_percent{domain=\"zwave\",entity=\"zwave.node2\",friendly_name=\"Node 2\"} 91.0\n# HELP homeassistant_binary_sensor_state State of the binary sensor\n# TYPE homeassistant_binary_sensor_state gauge\nhomeassistant_binary_sensor_state{domain=\"binary_sensor\",entity=\"binary_sensor.door\",friendly_name=\"Front Door\"} 1.0\n# HELP homeassistant_input_boolean_state State of the input boolean\n# TYPE homeassistant_input_boolean_state gauge\nhomeassistant_input_boolean_state{domain=\"input_boolean\",entity=\"input_boolean.guest_mode\",friendly_name=\"Guest Mode\"} 0.0\n# HELP homeassistant_input_number_state_celsius State of the input number measured in celsius\n# TYPE homeassistant_input_number_state_celsius gauge\nhomeassistant_input_number_state_celsius{domain=\"input_number\",entity=\"input_number.setpoint\",friendly_name=\"Setpoint\"} 22.22222222222222\n# HELP homeassistant_number_state_percent State of the number measured in percent\n# TYPE homeassistant_number_state_percent gauge\nhomeassistant_number_state_percent{domain=\"number\",entity=\"number.volume\",friendly_name=\"Volume\"} 45.0\n# HELP homeassistant_device_tracker_state State of the device tracker\n# TYPE homeassistant_device_tracker_state gauge\nhomeassistant_device_tracker_state{domain=\"device_tracker\",entity=\"device_tracker.phone\",friendly_name=\"Phone\"} 1.0\n# HELP homeassistant_person_state State of the person\n# TYPE homeassistant_person_state gauge\nhomeassistant_person_state{domain=\"person\",entity=\"person.alice\",friendly_name=\"Alice\"} 0.0\n# HELP homeassistant_geo_location_distance_meters Distance of the geo location event from home in meters\n# TYPE homeassistant_geo_location_distance_meters gauge\nhomeassistant_geo_location_distance_meters{domain=\"geo_location\",entity=\"geo_location.quake\",friendly_name=\"Quake\",source=\"usgs\"} 12500.0\n# HELP homeassistant_geo_location_latitude_degrees Latitude of the geo location event in degrees\n# TYPE homeassistant_geo_location_latitude_degrees gauge\nhomeassistant_geo_location_latitude_degrees{domain=\"geo_location\",entity=\"geo_location.quake\",friendly_name=\"Quake\",source=\"usgs\"} 37.7749\n# HELP homeassistant_geo_location_longitude_degrees Longitude of the geo location event in degrees\n# TYPE homeassistant_geo_location_longitude_degrees gauge\nhomeassistant_geo_location_longitude_degrees{domain=\"geo_location\",entity=\"geo_location.quake\",friendly_name=\"Quake\",source=\"usgs\"} -122.4194\n# HELP homeassistant_lock_state State of the lock\n# TYPE homeassistant_lock_state gauge\nhomeassistant_lock_state{domain=\"lock\",entity=\"lock.front\",friendly_name=\"Front Lock\"} 1.0\n# HELP homeassistant_cover_state State of the cover (0/1)\n# TYPE homeassistant_cover_state gauge\nhomeassistant_cover_state{domain=\"cover\",entity=\"cover.blinds\",friendly_name=\"Blinds\",state=\"closed\"} 0.0\nhomeassistant_cover_state{domain=\"cover\",entity=\"cover.blinds\",friendly_name=\"Blinds\",state=\"closing\"} 0.0\nhomeassistant_cover_state{domain=\"cover\",entity=\"cover.blinds\",friendly_name=\"Blinds\",state=\"open\"} 1.0\nhomeassistant_cover_state{domain=\"cover\",entity=\"cover.blinds\",friendly_name=\"Blinds\",state=\"opening\"} 0.0\n# HELP homeassistant_cover_position Position of the cover (0-100)\n# TYPE homeassistant_cover_position gauge\nhomeassistant_cover_position{domain=\"cover\",entity=\"cover.blinds\",friendly_name=\"Blinds\"} 75.0\n# HELP homeassistant_cover_tilt_position Tilt Position of the cover (0-100)\n# TYPE homeassistant_cover_tilt_position gauge\nhomeassistant_cover_tilt_position{domain=\"cover\",entity=\"cover.blinds\",friendly_name=\"Blinds\"} 30.0\n# HELP homeassistant_light_brightness_percent Light brightness percentage (0..100)\n# TYPE homeassistant_light_brightness_percent gauge\nhomeassistant_light_brightness_percent{domain=\"light\",entity=\"light.lamp\",friendly_name=\"Lamp\"} 50.19607843137255\nhomeassistant_light_brightness_percent{domain=\"light\",entity=\"light.porch\",friendly_name=\"Porch\"} 0.0\n# HELP homeassistant_climate_target_temperature_celsius Target temperature in degrees Celsius\n# TYPE homeassistant_climate_target_temperature_celsius gauge\nhomeassistant_climate_target_temperature_celsius{domain=\"climate\",entity=\"climate.thermostat\",friendly_name=\"Thermostat\"} 21.11111111111111\n# HELP homeassistant_climate_target_temperature_high_celsius Target high temperature in degrees Celsius\n# TYPE homeassistant_climate_target_temperature_high_celsius gauge\nhomeassistant_climate_target_temperature_high_celsius{domain=\"climate\",entity=\"climate.thermostat\",friendly_name=\"Thermostat\"} 23.333333333333332\n# HELP homeassistant_climate_target_temperature_low_celsius Target low temperature in degrees Celsius\n# TYPE homeassistant_climate_target_temperature_low_celsius gauge\nhomeassistant_climate_target_temperature_low_celsius{domain=\"climate\",entity=\"climate.thermostat\",friendly_name=\"Thermostat\"} 18.88888888888889\n# HELP homeassistant_climate_current_temperature_celsius Current temperature in degrees Celsius\n# TYPE homeassistant_climate_current_temperature_celsius gauge\nhomeassistant_climate_current_temperature_celsius{domain=\"climate\",entity=\"climate.thermostat\",friendly_name=\"Thermostat\"} 20.0\n# HELP homeassistant_climate_action HVAC action\n# TYPE homeassistant_climate_action gauge\nhomeassistant_climate_action{action=\"cooling\",domain=\"climate\",entity=\"climate.thermostat\",friendly_name=\"Thermostat\"} 0.0\nhomeassistant_climate_action{action=\"defrosting\",domain=\"climate\",entity=\"climate.thermostat\",friendly_name=\"Thermostat\"} 0.0\nhomeassistant_climate_action{action=\"drying\",domain=\"climate\",entity=\"climate.thermostat\",friendly_name=\"Thermostat\"} 0.0\nhomeassistant_climate_action{action=\"fan\",domain=\"climate\",entity=\"climate.thermostat\",friendly_name=\"Thermostat\"} 0.0\nhomeassistant_climate_action{action=\"heating\",domain=\"climate\",entity=\"climate.thermostat\",friendly_name=\"Thermostat\"} 1.0\nhomeassistant_climate_action{action=\"idle\",domain=\"climate\",entity=\"climate.thermostat\",friendly_name=\"Thermostat\"} 0.0\nhomeassistant_climate_action{action=\"off\",domain=\"climate\",entity=\"climate.thermostat\",friendly_name=\"Thermostat\"} 0.0\nhomeassistant_climate_action{action=\"preheating\",domain=\"climate\",entity=\"climate.thermostat\",friendly_name=\"Thermostat\"} 0.0\n# HELP homeassistant_climate_mode HVAC mode\n# TYPE homeassistant_climate_mode gauge\nhomeassistant_climate_mode{domain=\"climate\",entity=\"climate.thermostat\",friendly_name=\"Thermostat\",mode=\"off\"} 0.0\nhomeassistant_climate_mode{domain=\"climate\",entity=\"climate.thermostat\",friendly_name=\"Thermostat\",mode=\"heat\"} 0.0\nhomeassistant_climate_mode{domain=\"climate\",entity=\"climate.thermostat\",friendly_name=\"Thermostat\",mode=\"cool\"} 0.0\nhomeassistant_climate_mode{domain=\"climate\",entity=\"climate.thermostat\",friendly_name=\"Thermostat\",mode=\"heat_cool\"} 1.0\n# HELP homeassistant_climate_preset_mode Preset mode enum\n# TYPE homeassistant_climate_preset_mode gauge\nhomeassistant_climate_preset_mode{domain=\"climate\",entity=\"climate.thermostat\",friendly_name=\"Thermostat\",mode=\"home\"} 1.0\nhomeassistant_climate_preset_mode{domain=\"climate\",entity=\"climate.thermostat\",friendly_name=\"Thermostat\",mode=\"away\"} 0.0\n# HELP homeassistant_climate_fan_mode Fan mode enum\n# TYPE homeassistant_climate_fan_mode gauge\nhomeassistant_climate_fan_mode{domain=\"climate\",entity=\"climate.thermostat\",friendly_name=\"Thermostat\",mode=\"auto\"} 1.0\nhomeassistant_climate_fan_mode{domain=\"climate\",entity=\"climate.thermostat\",friendly_name=\"Thermostat\",mode=\"on\"} 0.0\n# HELP homeassistant_humidifier_state State of the humidifier\n# TYPE homeassistant_humidifier_state gauge\nhomeassistant_humidifier_state{domain=\"humidifier\",entity=\"humidifier.bedroom\",friendly_name=\"Bedroom Humidifier\"} 1.0\n# HELP homeassistant_humidifier_target_humidity_percent Target Relative Humidity\n# TYPE homeassistant_humidifier_target_humidity_percent gauge\nhomeassistant_humidifier_target_humidity_percent{domain=\"humidifier\",entity=\"humidifier.bedroom\",friendly_name=\"Bedroom Humidifier\"} 50.0\n# HELP homeassistant_humidifier_mode Humidifier Mode\n# TYPE homeassistant_humidifier_mode gauge\nhomeassistant_humidifier_mode{domain=\"humidifier\",entity=\"humidifier.bedroom\",friendly_name=\"Bedroom Humidifier\",mode=\"normal\"} 0.0\nhomeassistant_humidifier_mode{domain=\"humidifier\",entity=\"humidifier.bedroom\",friendly_name=\"Bedroom Humidifier\",mode=\"eco\"} 1.0\n# HELP homeassistant_water_heater_temperature_celsius Target temperature in degrees Celsius\n# TYPE homeassistant_water_heater_temperature_celsius gauge\nhomeassistant_water_heater_temperature_celsius{domain=\"water_heater\",entity=\"water_heater.tank\",friendly_name=\"Water Tank\"} 48.888888888888886\n# HELP homeassistant_water_heater_current_temperature_celsius Current temperature in degrees Celsius\n# TYPE homeassistant_water_heater_current_temperature_celsius gauge\nhomeassistant_water_heater_current_temperature_celsius{domain=\"water_heater\",entity=\"water_heater.tank\",friendly_name=\"Water Tank\"} 46.11111111111111\n# HELP homeassistant_water_heater_target_temperature_high_celsius Target high temperature in degrees Celsius\n# TYPE homeassistant_water_heater_target_temperature_high_celsius gauge\nhomeassistant_water_heater_target_temperature_high_celsius{domain=\"water_heater\",entity=\"water_heater.tank\",friendly_name=\"Water Tank\"} 54.44444444444444\n# HELP homeassistant_water_heater_target_temperature_low_celsius Target low temperature in degrees Celsius\n# TYPE homeassistant_water_heater_target_temperature_low_celsius gauge\nhomeassistant_water_heater_target_temperature_low_celsius{domain=\"water_heater\",entity=\"water_heater.tank\",friendly_name=\"Water Tank\"} 43.333333333333336\n# HELP homeassistant_water_heater_min_temperature_celsius Minimum allowed temperature in degrees Celsius\n# TYPE homeassistant_water_heater_min_temperature_celsius gauge\nhomeassistant_water_heater_min_temperature_celsius{domain=\"water_heater\",entity=\"water_heater.tank\",friendly_name=\"Water Tank\"} 35.0\n# HELP homeassistant_water_heater_max_temperature_celsius Maximum allowed temperature in degrees Celsius\n# TYPE homeassistant_water_heater_max_temperature_celsius gauge\nhomeassistant_water_heater_max_temperature_celsius{domain=\"water_heater\",entity=\"water_heater.tank\",friendly_name=\"Water Tank\"} 60.0\n# HELP homeassistant_water_heater_operation_mode Water heater operation mode\n# TYPE homeassistant_water_heater_operation_mode gauge\nhomeassistant_water_heater_operation_mode{domain=\"water_heater\",entity=\"water_heater.tank\",friendly_name=\"Water Tank\",mode=\"eco\"} 1.0\nhomeassistant_water_heater_operation_mode{domain=\"water_heater\",entity=\"water_heater.tank\",friendly_name=\"Water Tank\",mode=\"electric\"} 0.0\nhomeassistant_water_heater_operation_mode{domain=\"water_heater\",entity=\"water_heater.tank\",friendly_name=\"Water Tank\",mode=\"off\"} 0.0\n# HELP homeassistant_water_heater_away_mode Whether away mode is on (0/1)\n# TYPE homeassistant_water_heater_away_mode gauge\nhomeassistant_water_heater_away_mode{domain=\"water_heater\",entity=\"water_heater.tank\",friendly_name=\"Water Tank\"} 1.0\n# HELP homeassistant_switch_state State of the switch\n# TYPE homeassistant_switch_state gauge\nhomeassistant_switch_state{domain=\"switch\",entity=\"switch.plug\",friendly_name=\"Desk Plug\"} 1.0\n# HELP homeassistant_switch_attr_current_power_w current_power_w attribute of switch entity\n# TYPE homeassistant_switch_attr_current_power_w gauge\nhomeassistant_switch_attr_current_power_w{domain=\"switch\",entity=\"switch.plug\",friendly_name=\"Desk Plug\"} 42.5\n# HELP homeassistant_switch_attr_is_standby is_standby attribute of switch entity\n# TYPE homeassistant_switch_attr_is_standby gauge\nhomeassistant_switch_attr_is_standby{domain=\"switch\",entity=\"switch.plug\",friendly_name=\"Desk Plug\"} 0.0\n# HELP homeassistant_fan_state State of the fan\n# TYPE homeassistant_fan_state gauge\nhomeassistant_fan_state{domain=\"fan\",entity=\"fan.ceiling\",friendly_name=\"Ceiling Fan\"} 1.0\n# HELP homeassistant_fan_speed_percent Fan speed percent (0-100)\n# TYPE homeassistant_fan_speed_percent gauge\nhomeassistant_fan_speed_percent{domain=\"fan\",entity=\"fan.ceiling\",friendly_name=\"Ceiling Fan\"} 66.0\n# HELP homeassistant_fan_is_oscillating Whether the fan is oscillating (0/1)\n# TYPE homeassistant_fan_is_oscillating gauge\nhomeassistant_fan_is_oscillating{domain=\"fan\",entity=\"fan.ceiling\",friendly_name=\"Ceiling Fan\"} 1.0\n# HELP homeassistant_fan_preset_mode Fan preset mode enum\n# TYPE homeassistant_fan_preset_mode gauge\nhomeassistant_fan_preset_mode{domain=\"fan\",entity=\"fan.ceiling\",friendly_name=\"Ceiling Fan\",mode=\"breeze\"} 1.0\nhomeassistant_fan_preset_mode{domain=\"fan\",entity=\"fan.ceiling\",friendly_name=\"Ceiling Fan\",mode=\"sleep\"} 0.0\n# HELP homeassistant_fan_direction_reversed Fan direction reversed (bool)\n# TYPE homeassistant_fan_direction_reversed gauge\nhomeassistant_fan_direction_reversed{domain=\"fan\",entity=\"fan.ceiling\",friendly_name=\"Ceiling Fan\"} 1.0\n# HELP homeassistant_automation_triggered_count_total Count of times an automation has been triggered\n# TYPE homeassistant_automation_triggered_count_total counter\nhomeassistant_automation_triggered_count_total{domain=\"automation\",entity=\"automation.morning\",friendly_name=\"Morning\"} 1.0\n# HELP homeassistant_automation_triggered_count_created Count of times an automation has been triggered\n# TYPE homeassistant_automation_triggered_count_created gauge\nhomeassistant_automation_triggered_count_created{domain=\"automation\",entity=\"automation.morning\",friendly_name=\"Morning\"} 1.795176e+09\n# HELP homeassistant_counter_value Value of counter entities\n# TYPE homeassistant_counter_value gauge\nhomeassistant_counter_value{domain=\"counter\",entity=\"counter.clicks\",friendly_name=\"Clicks\"} 7.0\n# HELP homeassistant_update_state State of the update\n# TYPE homeassistant_update_state gauge\nhomeassistant_update_state{domain=\"update\",entity=\"update.firmware\",friendly_name=\"Firmware\"} 1.0\n# HELP homeassistant_alarm_control_panel_state State of the alarm control panel (0/1)\n# TYPE homeassistant_alarm_control_panel_state gauge\nhomeassistant_alarm_control_panel_state{domain=\"alarm_control_panel\",entity=\"alarm_control_panel.home\",friendly_name=\"Home Alarm\",state=\"disarmed\"} 0.0\nhomeassistant_alarm_control_panel_state{domain=\"alarm_control_panel\",entity=\"alarm_control_panel.home\",friendly_name=\"Home Alarm\",state=\"armed_home\"} 0.0\nhomeassistant_alarm_control_panel_state{domain=\"alarm_control_panel\",entity=\"alarm_control_panel.home\",friendly_name=\"Home Alarm\",state=\"armed_away\"} 1.0\nhomeassistant_alarm_control_panel_state{domain=\"alarm_control_panel\",entity=\"alarm_control_panel.home\",friendly_name=\"Home Alarm\",state=\"armed_night\"} 0.0\nhomeassistant_alarm_control_panel_state{domain=\"alarm_control_panel\",entity=\"alarm_control_panel.home\",friendly_name=\"Home Alarm\",state=\"armed_vacation\"} 0.0\nhomeassistant_alarm_control_panel_state{domain=\"alarm_control_panel\",entity=\"alarm_control_panel.home\",friendly_name=\"Home Alarm\",state=\"armed_custom_bypass\"} 0.0\nhomeassistant_alarm_control_panel_state{domain=\"alarm_control_panel\",entity=\"alarm_control_panel.home\",friendly_name=\"Home Alarm\",state=\"pending\"} 0.0\nhomeassistant_alarm_control_panel_state{domain=\"alarm_control_panel\",entity=\"alarm_control_panel.home\",friendly_name=\"Home Alarm\",state=\"arming\"} 0.0\nhomeassistant_alarm_control_panel_state{domain=\"alarm_control_panel\",entity=\"alarm_control_panel.home\",friendly_name=\"Home Alarm\",state=\"disarming\"} 0.0\nhomeassistant_alarm_control_panel_state{domain=\"alarm_control_panel\",entity=\"alarm_control_panel.home\",friendly_name=\"Home Alarm\",state=\"triggered\"} 0.0\n# HELP homeassistant_sensor_timestamp_seconds State of the sensor\n# TYPE homeassistant_sensor_timestamp_seconds gauge\nhomeassistant_sensor_timestamp_seconds{domain=\"sensor\",entity=\"sensor.last_boot\",friendly_name=\"Last Boot\"} 1.7951706e+09\n# HELP homeassistant_sensor_unit_u0xb5g_per_mu0xb3 Sensor data measured in \u00b5g_per_m\u00b3\n# TYPE homeassistant_sensor_unit_u0xb5g_per_mu0xb3 gauge\nhomeassistant_sensor_unit_u0xb5g_per_mu0xb3{domain=\"sensor\",entity=\"sensor.pm25\",friendly_name=\"PM2.5\"} 12.3\n# HELP homeassistant_sensor_state State of the sensor\n# TYPE homeassistant_sensor_state gauge\nhomeassistant_sensor_state{domain=\"sensor\",entity=\"sensor.no_friendly\",friendly_name=\"None\"} 99.0\n"
+        },
+        {
+          "label": "final",
+          "body": "# HELP homeassistant_state_change_total The number of state changes\n# TYPE homeassistant_state_change_total counter\nhomeassistant_state_change_total{domain=\"sensor\",entity=\"sensor.seeded_temp\",friendly_name=\"Seeded Temp\"} 1.0\nhomeassistant_state_change_total{domain=\"input_boolean\",entity=\"input_boolean.guest_mode\",friendly_name=\"Guest Mode\"} 1.0\nhomeassistant_state_change_total{domain=\"input_number\",entity=\"input_number.setpoint\",friendly_name=\"Setpoint\"} 1.0\nhomeassistant_state_change_total{domain=\"number\",entity=\"number.volume\",friendly_name=\"Volume\"} 1.0\nhomeassistant_state_change_total{domain=\"device_tracker\",entity=\"device_tracker.phone\",friendly_name=\"Phone\"} 1.0\nhomeassistant_state_change_total{domain=\"person\",entity=\"person.alice\",friendly_name=\"Alice\"} 1.0\nhomeassistant_state_change_total{domain=\"geo_location\",entity=\"geo_location.quake\",friendly_name=\"Quake\"} 1.0\nhomeassistant_state_change_total{domain=\"lock\",entity=\"lock.front\",friendly_name=\"Front Lock\"} 1.0\nhomeassistant_state_change_total{domain=\"cover\",entity=\"cover.blinds\",friendly_name=\"Blinds\"} 1.0\nhomeassistant_state_change_total{domain=\"light\",entity=\"light.lamp\",friendly_name=\"Lamp\"} 2.0\nhomeassistant_state_change_total{domain=\"light\",entity=\"light.porch\",friendly_name=\"Porch\"} 1.0\nhomeassistant_state_change_total{domain=\"climate\",entity=\"climate.thermostat\",friendly_name=\"Thermostat\"} 1.0\nhomeassistant_state_change_total{domain=\"humidifier\",entity=\"humidifier.bedroom\",friendly_name=\"Bedroom Humidifier\"} 1.0\nhomeassistant_state_change_total{domain=\"water_heater\",entity=\"water_heater.tank\",friendly_name=\"Water Tank\"} 1.0\nhomeassistant_state_change_total{domain=\"switch\",entity=\"switch.plug\",friendly_name=\"Desk Plug\"} 1.0\nhomeassistant_state_change_total{domain=\"fan\",entity=\"fan.ceiling\",friendly_name=\"Ceiling Fan\"} 1.0\nhomeassistant_state_change_total{domain=\"zwave\",entity=\"zwave.node2\",friendly_name=\"Node 2\"} 1.0\nhomeassistant_state_change_total{domain=\"automation\",entity=\"automation.morning\",friendly_name=\"Morning\"} 1.0\nhomeassistant_state_change_total{domain=\"counter\",entity=\"counter.clicks\",friendly_name=\"Clicks\"} 1.0\nhomeassistant_state_change_total{domain=\"update\",entity=\"update.firmware\",friendly_name=\"Firmware\"} 1.0\nhomeassistant_state_change_total{domain=\"alarm_control_panel\",entity=\"alarm_control_panel.home\",friendly_name=\"Home Alarm\"} 1.0\nhomeassistant_state_change_total{domain=\"sensor\",entity=\"sensor.last_boot\",friendly_name=\"Last Boot\"} 1.0\nhomeassistant_state_change_total{domain=\"sensor\",entity=\"sensor.pm25\",friendly_name=\"PM2.5\"} 1.0\nhomeassistant_state_change_total{domain=\"sensor\",entity=\"sensor.no_friendly\",friendly_name=\"None\"} 1.0\nhomeassistant_state_change_total{domain=\"binary_sensor\",entity=\"binary_sensor.door\",friendly_name=\"Main Door\"} 1.0\n# HELP homeassistant_state_change_created The number of state changes\n# TYPE homeassistant_state_change_created gauge\nhomeassistant_state_change_created{domain=\"sensor\",entity=\"sensor.seeded_temp\",friendly_name=\"Seeded Temp\"} 1.795176e+09\nhomeassistant_state_change_created{domain=\"input_boolean\",entity=\"input_boolean.guest_mode\",friendly_name=\"Guest Mode\"} 1.795176e+09\nhomeassistant_state_change_created{domain=\"input_number\",entity=\"input_number.setpoint\",friendly_name=\"Setpoint\"} 1.795176e+09\nhomeassistant_state_change_created{domain=\"number\",entity=\"number.volume\",friendly_name=\"Volume\"} 1.795176e+09\nhomeassistant_state_change_created{domain=\"device_tracker\",entity=\"device_tracker.phone\",friendly_name=\"Phone\"} 1.795176e+09\nhomeassistant_state_change_created{domain=\"person\",entity=\"person.alice\",friendly_name=\"Alice\"} 1.795176e+09\nhomeassistant_state_change_created{domain=\"geo_location\",entity=\"geo_location.quake\",friendly_name=\"Quake\"} 1.795176e+09\nhomeassistant_state_change_created{domain=\"lock\",entity=\"lock.front\",friendly_name=\"Front Lock\"} 1.795176e+09\nhomeassistant_state_change_created{domain=\"cover\",entity=\"cover.blinds\",friendly_name=\"Blinds\"} 1.795176e+09\nhomeassistant_state_change_created{domain=\"light\",entity=\"light.lamp\",friendly_name=\"Lamp\"} 1.795176e+09\nhomeassistant_state_change_created{domain=\"light\",entity=\"light.porch\",friendly_name=\"Porch\"} 1.795176e+09\nhomeassistant_state_change_created{domain=\"climate\",entity=\"climate.thermostat\",friendly_name=\"Thermostat\"} 1.795176e+09\nhomeassistant_state_change_created{domain=\"humidifier\",entity=\"humidifier.bedroom\",friendly_name=\"Bedroom Humidifier\"} 1.795176e+09\nhomeassistant_state_change_created{domain=\"water_heater\",entity=\"water_heater.tank\",friendly_name=\"Water Tank\"} 1.795176e+09\nhomeassistant_state_change_created{domain=\"switch\",entity=\"switch.plug\",friendly_name=\"Desk Plug\"} 1.795176e+09\nhomeassistant_state_change_created{domain=\"fan\",entity=\"fan.ceiling\",friendly_name=\"Ceiling Fan\"} 1.795176e+09\nhomeassistant_state_change_created{domain=\"zwave\",entity=\"zwave.node2\",friendly_name=\"Node 2\"} 1.795176e+09\nhomeassistant_state_change_created{domain=\"automation\",entity=\"automation.morning\",friendly_name=\"Morning\"} 1.795176e+09\nhomeassistant_state_change_created{domain=\"counter\",entity=\"counter.clicks\",friendly_name=\"Clicks\"} 1.795176e+09\nhomeassistant_state_change_created{domain=\"update\",entity=\"update.firmware\",friendly_name=\"Firmware\"} 1.795176e+09\nhomeassistant_state_change_created{domain=\"alarm_control_panel\",entity=\"alarm_control_panel.home\",friendly_name=\"Home Alarm\"} 1.795176e+09\nhomeassistant_state_change_created{domain=\"sensor\",entity=\"sensor.last_boot\",friendly_name=\"Last Boot\"} 1.795176e+09\nhomeassistant_state_change_created{domain=\"sensor\",entity=\"sensor.pm25\",friendly_name=\"PM2.5\"} 1.795176e+09\nhomeassistant_state_change_created{domain=\"sensor\",entity=\"sensor.no_friendly\",friendly_name=\"None\"} 1.795176e+09\nhomeassistant_state_change_created{domain=\"binary_sensor\",entity=\"binary_sensor.door\",friendly_name=\"Main Door\"} 1.79517603e+09\n# HELP homeassistant_entity_available Entity is available (not in the unavailable or unknown state)\n# TYPE homeassistant_entity_available gauge\nhomeassistant_entity_available{domain=\"sensor\",entity=\"sensor.seeded_temp\",friendly_name=\"Seeded Temp\"} 1.0\nhomeassistant_entity_available{domain=\"input_boolean\",entity=\"input_boolean.guest_mode\",friendly_name=\"Guest Mode\"} 1.0\nhomeassistant_entity_available{domain=\"input_number\",entity=\"input_number.setpoint\",friendly_name=\"Setpoint\"} 1.0\nhomeassistant_entity_available{domain=\"number\",entity=\"number.volume\",friendly_name=\"Volume\"} 1.0\nhomeassistant_entity_available{domain=\"device_tracker\",entity=\"device_tracker.phone\",friendly_name=\"Phone\"} 1.0\nhomeassistant_entity_available{domain=\"person\",entity=\"person.alice\",friendly_name=\"Alice\"} 1.0\nhomeassistant_entity_available{domain=\"geo_location\",entity=\"geo_location.quake\",friendly_name=\"Quake\"} 1.0\nhomeassistant_entity_available{domain=\"lock\",entity=\"lock.front\",friendly_name=\"Front Lock\"} 1.0\nhomeassistant_entity_available{domain=\"cover\",entity=\"cover.blinds\",friendly_name=\"Blinds\"} 1.0\nhomeassistant_entity_available{domain=\"light\",entity=\"light.lamp\",friendly_name=\"Lamp\"} 0.0\nhomeassistant_entity_available{domain=\"light\",entity=\"light.porch\",friendly_name=\"Porch\"} 1.0\nhomeassistant_entity_available{domain=\"climate\",entity=\"climate.thermostat\",friendly_name=\"Thermostat\"} 1.0\nhomeassistant_entity_available{domain=\"humidifier\",entity=\"humidifier.bedroom\",friendly_name=\"Bedroom Humidifier\"} 1.0\nhomeassistant_entity_available{domain=\"water_heater\",entity=\"water_heater.tank\",friendly_name=\"Water Tank\"} 1.0\nhomeassistant_entity_available{domain=\"switch\",entity=\"switch.plug\",friendly_name=\"Desk Plug\"} 1.0\nhomeassistant_entity_available{domain=\"fan\",entity=\"fan.ceiling\",friendly_name=\"Ceiling Fan\"} 1.0\nhomeassistant_entity_available{domain=\"zwave\",entity=\"zwave.node2\",friendly_name=\"Node 2\"} 1.0\nhomeassistant_entity_available{domain=\"automation\",entity=\"automation.morning\",friendly_name=\"Morning\"} 1.0\nhomeassistant_entity_available{domain=\"counter\",entity=\"counter.clicks\",friendly_name=\"Clicks\"} 1.0\nhomeassistant_entity_available{domain=\"update\",entity=\"update.firmware\",friendly_name=\"Firmware\"} 1.0\nhomeassistant_entity_available{domain=\"alarm_control_panel\",entity=\"alarm_control_panel.home\",friendly_name=\"Home Alarm\"} 1.0\nhomeassistant_entity_available{domain=\"sensor\",entity=\"sensor.last_boot\",friendly_name=\"Last Boot\"} 1.0\nhomeassistant_entity_available{domain=\"sensor\",entity=\"sensor.pm25\",friendly_name=\"PM2.5\"} 1.0\nhomeassistant_entity_available{domain=\"sensor\",entity=\"sensor.no_friendly\",friendly_name=\"None\"} 1.0\nhomeassistant_entity_available{domain=\"binary_sensor\",entity=\"binary_sensor.door\",friendly_name=\"Main Door\"} 1.0\n# HELP homeassistant_last_updated_time_seconds The last_updated timestamp\n# TYPE homeassistant_last_updated_time_seconds gauge\nhomeassistant_last_updated_time_seconds{domain=\"sensor\",entity=\"sensor.seeded_temp\",friendly_name=\"Seeded Temp\"} 1.795176e+09\nhomeassistant_last_updated_time_seconds{domain=\"input_boolean\",entity=\"input_boolean.guest_mode\",friendly_name=\"Guest Mode\"} 1.795176e+09\nhomeassistant_last_updated_time_seconds{domain=\"input_number\",entity=\"input_number.setpoint\",friendly_name=\"Setpoint\"} 1.795176e+09\nhomeassistant_last_updated_time_seconds{domain=\"number\",entity=\"number.volume\",friendly_name=\"Volume\"} 1.795176e+09\nhomeassistant_last_updated_time_seconds{domain=\"device_tracker\",entity=\"device_tracker.phone\",friendly_name=\"Phone\"} 1.795176e+09\nhomeassistant_last_updated_time_seconds{domain=\"person\",entity=\"person.alice\",friendly_name=\"Alice\"} 1.795176e+09\nhomeassistant_last_updated_time_seconds{domain=\"geo_location\",entity=\"geo_location.quake\",friendly_name=\"Quake\"} 1.795176e+09\nhomeassistant_last_updated_time_seconds{domain=\"lock\",entity=\"lock.front\",friendly_name=\"Front Lock\"} 1.795176e+09\nhomeassistant_last_updated_time_seconds{domain=\"cover\",entity=\"cover.blinds\",friendly_name=\"Blinds\"} 1.795176e+09\nhomeassistant_last_updated_time_seconds{domain=\"light\",entity=\"light.lamp\",friendly_name=\"Lamp\"} 1.79517603e+09\nhomeassistant_last_updated_time_seconds{domain=\"light\",entity=\"light.porch\",friendly_name=\"Porch\"} 1.795176e+09\nhomeassistant_last_updated_time_seconds{domain=\"climate\",entity=\"climate.thermostat\",friendly_name=\"Thermostat\"} 1.795176e+09\nhomeassistant_last_updated_time_seconds{domain=\"humidifier\",entity=\"humidifier.bedroom\",friendly_name=\"Bedroom Humidifier\"} 1.795176e+09\nhomeassistant_last_updated_time_seconds{domain=\"water_heater\",entity=\"water_heater.tank\",friendly_name=\"Water Tank\"} 1.795176e+09\nhomeassistant_last_updated_time_seconds{domain=\"switch\",entity=\"switch.plug\",friendly_name=\"Desk Plug\"} 1.795176e+09\nhomeassistant_last_updated_time_seconds{domain=\"fan\",entity=\"fan.ceiling\",friendly_name=\"Ceiling Fan\"} 1.795176e+09\nhomeassistant_last_updated_time_seconds{domain=\"zwave\",entity=\"zwave.node2\",friendly_name=\"Node 2\"} 1.795176e+09\nhomeassistant_last_updated_time_seconds{domain=\"automation\",entity=\"automation.morning\",friendly_name=\"Morning\"} 1.795176e+09\nhomeassistant_last_updated_time_seconds{domain=\"counter\",entity=\"counter.clicks\",friendly_name=\"Clicks\"} 1.795176e+09\nhomeassistant_last_updated_time_seconds{domain=\"update\",entity=\"update.firmware\",friendly_name=\"Firmware\"} 1.795176e+09\nhomeassistant_last_updated_time_seconds{domain=\"alarm_control_panel\",entity=\"alarm_control_panel.home\",friendly_name=\"Home Alarm\"} 1.795176e+09\nhomeassistant_last_updated_time_seconds{domain=\"sensor\",entity=\"sensor.last_boot\",friendly_name=\"Last Boot\"} 1.795176e+09\nhomeassistant_last_updated_time_seconds{domain=\"sensor\",entity=\"sensor.pm25\",friendly_name=\"PM2.5\"} 1.795176e+09\nhomeassistant_last_updated_time_seconds{domain=\"sensor\",entity=\"sensor.no_friendly\",friendly_name=\"None\"} 1.795176e+09\nhomeassistant_last_updated_time_seconds{domain=\"binary_sensor\",entity=\"binary_sensor.door\",friendly_name=\"Main Door\"} 1.79517603e+09\n# HELP homeassistant_sensor_temperature_celsius Sensor data measured in celsius\n# TYPE homeassistant_sensor_temperature_celsius gauge\nhomeassistant_sensor_temperature_celsius{domain=\"sensor\",entity=\"sensor.seeded_temp\",friendly_name=\"Seeded Temp\"} 20.0\n# HELP homeassistant_battery_level_percent Battery level as a percentage of its capacity\n# TYPE homeassistant_battery_level_percent gauge\nhomeassistant_battery_level_percent{domain=\"sensor\",entity=\"sensor.seeded_temp\",friendly_name=\"Seeded Temp\"} 87.0\nhomeassistant_battery_level_percent{domain=\"zwave\",entity=\"zwave.node2\",friendly_name=\"Node 2\"} 91.0\n# HELP homeassistant_binary_sensor_state State of the binary sensor\n# TYPE homeassistant_binary_sensor_state gauge\nhomeassistant_binary_sensor_state{domain=\"binary_sensor\",entity=\"binary_sensor.door\",friendly_name=\"Main Door\"} 0.0\n# HELP homeassistant_input_boolean_state State of the input boolean\n# TYPE homeassistant_input_boolean_state gauge\nhomeassistant_input_boolean_state{domain=\"input_boolean\",entity=\"input_boolean.guest_mode\",friendly_name=\"Guest Mode\"} 0.0\n# HELP homeassistant_input_number_state_celsius State of the input number measured in celsius\n# TYPE homeassistant_input_number_state_celsius gauge\nhomeassistant_input_number_state_celsius{domain=\"input_number\",entity=\"input_number.setpoint\",friendly_name=\"Setpoint\"} 22.22222222222222\n# HELP homeassistant_number_state_percent State of the number measured in percent\n# TYPE homeassistant_number_state_percent gauge\nhomeassistant_number_state_percent{domain=\"number\",entity=\"number.volume\",friendly_name=\"Volume\"} 45.0\n# HELP homeassistant_device_tracker_state State of the device tracker\n# TYPE homeassistant_device_tracker_state gauge\nhomeassistant_device_tracker_state{domain=\"device_tracker\",entity=\"device_tracker.phone\",friendly_name=\"Phone\"} 1.0\n# HELP homeassistant_person_state State of the person\n# TYPE homeassistant_person_state gauge\nhomeassistant_person_state{domain=\"person\",entity=\"person.alice\",friendly_name=\"Alice\"} 0.0\n# HELP homeassistant_geo_location_distance_meters Distance of the geo location event from home in meters\n# TYPE homeassistant_geo_location_distance_meters gauge\nhomeassistant_geo_location_distance_meters{domain=\"geo_location\",entity=\"geo_location.quake\",friendly_name=\"Quake\",source=\"usgs\"} 12500.0\n# HELP homeassistant_geo_location_latitude_degrees Latitude of the geo location event in degrees\n# TYPE homeassistant_geo_location_latitude_degrees gauge\nhomeassistant_geo_location_latitude_degrees{domain=\"geo_location\",entity=\"geo_location.quake\",friendly_name=\"Quake\",source=\"usgs\"} 37.7749\n# HELP homeassistant_geo_location_longitude_degrees Longitude of the geo location event in degrees\n# TYPE homeassistant_geo_location_longitude_degrees gauge\nhomeassistant_geo_location_longitude_degrees{domain=\"geo_location\",entity=\"geo_location.quake\",friendly_name=\"Quake\",source=\"usgs\"} -122.4194\n# HELP homeassistant_lock_state State of the lock\n# TYPE homeassistant_lock_state gauge\nhomeassistant_lock_state{domain=\"lock\",entity=\"lock.front\",friendly_name=\"Front Lock\"} 1.0\n# HELP homeassistant_cover_state State of the cover (0/1)\n# TYPE homeassistant_cover_state gauge\nhomeassistant_cover_state{domain=\"cover\",entity=\"cover.blinds\",friendly_name=\"Blinds\",state=\"closed\"} 0.0\nhomeassistant_cover_state{domain=\"cover\",entity=\"cover.blinds\",friendly_name=\"Blinds\",state=\"closing\"} 0.0\nhomeassistant_cover_state{domain=\"cover\",entity=\"cover.blinds\",friendly_name=\"Blinds\",state=\"open\"} 1.0\nhomeassistant_cover_state{domain=\"cover\",entity=\"cover.blinds\",friendly_name=\"Blinds\",state=\"opening\"} 0.0\n# HELP homeassistant_cover_position Position of the cover (0-100)\n# TYPE homeassistant_cover_position gauge\nhomeassistant_cover_position{domain=\"cover\",entity=\"cover.blinds\",friendly_name=\"Blinds\"} 75.0\n# HELP homeassistant_cover_tilt_position Tilt Position of the cover (0-100)\n# TYPE homeassistant_cover_tilt_position gauge\nhomeassistant_cover_tilt_position{domain=\"cover\",entity=\"cover.blinds\",friendly_name=\"Blinds\"} 30.0\n# HELP homeassistant_light_brightness_percent Light brightness percentage (0..100)\n# TYPE homeassistant_light_brightness_percent gauge\nhomeassistant_light_brightness_percent{domain=\"light\",entity=\"light.porch\",friendly_name=\"Porch\"} 0.0\n# HELP homeassistant_climate_target_temperature_celsius Target temperature in degrees Celsius\n# TYPE homeassistant_climate_target_temperature_celsius gauge\nhomeassistant_climate_target_temperature_celsius{domain=\"climate\",entity=\"climate.thermostat\",friendly_name=\"Thermostat\"} 21.11111111111111\n# HELP homeassistant_climate_target_temperature_high_celsius Target high temperature in degrees Celsius\n# TYPE homeassistant_climate_target_temperature_high_celsius gauge\nhomeassistant_climate_target_temperature_high_celsius{domain=\"climate\",entity=\"climate.thermostat\",friendly_name=\"Thermostat\"} 23.333333333333332\n# HELP homeassistant_climate_target_temperature_low_celsius Target low temperature in degrees Celsius\n# TYPE homeassistant_climate_target_temperature_low_celsius gauge\nhomeassistant_climate_target_temperature_low_celsius{domain=\"climate\",entity=\"climate.thermostat\",friendly_name=\"Thermostat\"} 18.88888888888889\n# HELP homeassistant_climate_current_temperature_celsius Current temperature in degrees Celsius\n# TYPE homeassistant_climate_current_temperature_celsius gauge\nhomeassistant_climate_current_temperature_celsius{domain=\"climate\",entity=\"climate.thermostat\",friendly_name=\"Thermostat\"} 20.0\n# HELP homeassistant_climate_action HVAC action\n# TYPE homeassistant_climate_action gauge\nhomeassistant_climate_action{action=\"cooling\",domain=\"climate\",entity=\"climate.thermostat\",friendly_name=\"Thermostat\"} 0.0\nhomeassistant_climate_action{action=\"defrosting\",domain=\"climate\",entity=\"climate.thermostat\",friendly_name=\"Thermostat\"} 0.0\nhomeassistant_climate_action{action=\"drying\",domain=\"climate\",entity=\"climate.thermostat\",friendly_name=\"Thermostat\"} 0.0\nhomeassistant_climate_action{action=\"fan\",domain=\"climate\",entity=\"climate.thermostat\",friendly_name=\"Thermostat\"} 0.0\nhomeassistant_climate_action{action=\"heating\",domain=\"climate\",entity=\"climate.thermostat\",friendly_name=\"Thermostat\"} 1.0\nhomeassistant_climate_action{action=\"idle\",domain=\"climate\",entity=\"climate.thermostat\",friendly_name=\"Thermostat\"} 0.0\nhomeassistant_climate_action{action=\"off\",domain=\"climate\",entity=\"climate.thermostat\",friendly_name=\"Thermostat\"} 0.0\nhomeassistant_climate_action{action=\"preheating\",domain=\"climate\",entity=\"climate.thermostat\",friendly_name=\"Thermostat\"} 0.0\n# HELP homeassistant_climate_mode HVAC mode\n# TYPE homeassistant_climate_mode gauge\nhomeassistant_climate_mode{domain=\"climate\",entity=\"climate.thermostat\",friendly_name=\"Thermostat\",mode=\"off\"} 0.0\nhomeassistant_climate_mode{domain=\"climate\",entity=\"climate.thermostat\",friendly_name=\"Thermostat\",mode=\"heat\"} 0.0\nhomeassistant_climate_mode{domain=\"climate\",entity=\"climate.thermostat\",friendly_name=\"Thermostat\",mode=\"cool\"} 0.0\nhomeassistant_climate_mode{domain=\"climate\",entity=\"climate.thermostat\",friendly_name=\"Thermostat\",mode=\"heat_cool\"} 1.0\n# HELP homeassistant_climate_preset_mode Preset mode enum\n# TYPE homeassistant_climate_preset_mode gauge\nhomeassistant_climate_preset_mode{domain=\"climate\",entity=\"climate.thermostat\",friendly_name=\"Thermostat\",mode=\"home\"} 1.0\nhomeassistant_climate_preset_mode{domain=\"climate\",entity=\"climate.thermostat\",friendly_name=\"Thermostat\",mode=\"away\"} 0.0\n# HELP homeassistant_climate_fan_mode Fan mode enum\n# TYPE homeassistant_climate_fan_mode gauge\nhomeassistant_climate_fan_mode{domain=\"climate\",entity=\"climate.thermostat\",friendly_name=\"Thermostat\",mode=\"auto\"} 1.0\nhomeassistant_climate_fan_mode{domain=\"climate\",entity=\"climate.thermostat\",friendly_name=\"Thermostat\",mode=\"on\"} 0.0\n# HELP homeassistant_humidifier_state State of the humidifier\n# TYPE homeassistant_humidifier_state gauge\nhomeassistant_humidifier_state{domain=\"humidifier\",entity=\"humidifier.bedroom\",friendly_name=\"Bedroom Humidifier\"} 1.0\n# HELP homeassistant_humidifier_target_humidity_percent Target Relative Humidity\n# TYPE homeassistant_humidifier_target_humidity_percent gauge\nhomeassistant_humidifier_target_humidity_percent{domain=\"humidifier\",entity=\"humidifier.bedroom\",friendly_name=\"Bedroom Humidifier\"} 50.0\n# HELP homeassistant_humidifier_mode Humidifier Mode\n# TYPE homeassistant_humidifier_mode gauge\nhomeassistant_humidifier_mode{domain=\"humidifier\",entity=\"humidifier.bedroom\",friendly_name=\"Bedroom Humidifier\",mode=\"normal\"} 0.0\nhomeassistant_humidifier_mode{domain=\"humidifier\",entity=\"humidifier.bedroom\",friendly_name=\"Bedroom Humidifier\",mode=\"eco\"} 1.0\n# HELP homeassistant_water_heater_temperature_celsius Target temperature in degrees Celsius\n# TYPE homeassistant_water_heater_temperature_celsius gauge\nhomeassistant_water_heater_temperature_celsius{domain=\"water_heater\",entity=\"water_heater.tank\",friendly_name=\"Water Tank\"} 48.888888888888886\n# HELP homeassistant_water_heater_current_temperature_celsius Current temperature in degrees Celsius\n# TYPE homeassistant_water_heater_current_temperature_celsius gauge\nhomeassistant_water_heater_current_temperature_celsius{domain=\"water_heater\",entity=\"water_heater.tank\",friendly_name=\"Water Tank\"} 46.11111111111111\n# HELP homeassistant_water_heater_target_temperature_high_celsius Target high temperature in degrees Celsius\n# TYPE homeassistant_water_heater_target_temperature_high_celsius gauge\nhomeassistant_water_heater_target_temperature_high_celsius{domain=\"water_heater\",entity=\"water_heater.tank\",friendly_name=\"Water Tank\"} 54.44444444444444\n# HELP homeassistant_water_heater_target_temperature_low_celsius Target low temperature in degrees Celsius\n# TYPE homeassistant_water_heater_target_temperature_low_celsius gauge\nhomeassistant_water_heater_target_temperature_low_celsius{domain=\"water_heater\",entity=\"water_heater.tank\",friendly_name=\"Water Tank\"} 43.333333333333336\n# HELP homeassistant_water_heater_min_temperature_celsius Minimum allowed temperature in degrees Celsius\n# TYPE homeassistant_water_heater_min_temperature_celsius gauge\nhomeassistant_water_heater_min_temperature_celsius{domain=\"water_heater\",entity=\"water_heater.tank\",friendly_name=\"Water Tank\"} 35.0\n# HELP homeassistant_water_heater_max_temperature_celsius Maximum allowed temperature in degrees Celsius\n# TYPE homeassistant_water_heater_max_temperature_celsius gauge\nhomeassistant_water_heater_max_temperature_celsius{domain=\"water_heater\",entity=\"water_heater.tank\",friendly_name=\"Water Tank\"} 60.0\n# HELP homeassistant_water_heater_operation_mode Water heater operation mode\n# TYPE homeassistant_water_heater_operation_mode gauge\nhomeassistant_water_heater_operation_mode{domain=\"water_heater\",entity=\"water_heater.tank\",friendly_name=\"Water Tank\",mode=\"eco\"} 1.0\nhomeassistant_water_heater_operation_mode{domain=\"water_heater\",entity=\"water_heater.tank\",friendly_name=\"Water Tank\",mode=\"electric\"} 0.0\nhomeassistant_water_heater_operation_mode{domain=\"water_heater\",entity=\"water_heater.tank\",friendly_name=\"Water Tank\",mode=\"off\"} 0.0\n# HELP homeassistant_water_heater_away_mode Whether away mode is on (0/1)\n# TYPE homeassistant_water_heater_away_mode gauge\nhomeassistant_water_heater_away_mode{domain=\"water_heater\",entity=\"water_heater.tank\",friendly_name=\"Water Tank\"} 1.0\n# HELP homeassistant_switch_state State of the switch\n# TYPE homeassistant_switch_state gauge\nhomeassistant_switch_state{domain=\"switch\",entity=\"switch.plug\",friendly_name=\"Desk Plug\"} 1.0\n# HELP homeassistant_switch_attr_current_power_w current_power_w attribute of switch entity\n# TYPE homeassistant_switch_attr_current_power_w gauge\nhomeassistant_switch_attr_current_power_w{domain=\"switch\",entity=\"switch.plug\",friendly_name=\"Desk Plug\"} 42.5\n# HELP homeassistant_switch_attr_is_standby is_standby attribute of switch entity\n# TYPE homeassistant_switch_attr_is_standby gauge\nhomeassistant_switch_attr_is_standby{domain=\"switch\",entity=\"switch.plug\",friendly_name=\"Desk Plug\"} 0.0\n# HELP homeassistant_fan_state State of the fan\n# TYPE homeassistant_fan_state gauge\nhomeassistant_fan_state{domain=\"fan\",entity=\"fan.ceiling\",friendly_name=\"Ceiling Fan\"} 1.0\n# HELP homeassistant_fan_speed_percent Fan speed percent (0-100)\n# TYPE homeassistant_fan_speed_percent gauge\nhomeassistant_fan_speed_percent{domain=\"fan\",entity=\"fan.ceiling\",friendly_name=\"Ceiling Fan\"} 66.0\n# HELP homeassistant_fan_is_oscillating Whether the fan is oscillating (0/1)\n# TYPE homeassistant_fan_is_oscillating gauge\nhomeassistant_fan_is_oscillating{domain=\"fan\",entity=\"fan.ceiling\",friendly_name=\"Ceiling Fan\"} 1.0\n# HELP homeassistant_fan_preset_mode Fan preset mode enum\n# TYPE homeassistant_fan_preset_mode gauge\nhomeassistant_fan_preset_mode{domain=\"fan\",entity=\"fan.ceiling\",friendly_name=\"Ceiling Fan\",mode=\"breeze\"} 1.0\nhomeassistant_fan_preset_mode{domain=\"fan\",entity=\"fan.ceiling\",friendly_name=\"Ceiling Fan\",mode=\"sleep\"} 0.0\n# HELP homeassistant_fan_direction_reversed Fan direction reversed (bool)\n# TYPE homeassistant_fan_direction_reversed gauge\nhomeassistant_fan_direction_reversed{domain=\"fan\",entity=\"fan.ceiling\",friendly_name=\"Ceiling Fan\"} 1.0\n# HELP homeassistant_automation_triggered_count_total Count of times an automation has been triggered\n# TYPE homeassistant_automation_triggered_count_total counter\nhomeassistant_automation_triggered_count_total{domain=\"automation\",entity=\"automation.morning\",friendly_name=\"Morning\"} 1.0\n# HELP homeassistant_automation_triggered_count_created Count of times an automation has been triggered\n# TYPE homeassistant_automation_triggered_count_created gauge\nhomeassistant_automation_triggered_count_created{domain=\"automation\",entity=\"automation.morning\",friendly_name=\"Morning\"} 1.795176e+09\n# HELP homeassistant_counter_value Value of counter entities\n# TYPE homeassistant_counter_value gauge\nhomeassistant_counter_value{domain=\"counter\",entity=\"counter.clicks\",friendly_name=\"Clicks\"} 7.0\n# HELP homeassistant_update_state State of the update\n# TYPE homeassistant_update_state gauge\nhomeassistant_update_state{domain=\"update\",entity=\"update.firmware\",friendly_name=\"Firmware\"} 1.0\n# HELP homeassistant_alarm_control_panel_state State of the alarm control panel (0/1)\n# TYPE homeassistant_alarm_control_panel_state gauge\nhomeassistant_alarm_control_panel_state{domain=\"alarm_control_panel\",entity=\"alarm_control_panel.home\",friendly_name=\"Home Alarm\",state=\"disarmed\"} 0.0\nhomeassistant_alarm_control_panel_state{domain=\"alarm_control_panel\",entity=\"alarm_control_panel.home\",friendly_name=\"Home Alarm\",state=\"armed_home\"} 0.0\nhomeassistant_alarm_control_panel_state{domain=\"alarm_control_panel\",entity=\"alarm_control_panel.home\",friendly_name=\"Home Alarm\",state=\"armed_away\"} 1.0\nhomeassistant_alarm_control_panel_state{domain=\"alarm_control_panel\",entity=\"alarm_control_panel.home\",friendly_name=\"Home Alarm\",state=\"armed_night\"} 0.0\nhomeassistant_alarm_control_panel_state{domain=\"alarm_control_panel\",entity=\"alarm_control_panel.home\",friendly_name=\"Home Alarm\",state=\"armed_vacation\"} 0.0\nhomeassistant_alarm_control_panel_state{domain=\"alarm_control_panel\",entity=\"alarm_control_panel.home\",friendly_name=\"Home Alarm\",state=\"armed_custom_bypass\"} 0.0\nhomeassistant_alarm_control_panel_state{domain=\"alarm_control_panel\",entity=\"alarm_control_panel.home\",friendly_name=\"Home Alarm\",state=\"pending\"} 0.0\nhomeassistant_alarm_control_panel_state{domain=\"alarm_control_panel\",entity=\"alarm_control_panel.home\",friendly_name=\"Home Alarm\",state=\"arming\"} 0.0\nhomeassistant_alarm_control_panel_state{domain=\"alarm_control_panel\",entity=\"alarm_control_panel.home\",friendly_name=\"Home Alarm\",state=\"disarming\"} 0.0\nhomeassistant_alarm_control_panel_state{domain=\"alarm_control_panel\",entity=\"alarm_control_panel.home\",friendly_name=\"Home Alarm\",state=\"triggered\"} 0.0\n# HELP homeassistant_sensor_timestamp_seconds State of the sensor\n# TYPE homeassistant_sensor_timestamp_seconds gauge\nhomeassistant_sensor_timestamp_seconds{domain=\"sensor\",entity=\"sensor.last_boot\",friendly_name=\"Last Boot\"} 1.7951706e+09\n# HELP homeassistant_sensor_unit_u0xb5g_per_mu0xb3 Sensor data measured in \u00b5g_per_m\u00b3\n# TYPE homeassistant_sensor_unit_u0xb5g_per_mu0xb3 gauge\nhomeassistant_sensor_unit_u0xb5g_per_mu0xb3{domain=\"sensor\",entity=\"sensor.pm25\",friendly_name=\"PM2.5\"} 12.3\n# HELP homeassistant_sensor_state State of the sensor\n# TYPE homeassistant_sensor_state gauge\nhomeassistant_sensor_state{domain=\"sensor\",entity=\"sensor.no_friendly\",friendly_name=\"None\"} 99.0\n"
+        }
+      ]
+    },
+    {
+      "name": "namespace_filter_overrides",
+      "config": {
+        "namespace": "",
+        "requires_auth": false,
+        "default_metric": "custom_default",
+        "filter": {
+          "include_domains": [
+            "sensor",
+            "switch"
+          ],
+          "exclude_entities": [
+            "switch.ignored"
+          ],
+          "exclude_entity_globs": [
+            "sensor.skip_*"
+          ]
+        },
+        "component_config": {
+          "sensor.exact_one": {
+            "override_metric": "exact_metric"
+          }
+        },
+        "component_config_glob": {
+          "sensor.glob_*": {
+            "override_metric": "glob_metric"
+          }
+        },
+        "component_config_domain": {
+          "sensor": {
+            "override_metric": "domain_metric"
+          }
+        }
+      },
+      "pre_steps": [],
+      "steps": [
+        {
+          "op": "set_state",
+          "entity_id": "sensor.exact_one",
+          "state": "10",
+          "attributes": {
+            "friendly_name": "Exact"
+          }
+        },
+        {
+          "op": "set_state",
+          "entity_id": "sensor.glob_two",
+          "state": "20",
+          "attributes": {
+            "friendly_name": "Glob"
+          }
+        },
+        {
+          "op": "set_state",
+          "entity_id": "sensor.domain_three",
+          "state": "30",
+          "attributes": {
+            "friendly_name": "Domain"
+          }
+        },
+        {
+          "op": "set_state",
+          "entity_id": "sensor.skip_me",
+          "state": "40",
+          "attributes": {
+            "friendly_name": "Skip"
+          }
+        },
+        {
+          "op": "set_state",
+          "entity_id": "switch.ignored",
+          "state": "on",
+          "attributes": {
+            "friendly_name": "Ignored"
+          }
+        },
+        {
+          "op": "set_state",
+          "entity_id": "light.not_included",
+          "state": "on",
+          "attributes": {
+            "friendly_name": "Not Included"
+          }
+        }
+      ],
+      "requires_auth": false,
+      "snapshots": [
+        {
+          "label": "final",
+          "body": "# HELP state_change_total The number of state changes\n# TYPE state_change_total counter\nstate_change_total{domain=\"sensor\",entity=\"sensor.exact_one\",friendly_name=\"Exact\"} 1.0\nstate_change_total{domain=\"sensor\",entity=\"sensor.glob_two\",friendly_name=\"Glob\"} 1.0\nstate_change_total{domain=\"sensor\",entity=\"sensor.domain_three\",friendly_name=\"Domain\"} 1.0\n# HELP state_change_created The number of state changes\n# TYPE state_change_created gauge\nstate_change_created{domain=\"sensor\",entity=\"sensor.exact_one\",friendly_name=\"Exact\"} 1.795176e+09\nstate_change_created{domain=\"sensor\",entity=\"sensor.glob_two\",friendly_name=\"Glob\"} 1.795176e+09\nstate_change_created{domain=\"sensor\",entity=\"sensor.domain_three\",friendly_name=\"Domain\"} 1.795176e+09\n# HELP entity_available Entity is available (not in the unavailable or unknown state)\n# TYPE entity_available gauge\nentity_available{domain=\"sensor\",entity=\"sensor.exact_one\",friendly_name=\"Exact\"} 1.0\nentity_available{domain=\"sensor\",entity=\"sensor.glob_two\",friendly_name=\"Glob\"} 1.0\nentity_available{domain=\"sensor\",entity=\"sensor.domain_three\",friendly_name=\"Domain\"} 1.0\n# HELP last_updated_time_seconds The last_updated timestamp\n# TYPE last_updated_time_seconds gauge\nlast_updated_time_seconds{domain=\"sensor\",entity=\"sensor.exact_one\",friendly_name=\"Exact\"} 1.795176e+09\nlast_updated_time_seconds{domain=\"sensor\",entity=\"sensor.glob_two\",friendly_name=\"Glob\"} 1.795176e+09\nlast_updated_time_seconds{domain=\"sensor\",entity=\"sensor.domain_three\",friendly_name=\"Domain\"} 1.795176e+09\n# HELP exact_metric State of the sensor\n# TYPE exact_metric gauge\nexact_metric{domain=\"sensor\",entity=\"sensor.exact_one\",friendly_name=\"Exact\"} 10.0\n# HELP glob_metric State of the sensor\n# TYPE glob_metric gauge\nglob_metric{domain=\"sensor\",entity=\"sensor.glob_two\",friendly_name=\"Glob\"} 20.0\n# HELP domain_metric State of the sensor\n# TYPE domain_metric gauge\ndomain_metric{domain=\"sensor\",entity=\"sensor.domain_three\",friendly_name=\"Domain\"} 30.0\n"
+        }
+      ]
+    },
+    {
+      "name": "registries_and_areas",
+      "config": {
+        "namespace": "ha"
+      },
+      "pre_steps": [
+        {
+          "op": "create_floor",
+          "id": "f1",
+          "name": "Ground",
+          "level": 0
+        },
+        {
+          "op": "create_area",
+          "id": "a1",
+          "name": "Kitchen",
+          "floor": "f1"
+        },
+        {
+          "op": "create_area",
+          "id": "a2",
+          "name": "Living Room"
+        },
+        {
+          "op": "create_device",
+          "id": "d1",
+          "name": "Hub",
+          "area": "a1"
+        },
+        {
+          "op": "create_child_device",
+          "id": "d2",
+          "parent": "d1",
+          "name": "Subnode"
+        },
+        {
+          "op": "create_entity",
+          "id": "e1",
+          "domain": "sensor",
+          "unique_id": "u1",
+          "object_id": "kitchen_temp",
+          "device": "d1"
+        },
+        {
+          "op": "create_entity",
+          "id": "e2",
+          "domain": "sensor",
+          "unique_id": "u2",
+          "object_id": "direct_area",
+          "area": "a2"
+        },
+        {
+          "op": "create_entity",
+          "id": "e3",
+          "domain": "sensor",
+          "unique_id": "u3",
+          "object_id": "child_temp",
+          "device": "d2"
+        }
+      ],
+      "steps": [
+        {
+          "op": "set_state",
+          "entity_id": "sensor.kitchen_temp",
+          "state": "21.5",
+          "attributes": {
+            "friendly_name": "Kitchen Temp",
+            "unit_of_measurement": "\u00b0C"
+          }
+        },
+        {
+          "op": "set_state",
+          "entity_id": "sensor.direct_area",
+          "state": "42",
+          "attributes": {
+            "friendly_name": "Direct"
+          }
+        },
+        {
+          "op": "set_state",
+          "entity_id": "sensor.child_temp",
+          "state": "19.0",
+          "attributes": {
+            "friendly_name": "Child Temp",
+            "unit_of_measurement": "\u00b0C"
+          }
+        },
+        {
+          "op": "snapshot",
+          "label": "initial_registries"
+        },
+        {
+          "op": "update_device_area",
+          "id": "d1",
+          "area": "a2"
+        },
+        {
+          "op": "update_entity",
+          "entity_id": "sensor.direct_area",
+          "area": "a1"
+        },
+        {
+          "op": "update_floor",
+          "id": "f1",
+          "name": "First Floor",
+          "level": 1
+        },
+        {
+          "op": "update_area",
+          "id": "a1",
+          "name": "Chef Kitchen",
+          "floor": "f1"
+        },
+        {
+          "op": "snapshot",
+          "label": "after_area_moves"
+        },
+        {
+          "op": "update_entity",
+          "entity_id": "sensor.kitchen_temp",
+          "new_entity_id": "sensor.kitchen_renamed"
+        },
+        {
+          "op": "update_entity",
+          "entity_id": "sensor.direct_area",
+          "disabled_by": "user"
+        },
+        {
+          "op": "snapshot",
+          "label": "after_updates"
+        },
+        {
+          "op": "delete_area",
+          "id": "a1"
+        },
+        {
+          "op": "delete_floor",
+          "id": "f1"
+        },
+        {
+          "op": "remove_entity",
+          "entity_id": "sensor.child_temp"
+        }
+      ],
+      "requires_auth": true,
+      "snapshots": [
+        {
+          "label": "initial_registries",
+          "body": "# HELP ha_floor_info Floor information\n# TYPE ha_floor_info gauge\nha_floor_info{floor=\"ground\",floor_level=\"0\",floor_name=\"Ground\"} 1.0\n# HELP ha_area_info Area information\n# TYPE ha_area_info gauge\nha_area_info{area=\"kitchen\",area_name=\"Kitchen\",floor=\"ground\"} 1.0\nha_area_info{area=\"living_room\",area_name=\"Living Room\",floor=\"\"} 1.0\n# HELP ha_entity_info The area of an entity\n# TYPE ha_entity_info gauge\nha_entity_info{area=\"kitchen\",entity=\"sensor.kitchen_temp\"} 1.0\nha_entity_info{area=\"living_room\",entity=\"sensor.direct_area\"} 1.0\nha_entity_info{area=\"kitchen\",entity=\"sensor.child_temp\"} 1.0\n# HELP ha_state_change_total The number of state changes\n# TYPE ha_state_change_total counter\nha_state_change_total{domain=\"sensor\",entity=\"sensor.kitchen_temp\",friendly_name=\"Kitchen Temp\"} 1.0\nha_state_change_total{domain=\"sensor\",entity=\"sensor.direct_area\",friendly_name=\"Direct\"} 1.0\nha_state_change_total{domain=\"sensor\",entity=\"sensor.child_temp\",friendly_name=\"Child Temp\"} 1.0\n# HELP ha_state_change_created The number of state changes\n# TYPE ha_state_change_created gauge\nha_state_change_created{domain=\"sensor\",entity=\"sensor.kitchen_temp\",friendly_name=\"Kitchen Temp\"} 1.795176e+09\nha_state_change_created{domain=\"sensor\",entity=\"sensor.direct_area\",friendly_name=\"Direct\"} 1.795176e+09\nha_state_change_created{domain=\"sensor\",entity=\"sensor.child_temp\",friendly_name=\"Child Temp\"} 1.795176e+09\n# HELP ha_entity_available Entity is available (not in the unavailable or unknown state)\n# TYPE ha_entity_available gauge\nha_entity_available{domain=\"sensor\",entity=\"sensor.kitchen_temp\",friendly_name=\"Kitchen Temp\"} 1.0\nha_entity_available{domain=\"sensor\",entity=\"sensor.direct_area\",friendly_name=\"Direct\"} 1.0\nha_entity_available{domain=\"sensor\",entity=\"sensor.child_temp\",friendly_name=\"Child Temp\"} 1.0\n# HELP ha_last_updated_time_seconds The last_updated timestamp\n# TYPE ha_last_updated_time_seconds gauge\nha_last_updated_time_seconds{domain=\"sensor\",entity=\"sensor.kitchen_temp\",friendly_name=\"Kitchen Temp\"} 1.795176e+09\nha_last_updated_time_seconds{domain=\"sensor\",entity=\"sensor.direct_area\",friendly_name=\"Direct\"} 1.795176e+09\nha_last_updated_time_seconds{domain=\"sensor\",entity=\"sensor.child_temp\",friendly_name=\"Child Temp\"} 1.795176e+09\n# HELP ha_sensor_unit_celsius Sensor data measured in celsius\n# TYPE ha_sensor_unit_celsius gauge\nha_sensor_unit_celsius{domain=\"sensor\",entity=\"sensor.kitchen_temp\",friendly_name=\"Kitchen Temp\"} 21.5\nha_sensor_unit_celsius{domain=\"sensor\",entity=\"sensor.child_temp\",friendly_name=\"Child Temp\"} 19.0\n# HELP ha_sensor_state State of the sensor\n# TYPE ha_sensor_state gauge\nha_sensor_state{domain=\"sensor\",entity=\"sensor.direct_area\",friendly_name=\"Direct\"} 42.0\n"
+        },
+        {
+          "label": "after_area_moves",
+          "body": "# HELP ha_floor_info Floor information\n# TYPE ha_floor_info gauge\nha_floor_info{floor=\"ground\",floor_level=\"1\",floor_name=\"First Floor\"} 1.0\n# HELP ha_area_info Area information\n# TYPE ha_area_info gauge\nha_area_info{area=\"living_room\",area_name=\"Living Room\",floor=\"\"} 1.0\nha_area_info{area=\"kitchen\",area_name=\"Chef Kitchen\",floor=\"ground\"} 1.0\n# HELP ha_entity_info The area of an entity\n# TYPE ha_entity_info gauge\nha_entity_info{area=\"living_room\",entity=\"sensor.kitchen_temp\"} 1.0\nha_entity_info{area=\"living_room\",entity=\"sensor.child_temp\"} 1.0\nha_entity_info{area=\"kitchen\",entity=\"sensor.direct_area\"} 1.0\n# HELP ha_state_change_total The number of state changes\n# TYPE ha_state_change_total counter\nha_state_change_total{domain=\"sensor\",entity=\"sensor.kitchen_temp\",friendly_name=\"Kitchen Temp\"} 1.0\nha_state_change_total{domain=\"sensor\",entity=\"sensor.direct_area\",friendly_name=\"Direct\"} 1.0\nha_state_change_total{domain=\"sensor\",entity=\"sensor.child_temp\",friendly_name=\"Child Temp\"} 1.0\n# HELP ha_state_change_created The number of state changes\n# TYPE ha_state_change_created gauge\nha_state_change_created{domain=\"sensor\",entity=\"sensor.kitchen_temp\",friendly_name=\"Kitchen Temp\"} 1.795176e+09\nha_state_change_created{domain=\"sensor\",entity=\"sensor.direct_area\",friendly_name=\"Direct\"} 1.795176e+09\nha_state_change_created{domain=\"sensor\",entity=\"sensor.child_temp\",friendly_name=\"Child Temp\"} 1.795176e+09\n# HELP ha_entity_available Entity is available (not in the unavailable or unknown state)\n# TYPE ha_entity_available gauge\nha_entity_available{domain=\"sensor\",entity=\"sensor.kitchen_temp\",friendly_name=\"Kitchen Temp\"} 1.0\nha_entity_available{domain=\"sensor\",entity=\"sensor.direct_area\",friendly_name=\"Direct\"} 1.0\nha_entity_available{domain=\"sensor\",entity=\"sensor.child_temp\",friendly_name=\"Child Temp\"} 1.0\n# HELP ha_last_updated_time_seconds The last_updated timestamp\n# TYPE ha_last_updated_time_seconds gauge\nha_last_updated_time_seconds{domain=\"sensor\",entity=\"sensor.kitchen_temp\",friendly_name=\"Kitchen Temp\"} 1.795176e+09\nha_last_updated_time_seconds{domain=\"sensor\",entity=\"sensor.direct_area\",friendly_name=\"Direct\"} 1.795176e+09\nha_last_updated_time_seconds{domain=\"sensor\",entity=\"sensor.child_temp\",friendly_name=\"Child Temp\"} 1.795176e+09\n# HELP ha_sensor_unit_celsius Sensor data measured in celsius\n# TYPE ha_sensor_unit_celsius gauge\nha_sensor_unit_celsius{domain=\"sensor\",entity=\"sensor.kitchen_temp\",friendly_name=\"Kitchen Temp\"} 21.5\nha_sensor_unit_celsius{domain=\"sensor\",entity=\"sensor.child_temp\",friendly_name=\"Child Temp\"} 19.0\n# HELP ha_sensor_state State of the sensor\n# TYPE ha_sensor_state gauge\nha_sensor_state{domain=\"sensor\",entity=\"sensor.direct_area\",friendly_name=\"Direct\"} 42.0\n"
+        },
+        {
+          "label": "after_updates",
+          "body": "# HELP ha_floor_info Floor information\n# TYPE ha_floor_info gauge\nha_floor_info{floor=\"ground\",floor_level=\"1\",floor_name=\"First Floor\"} 1.0\n# HELP ha_area_info Area information\n# TYPE ha_area_info gauge\nha_area_info{area=\"living_room\",area_name=\"Living Room\",floor=\"\"} 1.0\nha_area_info{area=\"kitchen\",area_name=\"Chef Kitchen\",floor=\"ground\"} 1.0\n# HELP ha_entity_info The area of an entity\n# TYPE ha_entity_info gauge\nha_entity_info{area=\"living_room\",entity=\"sensor.child_temp\"} 1.0\n# HELP ha_state_change_total The number of state changes\n# TYPE ha_state_change_total counter\nha_state_change_total{domain=\"sensor\",entity=\"sensor.child_temp\",friendly_name=\"Child Temp\"} 1.0\n# HELP ha_state_change_created The number of state changes\n# TYPE ha_state_change_created gauge\nha_state_change_created{domain=\"sensor\",entity=\"sensor.child_temp\",friendly_name=\"Child Temp\"} 1.795176e+09\n# HELP ha_entity_available Entity is available (not in the unavailable or unknown state)\n# TYPE ha_entity_available gauge\nha_entity_available{domain=\"sensor\",entity=\"sensor.child_temp\",friendly_name=\"Child Temp\"} 1.0\n# HELP ha_last_updated_time_seconds The last_updated timestamp\n# TYPE ha_last_updated_time_seconds gauge\nha_last_updated_time_seconds{domain=\"sensor\",entity=\"sensor.child_temp\",friendly_name=\"Child Temp\"} 1.795176e+09\n# HELP ha_sensor_unit_celsius Sensor data measured in celsius\n# TYPE ha_sensor_unit_celsius gauge\nha_sensor_unit_celsius{domain=\"sensor\",entity=\"sensor.child_temp\",friendly_name=\"Child Temp\"} 19.0\n# HELP ha_sensor_state State of the sensor\n# TYPE ha_sensor_state gauge\n"
+        },
+        {
+          "label": "final",
+          "body": "# HELP ha_floor_info Floor information\n# TYPE ha_floor_info gauge\n# HELP ha_area_info Area information\n# TYPE ha_area_info gauge\nha_area_info{area=\"living_room\",area_name=\"Living Room\",floor=\"\"} 1.0\n# HELP ha_entity_info The area of an entity\n# TYPE ha_entity_info gauge\n# HELP ha_state_change_total The number of state changes\n# TYPE ha_state_change_total counter\n# HELP ha_entity_available Entity is available (not in the unavailable or unknown state)\n# TYPE ha_entity_available gauge\n# HELP ha_last_updated_time_seconds The last_updated timestamp\n# TYPE ha_last_updated_time_seconds gauge\n# HELP ha_sensor_unit_celsius Sensor data measured in celsius\n# TYPE ha_sensor_unit_celsius gauge\n# HELP ha_sensor_state State of the sensor\n# TYPE ha_sensor_state gauge\n"
+        }
+      ]
+    }
+  ]
+}
