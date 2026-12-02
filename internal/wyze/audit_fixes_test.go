@@ -162,3 +162,45 @@ func TestSetToggleSignsJSONBody(t *testing.T) {
 		t.Fatalf("body is not valid JSON: %v", err)
 	}
 }
+
+func TestLoginEmptyAccessToken(t *testing.T) {
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		_ = json.NewEncoder(w).Encode(map[string]any{"status": "ok"})
+	}))
+	defer srv.Close()
+
+	a, err := NewAuthLib(
+		WithBaseURLs(srv.URL, srv.URL),
+		WithHTTPClient(srv.Client()),
+	)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := a.Login(context.Background(), "user@example.com", "pw", "kid", "akey"); !errors.Is(err, ErrAccessToken) {
+		t.Fatalf("Login err = %v, want ErrAccessToken", err)
+	}
+	if tok, ok := a.Token(); ok || tok.AccessToken != "" {
+		t.Fatalf("unexpected token stored on empty login response: ok=%v %+v", ok, tok)
+	}
+}
+
+func TestUpdateSensorPropagatesGetUpdatedParamsError(t *testing.T) {
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		_ = json.NewEncoder(w).Encode(map[string]any{"code": "2001", "msg": "token expired"})
+	}))
+	defer srv.Close()
+
+	a, err := NewAuthLib(WithBaseURLs(srv.URL, srv.URL), WithHTTPClient(srv.Client()))
+	if err != nil {
+		t.Fatal(err)
+	}
+	a.SetToken(Token{AccessToken: "tok", RefreshToken: "ref", RefreshTime: a.nowUnixFloat() + 3600})
+	c := NewClient(a)
+
+	s := Sensor{MAC: "AABBCC", ProductModel: "WHSCL1", ProductType: string(DeviceTypeTemperatureHumidity)}
+	if _, err := c.UpdateSensor(context.Background(), s); err == nil {
+		t.Fatal("UpdateSensor succeeded despite GetUpdatedParams error, want error")
+	}
+}

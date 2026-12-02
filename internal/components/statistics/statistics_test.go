@@ -271,10 +271,147 @@ sensor:
 		pyval.DictOf("platform", "statistics", "entity_id", "binary_sensor.x", "state_characteristic", "value_max", "sampling_size", int64(5)),
 		// Binary-only characteristic on numeric sensor
 		pyval.DictOf("platform", "statistics", "entity_id", "sensor.x", "state_characteristic", "count_on", "sampling_size", int64(5)),
+		// Zero max_age
+		pyval.DictOf("platform", "statistics", "entity_id", "sensor.x", "state_characteristic", "mean", "max_age", pyval.DictOf("seconds", int64(0))),
 	}
 	for i, bc := range badCases {
 		if _, err := statistics.ValidatePlatform(bc); err == nil {
 			t.Errorf("badCase[%d] unexpectedly passed validation", i)
+		}
+	}
+}
+
+func TestStatisticsEdgeInputsAndEviction(t *testing.T) {
+	dir := t.TempDir()
+	now := time.Date(2026, 6, 15, 12, 0, 0, 0, time.UTC)
+	clk := core.NewManualClock(now)
+	h := core.New(core.Options{ConfigDir: dir, Clock: clk, Timers: clk})
+	reg := registry.New(h, registry.Options{})
+	m := entity.NewManager(h, reg, entity.Options{})
+	si := statistics.Setup(statistics.Options{Entities: m})
+	defer si.Stop()
+
+	pv := validateStat(t, pyval.DictOf(
+		"platform", "statistics",
+		"name", "Evict Mean",
+		"entity_id", "sensor.raw",
+		"state_characteristic", statistics.StatMean,
+		"sampling_size", int64(2),
+	))
+	if err := si.AddPlatform(context.Background(), pv); err != nil {
+		t.Fatal(err)
+	}
+
+	// Non-numeric, unavailable, and unknown states must be ignored.
+	for _, bad := range []string{"unavailable", "unknown", "not-a-number"} {
+		h.States.Set("sensor.raw", bad, nil, core.SetOptions{})
+		h.BlockTillDone()
+	}
+	if st := h.States.Get("sensor.evict_mean"); st == nil || st.State != "unknown" {
+		t.Fatalf("after invalid inputs: got %#v, want unknown", st)
+	}
+
+	// Add 3 values with sampling_size=2; oldest (10) must be evicted, leaving [20, 30] -> mean 25.
+	for _, v := range []string{"10", "20", "30"} {
+		clk.Advance(time.Second)
+		h.States.Set("sensor.raw", v, nil, core.SetOptions{})
+		h.BlockTillDone()
+	}
+	if st := h.States.Get("sensor.evict_mean"); st == nil || st.State != "25.0" {
+		t.Fatalf("after eviction: got %#v, want 25.0", st)
+	}
+
+	// EventStateReported (setting same value) must record another sample: [30, 30] -> mean 30.
+	clk.Advance(time.Second)
+	h.States.Set("sensor.raw", "30", nil, core.SetOptions{})
+	h.BlockTillDone()
+	if st := h.States.Get("sensor.evict_mean"); st == nil || st.State != "30.0" {
+		t.Fatalf("after EventStateReported: got %#v, want 30.0", st)
+	}
+}
+
+func TestStatisticsCharacteristicsCoverage(t *testing.T) {
+	dir := t.TempDir()
+	base := time.Date(2026, 6, 15, 12, 0, 0, 0, time.UTC)
+	clk := core.NewManualClock(base)
+	h := core.New(core.Options{ConfigDir: dir, Clock: clk, Timers: clk})
+	reg := registry.New(h, registry.Options{})
+	m := entity.NewManager(h, reg, entity.Options{})
+	si := statistics.Setup(statistics.Options{Entities: m})
+	defer si.Stop()
+
+	chars := []string{
+		statistics.StatAverageLinear,
+		statistics.StatAverageStep,
+		statistics.StatMeanCircular,
+		statistics.StatSumDifferencesNonnegative,
+		statistics.StatDatetimeOldest,
+		statistics.StatDatetimeNewest,
+		statistics.StatDatetimeValueMin,
+		statistics.StatDatetimeValueMax,
+		statistics.StatChangeSecond,
+		statistics.StatDistance95P,
+		statistics.StatDistance99P,
+	}
+	for _, ch := range chars {
+		pv := validateStat(t, pyval.DictOf(
+			"platform", "statistics",
+			"name", "S "+ch,
+			"entity_id", "sensor.src",
+			"state_characteristic", ch,
+			"sampling_size", int64(10),
+		))
+		if err := si.AddPlatform(context.Background(), pv); err != nil {
+			t.Fatalf("AddPlatform(%s): %v", ch, err)
+		}
+	}
+
+	// Single sample: span == 0 edge case for time-weighted/rate characteristics.
+	h.States.Set("sensor.src", "10", nil, core.SetOptions{})
+	h.BlockTillDone()
+	if st := h.States.Get("sensor.s_change_second"); st == nil || st.State != "unknown" {
+		t.Fatalf("change_second with 1 sample = %#v, want unknown", st)
+	}
+
+	// Sequence with a counter reset (30 -> 5 -> 25): nonnegative diffs = (30-10) + 5 + (25-5) = 45.
+	samples := []struct {
+		dt  time.Duration
+		val string
+	}{
+		{10 * time.Second, "30"},
+		{10 * time.Second, "5"},
+		{10 * time.Second, "25"},
+	}
+	for _, s := range samples {
+		clk.Advance(s.dt)
+		h.States.Set("sensor.src", s.val, nil, core.SetOptions{})
+		h.BlockTillDone()
+	}
+
+	wantExact := map[string]string{
+		"sensor.s_average_linear":              "17.5",
+		"sensor.s_average_step":                "15.0",
+		"sensor.s_sum_differences_nonnegative": "45.0",
+		"sensor.s_change_second":               "0.5",
+		"sensor.s_datetime_oldest":             "2026-06-15T12:00:00+00:00",
+		"sensor.s_datetime_newest":             "2026-06-15T12:00:30+00:00",
+		"sensor.s_datetime_value_min":          "2026-06-15T12:00:20+00:00",
+		"sensor.s_datetime_value_max":          "2026-06-15T12:00:10+00:00",
+	}
+	for eid, want := range wantExact {
+		st := h.States.Get(eid)
+		if st == nil || st.State != want {
+			t.Errorf("%s = %#v, want %q", eid, st, want)
+		}
+	}
+	for _, eid := range []string{
+		"sensor.s_mean_circular",
+		"sensor.s_distance_95_percent_of_values",
+		"sensor.s_distance_99_percent_of_values",
+	} {
+		st := h.States.Get(eid)
+		if st == nil || st.State == "unknown" || st.State == "" {
+			t.Errorf("%s = %#v, want computed numeric value", eid, st)
 		}
 	}
 }

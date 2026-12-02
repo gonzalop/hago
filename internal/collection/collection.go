@@ -100,12 +100,6 @@ type IDManager struct {
 	colls []*Collection
 }
 
-func (m *IDManager) hasID(id string) bool {
-	m.mu.Lock()
-	defer m.mu.Unlock()
-	return m.has(id)
-}
-
 func (m *IDManager) has(id string) bool {
 	for _, c := range m.colls {
 		if c.has(id) {
@@ -115,10 +109,9 @@ func (m *IDManager) has(id string) bool {
 	return false
 }
 
-// generate is generate_id: the slug of the suggestion, then _2, _3, ...
-func (m *IDManager) generate(suggestion string) string {
-	m.mu.Lock()
-	defer m.mu.Unlock()
+// generateLocked is generate_id: the slug of the suggestion, then _2, _3, ...
+// Caller must hold m.mu.
+func (m *IDManager) generateLocked(suggestion string) string {
 	base := slug.Slugify(suggestion, "_")
 	proposal := base
 	for n := 2; m.has(proposal); n++ {
@@ -231,8 +224,10 @@ func (c *Collection) Create(data *pyval.Dict) (*pyval.Dict, error) {
 	if err != nil {
 		return nil, err
 	}
-	id, err := c.newID(c.hooks.SuggestedID(v))
+	c.ids.mu.Lock()
+	id, err := c.newIDLocked(c.hooks.SuggestedID(v))
 	if err != nil {
+		c.ids.mu.Unlock()
 		return nil, err
 	}
 	item := pyval.DictOf("id", id)
@@ -244,17 +239,16 @@ func (c *Collection) Create(data *pyval.Dict) (*pyval.Dict, error) {
 	c.order = append(c.order, id)
 	c.items[id] = item
 	c.mu.Unlock()
+	c.ids.mu.Unlock()
 	c.scheduleSave()
 	c.notify([]Change{{Added, id, item}})
 	return item, nil
 }
 
-func (c *Collection) newID(suggestion string) (string, error) {
+func (c *Collection) newIDLocked(suggestion string) (string, error) {
 	if c.hooks.GenerateID == nil {
-		return c.ids.generate(suggestion), nil
+		return c.ids.generateLocked(suggestion), nil
 	}
-	c.ids.mu.Lock()
-	defer c.ids.mu.Unlock()
 	return c.hooks.GenerateID(suggestion, c.ids.has)
 }
 
@@ -425,6 +419,7 @@ func (c *Collection) Register(api *wsapi.API, o WS) {
 				}
 				return l
 			}
+			c.opMu.Lock()
 			conn.Subscribe(m.ID, c.ListenSet(func(changes []Change) { conn.SendEvent(m.ID, event(changes)) }))
 			conn.SendResult(m.ID, nil)
 			var all []Change
@@ -433,6 +428,7 @@ func (c *Collection) Register(api *wsapi.API, o WS) {
 				all = append(all, Change{Added, pyval.Str(idv), it})
 			}
 			conn.SendEvent(m.ID, event(all))
+			c.opMu.Unlock()
 			return nil
 		}})
 	api.Register(&wsapi.Command{Type: o.Prefix + "/update", Admin: true, Async: true,

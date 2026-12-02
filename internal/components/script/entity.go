@@ -45,12 +45,12 @@ type Entity struct {
 	storedTraces int
 
 	mu      sync.Mutex
-	changed *core.Future // _changed: set by the change listener
+	waiters []*core.Future // _changed waiters: set by the change listener
 }
 
 func (s *Scripts) newEntity(ic *itemConfig) *Entity {
 	c := ic.conf
-	e := &Entity{s: s, id: ic.key, raw: ic.raw, blueprintInputs: ic.blueprintInputs, changed: core.NewFuture()}
+	e := &Entity{s: s, id: ic.key, raw: ic.raw, blueprintInputs: ic.blueprintInputs}
 	e.description = pyval.Str(c.Value("description"))
 	e.storedTraces = tracecomp.DefaultStoredTraces
 	if tc, ok := c.Value("trace").(*pyval.Dict); ok {
@@ -143,8 +143,12 @@ func (e *Entity) changeListener() {
 	entity.WriteState(e)
 
 	e.mu.Lock()
-	e.changed.Set()
+	waiters := e.waiters
+	e.waiters = nil
 	e.mu.Unlock()
+	for _, w := range waiters {
+		w.Set()
+	}
 }
 
 // turnOn is async_turn_on(variables, context, wait=False).
@@ -154,7 +158,7 @@ func (e *Entity) turnOn(ctx context.Context, variables *pyval.Dict, hctx *core.C
 
 // startRun is _async_start_run. When wait is false the run goes on in
 // the background with an empty script stack, and startRun returns at the
-// first state change.
+// first state change (or when the run finishes without changing state).
 func (e *Entity) startRun(ctx context.Context, variables *pyval.Dict, hctx *core.Context, wait bool) (any, error) {
 	e.SetContext(hctx)
 	if wait {
@@ -164,15 +168,29 @@ func (e *Entity) startRun(ctx context.Context, variables *pyval.Dict, hctx *core
 		}
 		return res.ServiceResponse, nil
 	}
-	e.mu.Lock()
 	changed := core.NewFuture()
-	e.changed = changed
+	done := core.NewFuture()
+	e.mu.Lock()
+	e.waiters = append(e.waiters, changed)
 	e.mu.Unlock()
 	h := e.Hass()
 	// A new task: it keeps the caller's trace (to link the run from it)
 	// but not its script stack or cancellation.
-	h.GoEager(trace.Carry(context.Background(), ctx), func(ctx context.Context) { _, _ = e.run(ctx, variables, hctx) })
-	h.Wait(ctx, changed)
+	h.GoEager(trace.Carry(context.Background(), ctx), func(ctx context.Context) {
+		defer done.Set()
+		_, _ = e.run(ctx, variables, hctx)
+	})
+	h.Wait(ctx, changed, done)
+	if !changed.Done() {
+		e.mu.Lock()
+		for i, w := range e.waiters {
+			if w == changed {
+				e.waiters = append(e.waiters[:i], e.waiters[i+1:]...)
+				break
+			}
+		}
+		e.mu.Unlock()
+	}
 	return nil, nil
 }
 

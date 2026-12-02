@@ -592,6 +592,8 @@ func (db *DomainBlueprints) RemoveBlueprint(bpPath string) error {
 	if db.inUse != nil && db.inUse(bpPath) {
 		return newBlueprintInUse(db.domain, bpPath)
 	}
+	db.loadMu.Lock()
+	defer db.loadMu.Unlock()
 	fullPath := filepath.Join(db.BlueprintFolder(), filepath.FromSlash(bpPath))
 	if err := os.Remove(fullPath); err != nil {
 		return err
@@ -604,25 +606,30 @@ func (db *DomainBlueprints) RemoveBlueprint(bpPath string) error {
 
 // AddBlueprint saves bp to bpPath on disk, optionally overriding an existing file.
 func (db *DomainBlueprints) AddBlueprint(ctx context.Context, bp *Blueprint, bpPath string, allowOverride bool) (bool, error) {
-	fullPath := filepath.Join(db.BlueprintFolder(), filepath.FromSlash(bpPath))
-	_, statErr := os.Stat(fullPath)
-	exists := statErr == nil
-	if !allowOverride && exists {
-		return false, newFileAlreadyExists(db.domain, bpPath)
-	}
 	content, err := bp.YAML()
 	if err != nil {
 		return false, err
 	}
+	db.loadMu.Lock()
+	fullPath := filepath.Join(db.BlueprintFolder(), filepath.FromSlash(bpPath))
+	_, statErr := os.Stat(fullPath)
+	exists := statErr == nil
+	if !allowOverride && exists {
+		db.loadMu.Unlock()
+		return false, newFileAlreadyExists(db.domain, bpPath)
+	}
 	if err := os.MkdirAll(filepath.Dir(fullPath), 0o755); err != nil {
+		db.loadMu.Unlock()
 		return false, err
 	}
 	if err := os.WriteFile(fullPath, []byte(content), 0o644); err != nil {
+		db.loadMu.Unlock()
 		return false, err
 	}
 	db.mu.Lock()
 	db.cache[bpPath] = bp
 	db.mu.Unlock()
+	db.loadMu.Unlock()
 	if exists && db.reloadConsumers != nil {
 		if err := db.reloadConsumers(ctx, bpPath); err != nil {
 			return exists, err

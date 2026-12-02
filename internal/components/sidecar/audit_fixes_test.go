@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"errors"
 	"net/http"
+	"net/http/httptest"
 	"strings"
 	"sync"
 	"testing"
@@ -14,6 +15,7 @@ import (
 	"github.com/gonzalop/hago/internal/components/sidecar/client"
 	"github.com/gonzalop/hago/internal/configentries"
 	"github.com/gonzalop/hago/internal/core"
+	"github.com/gonzalop/hago/internal/httpapi"
 	"github.com/gonzalop/hago/internal/pyval"
 	"github.com/gonzalop/hago/internal/registry"
 	"github.com/gonzalop/hago/internal/schema"
@@ -516,5 +518,76 @@ func TestValidateAndCallDeviceActionErrors(t *testing.T) {
 	// CallDeviceAction WS error maps to HomeAssistantError.
 	if handled, err := h.sc.CallDeviceAction(context.Background(), act, nil, nil); !handled || err == nil {
 		t.Fatalf("CallDeviceAction WS err = (%v, %v), want handled + error", handled, err)
+	}
+}
+
+func TestServeHTTPProxy304And502(t *testing.T) {
+	h := newTestHarness(t, "")
+	fs := client.NewFakeServer("proxy304-tok")
+	t.Cleanup(fs.Close)
+	setupBasicFakeSidecar(fs)
+	fs.OnWS("config/entity_registry/list", func(map[string]any) (any, *client.FakeWSError) {
+		return []any{
+			map[string]any{"entity_id": "media_player.den", "unique_id": "mp-den", "platform": "sonos", "original_name": "Den"},
+		}, nil
+	})
+	fs.OnSubscribe("subscribe_entities", func(int64, map[string]any) ([]any, *client.FakeWSError) {
+		return []any{map[string]any{
+			"a": map[string]any{
+				"media_player.den": map[string]any{"s": "playing", "a": map[string]any{"friendly_name": "Den"}},
+			},
+		}}, nil
+	})
+	fs.OnHTTP(http.MethodGet, "/api/media_player_proxy/media_player.den", func(w http.ResponseWriter, r *http.Request) {
+		if r.Header.Get("If-None-Match") == `"etag-v1"` {
+			w.Header().Set("ETag", `"etag-v1"`)
+			w.Header().Set("Cache-Control", "public, max-age=60")
+			w.WriteHeader(http.StatusNotModified)
+			return
+		}
+		w.WriteHeader(http.StatusUnauthorized)
+	})
+
+	uid := "proxy304_uid"
+	entry, err := h.entries.Add(context.Background(), configentries.NewEntry{
+		Domain: sidecar.Domain, Title: "Proxy304 Sidecar", UniqueID: &uid,
+		Version: sidecar.ConfigFlowVersion, MinorVersion: sidecar.ConfigFlowMinorVersion,
+		Data: pyval.DictOf(sidecar.ConfURL, fs.URL(), sidecar.ConfToken, "proxy304-tok", sidecar.ConfVerifySSL, false),
+	})
+	if err != nil {
+		t.Fatalf("Add: %v", err)
+	}
+	t.Cleanup(func() { _, _ = h.entries.Unload(context.Background(), entry.EntryID) })
+
+	waitFor(t, 2*time.Second, "media_player.den mirrored", func() bool {
+		return h.hass.States.Get("media_player.den") != nil
+	})
+
+	srv := httpapi.NewServer(h.hass, &httpapi.ServerConfig{}, httpapi.Options{Auth: fakeHTTPAuth{tok: "hago-tok"}})
+	h.sc.RegisterHTTP(srv)
+
+	// Conditional GET returning 304 must preserve ETag/Cache-Control and send an empty body.
+	req304 := httptest.NewRequest(http.MethodGet, "/api/media_player_proxy/media_player.den", nil)
+	req304.Header.Set("Authorization", "Bearer hago-tok")
+	req304.Header.Set("If-None-Match", `"etag-v1"`)
+	rec304 := httptest.NewRecorder()
+	srv.Handler().ServeHTTP(rec304, req304)
+	if rec304.Code != http.StatusNotModified {
+		t.Fatalf("304 proxy status = %d, want 304 (body=%q)", rec304.Code, rec304.Body.String())
+	}
+	if rec304.Header().Get("ETag") != `"etag-v1"` || rec304.Header().Get("Cache-Control") != "public, max-age=60" {
+		t.Fatalf("304 proxy headers = %v", rec304.Header())
+	}
+	if rec304.Body.Len() != 0 {
+		t.Fatalf("304 proxy body = %q, want empty", rec304.Body.String())
+	}
+
+	// Upstream 401 auth failure maps to 502 Bad Gateway.
+	req502 := httptest.NewRequest(http.MethodGet, "/api/media_player_proxy/media_player.den", nil)
+	req502.Header.Set("Authorization", "Bearer hago-tok")
+	rec502 := httptest.NewRecorder()
+	srv.Handler().ServeHTTP(rec502, req502)
+	if rec502.Code != http.StatusBadGateway {
+		t.Fatalf("upstream auth err status = %d, want 502", rec502.Code)
 	}
 }

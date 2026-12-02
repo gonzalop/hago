@@ -23,7 +23,7 @@ import (
 
 var (
 	communityTopicRe = regexp.MustCompile(`^https://community\.home-assistant\.io/t/[a-z0-9-]+/(?P<topic>\d+)(?:/(?P<post>\d+)|)$`)
-	communityCodeRe  = regexp.MustCompile(`(?s)<code class="lang-([a-z]+)">(.*)</code>`)
+	communityCodeRe  = regexp.MustCompile(`(?s)<code class="lang-([a-z]+)">(.*?)</code>`)
 	githubFileRe     = regexp.MustCompile(`^https://github\.com/(.+)/blob/(.+)$`)
 	websiteRe        = regexp.MustCompile(`^https://([a-z0-9-]+)\.home-assistant\.io/(.+)\.yaml$`)
 )

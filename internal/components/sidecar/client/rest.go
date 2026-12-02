@@ -51,7 +51,7 @@ func (c *Client) DoRaw(ctx context.Context, method, path string, headers http.He
 	if err != nil {
 		return nil, err
 	}
-	if resp.StatusCode >= 200 && resp.StatusCode < 300 {
+	if (resp.StatusCode >= 200 && resp.StatusCode < 300) || resp.StatusCode == http.StatusNotModified {
 		return resp, nil
 	}
 

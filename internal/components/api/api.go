@@ -2,6 +2,7 @@
 package api
 
 import (
+	"bytes"
 	"context"
 	"errors"
 	"io"
@@ -134,7 +135,8 @@ func readBody(r *http.Request) (v any, ok bool, err error) {
 
 // statesJSON writes states as a JSON list of their cached JSON.
 func statesJSON(w http.ResponseWriter, r *http.Request, states []*core.State) error {
-	buf := []byte{'['}
+	buf := make([]byte, 0, len(states)*256+2)
+	buf = append(buf, '[')
 	for i, s := range states {
 		b, err := s.JSON()
 		if err != nil {
@@ -391,8 +393,13 @@ func (a *api) stream(w http.ResponseWriter, r *http.Request) error {
 	w.Header().Set("Content-Type", "text/event-stream")
 	w.WriteHeader(http.StatusOK)
 	rc := http.NewResponseController(w)
+	var buf bytes.Buffer
 	write := func(payload []byte) bool {
-		_, err := w.Write(append(append([]byte("data: "), payload...), "\n\n"...))
+		buf.Reset()
+		buf.WriteString("data: ")
+		buf.Write(payload)
+		buf.WriteString("\n\n")
+		_, err := w.Write(buf.Bytes())
 		return err == nil && rc.Flush() == nil
 	}
 	if !write([]byte("ping")) {

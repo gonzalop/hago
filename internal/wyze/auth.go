@@ -364,8 +364,12 @@ func (a *AuthLib) Login(ctx context.Context, username, password, keyID, apiKey s
 		}
 	}
 
+	accessToken := strVal(resp["access_token"])
+	if accessToken == "" {
+		return Token{}, &APIError{Kind: ErrAccessToken, Message: "missing access_token in login response"}
+	}
 	tok := Token{
-		AccessToken:  strVal(resp["access_token"]),
+		AccessToken:  accessToken,
 		RefreshToken: strVal(resp["refresh_token"]),
 		RefreshTime:  a.nowUnixFloat() + RefreshInterval,
 	}

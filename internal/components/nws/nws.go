@@ -636,7 +636,7 @@ func (rt *nwsRuntime) refreshAll(ctx context.Context) bool {
 		rt.obsLastSuccess = now
 		rt.obsAvailable = true
 	} else {
-		rt.o.Log.Debug("NWS observation update failed", "station", c.Station, "error", obsErr)
+		rt.o.Log.Debug("NWS observation update failed", "station", c.StationID(), "error", obsErr)
 		if rt.obsLastSuccess.IsZero() || now.Sub(rt.obsLastSuccess) > observationValidTime {
 			rt.obsAvailable = false
 		}
@@ -673,7 +673,7 @@ func (rt *nwsRuntime) station() string {
 	if rt.client == nil {
 		return ""
 	}
-	return rt.client.Station
+	return rt.client.StationID()
 }
 
 func (rt *nwsRuntime) observation() (*Observation, bool) {

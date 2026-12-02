@@ -6,6 +6,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"strings"
+	"sync"
 	"sync/atomic"
 	"testing"
 
@@ -287,4 +288,44 @@ func TestNWSConfigFlowEntitiesAndServices(t *testing.T) {
 	if _, err := ce.Unload(ctx, entries[0].EntryID); err != nil {
 		t.Fatalf("Unload: %v", err)
 	}
+}
+
+func TestClientConcurrentFetchForecastRace(t *testing.T) {
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/geo+json")
+		switch {
+		case strings.HasPrefix(r.URL.Path, "/points/"):
+			_ = json.NewEncoder(w).Encode(map[string]any{
+				"properties": map[string]any{
+					"observationStations": "/stations",
+					"forecast":            "/forecast",
+					"forecastHourly":      "/forecast/hourly",
+				},
+			})
+		case r.URL.Path == "/forecast" || r.URL.Path == "/forecast/hourly":
+			_ = json.NewEncoder(w).Encode(map[string]any{
+				"properties": map[string]any{
+					"periods": []map[string]any{
+						{"startTime": "2026-06-15T12:00:00-04:00", "isDaytime": true, "temperature": 72.0, "temperatureUnit": "F"},
+					},
+				},
+			})
+		default:
+			http.NotFound(w, r)
+		}
+	}))
+	defer srv.Close()
+
+	c := NewClient(40.0, -75.0, "test@example.com", srv.Client(), srv.URL)
+	var wg sync.WaitGroup
+	for i := range 8 {
+		wg.Add(1)
+		go func(hourly bool) {
+			defer wg.Done()
+			if _, err := c.FetchForecast(context.Background(), hourly); err != nil {
+				t.Errorf("FetchForecast(%v): %v", hourly, err)
+			}
+		}(i%2 == 0)
+	}
+	wg.Wait()
 }

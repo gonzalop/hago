@@ -1,6 +1,7 @@
 package tasmota
 
 import (
+	"bytes"
 	"context"
 	"encoding/json"
 	"fmt"
@@ -26,7 +27,7 @@ import (
 // --- Helpers for Tasmota JSON payloads ---
 
 func parseJSONMap(payload []byte) (map[string]any, bool) {
-	dec := json.NewDecoder(strings.NewReader(string(payload)))
+	dec := json.NewDecoder(bytes.NewReader(payload))
 	dec.UseNumber()
 	var m map[string]any
 	if err := dec.Decode(&m); err != nil || m == nil {

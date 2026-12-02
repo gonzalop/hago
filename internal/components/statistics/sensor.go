@@ -80,9 +80,14 @@ func ValidatePlatform(cfg *pyval.Dict) (*pyval.Dict, error) {
 		return nil, schema.Errorf(fmt.Sprintf("The configured characteristic '%s' is not supported for the configured source sensor", ch))
 	}
 	_, hasSize := d.GetStr("sampling_size")
-	_, hasAge := d.GetStr("max_age")
+	rawAge, hasAge := d.GetStr("max_age")
 	if !hasSize && !hasAge {
 		return nil, schema.Errorf("The sensor configuration must provide 'max_age' and/or 'sampling_size'")
+	}
+	if hasAge {
+		if td, ok := rawAge.(pyval.TimeDelta); ok && td.Duration() <= 0 {
+			return nil, schema.Errorf("'max_age' must be positive")
+		}
 	}
 	if keep, _ := d.GetStr("keep_last_sample"); keep == true && !hasAge {
 		return nil, schema.Errorf("The sensor configuration must provide 'max_age' if 'keep_last_sample' is True")
@@ -613,7 +618,7 @@ func (s *Sensor) purgeUpdateAndScheduleLocked() {
 	if s.maxBufferSize > 0 {
 		s.extraAttrs[attrBufferUsageRatio] = roundFloat(float64(len(s.samples))/float64(s.maxBufferSize), 2)
 	}
-	if s.hasMaxAge {
+	if s.hasMaxAge && s.maxAgeSecs > 0 {
 		if len(s.samples) >= 1 {
 			span := s.samples[len(s.samples)-1].ageSecs - s.samples[0].ageSecs
 			s.extraAttrs[attrAgeCoverageRatio] = roundFloat(span/s.maxAgeSecs, 2)

@@ -130,7 +130,7 @@ func (s *Sidecar) ServeHTTPProxy(w http.ResponseWriter, r *http.Request) (bool, 
 	w.Header().Set("X-Content-Type-Options", "nosniff")
 	w.Header().Set("Content-Security-Policy", "default-src 'none'; sandbox")
 	w.WriteHeader(resp.StatusCode)
-	if r.Method == http.MethodHead {
+	if r.Method == http.MethodHead || resp.StatusCode == http.StatusNotModified {
 		return true, nil
 	}
 

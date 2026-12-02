@@ -448,7 +448,8 @@ func decodeLatin1(b []byte) string {
 }
 
 func (r *Data) buildDigestAuth(challenge, method, uri, user, pass string) (string, bool) {
-	if !strings.HasPrefix(strings.ToLower(strings.TrimSpace(challenge)), "digest ") {
+	challenge = strings.TrimSpace(challenge)
+	if !strings.HasPrefix(strings.ToLower(challenge), "digest ") {
 		return "", false
 	}
 	params := parseDigestChallenge(challenge[7:])

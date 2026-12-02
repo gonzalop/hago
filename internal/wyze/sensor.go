@@ -32,7 +32,11 @@ func (c *Client) GetSensors(ctx context.Context) ([]Sensor, error) {
 
 // UpdateSensor refreshes s's device params and detected state.
 func (c *Client) UpdateSensor(ctx context.Context, s Sensor) (Sensor, error) {
-	if params, err := c.GetUpdatedParams(ctx, s.MAC); err == nil && params != nil {
+	params, err := c.GetUpdatedParams(ctx, s.MAC)
+	if err != nil {
+		return s, err
+	}
+	if params != nil {
 		s.DeviceParams = params
 	}
 	if s.Type() == DeviceTypeTemperatureHumidity {

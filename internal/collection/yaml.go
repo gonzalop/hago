@@ -30,22 +30,26 @@ func (c *Collection) LoadYAML(log *slog.Logger, data []*pyval.Dict) {
 	for _, item := range data {
 		idv, _ := item.GetStr("id")
 		id := pyval.Str(idv)
-		typ := Added
-		switch {
-		case old[id]:
+		if old[id] {
 			delete(old, id)
-			typ = Updated
-		case c.ids.hasID(id):
+			c.mu.Lock()
+			c.items[id] = item
+			c.mu.Unlock()
+			changes = append(changes, Change{Updated, id, item})
+			continue
+		}
+		c.ids.mu.Lock()
+		if c.ids.has(id) {
+			c.ids.mu.Unlock()
 			log.Warn("Duplicate ID '" + id + "' detected, skipping")
 			continue
 		}
 		c.mu.Lock()
-		if typ == Added {
-			c.order = append(c.order, id)
-		}
+		c.order = append(c.order, id)
 		c.items[id] = item
 		c.mu.Unlock()
-		changes = append(changes, Change{typ, id, item})
+		c.ids.mu.Unlock()
+		changes = append(changes, Change{Added, id, item})
 	}
 	c.mu.Lock()
 	keep := c.order[:0]

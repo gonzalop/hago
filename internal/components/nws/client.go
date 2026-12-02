@@ -12,6 +12,7 @@ import (
 	"slices"
 	"strconv"
 	"strings"
+	"sync"
 	"time"
 
 	"github.com/gonzalop/hago/internal/components/weather"
@@ -63,9 +64,17 @@ type Client struct {
 	APIKey  string
 	Station string
 
+	mu                sync.RWMutex
 	stationsURL       string
 	forecastURL       string
 	forecastHourlyURL string
+}
+
+// StationID returns the client's current station identifier safely.
+func (c *Client) StationID() string {
+	c.mu.RLock()
+	defer c.mu.RUnlock()
+	return c.Station
 }
 
 // NewClient constructs a Client for lat/lon and apiKey.
@@ -140,35 +149,47 @@ func (c *Client) ResolvePoints(ctx context.Context) error {
 	if err := c.getJSON(ctx, path, &pr); err != nil {
 		return err
 	}
+	c.mu.Lock()
 	c.stationsURL = pr.Properties.ObservationStations
 	c.forecastURL = pr.Properties.Forecast
 	c.forecastHourlyURL = pr.Properties.ForecastHourly
+	c.mu.Unlock()
 	return nil
 }
 
 // SetStation resolves the nearest station (when station == "") or verifies
 // station against the stations list for lat/lon.
 func (c *Client) SetStation(ctx context.Context, station string) error {
-	if c.stationsURL == "" {
+	c.mu.RLock()
+	stationsURL := c.stationsURL
+	c.mu.RUnlock()
+	if stationsURL == "" {
 		if err := c.ResolvePoints(ctx); err != nil {
 			return err
 		}
+		c.mu.RLock()
+		stationsURL = c.stationsURL
+		c.mu.RUnlock()
 	}
 	station = strings.ToUpper(strings.TrimSpace(station))
 	if station != "" {
+		c.mu.Lock()
 		c.Station = station
+		c.mu.Unlock()
 		return nil
 	}
-	if c.stationsURL == "" {
+	if stationsURL == "" {
 		return fmt.Errorf("nws: no observationStations URL for %.4f,%.4f", c.Lat, c.Lon)
 	}
 	var sr stationsResponse
-	if err := c.getJSON(ctx, c.stationsURL, &sr); err != nil {
+	if err := c.getJSON(ctx, stationsURL, &sr); err != nil {
 		return err
 	}
 	for _, f := range sr.Features {
 		if id := strings.TrimSpace(f.Properties.StationIdentifier); id != "" {
+			c.mu.Lock()
 			c.Station = id
+			c.mu.Unlock()
 			return nil
 		}
 	}
@@ -203,19 +224,21 @@ type observationsResponse struct {
 // FetchObservation retrieves recent observations (last 4h) and coalesces the
 // newest non-null values (matching pynws SimpleNWS.observation).
 func (c *Client) FetchObservation(ctx context.Context, now time.Time) (*Observation, error) {
-	if c.Station == "" {
+	station := c.StationID()
+	if station == "" {
 		if err := c.SetStation(ctx, ""); err != nil {
 			return nil, err
 		}
+		station = c.StationID()
 	}
 	start := now.UTC().Add(-updateTimePeriod).Format(time.RFC3339)
-	path := fmt.Sprintf("/stations/%s/observations?start=%s", url.PathEscape(c.Station), url.QueryEscape(start))
+	path := fmt.Sprintf("/stations/%s/observations?start=%s", url.PathEscape(station), url.QueryEscape(start))
 	var resp observationsResponse
 	if err := c.getJSON(ctx, path, &resp); err != nil {
 		return nil, err
 	}
 	if len(resp.Features) == 0 {
-		return nil, fmt.Errorf("nws: no observations returned for station %s", c.Station)
+		return nil, fmt.Errorf("nws: no observations returned for station %s", station)
 	}
 	obs := &Observation{}
 	for _, f := range resp.Features {
@@ -290,14 +313,22 @@ type forecastResponse struct {
 
 // FetchForecast fetches either the twice-daily (hourly=false) or hourly forecast.
 func (c *Client) FetchForecast(ctx context.Context, hourly bool) ([]ForecastPeriod, error) {
-	if c.forecastURL == "" || c.forecastHourlyURL == "" {
+	c.mu.RLock()
+	forecastURL := c.forecastURL
+	forecastHourlyURL := c.forecastHourlyURL
+	c.mu.RUnlock()
+	if forecastURL == "" || forecastHourlyURL == "" {
 		if err := c.ResolvePoints(ctx); err != nil {
 			return nil, err
 		}
+		c.mu.RLock()
+		forecastURL = c.forecastURL
+		forecastHourlyURL = c.forecastHourlyURL
+		c.mu.RUnlock()
 	}
-	u := c.forecastURL
+	u := forecastURL
 	if hourly {
-		u = c.forecastHourlyURL
+		u = forecastHourlyURL
 	}
 	if u == "" {
 		return nil, fmt.Errorf("nws: forecast URL unavailable")
