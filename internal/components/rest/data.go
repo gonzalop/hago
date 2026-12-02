@@ -447,6 +447,12 @@ func decodeLatin1(b []byte) string {
 	return sb.String()
 }
 
+// BuildDigestAuth builds an RFC 7616 HTTP Digest Authorization header from a
+// WWW-Authenticate challenge.
+func BuildDigestAuth(challenge, method, uri, user, pass string) (string, bool) {
+	return (&Data{}).buildDigestAuth(challenge, method, uri, user, pass)
+}
+
 func (r *Data) buildDigestAuth(challenge, method, uri, user, pass string) (string, bool) {
 	challenge = strings.TrimSpace(challenge)
 	if !strings.HasPrefix(strings.ToLower(challenge), "digest ") {

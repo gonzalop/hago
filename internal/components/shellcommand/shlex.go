@@ -5,6 +5,14 @@ import (
 	"strings"
 )
 
+// ShlexSplit splits s using POSIX shell-like syntax, matching Python's
+// shlex.split(s): whitespace separates tokens, single quotes preserve all
+// characters literally, double quotes allow backslash escapes for \, ", $, `
+// and newline, and backslashes outside quotes escape the next character.
+func ShlexSplit(s string) ([]string, error) {
+	return shlexSplit(s)
+}
+
 // shlexSplit splits s using POSIX shell-like syntax, matching Python's
 // shlex.split(s): whitespace separates tokens, single quotes preserve all
 // characters literally, double quotes allow backslash escapes for \, ", $, `

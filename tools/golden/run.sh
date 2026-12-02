@@ -843,6 +843,18 @@ run_virtual_device_helpers() {
 	echo ">> wrote $out" >&2
 }
 
+run_scripting_helpers() {
+	local out="$REPO/testdata/golden/scripting_helpers/cases.json"
+	common_env
+	echo ">> recording scripting_helpers goldens" >&2
+	(cd "$HA_CORE" && "$VENV/bin/python" "$HERE/scripting_helpers_cases.py" "$out") >"$TMP/scripting_helpers.log" 2>&1 || {
+		tail -n 30 "$TMP/scripting_helpers.log" >&2
+		echo "scripting_helpers failed; see $TMP/scripting_helpers.log" >&2
+		exit 1
+	}
+	echo ">> wrote $out" >&2
+}
+
 case "${1:-}" in
 template) ensure_venv && run_template ;;
 storage) ensure_venv && run_storage ;;
@@ -885,7 +897,8 @@ calendar) ensure_venv && run_calendar ;;
 energy_helpers) ensure_venv && run_energy_helpers ;;
 sensor_helpers) ensure_venv && run_sensor_helpers ;;
 virtual_device_helpers) ensure_venv && run_virtual_device_helpers ;;
-all) ensure_venv && run_template && run_storage && run_entity && run_schema && run_platform && run_core && run_config && run_templates && run_http && run_auth && run_ws && run_onboarding && run_rest && run_browser && run_exitcheck && run_configentries && run_flow && run_mqtt && run_esphome && run_zwave_js && run_zwave_js_discovery && run_mobile_app && run_backup && run_script && run_automation && run_blueprint && run_scene && run_trace && run_device_automation && run_recorder && run_prometheus && run_calendar && run_energy_helpers && run_sensor_helpers && run_virtual_device_helpers ;;
+scripting_helpers) ensure_venv && run_scripting_helpers ;;
+all) ensure_venv && run_template && run_storage && run_entity && run_schema && run_platform && run_core && run_config && run_templates && run_http && run_auth && run_ws && run_onboarding && run_rest && run_browser && run_exitcheck && run_configentries && run_flow && run_mqtt && run_esphome && run_zwave_js && run_zwave_js_discovery && run_mobile_app && run_backup && run_script && run_automation && run_blueprint && run_scene && run_trace && run_device_automation && run_recorder && run_prometheus && run_calendar && run_energy_helpers && run_sensor_helpers && run_virtual_device_helpers && run_scripting_helpers ;;
 *)
 	echo "usage: $0 {template|storage|entity|schema|platform [domain]|core|config|templates|http|auth|ws|onboarding|rest|browser|browser-hago|exitcheck [dir]|mqtt-exitcheck [dir snap broker]|configentries|flow|mqtt|esphome|zwave_js|zwave_js_discovery|mobile_app|backup|backup-interop|recorder [mariadb url]|recorder-interop [mariadb url]|statistics [mariadb url]|energy [mariadb url]|script|automation|blueprint|scene|trace|device_automation|all}" >&2
 	exit 2

@@ -124,6 +124,8 @@ tod
 switch_as_x
 generic_thermostat
 generic_hygrostat
+rest_command
+command_line
 
 # Purpose-specific trigger/condition domains
 battery

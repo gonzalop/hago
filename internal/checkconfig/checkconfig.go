@@ -15,6 +15,7 @@ import (
 	"github.com/gonzalop/hago/internal/automation/script"
 	automationcomp "github.com/gonzalop/hago/internal/components/automation"
 	awscomp "github.com/gonzalop/hago/internal/components/aws"
+	"github.com/gonzalop/hago/internal/components/commandline"
 	"github.com/gonzalop/hago/internal/components/counter"
 	"github.com/gonzalop/hago/internal/components/deviceautomation"
 	"github.com/gonzalop/hago/internal/components/generichygrostat"
@@ -33,6 +34,7 @@ import (
 	"github.com/gonzalop/hago/internal/components/platforms"
 	"github.com/gonzalop/hago/internal/components/prometheus"
 	"github.com/gonzalop/hago/internal/components/rest"
+	"github.com/gonzalop/hago/internal/components/restcommand"
 	"github.com/gonzalop/hago/internal/components/schedule"
 	scriptcomp "github.com/gonzalop/hago/internal/components/script"
 	"github.com/gonzalop/hago/internal/components/shellcommand"
@@ -272,6 +274,24 @@ func Check(dir string, log *slog.Logger) *Result {
 			_ = r.Components.Set(d, l)
 		case d == rest.Domain:
 			v, err := rest.Check(env, c)
+			if err != nil {
+				r.addWarning(c.SchemaError(err, d, ""), d, c.Domain(d))
+				continue
+			}
+			if v != nil {
+				_ = r.Components.Set(d, v)
+			}
+		case d == restcommand.Domain:
+			v, err := restcommand.Check(env, c)
+			if err != nil {
+				r.addWarning(c.SchemaError(err, d, ""), d, c.Domain(d))
+				continue
+			}
+			if v != nil {
+				_ = r.Components.Set(d, v)
+			}
+		case d == commandline.Domain:
+			v, err := commandline.Check(env, c)
 			if err != nil {
 				r.addWarning(c.SchemaError(err, d, ""), d, c.Domain(d))
 				continue

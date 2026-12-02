@@ -35,6 +35,7 @@ import (
 	"github.com/gonzalop/hago/internal/components/brands"
 	"github.com/gonzalop/hago/internal/components/calendar"
 	"github.com/gonzalop/hago/internal/components/camera"
+	"github.com/gonzalop/hago/internal/components/commandline"
 	configcomp "github.com/gonzalop/hago/internal/components/config"
 	"github.com/gonzalop/hago/internal/components/counter"
 	"github.com/gonzalop/hago/internal/components/derivative"
@@ -78,6 +79,7 @@ import (
 	"github.com/gonzalop/hago/internal/components/prometheus"
 	"github.com/gonzalop/hago/internal/components/repairs"
 	"github.com/gonzalop/hago/internal/components/rest"
+	"github.com/gonzalop/hago/internal/components/restcommand"
 	scenecomp "github.com/gonzalop/hago/internal/components/scene"
 	"github.com/gonzalop/hago/internal/components/schedule"
 	scriptcomp "github.com/gonzalop/hago/internal/components/script"
@@ -859,6 +861,38 @@ func Start(o Options) (*Instance, error) {
 			} else {
 				h.Bus.ListenOnce(core.EventHomeAssistantStop, func(*core.Event) { scInt.Stop() })
 				extra = append(extra, shellcommand.Domain)
+			}
+		}
+		if restcommand.HasConfig(yamlCfg) {
+			if _, err := restcommand.Setup(restcommand.Options{
+				Hass:      h,
+				Config:    yamlCfg,
+				Templates: templates,
+				Load:      loadYAML,
+				Offline:   o.Offline,
+				Log:       o.Log,
+			}); err != nil {
+				o.Log.Error("rest_command setup failed", "err", err)
+				notifications.NotifySetupError(restcommand.Domain, "")
+			} else {
+				extra = append(extra, restcommand.Domain)
+			}
+		}
+		if commandline.HasConfig(yamlCfg) {
+			if clInt, err := commandline.Setup(context.Background(), commandline.Options{
+				Entities:  m,
+				Auth:      am,
+				Templates: templates,
+				Config:    yamlCfg,
+				Load:      loadYAML,
+				Offline:   o.Offline,
+				Log:       o.Log,
+			}); err != nil {
+				o.Log.Error("command_line setup failed", "err", err)
+				notifications.NotifySetupError(commandline.Domain, "")
+			} else {
+				h.Bus.ListenOnce(core.EventHomeAssistantStop, func(*core.Event) { clInt.Stop() })
+				extra = append(append(extra, commandline.Domain), clInt.Components...)
 			}
 		}
 		if prometheus.HasConfig(yamlCfg) {

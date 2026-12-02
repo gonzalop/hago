@@ -1,0 +1,662 @@
+{
+  "cases": [
+    {
+      "entities": [],
+      "initial_states": {},
+      "name": "rest_command_all",
+      "steps": [
+        {
+          "response": {
+            "content": {
+              "header": "v1",
+              "item": "lamp",
+              "method": "GET",
+              "ok": true
+            },
+            "content_type_header": "application/json",
+            "status": 200
+          },
+          "step": {
+            "data": {
+              "hdr": "v1",
+              "item": "lamp"
+            },
+            "domain": "rest_command",
+            "op": "call_service",
+            "return_response": true,
+            "service": "fetch_item"
+          }
+        },
+        {
+          "response": {
+            "content": {
+              "body": "{\"msg\":\"hello\"}",
+              "content_type": "application/json",
+              "method": "POST"
+            },
+            "content_type_header": "application/json",
+            "status": 200
+          },
+          "step": {
+            "data": {
+              "msg": "hello"
+            },
+            "domain": "rest_command",
+            "op": "call_service",
+            "return_response": true,
+            "service": "post_echo"
+          }
+        },
+        {
+          "response": {
+            "content": "authorized",
+            "content_type_header": "text/plain",
+            "status": 200
+          },
+          "step": {
+            "data": {},
+            "domain": "rest_command",
+            "op": "call_service",
+            "return_response": true,
+            "service": "authed_get"
+          }
+        },
+        {
+          "response": {
+            "content": "not found",
+            "content_type_header": "text/plain",
+            "status": 404
+          },
+          "step": {
+            "data": {},
+            "domain": "rest_command",
+            "op": "call_service",
+            "return_response": true,
+            "service": "missing_get"
+          }
+        },
+        {
+          "response": null,
+          "step": {
+            "data": {
+              "msg": "fire_and_forget"
+            },
+            "domain": "rest_command",
+            "op": "call_service",
+            "return_response": false,
+            "service": "post_echo"
+          }
+        }
+      ],
+      "yaml": "\nrest_command:\n  fetch_item:\n    url: \"{{BASE_URL}}/json/{{ item }}\"\n    method: get\n    headers:\n      X-Custom: \"{{ hdr }}\"\n  post_echo:\n    url: \"{{BASE_URL}}/echo\"\n    method: post\n    content_type: \"application/json\"\n    payload: '{\"msg\":\"{{ msg }}\"}'\n  authed_get:\n    url: \"{{BASE_URL}}/auth\"\n    username: alice\n    password: s3cr3t\n  missing_get:\n    url: \"{{BASE_URL}}/missing\"\n"
+    },
+    {
+      "entities": [
+        "sensor.power_reading",
+        "sensor.json_sensor",
+        "sensor.attrs_only",
+        "sensor.dynamic_cmd"
+      ],
+      "initial_states": {
+        "input_text.arg": "ready"
+      },
+      "name": "command_line_sensors",
+      "steps": [
+        {
+          "states": {
+            "sensor.attrs_only": {
+              "attributes": {
+                "a": 1,
+                "b": "two",
+                "friendly_name": "Attrs Only"
+              },
+              "state": "unknown"
+            },
+            "sensor.dynamic_cmd": {
+              "attributes": {
+                "friendly_name": "Dynamic Cmd"
+              },
+              "state": "ready"
+            },
+            "sensor.json_sensor": {
+              "attributes": {
+                "friendly_name": "JSON Sensor",
+                "ok": true,
+                "unit": "C"
+              },
+              "state": "21.5"
+            },
+            "sensor.power_reading": {
+              "attributes": {
+                "device_class": "power",
+                "friendly_name": "Power Reading",
+                "state_class": "measurement",
+                "unit_of_measurement": "W"
+              },
+              "state": "42"
+            }
+          },
+          "step": {
+            "op": "snapshot"
+          }
+        },
+        {
+          "states": {
+            "sensor.attrs_only": {
+              "attributes": {
+                "a": 1,
+                "b": "two",
+                "friendly_name": "Attrs Only"
+              },
+              "state": "unknown"
+            },
+            "sensor.dynamic_cmd": {
+              "attributes": {
+                "friendly_name": "Dynamic Cmd"
+              },
+              "state": "ready"
+            },
+            "sensor.json_sensor": {
+              "attributes": {
+                "friendly_name": "JSON Sensor",
+                "ok": true,
+                "unit": "C"
+              },
+              "state": "21.5"
+            },
+            "sensor.power_reading": {
+              "attributes": {
+                "device_class": "power",
+                "friendly_name": "Power Reading",
+                "state_class": "measurement",
+                "unit_of_measurement": "W"
+              },
+              "state": "42"
+            }
+          },
+          "step": {
+            "entity_id": "input_text.arg",
+            "op": "set_state",
+            "state": "updated"
+          }
+        },
+        {
+          "response": null,
+          "states": {
+            "sensor.attrs_only": {
+              "attributes": {
+                "a": 1,
+                "b": "two",
+                "friendly_name": "Attrs Only"
+              },
+              "state": "unknown"
+            },
+            "sensor.dynamic_cmd": {
+              "attributes": {
+                "friendly_name": "Dynamic Cmd"
+              },
+              "state": "updated"
+            },
+            "sensor.json_sensor": {
+              "attributes": {
+                "friendly_name": "JSON Sensor",
+                "ok": true,
+                "unit": "C"
+              },
+              "state": "21.5"
+            },
+            "sensor.power_reading": {
+              "attributes": {
+                "device_class": "power",
+                "friendly_name": "Power Reading",
+                "state_class": "measurement",
+                "unit_of_measurement": "W"
+              },
+              "state": "42"
+            }
+          },
+          "step": {
+            "data": {
+              "entity_id": "sensor.dynamic_cmd"
+            },
+            "domain": "homeassistant",
+            "op": "call_service",
+            "service": "update_entity"
+          }
+        },
+        {
+          "states": {
+            "sensor.attrs_only": {
+              "attributes": {
+                "a": 1,
+                "b": "two",
+                "friendly_name": "Attrs Only"
+              },
+              "state": "unknown"
+            },
+            "sensor.dynamic_cmd": {
+              "attributes": {
+                "friendly_name": "Dynamic Cmd"
+              },
+              "state": "updated"
+            },
+            "sensor.json_sensor": {
+              "attributes": {
+                "friendly_name": "JSON Sensor",
+                "ok": true,
+                "unit": "C"
+              },
+              "state": "21.5"
+            },
+            "sensor.power_reading": {
+              "attributes": {
+                "device_class": "power",
+                "friendly_name": "Power Reading",
+                "state_class": "measurement",
+                "unit_of_measurement": "W"
+              },
+              "state": "42"
+            }
+          },
+          "step": {
+            "entity_id": "input_text.arg",
+            "op": "set_state",
+            "state": "offline"
+          }
+        },
+        {
+          "response": null,
+          "states": {
+            "sensor.attrs_only": {
+              "attributes": {
+                "a": 1,
+                "b": "two",
+                "friendly_name": "Attrs Only"
+              },
+              "state": "unknown"
+            },
+            "sensor.dynamic_cmd": {
+              "attributes": {
+                "friendly_name": "Dynamic Cmd"
+              },
+              "state": "unavailable"
+            },
+            "sensor.json_sensor": {
+              "attributes": {
+                "friendly_name": "JSON Sensor",
+                "ok": true,
+                "unit": "C"
+              },
+              "state": "21.5"
+            },
+            "sensor.power_reading": {
+              "attributes": {
+                "device_class": "power",
+                "friendly_name": "Power Reading",
+                "state_class": "measurement",
+                "unit_of_measurement": "W"
+              },
+              "state": "42"
+            }
+          },
+          "step": {
+            "data": {
+              "entity_id": "sensor.dynamic_cmd"
+            },
+            "domain": "homeassistant",
+            "op": "call_service",
+            "service": "update_entity"
+          }
+        }
+      ],
+      "yaml": "\ncommand_line:\n  - sensor:\n      name: Power Reading\n      command: \"printf '42'\"\n      unit_of_measurement: \"W\"\n      device_class: power\n      state_class: measurement\n  - sensor:\n      name: JSON Sensor\n      command: 'printf \"{\\\"temp\\\":21.5,\\\"meta\\\":{\\\"unit\\\":\\\"C\\\",\\\"ok\\\":true}}\"'\n      value_template: \"{{ value_json.temp }}\"\n      json_attributes:\n        - unit\n        - ok\n      json_attributes_path: \"$.meta\"\n  - sensor:\n      name: Attrs Only\n      command: 'printf \"{\\\"a\\\":1,\\\"b\\\":\\\"two\\\"}\"'\n      json_attributes:\n        - a\n        - b\n  - sensor:\n      name: Dynamic Cmd\n      command: \"printf %s {{ states('input_text.arg') }}\"\n      availability: \"{{ states('input_text.arg') != 'offline' }}\"\n"
+    },
+    {
+      "entities": [
+        "binary_sensor.link_up",
+        "binary_sensor.link_down"
+      ],
+      "initial_states": {},
+      "name": "command_line_binary_sensor",
+      "steps": [
+        {
+          "states": {
+            "binary_sensor.link_down": {
+              "attributes": {
+                "friendly_name": "Link Down"
+              },
+              "state": "off"
+            },
+            "binary_sensor.link_up": {
+              "attributes": {
+                "device_class": "connectivity",
+                "friendly_name": "Link Up",
+                "latency": 12
+              },
+              "state": "on"
+            }
+          },
+          "step": {
+            "op": "snapshot"
+          }
+        }
+      ],
+      "yaml": "\ncommand_line:\n  - binary_sensor:\n      name: Link Up\n      command: 'printf \"{\\\"status\\\":\\\"YES\\\",\\\"latency\\\":12}\"'\n      value_template: \"{{ value_json.status }}\"\n      payload_on: \"YES\"\n      payload_off: \"NO\"\n      device_class: connectivity\n      json_attributes:\n        - latency\n  - binary_sensor:\n      name: Link Down\n      command: \"printf 'NO'\"\n      payload_on: \"YES\"\n      payload_off: \"NO\"\n"
+    },
+    {
+      "entities": [
+        "switch.optimistic_relay",
+        "switch.file_relay",
+        "cover.file_blinds"
+      ],
+      "initial_states": {},
+      "name": "command_line_switch_and_cover",
+      "steps": [
+        {
+          "states": {
+            "cover.file_blinds": {
+              "attributes": {
+                "device_class": "blind",
+                "friendly_name": "File Blinds",
+                "is_closed": null,
+                "supported_features": 11
+              },
+              "state": "unknown"
+            },
+            "switch.file_relay": {
+              "attributes": {
+                "friendly_name": "File Relay"
+              },
+              "state": "off"
+            },
+            "switch.optimistic_relay": {
+              "attributes": {
+                "assumed_state": true,
+                "friendly_name": "Optimistic Relay"
+              },
+              "state": "off"
+            }
+          },
+          "step": {
+            "op": "snapshot"
+          }
+        },
+        {
+          "response": null,
+          "states": {
+            "cover.file_blinds": {
+              "attributes": {
+                "device_class": "blind",
+                "friendly_name": "File Blinds",
+                "is_closed": null,
+                "supported_features": 11
+              },
+              "state": "unknown"
+            },
+            "switch.file_relay": {
+              "attributes": {
+                "friendly_name": "File Relay"
+              },
+              "state": "off"
+            },
+            "switch.optimistic_relay": {
+              "attributes": {
+                "assumed_state": true,
+                "friendly_name": "Optimistic Relay"
+              },
+              "state": "on"
+            }
+          },
+          "step": {
+            "data": {
+              "entity_id": "switch.optimistic_relay"
+            },
+            "domain": "switch",
+            "op": "call_service",
+            "service": "turn_on"
+          }
+        },
+        {
+          "response": null,
+          "states": {
+            "cover.file_blinds": {
+              "attributes": {
+                "device_class": "blind",
+                "friendly_name": "File Blinds",
+                "is_closed": null,
+                "supported_features": 11
+              },
+              "state": "unknown"
+            },
+            "switch.file_relay": {
+              "attributes": {
+                "friendly_name": "File Relay"
+              },
+              "state": "off"
+            },
+            "switch.optimistic_relay": {
+              "attributes": {
+                "assumed_state": true,
+                "friendly_name": "Optimistic Relay"
+              },
+              "state": "off"
+            }
+          },
+          "step": {
+            "data": {
+              "entity_id": "switch.optimistic_relay"
+            },
+            "domain": "switch",
+            "op": "call_service",
+            "service": "turn_off"
+          }
+        },
+        {
+          "response": null,
+          "states": {
+            "cover.file_blinds": {
+              "attributes": {
+                "device_class": "blind",
+                "friendly_name": "File Blinds",
+                "is_closed": null,
+                "supported_features": 11
+              },
+              "state": "unknown"
+            },
+            "switch.file_relay": {
+              "attributes": {
+                "friendly_name": "File Relay"
+              },
+              "state": "on"
+            },
+            "switch.optimistic_relay": {
+              "attributes": {
+                "assumed_state": true,
+                "friendly_name": "Optimistic Relay"
+              },
+              "state": "off"
+            }
+          },
+          "step": {
+            "data": {
+              "entity_id": "switch.file_relay"
+            },
+            "domain": "switch",
+            "op": "call_service",
+            "service": "turn_on"
+          }
+        },
+        {
+          "response": null,
+          "states": {
+            "cover.file_blinds": {
+              "attributes": {
+                "device_class": "blind",
+                "friendly_name": "File Blinds",
+                "is_closed": null,
+                "supported_features": 11
+              },
+              "state": "unknown"
+            },
+            "switch.file_relay": {
+              "attributes": {
+                "friendly_name": "File Relay"
+              },
+              "state": "off"
+            },
+            "switch.optimistic_relay": {
+              "attributes": {
+                "assumed_state": true,
+                "friendly_name": "Optimistic Relay"
+              },
+              "state": "off"
+            }
+          },
+          "step": {
+            "data": {
+              "entity_id": "switch.file_relay"
+            },
+            "domain": "switch",
+            "op": "call_service",
+            "service": "turn_off"
+          }
+        },
+        {
+          "response": null,
+          "states": {
+            "cover.file_blinds": {
+              "attributes": {
+                "current_position": 100,
+                "device_class": "blind",
+                "friendly_name": "File Blinds",
+                "is_closed": false,
+                "supported_features": 15
+              },
+              "state": "open"
+            },
+            "switch.file_relay": {
+              "attributes": {
+                "friendly_name": "File Relay"
+              },
+              "state": "off"
+            },
+            "switch.optimistic_relay": {
+              "attributes": {
+                "assumed_state": true,
+                "friendly_name": "Optimistic Relay"
+              },
+              "state": "off"
+            }
+          },
+          "step": {
+            "data": {
+              "entity_id": "cover.file_blinds"
+            },
+            "domain": "cover",
+            "op": "call_service",
+            "service": "open_cover"
+          }
+        },
+        {
+          "response": null,
+          "states": {
+            "cover.file_blinds": {
+              "attributes": {
+                "current_position": 50,
+                "device_class": "blind",
+                "friendly_name": "File Blinds",
+                "is_closed": false,
+                "supported_features": 15
+              },
+              "state": "open"
+            },
+            "switch.file_relay": {
+              "attributes": {
+                "friendly_name": "File Relay"
+              },
+              "state": "off"
+            },
+            "switch.optimistic_relay": {
+              "attributes": {
+                "assumed_state": true,
+                "friendly_name": "Optimistic Relay"
+              },
+              "state": "off"
+            }
+          },
+          "step": {
+            "data": {
+              "entity_id": "cover.file_blinds"
+            },
+            "domain": "cover",
+            "op": "call_service",
+            "service": "stop_cover"
+          }
+        },
+        {
+          "response": null,
+          "states": {
+            "cover.file_blinds": {
+              "attributes": {
+                "current_position": 0,
+                "device_class": "blind",
+                "friendly_name": "File Blinds",
+                "is_closed": true,
+                "supported_features": 15
+              },
+              "state": "closed"
+            },
+            "switch.file_relay": {
+              "attributes": {
+                "friendly_name": "File Relay"
+              },
+              "state": "off"
+            },
+            "switch.optimistic_relay": {
+              "attributes": {
+                "assumed_state": true,
+                "friendly_name": "Optimistic Relay"
+              },
+              "state": "off"
+            }
+          },
+          "step": {
+            "data": {
+              "entity_id": "cover.file_blinds"
+            },
+            "domain": "cover",
+            "op": "call_service",
+            "service": "close_cover"
+          }
+        }
+      ],
+      "yaml": "\ncommand_line:\n  - switch:\n      name: Optimistic Relay\n      command_on: \"true\"\n      command_off: \"true\"\n  - switch:\n      name: File Relay\n      command_on: \"touch {{TMP_DIR}}/relay.on\"\n      command_off: \"rm -f {{TMP_DIR}}/relay.on\"\n      command_state: \"test -f {{TMP_DIR}}/relay.on\"\n  - cover:\n      name: File Blinds\n      device_class: blind\n      command_open: \"printf '100' > {{TMP_DIR}}/cover.pos\"\n      command_close: \"printf '0' > {{TMP_DIR}}/cover.pos\"\n      command_stop: \"printf '50' > {{TMP_DIR}}/cover.pos\"\n      command_state: \"cat {{TMP_DIR}}/cover.pos 2>/dev/null || printf '0'\"\n"
+    },
+    {
+      "entities": [],
+      "initial_states": {},
+      "name": "command_line_notify",
+      "steps": [
+        {
+          "response": null,
+          "step": {
+            "data": {
+              "message": "hello from hago"
+            },
+            "domain": "notify",
+            "op": "call_service",
+            "service": "cmd_alert"
+          }
+        },
+        {
+          "file_content": "hello from hago",
+          "step": {
+            "op": "read_file",
+            "path": "notify.txt"
+          }
+        }
+      ],
+      "yaml": "\ncommand_line:\n  - notify:\n      name: cmd_alert\n      command: \"cat > {{TMP_DIR}}/notify.txt\"\n"
+    }
+  ]
+}

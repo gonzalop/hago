@@ -92,9 +92,10 @@ sensor:
     entity_id: sensor.flow
     state_characteristic: mean
     sampling_size: 20
-  - platform: command_line
+  - platform: scrape
     name: Uptime
-    command: uptime
+    resource: http://example.com
+    select: ".uptime"
 input_boolean:
   flag:
     name: Flag
@@ -118,7 +119,7 @@ automation:
               - condition: template
                 value_template: "{{ trigger.entity_id == 'calendar.home' }}"
             sequence:
-              - action: rest_command.reboot
+              - action: wake_on_lan.send_magic_packet
               - device_id: dev1
                 domain: media_player
                 type: turn_on
@@ -149,7 +150,7 @@ script:
 		"wyzeapi":        StatusSupported,
 		"rest":           StatusSupported,
 		"statistics":     StatusSupported,
-		"command_line":   StatusUnsupported,
+		"scrape":         StatusUnsupported,
 		"sensor":         StatusPartial,
 		"default_config": StatusPartial,
 		"recorder":       StatusPartial,
@@ -181,7 +182,7 @@ script:
 		t.Fatalf("unexpected unsupported conditions: %+v", rep.Validation.UnsupportedConditions)
 	}
 	if len(rep.Validation.UnsupportedActions) != 3 {
-		t.Fatalf("expected 3 unsupported actions (rest_command, device:media_player, notify.smtp_alerts), got %+v", rep.Validation.UnsupportedActions)
+		t.Fatalf("expected 3 unsupported actions (wake_on_lan, device:media_player, notify.smtp_alerts), got %+v", rep.Validation.UnsupportedActions)
 	}
 	if rep.Templates.CompileErrors != 1 {
 		t.Fatalf("expected 1 template compile error, got %+v", rep.Templates)
