@@ -297,6 +297,9 @@ func init() {
 		"constant": configSchema(
 			f(opt("label"), schema.Str), f(opt("translation_key"), schema.String),
 			f(schema.Required("value"), schema.Msg(schema.Any(schema.Str, schema.Int, schema.Bool), "expected str or int or bool"))),
+		"attribute": configSchema(
+			f(schema.Required("entity_id"), entityID),
+			f(opt("hide_attributes"), schema.ListOf(schema.Str))),
 		"duration": schema.All(configSchema(
 			f(opt("enable_day"), schema.Boolean),
 			f(def("enable_second", true), schema.Boolean),

@@ -30,6 +30,7 @@ import (
 	"github.com/gonzalop/hago/internal/components/devicetracker"
 	"github.com/gonzalop/hago/internal/components/event"
 	"github.com/gonzalop/hago/internal/components/fan"
+	"github.com/gonzalop/hago/internal/components/filter"
 	"github.com/gonzalop/hago/internal/components/group"
 	"github.com/gonzalop/hago/internal/components/humidifier"
 	"github.com/gonzalop/hago/internal/components/image"
@@ -37,6 +38,7 @@ import (
 	"github.com/gonzalop/hago/internal/components/lawnmower"
 	"github.com/gonzalop/hago/internal/components/light"
 	"github.com/gonzalop/hago/internal/components/lock"
+	"github.com/gonzalop/hago/internal/components/minmax"
 	"github.com/gonzalop/hago/internal/components/notify"
 	"github.com/gonzalop/hago/internal/components/number"
 	"github.com/gonzalop/hago/internal/components/rest"
@@ -47,13 +49,17 @@ import (
 	"github.com/gonzalop/hago/internal/components/statistics"
 	switchcomp "github.com/gonzalop/hago/internal/components/switch"
 	"github.com/gonzalop/hago/internal/components/text"
+	"github.com/gonzalop/hago/internal/components/threshold"
 	timecomp "github.com/gonzalop/hago/internal/components/time"
+	"github.com/gonzalop/hago/internal/components/tod"
+	"github.com/gonzalop/hago/internal/components/trend"
 	"github.com/gonzalop/hago/internal/components/update"
 	"github.com/gonzalop/hago/internal/components/vacuum"
 	"github.com/gonzalop/hago/internal/components/valve"
 	"github.com/gonzalop/hago/internal/components/waterheater"
 	"github.com/gonzalop/hago/internal/components/weather"
 	"github.com/gonzalop/hago/internal/config"
+	"github.com/gonzalop/hago/internal/coreconfig"
 	"github.com/gonzalop/hago/internal/entity"
 	"github.com/gonzalop/hago/internal/metadata"
 	"github.com/gonzalop/hago/internal/pyval"
@@ -205,6 +211,56 @@ func Check(c *config.Config, domain string) []Entry {
 			}
 		case e.Platform == derivative.Domain:
 			e.Kind = NoModule
+		case e.Platform == minmax.Domain && domain == sensor.Domain:
+			pv, err := minmax.ValidatePlatform(e.Config)
+			if err != nil {
+				e.Kind, e.Err = Invalid, err
+			} else {
+				e.Kind = Valid
+				e.Config = pv
+			}
+		case e.Platform == minmax.Domain:
+			e.Kind = NoModule
+		case e.Platform == threshold.Domain && domain == binarysensor.Domain:
+			pv, err := threshold.ValidatePlatform(e.Config)
+			if err != nil {
+				e.Kind, e.Err = Invalid, err
+			} else {
+				e.Kind = Valid
+				e.Config = pv
+			}
+		case e.Platform == threshold.Domain:
+			e.Kind = NoModule
+		case e.Platform == trend.Domain && domain == binarysensor.Domain:
+			pv, err := trend.ValidatePlatform(e.Config)
+			if err != nil {
+				e.Kind, e.Err = Invalid, err
+			} else {
+				e.Kind = Valid
+				e.Config = pv
+			}
+		case e.Platform == trend.Domain:
+			e.Kind = NoModule
+		case e.Platform == filter.Domain && domain == sensor.Domain:
+			pv, err := filter.ValidatePlatform(e.Config)
+			if err != nil {
+				e.Kind, e.Err = Invalid, err
+			} else {
+				e.Kind = Valid
+				e.Config = pv
+			}
+		case e.Platform == filter.Domain:
+			e.Kind = NoModule
+		case e.Platform == tod.Domain && domain == binarysensor.Domain:
+			pv, err := tod.ValidatePlatform(e.Config)
+			if err != nil {
+				e.Kind, e.Err = Invalid, err
+			} else {
+				e.Kind = Valid
+				e.Config = pv
+			}
+		case e.Platform == tod.Domain:
+			e.Kind = NoModule
 		case e.Platform == switchcomp.Domain && switchcomp.HasPlatform(domain):
 			pv, err := switchcomp.ValidateLightPlatform(e.Config)
 			if err != nil {
@@ -252,11 +308,12 @@ func UnsupportedMsg(p, domain string) string {
 
 // Options configure Setup.
 type Options struct {
-	Entities *entity.Manager
-	Auth     *auth.Manager
-	Config   *config.Config
-	Load     func() (*config.Config, error)
-	Issues   *registry.IssueRegistry
+	Entities   *entity.Manager
+	Auth       *auth.Manager
+	Config     *config.Config
+	CoreConfig *coreconfig.Config
+	Load       func() (*config.Config, error)
+	Issues     *registry.IssueRegistry
 	// NotifySetupError is async_notify_setup_error.
 	NotifySetupError func(component, link string)
 	Log              *slog.Logger
@@ -271,6 +328,12 @@ type Options struct {
 	Integration func(ctx context.Context, cfg *pyval.Dict) error
 	// Derivative adds a validated derivative platform entry, setting up derivative if needed.
 	Derivative func(ctx context.Context, cfg *pyval.Dict) error
+	// MinMax adds a validated min_max platform entry, setting up min_max if needed.
+	MinMax func(ctx context.Context, cfg *pyval.Dict) error
+	// Trend adds a validated trend platform entry, setting up trend if needed.
+	Trend func(ctx context.Context, cfg *pyval.Dict) error
+	// Filter adds a validated filter platform entry, setting up filter if needed.
+	Filter func(ctx context.Context, cfg *pyval.Dict) error
 }
 
 // Setup sets up the entity domains with a section in the config, in
@@ -390,6 +453,63 @@ func setupDomain(o Options, domain string) ([]string, error) {
 					}
 				}
 				if full := derivative.Domain + "." + domain; !slices.Contains(comps, full) {
+					comps = append(comps, full)
+				}
+				continue
+			}
+			if e.Platform == minmax.Domain {
+				if o.MinMax != nil {
+					if err := o.MinMax(context.Background(), e.Config); err != nil {
+						return nil, err
+					}
+				}
+				if full := minmax.Domain + "." + domain; !slices.Contains(comps, full) {
+					comps = append(comps, full)
+				}
+				continue
+			}
+			if e.Platform == threshold.Domain {
+				if err := threshold.SetupPlatform(context.Background(), o.Entities, e.Config, o.Log); err != nil {
+					return nil, err
+				}
+				if !slices.Contains(comps, threshold.Domain) {
+					comps = append(comps, threshold.Domain)
+				}
+				if full := threshold.Domain + "." + domain; !slices.Contains(comps, full) {
+					comps = append(comps, full)
+				}
+				continue
+			}
+			if e.Platform == trend.Domain {
+				if o.Trend != nil {
+					if err := o.Trend(context.Background(), e.Config); err != nil {
+						return nil, err
+					}
+				}
+				if full := trend.Domain + "." + domain; !slices.Contains(comps, full) {
+					comps = append(comps, full)
+				}
+				continue
+			}
+			if e.Platform == filter.Domain {
+				if o.Filter != nil {
+					if err := o.Filter(context.Background(), e.Config); err != nil {
+						return nil, err
+					}
+				}
+				if full := filter.Domain + "." + domain; !slices.Contains(comps, full) {
+					comps = append(comps, full)
+				}
+				continue
+			}
+			if e.Platform == tod.Domain {
+				if err := tod.SetupPlatform(context.Background(), o.Entities, o.CoreConfig, e.Config, o.Log); err != nil {
+					return nil, err
+				}
+				if !slices.Contains(comps, tod.Domain) {
+					comps = append(comps, tod.Domain)
+				}
+				if full := tod.Domain + "." + domain; !slices.Contains(comps, full) {
 					comps = append(comps, full)
 				}
 				continue

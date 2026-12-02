@@ -116,6 +116,11 @@ local_calendar
 integration
 derivative
 utility_meter
+min_max
+threshold
+trend
+filter
+tod
 
 # Purpose-specific trigger/condition domains
 battery

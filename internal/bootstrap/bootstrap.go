@@ -43,6 +43,7 @@ import (
 	"github.com/gonzalop/hago/internal/components/energy"
 	"github.com/gonzalop/hago/internal/components/esphome"
 	"github.com/gonzalop/hago/internal/components/fileupload"
+	"github.com/gonzalop/hago/internal/components/filter"
 	"github.com/gonzalop/hago/internal/components/group"
 	"github.com/gonzalop/hago/internal/components/hardware"
 	"github.com/gonzalop/hago/internal/components/history"
@@ -62,6 +63,7 @@ import (
 	"github.com/gonzalop/hago/internal/components/logger"
 	"github.com/gonzalop/hago/internal/components/lovelace"
 	"github.com/gonzalop/hago/internal/components/maptiles"
+	"github.com/gonzalop/hago/internal/components/minmax"
 	"github.com/gonzalop/hago/internal/components/mobileapp"
 	"github.com/gonzalop/hago/internal/components/mqtt"
 	"github.com/gonzalop/hago/internal/components/network"
@@ -90,8 +92,11 @@ import (
 	"github.com/gonzalop/hago/internal/components/tag"
 	"github.com/gonzalop/hago/internal/components/tasmota"
 	templatecomp "github.com/gonzalop/hago/internal/components/template"
+	"github.com/gonzalop/hago/internal/components/threshold"
 	"github.com/gonzalop/hago/internal/components/timer"
+	"github.com/gonzalop/hago/internal/components/tod"
 	tracecomp "github.com/gonzalop/hago/internal/components/trace"
+	"github.com/gonzalop/hago/internal/components/trend"
 	"github.com/gonzalop/hago/internal/components/tuyalocal"
 	"github.com/gonzalop/hago/internal/components/utilitymeter"
 	"github.com/gonzalop/hago/internal/components/vacuum"
@@ -937,7 +942,64 @@ func Start(o Options) (*Instance, error) {
 			}
 			return di
 		}
-		comps, err := platforms.Setup(platforms.Options{Entities: m, Auth: am, Config: yamlCfg, Load: loadYAML,
+		var minMaxHelper *minmax.Integration
+		setupMinMax := func() *minmax.Integration {
+			if minMaxHelper != nil {
+				return minMaxHelper
+			}
+			mm := minmax.New(minmax.Options{
+				Hass:     h,
+				Entities: m,
+				Load:     loadYAML,
+				Log:      o.Log,
+			})
+			minMaxHelper = mm
+			if booted {
+				cfg.Components().Add(minmax.Domain)
+			} else {
+				extra = append(extra, minmax.Domain)
+			}
+			return mm
+		}
+		var trendHelper *trend.Integration
+		setupTrend := func() *trend.Integration {
+			if trendHelper != nil {
+				return trendHelper
+			}
+			tr := trend.New(trend.Options{
+				Hass:     h,
+				Entities: m,
+				Load:     loadYAML,
+				Log:      o.Log,
+			})
+			trendHelper = tr
+			if booted {
+				cfg.Components().Add(trend.Domain)
+			} else {
+				extra = append(extra, trend.Domain)
+			}
+			return tr
+		}
+		var filterHelper *filter.Integration
+		setupFilter := func() *filter.Integration {
+			if filterHelper != nil {
+				return filterHelper
+			}
+			fi := filter.New(filter.Options{
+				Hass:     h,
+				Entities: m,
+				Load:     loadYAML,
+				Log:      o.Log,
+			})
+			filterHelper = fi
+			if booted {
+				cfg.Components().Add(filter.Domain)
+			} else {
+				extra = append(extra, filter.Domain)
+			}
+			return fi
+		}
+		comps, err := platforms.Setup(platforms.Options{Entities: m, Auth: am, Config: yamlCfg, CoreConfig: cfg, Load: loadYAML,
 			Issues: reg.Issues, Log: o.Log, NotifySetupError: notifications.NotifySetupError, Template: setupTemplate,
 			Rest: func(ctx context.Context, domain string, cfg *pyval.Dict) error {
 				if err := setupRest(); err != nil {
@@ -953,6 +1015,15 @@ func Start(o Options) (*Instance, error) {
 			},
 			Derivative: func(ctx context.Context, cfg *pyval.Dict) error {
 				return setupDerivative().AddPlatform(ctx, cfg)
+			},
+			MinMax: func(ctx context.Context, cfg *pyval.Dict) error {
+				return setupMinMax().AddPlatform(ctx, cfg)
+			},
+			Trend: func(ctx context.Context, cfg *pyval.Dict) error {
+				return setupTrend().AddPlatform(ctx, cfg)
+			},
+			Filter: func(ctx context.Context, cfg *pyval.Dict) error {
+				return setupFilter().AddPlatform(ctx, cfg)
 			}})
 		if err != nil {
 			in.Stop(context.Background())
@@ -1165,6 +1236,36 @@ func Start(o Options) (*Instance, error) {
 			Now:           helperNowFn,
 		})
 		derivative.Register(derivative.FlowOptions{
+			Hass:          h,
+			Entities:      m,
+			ConfigEntries: entries,
+			Log:           o.Log,
+		})
+		minmax.Register(minmax.FlowOptions{
+			Hass:          h,
+			Entities:      m,
+			ConfigEntries: entries,
+			Log:           o.Log,
+		})
+		threshold.Register(threshold.FlowOptions{
+			Hass:          h,
+			Entities:      m,
+			ConfigEntries: entries,
+			Log:           o.Log,
+		})
+		trend.Register(trend.FlowOptions{
+			Hass:          h,
+			Entities:      m,
+			ConfigEntries: entries,
+			Log:           o.Log,
+		})
+		filter.Register(filter.FlowOptions{
+			Hass:          h,
+			Entities:      m,
+			ConfigEntries: entries,
+			Log:           o.Log,
+		})
+		tod.Register(tod.FlowOptions{
 			Hass:          h,
 			Entities:      m,
 			ConfigEntries: entries,

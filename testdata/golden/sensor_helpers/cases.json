@@ -1,0 +1,2113 @@
+{
+  "base_time": "2026-06-15T15:00:00+00:00",
+  "filter": [
+    {
+      "name": "filter_all_algorithms",
+      "steps": [
+        {
+          "at_s": 0,
+          "snaps": {
+            "sensor.chained_filter": {
+              "attributes": {
+                "entity_id": "sensor.raw",
+                "friendly_name": "Chained Filter"
+              },
+              "entity_id": "sensor.chained_filter",
+              "state": "unknown"
+            },
+            "sensor.throttle_filter": {
+              "attributes": {
+                "entity_id": "sensor.raw",
+                "friendly_name": "Throttle Filter"
+              },
+              "entity_id": "sensor.throttle_filter",
+              "state": "unknown"
+            },
+            "sensor.time_sma_filter": {
+              "attributes": {
+                "entity_id": "sensor.raw",
+                "friendly_name": "Time SMA Filter"
+              },
+              "entity_id": "sensor.time_sma_filter",
+              "state": "unknown"
+            },
+            "sensor.time_throttle_filter": {
+              "attributes": {
+                "entity_id": "sensor.raw",
+                "friendly_name": "Time Throttle Filter"
+              },
+              "entity_id": "sensor.time_throttle_filter",
+              "state": "unknown"
+            }
+          }
+        },
+        {
+          "at_s": 10,
+          "attrs": {
+            "state_class": "measurement",
+            "unit_of_measurement": "m"
+          },
+          "snaps": {
+            "sensor.chained_filter": {
+              "attributes": {
+                "entity_id": "sensor.raw",
+                "friendly_name": "Chained Filter",
+                "icon": "mdi:chart-line-variant",
+                "state_class": "measurement",
+                "unit_of_measurement": "m"
+              },
+              "entity_id": "sensor.chained_filter",
+              "state": "10.0"
+            },
+            "sensor.throttle_filter": {
+              "attributes": {
+                "entity_id": "sensor.raw",
+                "friendly_name": "Throttle Filter",
+                "icon": "mdi:chart-line-variant",
+                "state_class": "measurement",
+                "unit_of_measurement": "m"
+              },
+              "entity_id": "sensor.throttle_filter",
+              "state": "10.0"
+            },
+            "sensor.time_sma_filter": {
+              "attributes": {
+                "entity_id": "sensor.raw",
+                "friendly_name": "Time SMA Filter",
+                "icon": "mdi:chart-line-variant",
+                "state_class": "measurement",
+                "unit_of_measurement": "m"
+              },
+              "entity_id": "sensor.time_sma_filter",
+              "state": "10.0"
+            },
+            "sensor.time_throttle_filter": {
+              "attributes": {
+                "entity_id": "sensor.raw",
+                "friendly_name": "Time Throttle Filter",
+                "icon": "mdi:chart-line-variant",
+                "state_class": "measurement",
+                "unit_of_measurement": "m"
+              },
+              "entity_id": "sensor.time_throttle_filter",
+              "state": "10.0"
+            }
+          },
+          "val": "10.0"
+        },
+        {
+          "at_s": 20,
+          "attrs": {
+            "state_class": "measurement",
+            "unit_of_measurement": "m"
+          },
+          "snaps": {
+            "sensor.chained_filter": {
+              "attributes": {
+                "entity_id": "sensor.raw",
+                "friendly_name": "Chained Filter",
+                "icon": "mdi:chart-line-variant",
+                "state_class": "measurement",
+                "unit_of_measurement": "m"
+              },
+              "entity_id": "sensor.chained_filter",
+              "state": "10.5"
+            },
+            "sensor.throttle_filter": {
+              "attributes": {
+                "entity_id": "sensor.raw",
+                "friendly_name": "Throttle Filter",
+                "icon": "mdi:chart-line-variant",
+                "state_class": "measurement",
+                "unit_of_measurement": "m"
+              },
+              "entity_id": "sensor.throttle_filter",
+              "state": "10.0"
+            },
+            "sensor.time_sma_filter": {
+              "attributes": {
+                "entity_id": "sensor.raw",
+                "friendly_name": "Time SMA Filter",
+                "icon": "mdi:chart-line-variant",
+                "state_class": "measurement",
+                "unit_of_measurement": "m"
+              },
+              "entity_id": "sensor.time_sma_filter",
+              "state": "10.0"
+            },
+            "sensor.time_throttle_filter": {
+              "attributes": {
+                "entity_id": "sensor.raw",
+                "friendly_name": "Time Throttle Filter",
+                "icon": "mdi:chart-line-variant",
+                "state_class": "measurement",
+                "unit_of_measurement": "m"
+              },
+              "entity_id": "sensor.time_throttle_filter",
+              "state": "10.0"
+            }
+          },
+          "val": "11.0"
+        },
+        {
+          "at_s": 30,
+          "attrs": {
+            "state_class": "measurement",
+            "unit_of_measurement": "m"
+          },
+          "snaps": {
+            "sensor.chained_filter": {
+              "attributes": {
+                "entity_id": "sensor.raw",
+                "friendly_name": "Chained Filter",
+                "icon": "mdi:chart-line-variant",
+                "state_class": "measurement",
+                "unit_of_measurement": "m"
+              },
+              "entity_id": "sensor.chained_filter",
+              "state": "10.5"
+            },
+            "sensor.throttle_filter": {
+              "attributes": {
+                "entity_id": "sensor.raw",
+                "friendly_name": "Throttle Filter",
+                "icon": "mdi:chart-line-variant",
+                "state_class": "measurement",
+                "unit_of_measurement": "m"
+              },
+              "entity_id": "sensor.throttle_filter",
+              "state": "10.0"
+            },
+            "sensor.time_sma_filter": {
+              "attributes": {
+                "entity_id": "sensor.raw",
+                "friendly_name": "Time SMA Filter",
+                "icon": "mdi:chart-line-variant",
+                "state_class": "measurement",
+                "unit_of_measurement": "m"
+              },
+              "entity_id": "sensor.time_sma_filter",
+              "state": "10.17"
+            },
+            "sensor.time_throttle_filter": {
+              "attributes": {
+                "entity_id": "sensor.raw",
+                "friendly_name": "Time Throttle Filter",
+                "icon": "mdi:chart-line-variant",
+                "state_class": "measurement",
+                "unit_of_measurement": "m"
+              },
+              "entity_id": "sensor.time_throttle_filter",
+              "state": "10.0"
+            }
+          },
+          "val": "10.5"
+        },
+        {
+          "at_s": 40,
+          "attrs": {
+            "state_class": "measurement",
+            "unit_of_measurement": "m"
+          },
+          "snaps": {
+            "sensor.chained_filter": {
+              "attributes": {
+                "entity_id": "sensor.raw",
+                "friendly_name": "Chained Filter",
+                "icon": "mdi:chart-line-variant",
+                "state_class": "measurement",
+                "unit_of_measurement": "m"
+              },
+              "entity_id": "sensor.chained_filter",
+              "state": "11.0"
+            },
+            "sensor.throttle_filter": {
+              "attributes": {
+                "entity_id": "sensor.raw",
+                "friendly_name": "Throttle Filter",
+                "icon": "mdi:chart-line-variant",
+                "state_class": "measurement",
+                "unit_of_measurement": "m"
+              },
+              "entity_id": "sensor.throttle_filter",
+              "state": "11.5"
+            },
+            "sensor.time_sma_filter": {
+              "attributes": {
+                "entity_id": "sensor.raw",
+                "friendly_name": "Time SMA Filter",
+                "icon": "mdi:chart-line-variant",
+                "state_class": "measurement",
+                "unit_of_measurement": "m"
+              },
+              "entity_id": "sensor.time_sma_filter",
+              "state": "10.25"
+            },
+            "sensor.time_throttle_filter": {
+              "attributes": {
+                "entity_id": "sensor.raw",
+                "friendly_name": "Time Throttle Filter",
+                "icon": "mdi:chart-line-variant",
+                "state_class": "measurement",
+                "unit_of_measurement": "m"
+              },
+              "entity_id": "sensor.time_throttle_filter",
+              "state": "11.5"
+            }
+          },
+          "val": "11.5"
+        },
+        {
+          "at_s": 50,
+          "attrs": {
+            "state_class": "measurement",
+            "unit_of_measurement": "m"
+          },
+          "snaps": {
+            "sensor.chained_filter": {
+              "attributes": {
+                "entity_id": "sensor.raw",
+                "friendly_name": "Chained Filter",
+                "icon": "mdi:chart-line-variant",
+                "state_class": "measurement",
+                "unit_of_measurement": "m"
+              },
+              "entity_id": "sensor.chained_filter",
+              "state": "10.88"
+            },
+            "sensor.throttle_filter": {
+              "attributes": {
+                "entity_id": "sensor.raw",
+                "friendly_name": "Throttle Filter",
+                "icon": "mdi:chart-line-variant",
+                "state_class": "measurement",
+                "unit_of_measurement": "m"
+              },
+              "entity_id": "sensor.throttle_filter",
+              "state": "11.5"
+            },
+            "sensor.time_sma_filter": {
+              "attributes": {
+                "entity_id": "sensor.raw",
+                "friendly_name": "Time SMA Filter",
+                "icon": "mdi:chart-line-variant",
+                "state_class": "measurement",
+                "unit_of_measurement": "m"
+              },
+              "entity_id": "sensor.time_sma_filter",
+              "state": "10.5"
+            },
+            "sensor.time_throttle_filter": {
+              "attributes": {
+                "entity_id": "sensor.raw",
+                "friendly_name": "Time Throttle Filter",
+                "icon": "mdi:chart-line-variant",
+                "state_class": "measurement",
+                "unit_of_measurement": "m"
+              },
+              "entity_id": "sensor.time_throttle_filter",
+              "state": "11.5"
+            }
+          },
+          "val": "99.0"
+        },
+        {
+          "at_s": 80,
+          "attrs": {
+            "state_class": "measurement",
+            "unit_of_measurement": "m"
+          },
+          "snaps": {
+            "sensor.chained_filter": {
+              "attributes": {
+                "entity_id": "sensor.raw",
+                "friendly_name": "Chained Filter",
+                "icon": "mdi:chart-line-variant",
+                "state_class": "measurement",
+                "unit_of_measurement": "m"
+              },
+              "entity_id": "sensor.chained_filter",
+              "state": "11.07"
+            },
+            "sensor.throttle_filter": {
+              "attributes": {
+                "entity_id": "sensor.raw",
+                "friendly_name": "Throttle Filter",
+                "icon": "mdi:chart-line-variant",
+                "state_class": "measurement",
+                "unit_of_measurement": "m"
+              },
+              "entity_id": "sensor.throttle_filter",
+              "state": "11.5"
+            },
+            "sensor.time_sma_filter": {
+              "attributes": {
+                "entity_id": "sensor.raw",
+                "friendly_name": "Time SMA Filter",
+                "icon": "mdi:chart-line-variant",
+                "state_class": "measurement",
+                "unit_of_measurement": "m"
+              },
+              "entity_id": "sensor.time_sma_filter",
+              "state": "55.0"
+            },
+            "sensor.time_throttle_filter": {
+              "attributes": {
+                "entity_id": "sensor.raw",
+                "friendly_name": "Time Throttle Filter",
+                "icon": "mdi:chart-line-variant",
+                "state_class": "measurement",
+                "unit_of_measurement": "m"
+              },
+              "entity_id": "sensor.time_throttle_filter",
+              "state": "30.0"
+            }
+          },
+          "val": "30.0"
+        },
+        {
+          "at_s": 100,
+          "attrs": {
+            "state_class": "measurement",
+            "unit_of_measurement": "m"
+          },
+          "snaps": {
+            "sensor.chained_filter": {
+              "attributes": {
+                "friendly_name": "Chained Filter",
+                "icon": "mdi:chart-line-variant",
+                "state_class": "measurement",
+                "unit_of_measurement": "m"
+              },
+              "entity_id": "sensor.chained_filter",
+              "state": "unavailable"
+            },
+            "sensor.throttle_filter": {
+              "attributes": {
+                "friendly_name": "Throttle Filter",
+                "icon": "mdi:chart-line-variant",
+                "state_class": "measurement",
+                "unit_of_measurement": "m"
+              },
+              "entity_id": "sensor.throttle_filter",
+              "state": "unavailable"
+            },
+            "sensor.time_sma_filter": {
+              "attributes": {
+                "friendly_name": "Time SMA Filter",
+                "icon": "mdi:chart-line-variant",
+                "state_class": "measurement",
+                "unit_of_measurement": "m"
+              },
+              "entity_id": "sensor.time_sma_filter",
+              "state": "unavailable"
+            },
+            "sensor.time_throttle_filter": {
+              "attributes": {
+                "friendly_name": "Time Throttle Filter",
+                "icon": "mdi:chart-line-variant",
+                "state_class": "measurement",
+                "unit_of_measurement": "m"
+              },
+              "entity_id": "sensor.time_throttle_filter",
+              "state": "unavailable"
+            }
+          },
+          "val": "unavailable"
+        },
+        {
+          "at_s": 110,
+          "attrs": {
+            "state_class": "measurement",
+            "unit_of_measurement": "cm"
+          },
+          "snaps": {
+            "sensor.chained_filter": {
+              "attributes": {
+                "entity_id": "sensor.raw",
+                "friendly_name": "Chained Filter",
+                "icon": "mdi:chart-line-variant",
+                "state_class": "measurement",
+                "unit_of_measurement": "cm"
+              },
+              "entity_id": "sensor.chained_filter",
+              "state": "25.0"
+            },
+            "sensor.throttle_filter": {
+              "attributes": {
+                "entity_id": "sensor.raw",
+                "friendly_name": "Throttle Filter",
+                "icon": "mdi:chart-line-variant",
+                "state_class": "measurement",
+                "unit_of_measurement": "cm"
+              },
+              "entity_id": "sensor.throttle_filter",
+              "state": "68.0"
+            },
+            "sensor.time_sma_filter": {
+              "attributes": {
+                "entity_id": "sensor.raw",
+                "friendly_name": "Time SMA Filter",
+                "icon": "mdi:chart-line-variant",
+                "state_class": "measurement",
+                "unit_of_measurement": "cm"
+              },
+              "entity_id": "sensor.time_sma_filter",
+              "state": "64.5"
+            },
+            "sensor.time_throttle_filter": {
+              "attributes": {
+                "entity_id": "sensor.raw",
+                "friendly_name": "Time Throttle Filter",
+                "icon": "mdi:chart-line-variant",
+                "state_class": "measurement",
+                "unit_of_measurement": "cm"
+              },
+              "entity_id": "sensor.time_throttle_filter",
+              "state": "68.0"
+            }
+          },
+          "val": "68.0"
+        }
+      ]
+    }
+  ],
+  "location": {
+    "elevation": 16,
+    "latitude": 37.7749,
+    "longitude": -122.4194
+  },
+  "min_max": [
+    {
+      "name": "min_max_all_types",
+      "steps": [
+        {
+          "at_s": 0,
+          "snaps": {
+            "sensor.temp_last": {
+              "attributes": {
+                "device_class": "temperature",
+                "entity_id": [
+                  "sensor.t1",
+                  "sensor.t2",
+                  "sensor.t3"
+                ],
+                "friendly_name": "Temp last",
+                "icon": "mdi:calculator",
+                "last_entity_id": "sensor.t3",
+                "state_class": "measurement",
+                "unit_of_measurement": "\u00b0C"
+              },
+              "entity_id": "sensor.temp_last",
+              "state": "25.5"
+            },
+            "sensor.temp_max": {
+              "attributes": {
+                "device_class": "temperature",
+                "entity_id": [
+                  "sensor.t1",
+                  "sensor.t2",
+                  "sensor.t3"
+                ],
+                "friendly_name": "Temp max",
+                "icon": "mdi:calculator",
+                "max_entity_id": "sensor.t3",
+                "state_class": "measurement",
+                "unit_of_measurement": "\u00b0C"
+              },
+              "entity_id": "sensor.temp_max",
+              "state": "25.5"
+            },
+            "sensor.temp_mean": {
+              "attributes": {
+                "device_class": "temperature",
+                "entity_id": [
+                  "sensor.t1",
+                  "sensor.t2",
+                  "sensor.t3"
+                ],
+                "friendly_name": "Temp mean",
+                "icon": "mdi:calculator",
+                "state_class": "measurement",
+                "unit_of_measurement": "\u00b0C"
+              },
+              "entity_id": "sensor.temp_mean",
+              "state": "18.5"
+            },
+            "sensor.temp_median": {
+              "attributes": {
+                "device_class": "temperature",
+                "entity_id": [
+                  "sensor.t1",
+                  "sensor.t2",
+                  "sensor.t3"
+                ],
+                "friendly_name": "Temp median",
+                "icon": "mdi:calculator",
+                "state_class": "measurement",
+                "unit_of_measurement": "\u00b0C"
+              },
+              "entity_id": "sensor.temp_median",
+              "state": "20.0"
+            },
+            "sensor.temp_min": {
+              "attributes": {
+                "device_class": "temperature",
+                "entity_id": [
+                  "sensor.t1",
+                  "sensor.t2",
+                  "sensor.t3"
+                ],
+                "friendly_name": "Temp min",
+                "icon": "mdi:calculator",
+                "min_entity_id": "sensor.t1",
+                "state_class": "measurement",
+                "unit_of_measurement": "\u00b0C"
+              },
+              "entity_id": "sensor.temp_min",
+              "state": "10.0"
+            },
+            "sensor.temp_range": {
+              "attributes": {
+                "device_class": "temperature",
+                "entity_id": [
+                  "sensor.t1",
+                  "sensor.t2",
+                  "sensor.t3"
+                ],
+                "friendly_name": "Temp range",
+                "icon": "mdi:calculator",
+                "state_class": "measurement",
+                "unit_of_measurement": "\u00b0C"
+              },
+              "entity_id": "sensor.temp_range",
+              "state": "15.5"
+            },
+            "sensor.temp_sum": {
+              "attributes": {
+                "device_class": "temperature",
+                "entity_id": [
+                  "sensor.t1",
+                  "sensor.t2",
+                  "sensor.t3"
+                ],
+                "friendly_name": "Temp sum",
+                "icon": "mdi:calculator",
+                "state_class": "measurement",
+                "unit_of_measurement": "\u00b0C"
+              },
+              "entity_id": "sensor.temp_sum",
+              "state": "55.5"
+            }
+          }
+        },
+        {
+          "at_s": 60,
+          "snaps": {
+            "sensor.temp_last": {
+              "attributes": {
+                "device_class": "temperature",
+                "entity_id": [
+                  "sensor.t1",
+                  "sensor.t2",
+                  "sensor.t3"
+                ],
+                "friendly_name": "Temp last",
+                "icon": "mdi:calculator",
+                "last_entity_id": "sensor.t3",
+                "state_class": "measurement",
+                "unit_of_measurement": "\u00b0C"
+              },
+              "entity_id": "sensor.temp_last",
+              "state": "25.5"
+            },
+            "sensor.temp_max": {
+              "attributes": {
+                "device_class": "temperature",
+                "entity_id": [
+                  "sensor.t1",
+                  "sensor.t2",
+                  "sensor.t3"
+                ],
+                "friendly_name": "Temp max",
+                "icon": "mdi:calculator",
+                "max_entity_id": "sensor.t3",
+                "state_class": "measurement",
+                "unit_of_measurement": "\u00b0C"
+              },
+              "entity_id": "sensor.temp_max",
+              "state": "25.5"
+            },
+            "sensor.temp_mean": {
+              "attributes": {
+                "device_class": "temperature",
+                "entity_id": [
+                  "sensor.t1",
+                  "sensor.t2",
+                  "sensor.t3"
+                ],
+                "friendly_name": "Temp mean",
+                "icon": "mdi:calculator",
+                "state_class": "measurement",
+                "unit_of_measurement": "\u00b0C"
+              },
+              "entity_id": "sensor.temp_mean",
+              "state": "17.75"
+            },
+            "sensor.temp_median": {
+              "attributes": {
+                "device_class": "temperature",
+                "entity_id": [
+                  "sensor.t1",
+                  "sensor.t2",
+                  "sensor.t3"
+                ],
+                "friendly_name": "Temp median",
+                "icon": "mdi:calculator",
+                "state_class": "measurement",
+                "unit_of_measurement": "\u00b0C"
+              },
+              "entity_id": "sensor.temp_median",
+              "state": "17.75"
+            },
+            "sensor.temp_min": {
+              "attributes": {
+                "device_class": "temperature",
+                "entity_id": [
+                  "sensor.t1",
+                  "sensor.t2",
+                  "sensor.t3"
+                ],
+                "friendly_name": "Temp min",
+                "icon": "mdi:calculator",
+                "min_entity_id": "sensor.t1",
+                "state_class": "measurement",
+                "unit_of_measurement": "\u00b0C"
+              },
+              "entity_id": "sensor.temp_min",
+              "state": "10.0"
+            },
+            "sensor.temp_range": {
+              "attributes": {
+                "device_class": "temperature",
+                "entity_id": [
+                  "sensor.t1",
+                  "sensor.t2",
+                  "sensor.t3"
+                ],
+                "friendly_name": "Temp range",
+                "icon": "mdi:calculator",
+                "state_class": "measurement",
+                "unit_of_measurement": "\u00b0C"
+              },
+              "entity_id": "sensor.temp_range",
+              "state": "15.5"
+            },
+            "sensor.temp_sum": {
+              "attributes": {
+                "device_class": "temperature",
+                "entity_id": [
+                  "sensor.t1",
+                  "sensor.t2",
+                  "sensor.t3"
+                ],
+                "friendly_name": "Temp sum",
+                "icon": "mdi:calculator",
+                "state_class": "measurement",
+                "unit_of_measurement": "\u00b0C"
+              },
+              "entity_id": "sensor.temp_sum",
+              "state": "unknown"
+            }
+          }
+        },
+        {
+          "at_s": 120,
+          "snaps": {
+            "sensor.temp_last": {
+              "attributes": {
+                "device_class": "temperature",
+                "entity_id": [
+                  "sensor.t1",
+                  "sensor.t2",
+                  "sensor.t3"
+                ],
+                "friendly_name": "Temp last",
+                "icon": "mdi:calculator",
+                "last_entity_id": "sensor.t2",
+                "state_class": "measurement",
+                "unit_of_measurement": "\u00b0C"
+              },
+              "entity_id": "sensor.temp_last",
+              "state": "15.25"
+            },
+            "sensor.temp_max": {
+              "attributes": {
+                "device_class": "temperature",
+                "entity_id": [
+                  "sensor.t1",
+                  "sensor.t2",
+                  "sensor.t3"
+                ],
+                "friendly_name": "Temp max",
+                "icon": "mdi:calculator",
+                "max_entity_id": "sensor.t3",
+                "state_class": "measurement",
+                "unit_of_measurement": "\u00b0C"
+              },
+              "entity_id": "sensor.temp_max",
+              "state": "25.5"
+            },
+            "sensor.temp_mean": {
+              "attributes": {
+                "device_class": "temperature",
+                "entity_id": [
+                  "sensor.t1",
+                  "sensor.t2",
+                  "sensor.t3"
+                ],
+                "friendly_name": "Temp mean",
+                "icon": "mdi:calculator",
+                "state_class": "measurement",
+                "unit_of_measurement": "\u00b0C"
+              },
+              "entity_id": "sensor.temp_mean",
+              "state": "16.92"
+            },
+            "sensor.temp_median": {
+              "attributes": {
+                "device_class": "temperature",
+                "entity_id": [
+                  "sensor.t1",
+                  "sensor.t2",
+                  "sensor.t3"
+                ],
+                "friendly_name": "Temp median",
+                "icon": "mdi:calculator",
+                "state_class": "measurement",
+                "unit_of_measurement": "\u00b0C"
+              },
+              "entity_id": "sensor.temp_median",
+              "state": "15.25"
+            },
+            "sensor.temp_min": {
+              "attributes": {
+                "device_class": "temperature",
+                "entity_id": [
+                  "sensor.t1",
+                  "sensor.t2",
+                  "sensor.t3"
+                ],
+                "friendly_name": "Temp min",
+                "icon": "mdi:calculator",
+                "min_entity_id": "sensor.t1",
+                "state_class": "measurement",
+                "unit_of_measurement": "\u00b0C"
+              },
+              "entity_id": "sensor.temp_min",
+              "state": "10.0"
+            },
+            "sensor.temp_range": {
+              "attributes": {
+                "device_class": "temperature",
+                "entity_id": [
+                  "sensor.t1",
+                  "sensor.t2",
+                  "sensor.t3"
+                ],
+                "friendly_name": "Temp range",
+                "icon": "mdi:calculator",
+                "state_class": "measurement",
+                "unit_of_measurement": "\u00b0C"
+              },
+              "entity_id": "sensor.temp_range",
+              "state": "15.5"
+            },
+            "sensor.temp_sum": {
+              "attributes": {
+                "device_class": "temperature",
+                "entity_id": [
+                  "sensor.t1",
+                  "sensor.t2",
+                  "sensor.t3"
+                ],
+                "friendly_name": "Temp sum",
+                "icon": "mdi:calculator",
+                "state_class": "measurement",
+                "unit_of_measurement": "\u00b0C"
+              },
+              "entity_id": "sensor.temp_sum",
+              "state": "50.75"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "min_max_unit_mismatch",
+      "steps": [
+        {
+          "at_s": 0,
+          "snaps": {
+            "sensor.bad_units": {
+              "attributes": {
+                "entity_id": [
+                  "sensor.u1",
+                  "sensor.u2"
+                ],
+                "friendly_name": "Bad Units",
+                "icon": "mdi:calculator",
+                "state_class": "measurement",
+                "unit_of_measurement": "ERR"
+              },
+              "entity_id": "sensor.bad_units",
+              "state": "unknown"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "schema_version": 1,
+  "threshold": [
+    {
+      "name": "threshold_modes_hysteresis",
+      "steps": [
+        {
+          "at_s": 0,
+          "snaps": {
+            "binary_sensor.comfort_range": {
+              "attributes": {
+                "entity_id": "sensor.temp",
+                "friendly_name": "Comfort Range",
+                "hysteresis": 1.0,
+                "lower": 10.0,
+                "position": "in_range",
+                "sensor_value": 15.0,
+                "type": "range",
+                "upper": 20.0
+              },
+              "entity_id": "binary_sensor.comfort_range",
+              "state": "on"
+            },
+            "binary_sensor.high_temp": {
+              "attributes": {
+                "entity_id": "sensor.temp",
+                "friendly_name": "High Temp",
+                "hysteresis": 1.5,
+                "lower": null,
+                "position": "below",
+                "sensor_value": 15.0,
+                "type": "upper",
+                "upper": 20.0
+              },
+              "entity_id": "binary_sensor.high_temp",
+              "state": "off"
+            },
+            "binary_sensor.low_temp": {
+              "attributes": {
+                "entity_id": "sensor.temp",
+                "friendly_name": "Low Temp",
+                "hysteresis": 2.0,
+                "lower": 10.0,
+                "position": "above",
+                "sensor_value": 15.0,
+                "type": "lower",
+                "upper": null
+              },
+              "entity_id": "binary_sensor.low_temp",
+              "state": "off"
+            }
+          },
+          "val": "15.0"
+        },
+        {
+          "at_s": 10,
+          "snaps": {
+            "binary_sensor.comfort_range": {
+              "attributes": {
+                "entity_id": "sensor.temp",
+                "friendly_name": "Comfort Range",
+                "hysteresis": 1.0,
+                "lower": 10.0,
+                "position": "in_range",
+                "sensor_value": 21.0,
+                "type": "range",
+                "upper": 20.0
+              },
+              "entity_id": "binary_sensor.comfort_range",
+              "state": "on"
+            },
+            "binary_sensor.high_temp": {
+              "attributes": {
+                "entity_id": "sensor.temp",
+                "friendly_name": "High Temp",
+                "hysteresis": 1.5,
+                "lower": null,
+                "position": "below",
+                "sensor_value": 21.0,
+                "type": "upper",
+                "upper": 20.0
+              },
+              "entity_id": "binary_sensor.high_temp",
+              "state": "off"
+            },
+            "binary_sensor.low_temp": {
+              "attributes": {
+                "entity_id": "sensor.temp",
+                "friendly_name": "Low Temp",
+                "hysteresis": 2.0,
+                "lower": 10.0,
+                "position": "above",
+                "sensor_value": 21.0,
+                "type": "lower",
+                "upper": null
+              },
+              "entity_id": "binary_sensor.low_temp",
+              "state": "off"
+            }
+          },
+          "val": "21.0"
+        },
+        {
+          "at_s": 20,
+          "snaps": {
+            "binary_sensor.comfort_range": {
+              "attributes": {
+                "entity_id": "sensor.temp",
+                "friendly_name": "Comfort Range",
+                "hysteresis": 1.0,
+                "lower": 10.0,
+                "position": "above",
+                "sensor_value": 22.0,
+                "type": "range",
+                "upper": 20.0
+              },
+              "entity_id": "binary_sensor.comfort_range",
+              "state": "off"
+            },
+            "binary_sensor.high_temp": {
+              "attributes": {
+                "entity_id": "sensor.temp",
+                "friendly_name": "High Temp",
+                "hysteresis": 1.5,
+                "lower": null,
+                "position": "above",
+                "sensor_value": 22.0,
+                "type": "upper",
+                "upper": 20.0
+              },
+              "entity_id": "binary_sensor.high_temp",
+              "state": "on"
+            },
+            "binary_sensor.low_temp": {
+              "attributes": {
+                "entity_id": "sensor.temp",
+                "friendly_name": "Low Temp",
+                "hysteresis": 2.0,
+                "lower": 10.0,
+                "position": "above",
+                "sensor_value": 22.0,
+                "type": "lower",
+                "upper": null
+              },
+              "entity_id": "binary_sensor.low_temp",
+              "state": "off"
+            }
+          },
+          "val": "22.0"
+        },
+        {
+          "at_s": 30,
+          "snaps": {
+            "binary_sensor.comfort_range": {
+              "attributes": {
+                "entity_id": "sensor.temp",
+                "friendly_name": "Comfort Range",
+                "hysteresis": 1.0,
+                "lower": 10.0,
+                "position": "above",
+                "sensor_value": 19.0,
+                "type": "range",
+                "upper": 20.0
+              },
+              "entity_id": "binary_sensor.comfort_range",
+              "state": "off"
+            },
+            "binary_sensor.high_temp": {
+              "attributes": {
+                "entity_id": "sensor.temp",
+                "friendly_name": "High Temp",
+                "hysteresis": 1.5,
+                "lower": null,
+                "position": "above",
+                "sensor_value": 19.0,
+                "type": "upper",
+                "upper": 20.0
+              },
+              "entity_id": "binary_sensor.high_temp",
+              "state": "on"
+            },
+            "binary_sensor.low_temp": {
+              "attributes": {
+                "entity_id": "sensor.temp",
+                "friendly_name": "Low Temp",
+                "hysteresis": 2.0,
+                "lower": 10.0,
+                "position": "above",
+                "sensor_value": 19.0,
+                "type": "lower",
+                "upper": null
+              },
+              "entity_id": "binary_sensor.low_temp",
+              "state": "off"
+            }
+          },
+          "val": "19.0"
+        },
+        {
+          "at_s": 40,
+          "snaps": {
+            "binary_sensor.comfort_range": {
+              "attributes": {
+                "entity_id": "sensor.temp",
+                "friendly_name": "Comfort Range",
+                "hysteresis": 1.0,
+                "lower": 10.0,
+                "position": "in_range",
+                "sensor_value": 18.0,
+                "type": "range",
+                "upper": 20.0
+              },
+              "entity_id": "binary_sensor.comfort_range",
+              "state": "on"
+            },
+            "binary_sensor.high_temp": {
+              "attributes": {
+                "entity_id": "sensor.temp",
+                "friendly_name": "High Temp",
+                "hysteresis": 1.5,
+                "lower": null,
+                "position": "below",
+                "sensor_value": 18.0,
+                "type": "upper",
+                "upper": 20.0
+              },
+              "entity_id": "binary_sensor.high_temp",
+              "state": "off"
+            },
+            "binary_sensor.low_temp": {
+              "attributes": {
+                "entity_id": "sensor.temp",
+                "friendly_name": "Low Temp",
+                "hysteresis": 2.0,
+                "lower": 10.0,
+                "position": "above",
+                "sensor_value": 18.0,
+                "type": "lower",
+                "upper": null
+              },
+              "entity_id": "binary_sensor.low_temp",
+              "state": "off"
+            }
+          },
+          "val": "18.0"
+        },
+        {
+          "at_s": 50,
+          "snaps": {
+            "binary_sensor.comfort_range": {
+              "attributes": {
+                "entity_id": "sensor.temp",
+                "friendly_name": "Comfort Range",
+                "hysteresis": 1.0,
+                "lower": 10.0,
+                "position": "in_range",
+                "sensor_value": 9.0,
+                "type": "range",
+                "upper": 20.0
+              },
+              "entity_id": "binary_sensor.comfort_range",
+              "state": "on"
+            },
+            "binary_sensor.high_temp": {
+              "attributes": {
+                "entity_id": "sensor.temp",
+                "friendly_name": "High Temp",
+                "hysteresis": 1.5,
+                "lower": null,
+                "position": "below",
+                "sensor_value": 9.0,
+                "type": "upper",
+                "upper": 20.0
+              },
+              "entity_id": "binary_sensor.high_temp",
+              "state": "off"
+            },
+            "binary_sensor.low_temp": {
+              "attributes": {
+                "entity_id": "sensor.temp",
+                "friendly_name": "Low Temp",
+                "hysteresis": 2.0,
+                "lower": 10.0,
+                "position": "above",
+                "sensor_value": 9.0,
+                "type": "lower",
+                "upper": null
+              },
+              "entity_id": "binary_sensor.low_temp",
+              "state": "off"
+            }
+          },
+          "val": "9.0"
+        },
+        {
+          "at_s": 60,
+          "snaps": {
+            "binary_sensor.comfort_range": {
+              "attributes": {
+                "entity_id": "sensor.temp",
+                "friendly_name": "Comfort Range",
+                "hysteresis": 1.0,
+                "lower": 10.0,
+                "position": "below",
+                "sensor_value": 7.0,
+                "type": "range",
+                "upper": 20.0
+              },
+              "entity_id": "binary_sensor.comfort_range",
+              "state": "off"
+            },
+            "binary_sensor.high_temp": {
+              "attributes": {
+                "entity_id": "sensor.temp",
+                "friendly_name": "High Temp",
+                "hysteresis": 1.5,
+                "lower": null,
+                "position": "below",
+                "sensor_value": 7.0,
+                "type": "upper",
+                "upper": 20.0
+              },
+              "entity_id": "binary_sensor.high_temp",
+              "state": "off"
+            },
+            "binary_sensor.low_temp": {
+              "attributes": {
+                "entity_id": "sensor.temp",
+                "friendly_name": "Low Temp",
+                "hysteresis": 2.0,
+                "lower": 10.0,
+                "position": "below",
+                "sensor_value": 7.0,
+                "type": "lower",
+                "upper": null
+              },
+              "entity_id": "binary_sensor.low_temp",
+              "state": "on"
+            }
+          },
+          "val": "7.0"
+        },
+        {
+          "at_s": 70,
+          "snaps": {
+            "binary_sensor.comfort_range": {
+              "attributes": {
+                "entity_id": "sensor.temp",
+                "friendly_name": "Comfort Range",
+                "hysteresis": 1.0,
+                "lower": 10.0,
+                "position": "in_range",
+                "sensor_value": 11.5,
+                "type": "range",
+                "upper": 20.0
+              },
+              "entity_id": "binary_sensor.comfort_range",
+              "state": "on"
+            },
+            "binary_sensor.high_temp": {
+              "attributes": {
+                "entity_id": "sensor.temp",
+                "friendly_name": "High Temp",
+                "hysteresis": 1.5,
+                "lower": null,
+                "position": "below",
+                "sensor_value": 11.5,
+                "type": "upper",
+                "upper": 20.0
+              },
+              "entity_id": "binary_sensor.high_temp",
+              "state": "off"
+            },
+            "binary_sensor.low_temp": {
+              "attributes": {
+                "entity_id": "sensor.temp",
+                "friendly_name": "Low Temp",
+                "hysteresis": 2.0,
+                "lower": 10.0,
+                "position": "below",
+                "sensor_value": 11.5,
+                "type": "lower",
+                "upper": null
+              },
+              "entity_id": "binary_sensor.low_temp",
+              "state": "on"
+            }
+          },
+          "val": "11.5"
+        },
+        {
+          "at_s": 80,
+          "snaps": {
+            "binary_sensor.comfort_range": {
+              "attributes": {
+                "entity_id": "sensor.temp",
+                "friendly_name": "Comfort Range",
+                "hysteresis": 1.0,
+                "lower": 10.0,
+                "position": "in_range",
+                "sensor_value": 13.0,
+                "type": "range",
+                "upper": 20.0
+              },
+              "entity_id": "binary_sensor.comfort_range",
+              "state": "on"
+            },
+            "binary_sensor.high_temp": {
+              "attributes": {
+                "entity_id": "sensor.temp",
+                "friendly_name": "High Temp",
+                "hysteresis": 1.5,
+                "lower": null,
+                "position": "below",
+                "sensor_value": 13.0,
+                "type": "upper",
+                "upper": 20.0
+              },
+              "entity_id": "binary_sensor.high_temp",
+              "state": "off"
+            },
+            "binary_sensor.low_temp": {
+              "attributes": {
+                "entity_id": "sensor.temp",
+                "friendly_name": "Low Temp",
+                "hysteresis": 2.0,
+                "lower": 10.0,
+                "position": "above",
+                "sensor_value": 13.0,
+                "type": "lower",
+                "upper": null
+              },
+              "entity_id": "binary_sensor.low_temp",
+              "state": "off"
+            }
+          },
+          "val": "13.0"
+        },
+        {
+          "at_s": 90,
+          "snaps": {
+            "binary_sensor.comfort_range": {
+              "attributes": {
+                "entity_id": "sensor.temp",
+                "friendly_name": "Comfort Range",
+                "hysteresis": 1.0,
+                "lower": 10.0,
+                "position": "unknown",
+                "sensor_value": null,
+                "type": "range",
+                "upper": 20.0
+              },
+              "entity_id": "binary_sensor.comfort_range",
+              "state": "unknown"
+            },
+            "binary_sensor.high_temp": {
+              "attributes": {
+                "entity_id": "sensor.temp",
+                "friendly_name": "High Temp",
+                "hysteresis": 1.5,
+                "lower": null,
+                "position": "unknown",
+                "sensor_value": null,
+                "type": "upper",
+                "upper": 20.0
+              },
+              "entity_id": "binary_sensor.high_temp",
+              "state": "unknown"
+            },
+            "binary_sensor.low_temp": {
+              "attributes": {
+                "entity_id": "sensor.temp",
+                "friendly_name": "Low Temp",
+                "hysteresis": 2.0,
+                "lower": 10.0,
+                "position": "unknown",
+                "sensor_value": null,
+                "type": "lower",
+                "upper": null
+              },
+              "entity_id": "binary_sensor.low_temp",
+              "state": "unknown"
+            }
+          },
+          "val": "unavailable"
+        },
+        {
+          "at_s": 100,
+          "snaps": {
+            "binary_sensor.comfort_range": {
+              "attributes": {
+                "entity_id": "sensor.temp",
+                "friendly_name": "Comfort Range",
+                "hysteresis": 1.0,
+                "lower": 10.0,
+                "position": "in_range",
+                "sensor_value": 15.0,
+                "type": "range",
+                "upper": 20.0
+              },
+              "entity_id": "binary_sensor.comfort_range",
+              "state": "on"
+            },
+            "binary_sensor.high_temp": {
+              "attributes": {
+                "entity_id": "sensor.temp",
+                "friendly_name": "High Temp",
+                "hysteresis": 1.5,
+                "lower": null,
+                "position": "below",
+                "sensor_value": 15.0,
+                "type": "upper",
+                "upper": 20.0
+              },
+              "entity_id": "binary_sensor.high_temp",
+              "state": "off"
+            },
+            "binary_sensor.low_temp": {
+              "attributes": {
+                "entity_id": "sensor.temp",
+                "friendly_name": "Low Temp",
+                "hysteresis": 2.0,
+                "lower": 10.0,
+                "position": "above",
+                "sensor_value": 15.0,
+                "type": "lower",
+                "upper": null
+              },
+              "entity_id": "binary_sensor.low_temp",
+              "state": "off"
+            }
+          },
+          "val": "15.0"
+        }
+      ]
+    }
+  ],
+  "tod": [
+    {
+      "name": "tod_morning_0730",
+      "snaps": {
+        "binary_sensor.daylight_offset": {
+          "attributes": {
+            "after": "2026-06-15T06:16:37.358198-07:00",
+            "before": "2026-06-15T20:19:00.978110-07:00",
+            "friendly_name": "Daylight Offset",
+            "next_update": "2026-06-15T20:19:00.978110-07:00"
+          },
+          "entity_id": "binary_sensor.daylight_offset",
+          "state": "on"
+        },
+        "binary_sensor.night_wrap": {
+          "attributes": {
+            "after": "2026-06-15T22:00:00-07:00",
+            "before": "2026-06-16T06:00:00-07:00",
+            "friendly_name": "Night Wrap",
+            "next_update": "2026-06-15T22:00:00-07:00"
+          },
+          "entity_id": "binary_sensor.night_wrap",
+          "state": "off"
+        },
+        "binary_sensor.work_hours": {
+          "attributes": {
+            "after": "2026-06-15T08:00:00-07:00",
+            "before": "2026-06-15T17:00:00-07:00",
+            "friendly_name": "Work Hours",
+            "next_update": "2026-06-15T08:00:00-07:00"
+          },
+          "entity_id": "binary_sensor.work_hours",
+          "state": "off"
+        }
+      },
+      "start_time": "2026-06-15T14:30:00+00:00"
+    },
+    {
+      "name": "tod_midday_1200",
+      "snaps": {
+        "binary_sensor.daylight_offset": {
+          "attributes": {
+            "after": "2026-06-15T06:16:37.358198-07:00",
+            "before": "2026-06-15T20:19:00.978110-07:00",
+            "friendly_name": "Daylight Offset",
+            "next_update": "2026-06-15T20:19:00.978110-07:00"
+          },
+          "entity_id": "binary_sensor.daylight_offset",
+          "state": "on"
+        },
+        "binary_sensor.night_wrap": {
+          "attributes": {
+            "after": "2026-06-15T22:00:00-07:00",
+            "before": "2026-06-16T06:00:00-07:00",
+            "friendly_name": "Night Wrap",
+            "next_update": "2026-06-15T22:00:00-07:00"
+          },
+          "entity_id": "binary_sensor.night_wrap",
+          "state": "off"
+        },
+        "binary_sensor.work_hours": {
+          "attributes": {
+            "after": "2026-06-15T08:00:00-07:00",
+            "before": "2026-06-15T17:00:00-07:00",
+            "friendly_name": "Work Hours",
+            "next_update": "2026-06-15T17:00:00-07:00"
+          },
+          "entity_id": "binary_sensor.work_hours",
+          "state": "on"
+        }
+      },
+      "start_time": "2026-06-15T19:00:00+00:00"
+    },
+    {
+      "name": "tod_late_2300",
+      "snaps": {
+        "binary_sensor.daylight_offset": {
+          "attributes": {
+            "after": "2026-06-16T06:16:41.518992-07:00",
+            "before": "2026-06-16T20:19:21.658445-07:00",
+            "friendly_name": "Daylight Offset",
+            "next_update": "2026-06-16T06:16:41.518992-07:00"
+          },
+          "entity_id": "binary_sensor.daylight_offset",
+          "state": "off"
+        },
+        "binary_sensor.night_wrap": {
+          "attributes": {
+            "after": "2026-06-15T22:00:00-07:00",
+            "before": "2026-06-16T06:00:00-07:00",
+            "friendly_name": "Night Wrap",
+            "next_update": "2026-06-16T06:00:00-07:00"
+          },
+          "entity_id": "binary_sensor.night_wrap",
+          "state": "on"
+        },
+        "binary_sensor.work_hours": {
+          "attributes": {
+            "after": "2026-06-16T08:00:00-07:00",
+            "before": "2026-06-16T17:00:00-07:00",
+            "friendly_name": "Work Hours",
+            "next_update": "2026-06-16T08:00:00-07:00"
+          },
+          "entity_id": "binary_sensor.work_hours",
+          "state": "off"
+        }
+      },
+      "start_time": "2026-06-16T06:00:00+00:00"
+    }
+  ],
+  "trend": [
+    {
+      "name": "trend_scenarios",
+      "steps": [
+        {
+          "at_s": 0,
+          "snaps": {
+            "binary_sensor.attr_rising": {
+              "attributes": {
+                "entity_id": "sensor.t",
+                "friendly_name": "Attr Rising",
+                "gradient": 0.0,
+                "invert": false,
+                "min_gradient": 0.1,
+                "sample_count": 0,
+                "sample_duration": 0
+              },
+              "entity_id": "binary_sensor.attr_rising",
+              "state": "unknown"
+            },
+            "binary_sensor.temp_falling": {
+              "attributes": {
+                "entity_id": "sensor.t",
+                "friendly_name": "Temp Falling",
+                "gradient": 0.0,
+                "invert": false,
+                "min_gradient": -0.05,
+                "sample_count": 0,
+                "sample_duration": 0
+              },
+              "entity_id": "binary_sensor.temp_falling",
+              "state": "unknown"
+            },
+            "binary_sensor.temp_not_rising": {
+              "attributes": {
+                "entity_id": "sensor.t",
+                "friendly_name": "Temp Not Rising",
+                "gradient": 0.0,
+                "invert": true,
+                "min_gradient": 0.05,
+                "sample_count": 0,
+                "sample_duration": 0
+              },
+              "entity_id": "binary_sensor.temp_not_rising",
+              "state": "unknown"
+            },
+            "binary_sensor.temp_rising": {
+              "attributes": {
+                "entity_id": "sensor.t",
+                "friendly_name": "Temp Rising",
+                "gradient": 0.0,
+                "invert": false,
+                "min_gradient": 0.05,
+                "sample_count": 0,
+                "sample_duration": 120
+              },
+              "entity_id": "binary_sensor.temp_rising",
+              "state": "unknown"
+            }
+          }
+        },
+        {
+          "at_s": 10,
+          "attrs": {
+            "level": 1
+          },
+          "snaps": {
+            "binary_sensor.attr_rising": {
+              "attributes": {
+                "entity_id": "sensor.t",
+                "friendly_name": "Attr Rising",
+                "gradient": 0.0,
+                "invert": false,
+                "min_gradient": 0.1,
+                "sample_count": 1,
+                "sample_duration": 0
+              },
+              "entity_id": "binary_sensor.attr_rising",
+              "state": "unknown"
+            },
+            "binary_sensor.temp_falling": {
+              "attributes": {
+                "entity_id": "sensor.t",
+                "friendly_name": "Temp Falling",
+                "gradient": 0.0,
+                "invert": false,
+                "min_gradient": -0.05,
+                "sample_count": 1,
+                "sample_duration": 0
+              },
+              "entity_id": "binary_sensor.temp_falling",
+              "state": "unknown"
+            },
+            "binary_sensor.temp_not_rising": {
+              "attributes": {
+                "entity_id": "sensor.t",
+                "friendly_name": "Temp Not Rising",
+                "gradient": 0.0,
+                "invert": true,
+                "min_gradient": 0.05,
+                "sample_count": 1,
+                "sample_duration": 0
+              },
+              "entity_id": "binary_sensor.temp_not_rising",
+              "state": "unknown"
+            },
+            "binary_sensor.temp_rising": {
+              "attributes": {
+                "entity_id": "sensor.t",
+                "friendly_name": "Temp Rising",
+                "gradient": 0.0,
+                "invert": false,
+                "min_gradient": 0.05,
+                "sample_count": 1,
+                "sample_duration": 120
+              },
+              "entity_id": "binary_sensor.temp_rising",
+              "state": "unknown"
+            }
+          },
+          "val": "10.0"
+        },
+        {
+          "at_s": 20,
+          "attrs": {
+            "level": 3
+          },
+          "snaps": {
+            "binary_sensor.attr_rising": {
+              "attributes": {
+                "entity_id": "sensor.t",
+                "friendly_name": "Attr Rising",
+                "gradient": 0.20000000103429755,
+                "invert": false,
+                "min_gradient": 0.1,
+                "sample_count": 2,
+                "sample_duration": 0
+              },
+              "entity_id": "binary_sensor.attr_rising",
+              "state": "on"
+            },
+            "binary_sensor.temp_falling": {
+              "attributes": {
+                "entity_id": "sensor.t",
+                "friendly_name": "Temp Falling",
+                "gradient": 0.20000000103429763,
+                "invert": false,
+                "min_gradient": -0.05,
+                "sample_count": 2,
+                "sample_duration": 0
+              },
+              "entity_id": "binary_sensor.temp_falling",
+              "state": "off"
+            },
+            "binary_sensor.temp_not_rising": {
+              "attributes": {
+                "entity_id": "sensor.t",
+                "friendly_name": "Temp Not Rising",
+                "gradient": 0.20000000103429763,
+                "invert": true,
+                "min_gradient": 0.05,
+                "sample_count": 2,
+                "sample_duration": 0
+              },
+              "entity_id": "binary_sensor.temp_not_rising",
+              "state": "off"
+            },
+            "binary_sensor.temp_rising": {
+              "attributes": {
+                "entity_id": "sensor.t",
+                "friendly_name": "Temp Rising",
+                "gradient": 0.20000000103429763,
+                "invert": false,
+                "min_gradient": 0.05,
+                "sample_count": 2,
+                "sample_duration": 120
+              },
+              "entity_id": "binary_sensor.temp_rising",
+              "state": "on"
+            }
+          },
+          "val": "12.0"
+        },
+        {
+          "at_s": 30,
+          "attrs": {
+            "level": 5
+          },
+          "snaps": {
+            "binary_sensor.attr_rising": {
+              "attributes": {
+                "entity_id": "sensor.t",
+                "friendly_name": "Attr Rising",
+                "gradient": 0.20000000342819899,
+                "invert": false,
+                "min_gradient": 0.1,
+                "sample_count": 3,
+                "sample_duration": 0
+              },
+              "entity_id": "binary_sensor.attr_rising",
+              "state": "on"
+            },
+            "binary_sensor.temp_falling": {
+              "attributes": {
+                "entity_id": "sensor.t",
+                "friendly_name": "Temp Falling",
+                "gradient": 0.20000000342819899,
+                "invert": false,
+                "min_gradient": -0.05,
+                "sample_count": 3,
+                "sample_duration": 0
+              },
+              "entity_id": "binary_sensor.temp_falling",
+              "state": "off"
+            },
+            "binary_sensor.temp_not_rising": {
+              "attributes": {
+                "entity_id": "sensor.t",
+                "friendly_name": "Temp Not Rising",
+                "gradient": 0.20000000342819899,
+                "invert": true,
+                "min_gradient": 0.05,
+                "sample_count": 3,
+                "sample_duration": 0
+              },
+              "entity_id": "binary_sensor.temp_not_rising",
+              "state": "off"
+            },
+            "binary_sensor.temp_rising": {
+              "attributes": {
+                "entity_id": "sensor.t",
+                "friendly_name": "Temp Rising",
+                "gradient": 0.20000000342819899,
+                "invert": false,
+                "min_gradient": 0.05,
+                "sample_count": 3,
+                "sample_duration": 120
+              },
+              "entity_id": "binary_sensor.temp_rising",
+              "state": "on"
+            }
+          },
+          "val": "14.0"
+        },
+        {
+          "at_s": 40,
+          "attrs": {
+            "level": 5
+          },
+          "snaps": {
+            "binary_sensor.attr_rising": {
+              "attributes": {
+                "entity_id": "sensor.t",
+                "friendly_name": "Attr Rising",
+                "gradient": 0.20000000342819899,
+                "invert": false,
+                "min_gradient": 0.1,
+                "sample_count": 3,
+                "sample_duration": 0
+              },
+              "entity_id": "binary_sensor.attr_rising",
+              "state": "on"
+            },
+            "binary_sensor.temp_falling": {
+              "attributes": {
+                "entity_id": "sensor.t",
+                "friendly_name": "Temp Falling",
+                "gradient": 0.20000000342819899,
+                "invert": false,
+                "min_gradient": -0.05,
+                "sample_count": 3,
+                "sample_duration": 0
+              },
+              "entity_id": "binary_sensor.temp_falling",
+              "state": "off"
+            },
+            "binary_sensor.temp_not_rising": {
+              "attributes": {
+                "entity_id": "sensor.t",
+                "friendly_name": "Temp Not Rising",
+                "gradient": 0.20000000342819899,
+                "invert": true,
+                "min_gradient": 0.05,
+                "sample_count": 3,
+                "sample_duration": 0
+              },
+              "entity_id": "binary_sensor.temp_not_rising",
+              "state": "off"
+            },
+            "binary_sensor.temp_rising": {
+              "attributes": {
+                "entity_id": "sensor.t",
+                "friendly_name": "Temp Rising",
+                "gradient": 0.20000000342819899,
+                "invert": false,
+                "min_gradient": 0.05,
+                "sample_count": 3,
+                "sample_duration": 120
+              },
+              "entity_id": "binary_sensor.temp_rising",
+              "state": "on"
+            }
+          },
+          "val": "14.0"
+        },
+        {
+          "at_s": 50,
+          "attrs": {
+            "level": 4
+          },
+          "snaps": {
+            "binary_sensor.attr_rising": {
+              "attributes": {
+                "entity_id": "sensor.t",
+                "friendly_name": "Attr Rising",
+                "gradient": 0.021428571049611603,
+                "invert": false,
+                "min_gradient": 0.1,
+                "sample_count": 3,
+                "sample_duration": 0
+              },
+              "entity_id": "binary_sensor.attr_rising",
+              "state": "off"
+            },
+            "binary_sensor.temp_falling": {
+              "attributes": {
+                "entity_id": "sensor.t",
+                "friendly_name": "Temp Falling",
+                "gradient": -0.014285715361753127,
+                "invert": false,
+                "min_gradient": -0.05,
+                "sample_count": 3,
+                "sample_duration": 0
+              },
+              "entity_id": "binary_sensor.temp_falling",
+              "state": "off"
+            },
+            "binary_sensor.temp_not_rising": {
+              "attributes": {
+                "entity_id": "sensor.t",
+                "friendly_name": "Temp Not Rising",
+                "gradient": -0.014285715361753127,
+                "invert": true,
+                "min_gradient": 0.05,
+                "sample_count": 3,
+                "sample_duration": 0
+              },
+              "entity_id": "binary_sensor.temp_not_rising",
+              "state": "on"
+            },
+            "binary_sensor.temp_rising": {
+              "attributes": {
+                "entity_id": "sensor.t",
+                "friendly_name": "Temp Rising",
+                "gradient": 0.04571428520741859,
+                "invert": false,
+                "min_gradient": 0.05,
+                "sample_count": 4,
+                "sample_duration": 120
+              },
+              "entity_id": "binary_sensor.temp_rising",
+              "state": "off"
+            }
+          },
+          "val": "12.0"
+        },
+        {
+          "at_s": 60,
+          "attrs": {
+            "level": 2
+          },
+          "snaps": {
+            "binary_sensor.attr_rising": {
+              "attributes": {
+                "entity_id": "sensor.t",
+                "friendly_name": "Attr Rising",
+                "gradient": -0.09285714627586521,
+                "invert": false,
+                "min_gradient": 0.1,
+                "sample_count": 3,
+                "sample_duration": 0
+              },
+              "entity_id": "binary_sensor.attr_rising",
+              "state": "off"
+            },
+            "binary_sensor.temp_falling": {
+              "attributes": {
+                "entity_id": "sensor.t",
+                "friendly_name": "Temp Falling",
+                "gradient": -0.12857143307913915,
+                "invert": false,
+                "min_gradient": -0.05,
+                "sample_count": 3,
+                "sample_duration": 0
+              },
+              "entity_id": "binary_sensor.temp_falling",
+              "state": "on"
+            },
+            "binary_sensor.temp_not_rising": {
+              "attributes": {
+                "entity_id": "sensor.t",
+                "friendly_name": "Temp Not Rising",
+                "gradient": -0.12857143307913915,
+                "invert": true,
+                "min_gradient": 0.05,
+                "sample_count": 3,
+                "sample_duration": 0
+              },
+              "entity_id": "binary_sensor.temp_not_rising",
+              "state": "on"
+            },
+            "binary_sensor.temp_rising": {
+              "attributes": {
+                "entity_id": "sensor.t",
+                "friendly_name": "Temp Rising",
+                "gradient": -0.060000001293575723,
+                "invert": false,
+                "min_gradient": 0.05,
+                "sample_count": 4,
+                "sample_duration": 120
+              },
+              "entity_id": "binary_sensor.temp_rising",
+              "state": "off"
+            }
+          },
+          "val": "10.0"
+        },
+        {
+          "at_s": 70,
+          "attrs": {
+            "level": 2
+          },
+          "snaps": {
+            "binary_sensor.attr_rising": {
+              "attributes": {
+                "entity_id": "sensor.t",
+                "friendly_name": "Attr Rising",
+                "gradient": -0.10000000145052315,
+                "invert": false,
+                "min_gradient": 0.1,
+                "sample_count": 3,
+                "sample_duration": 0
+              },
+              "entity_id": "binary_sensor.attr_rising",
+              "state": "off"
+            },
+            "binary_sensor.temp_falling": {
+              "attributes": {
+                "friendly_name": "Temp Falling"
+              },
+              "entity_id": "binary_sensor.temp_falling",
+              "state": "unavailable"
+            },
+            "binary_sensor.temp_not_rising": {
+              "attributes": {
+                "friendly_name": "Temp Not Rising"
+              },
+              "entity_id": "binary_sensor.temp_not_rising",
+              "state": "unavailable"
+            },
+            "binary_sensor.temp_rising": {
+              "attributes": {
+                "friendly_name": "Temp Rising"
+              },
+              "entity_id": "binary_sensor.temp_rising",
+              "state": "unavailable"
+            }
+          },
+          "val": "unavailable"
+        },
+        {
+          "at_s": 250,
+          "attrs": {
+            "level": 10
+          },
+          "snaps": {
+            "binary_sensor.attr_rising": {
+              "attributes": {
+                "entity_id": "sensor.t",
+                "friendly_name": "Attr Rising",
+                "gradient": 0.0431486880150517,
+                "invert": false,
+                "min_gradient": 0.1,
+                "sample_count": 3,
+                "sample_duration": 0
+              },
+              "entity_id": "binary_sensor.attr_rising",
+              "state": "off"
+            },
+            "binary_sensor.temp_falling": {
+              "attributes": {
+                "entity_id": "sensor.t",
+                "friendly_name": "Temp Falling",
+                "gradient": 0.04566929139401687,
+                "invert": false,
+                "min_gradient": -0.05,
+                "sample_count": 3,
+                "sample_duration": 0
+              },
+              "entity_id": "binary_sensor.temp_falling",
+              "state": "off"
+            },
+            "binary_sensor.temp_not_rising": {
+              "attributes": {
+                "entity_id": "sensor.t",
+                "friendly_name": "Temp Not Rising",
+                "gradient": 0.04566929139401687,
+                "invert": true,
+                "min_gradient": 0.05,
+                "sample_count": 3,
+                "sample_duration": 0
+              },
+              "entity_id": "binary_sensor.temp_not_rising",
+              "state": "on"
+            },
+            "binary_sensor.temp_rising": {
+              "attributes": {
+                "entity_id": "sensor.t",
+                "friendly_name": "Temp Rising",
+                "gradient": -0.060000001293575723,
+                "invert": false,
+                "min_gradient": 0.05,
+                "sample_count": 1,
+                "sample_duration": 120
+              },
+              "entity_id": "binary_sensor.temp_rising",
+              "state": "off"
+            }
+          },
+          "val": "20.0"
+        },
+        {
+          "at_s": 260,
+          "attrs": {
+            "level": 14
+          },
+          "snaps": {
+            "binary_sensor.attr_rising": {
+              "attributes": {
+                "entity_id": "sensor.t",
+                "friendly_name": "Attr Rising",
+                "gradient": 0.05481049537673302,
+                "invert": false,
+                "min_gradient": 0.1,
+                "sample_count": 3,
+                "sample_duration": 0
+              },
+              "entity_id": "binary_sensor.attr_rising",
+              "state": "off"
+            },
+            "binary_sensor.temp_falling": {
+              "attributes": {
+                "entity_id": "sensor.t",
+                "friendly_name": "Temp Falling",
+                "gradient": 0.0566929132896741,
+                "invert": false,
+                "min_gradient": -0.05,
+                "sample_count": 3,
+                "sample_duration": 0
+              },
+              "entity_id": "binary_sensor.temp_falling",
+              "state": "off"
+            },
+            "binary_sensor.temp_not_rising": {
+              "attributes": {
+                "entity_id": "sensor.t",
+                "friendly_name": "Temp Not Rising",
+                "gradient": 0.0566929132896741,
+                "invert": true,
+                "min_gradient": 0.05,
+                "sample_count": 3,
+                "sample_duration": 0
+              },
+              "entity_id": "binary_sensor.temp_not_rising",
+              "state": "off"
+            },
+            "binary_sensor.temp_rising": {
+              "attributes": {
+                "entity_id": "sensor.t",
+                "friendly_name": "Temp Rising",
+                "gradient": 0.20000000785615096,
+                "invert": false,
+                "min_gradient": 0.05,
+                "sample_count": 2,
+                "sample_duration": 120
+              },
+              "entity_id": "binary_sensor.temp_rising",
+              "state": "on"
+            }
+          },
+          "val": "22.0"
+        }
+      ]
+    }
+  ],
+  "tz": "America/Los_Angeles"
+}

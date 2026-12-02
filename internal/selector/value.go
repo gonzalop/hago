@@ -234,6 +234,17 @@ var values = map[string]func(cfg *pyval.Dict) schema.Validator{
 			return v, nil
 		}
 	},
+	"attribute": func(*pyval.Dict) schema.Validator {
+		return schema.Str
+	},
+	"time": func(*pyval.Dict) schema.Validator {
+		return func(v any) (any, error) {
+			if _, err := schema.Time(v); err != nil {
+				return nil, err
+			}
+			return v, nil
+		}
+	},
 	"entity": func(cfg *pyval.Dict) schema.Validator {
 		domains := listStrings(cfg.Value("domain"))
 		var include, exclude schema.Validator
