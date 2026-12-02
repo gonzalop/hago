@@ -139,6 +139,8 @@ func optionsSchema(withDefault bool, options schema.Validator) func(*Env, *pyval
 // Platform is a legacy trigger platform an integration provides (its
 // trigger.py with TRIGGER_SCHEMA and async_attach_trigger).
 type Platform struct {
+	// NewStyle keeps options nested under "options" (Trigger subclass).
+	NewStyle bool
 	// Schema is TRIGGER_SCHEMA for the validators (built once per set);
 	// Extend gives TRIGGER_BASE_SCHEMA.extend.
 	Schema func(v *cv.V) schema.Validator
@@ -159,6 +161,7 @@ func (e *Env) Register(domain string, p *Platform) {
 		e.extra = map[string]*platform{}
 	}
 	e.extra[domain] = &platform{
+		newStyle: p.NewStyle,
 		validate: func(env *Env, s *schemas, config *pyval.Dict) (*pyval.Dict, error) {
 			if p.Validate != nil {
 				return p.Validate(env, config)

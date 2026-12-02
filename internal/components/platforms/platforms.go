@@ -20,6 +20,7 @@ import (
 	"github.com/gonzalop/hago/internal/components/alarmcontrolpanel"
 	"github.com/gonzalop/hago/internal/components/binarysensor"
 	"github.com/gonzalop/hago/internal/components/button"
+	"github.com/gonzalop/hago/internal/components/calendar"
 	"github.com/gonzalop/hago/internal/components/camera"
 	"github.com/gonzalop/hago/internal/components/climate"
 	"github.com/gonzalop/hago/internal/components/cover"
@@ -64,6 +65,7 @@ var Domains = map[string]func(*entity.Manager) *entity.Component{
 	alarmcontrolpanel.Domain: alarmcontrolpanel.Setup,
 	binarysensor.Domain:      binarysensor.Setup,
 	button.Domain:            button.Setup,
+	calendar.Domain:          calendar.Setup,
 	camera.Domain:            camera.Setup,
 	climate.Domain:           climate.Setup,
 	cover.Domain:             cover.Setup,

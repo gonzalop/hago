@@ -135,7 +135,10 @@ func (e *Env) lookup(key string) (*platform, error) {
 		return p, nil
 	}
 	e.mu.Lock()
-	p, ok := e.extra[domain]
+	p, ok := e.extra[key]
+	if !ok {
+		p, ok = e.extra[domain]
+	}
 	e.mu.Unlock()
 	if ok {
 		return p, nil

@@ -1,0 +1,555 @@
+{
+  "timezone": "America/Los_Angeles",
+  "frozen_now": "2026-06-15T10:00:00-07:00",
+  "cases": [
+    {
+      "name": "basic_events_and_states",
+      "steps": [
+        {
+          "op": "initial_state",
+          "state": {
+            "state": "off",
+            "attributes": {
+              "friendly_name": "Personal",
+              "supported_features": 7
+            }
+          }
+        },
+        {
+          "op": "create_active_timed",
+          "result": {
+            "ok": true
+          },
+          "state": {
+            "state": "on",
+            "attributes": {
+              "message": "Morning Standup",
+              "all_day": false,
+              "start_time": "2026-06-15 09:30:00",
+              "end_time": "2026-06-15 11:00:00",
+              "location": "Room 1",
+              "description": "Daily sync",
+              "friendly_name": "Personal",
+              "supported_features": 7
+            }
+          }
+        },
+        {
+          "op": "create_all_day",
+          "result": {
+            "ok": true
+          }
+        },
+        {
+          "op": "create_in_days",
+          "result": {
+            "ok": true
+          }
+        },
+        {
+          "op": "create_in_weeks",
+          "result": {
+            "ok": true
+          }
+        },
+        {
+          "op": "get_events_range",
+          "result": {
+            "ok": true,
+            "response": {
+              "calendar.personal": {
+                "events": [
+                  {
+                    "start": "2026-06-15T09:30:00-07:00",
+                    "end": "2026-06-15T11:00:00-07:00",
+                    "summary": "Morning Standup",
+                    "description": "Daily sync",
+                    "location": "Room 1"
+                  },
+                  {
+                    "start": "2026-06-16",
+                    "end": "2026-06-17",
+                    "summary": "Company Holiday",
+                    "description": ""
+                  },
+                  {
+                    "start": "2026-06-18",
+                    "end": "2026-06-19",
+                    "summary": "In 3 Days",
+                    "description": ""
+                  },
+                  {
+                    "start": "2026-06-22",
+                    "end": "2026-06-23",
+                    "summary": "In 1 Week",
+                    "description": ""
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "op": "get_events_duration",
+          "result": {
+            "ok": true,
+            "response": {
+              "calendar.personal": {
+                "events": [
+                  {
+                    "start": "2026-06-15T09:30:00-07:00",
+                    "end": "2026-06-15T11:00:00-07:00",
+                    "summary": "Morning Standup",
+                    "description": "Daily sync",
+                    "location": "Room 1"
+                  },
+                  {
+                    "start": "2026-06-16",
+                    "end": "2026-06-17",
+                    "summary": "Company Holiday",
+                    "description": ""
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "op": "bad_create_missing_time",
+          "ok": false
+        },
+        {
+          "op": "bad_create_both_date_and_dt",
+          "ok": false
+        },
+        {
+          "op": "bad_create_zero_duration_date",
+          "ok": false
+        },
+        {
+          "op": "bad_create_end_before_start_dt",
+          "ok": false
+        },
+        {
+          "op": "bad_get_missing_end_and_dur",
+          "ok": false
+        },
+        {
+          "op": "bad_get_both_end_and_dur",
+          "ok": false
+        },
+        {
+          "op": "bad_get_end_before_start",
+          "ok": false
+        }
+      ]
+    },
+    {
+      "name": "recurring_rrule_and_edits",
+      "steps": [
+        {
+          "op": "after_create_recurring",
+          "result": {
+            "ok": true,
+            "response": {
+              "calendar.recurring": {
+                "events": [
+                  {
+                    "start": "2026-06-15",
+                    "end": "2026-06-16",
+                    "summary": "Payday"
+                  },
+                  {
+                    "start": "2026-06-15T07:00:00-07:00",
+                    "end": "2026-06-15T08:00:00-07:00",
+                    "summary": "MWF Workout"
+                  },
+                  {
+                    "start": "2026-06-15T14:00:00-07:00",
+                    "end": "2026-06-15T14:30:00-07:00",
+                    "summary": "Daily Check"
+                  },
+                  {
+                    "start": "2026-06-16T14:00:00-07:00",
+                    "end": "2026-06-16T14:30:00-07:00",
+                    "summary": "Daily Check"
+                  },
+                  {
+                    "start": "2026-06-17T07:00:00-07:00",
+                    "end": "2026-06-17T08:00:00-07:00",
+                    "summary": "MWF Workout"
+                  },
+                  {
+                    "start": "2026-06-17T14:00:00-07:00",
+                    "end": "2026-06-17T14:30:00-07:00",
+                    "summary": "Daily Check"
+                  },
+                  {
+                    "start": "2026-06-18T14:00:00-07:00",
+                    "end": "2026-06-18T14:30:00-07:00",
+                    "summary": "Daily Check"
+                  },
+                  {
+                    "start": "2026-06-19T07:00:00-07:00",
+                    "end": "2026-06-19T08:00:00-07:00",
+                    "summary": "MWF Workout"
+                  },
+                  {
+                    "start": "2026-06-22T07:00:00-07:00",
+                    "end": "2026-06-22T08:00:00-07:00",
+                    "summary": "MWF Workout"
+                  },
+                  {
+                    "start": "2026-06-24T07:00:00-07:00",
+                    "end": "2026-06-24T08:00:00-07:00",
+                    "summary": "MWF Workout"
+                  },
+                  {
+                    "start": "2026-07-15",
+                    "end": "2026-07-16",
+                    "summary": "Payday"
+                  },
+                  {
+                    "start": "2026-08-15",
+                    "end": "2026-08-16",
+                    "summary": "Payday"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "op": "after_edit_single",
+          "result": {
+            "ok": true,
+            "response": {
+              "calendar.recurring": {
+                "events": [
+                  {
+                    "start": "2026-06-15",
+                    "end": "2026-06-16",
+                    "summary": "Payday"
+                  },
+                  {
+                    "start": "2026-06-15T07:00:00-07:00",
+                    "end": "2026-06-15T08:00:00-07:00",
+                    "summary": "MWF Workout"
+                  },
+                  {
+                    "start": "2026-06-15T14:00:00-07:00",
+                    "end": "2026-06-15T14:30:00-07:00",
+                    "summary": "Daily Check"
+                  },
+                  {
+                    "start": "2026-06-16T15:00:00-07:00",
+                    "end": "2026-06-16T15:45:00-07:00",
+                    "summary": "Daily Check Special"
+                  },
+                  {
+                    "start": "2026-06-17T07:00:00-07:00",
+                    "end": "2026-06-17T08:00:00-07:00",
+                    "summary": "MWF Workout"
+                  },
+                  {
+                    "start": "2026-06-17T14:00:00-07:00",
+                    "end": "2026-06-17T14:30:00-07:00",
+                    "summary": "Daily Check"
+                  },
+                  {
+                    "start": "2026-06-18T14:00:00-07:00",
+                    "end": "2026-06-18T14:30:00-07:00",
+                    "summary": "Daily Check"
+                  },
+                  {
+                    "start": "2026-06-19T07:00:00-07:00",
+                    "end": "2026-06-19T08:00:00-07:00",
+                    "summary": "MWF Workout"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "op": "after_delete_this_and_future",
+          "result": {
+            "ok": true,
+            "response": {
+              "calendar.recurring": {
+                "events": [
+                  {
+                    "start": "2026-06-15",
+                    "end": "2026-06-16",
+                    "summary": "Payday"
+                  },
+                  {
+                    "start": "2026-06-15T07:00:00-07:00",
+                    "end": "2026-06-15T08:00:00-07:00",
+                    "summary": "MWF Workout"
+                  },
+                  {
+                    "start": "2026-06-15T14:00:00-07:00",
+                    "end": "2026-06-15T14:30:00-07:00",
+                    "summary": "Daily Check"
+                  },
+                  {
+                    "start": "2026-06-16T15:00:00-07:00",
+                    "end": "2026-06-16T15:45:00-07:00",
+                    "summary": "Daily Check Special"
+                  },
+                  {
+                    "start": "2026-06-17T07:00:00-07:00",
+                    "end": "2026-06-17T08:00:00-07:00",
+                    "summary": "MWF Workout"
+                  },
+                  {
+                    "start": "2026-06-19T07:00:00-07:00",
+                    "end": "2026-06-19T08:00:00-07:00",
+                    "summary": "MWF Workout"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "op": "after_delete_single_mwf",
+          "result": {
+            "ok": true,
+            "response": {
+              "calendar.recurring": {
+                "events": [
+                  {
+                    "start": "2026-06-15",
+                    "end": "2026-06-16",
+                    "summary": "Payday"
+                  },
+                  {
+                    "start": "2026-06-15T07:00:00-07:00",
+                    "end": "2026-06-15T08:00:00-07:00",
+                    "summary": "MWF Workout"
+                  },
+                  {
+                    "start": "2026-06-15T14:00:00-07:00",
+                    "end": "2026-06-15T14:30:00-07:00",
+                    "summary": "Daily Check"
+                  },
+                  {
+                    "start": "2026-06-16T15:00:00-07:00",
+                    "end": "2026-06-16T15:45:00-07:00",
+                    "summary": "Daily Check Special"
+                  },
+                  {
+                    "start": "2026-06-19T07:00:00-07:00",
+                    "end": "2026-06-19T08:00:00-07:00",
+                    "summary": "MWF Workout"
+                  },
+                  {
+                    "start": "2026-06-22T07:00:00-07:00",
+                    "end": "2026-06-22T08:00:00-07:00",
+                    "summary": "MWF Workout"
+                  },
+                  {
+                    "start": "2026-06-24T07:00:00-07:00",
+                    "end": "2026-06-24T08:00:00-07:00",
+                    "summary": "MWF Workout"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "op": "after_edit_this_and_future",
+          "result": {
+            "ok": true,
+            "response": {
+              "calendar.recurring": {
+                "events": [
+                  {
+                    "start": "2026-06-15",
+                    "end": "2026-06-16",
+                    "summary": "Payday"
+                  },
+                  {
+                    "start": "2026-06-15T07:00:00-07:00",
+                    "end": "2026-06-15T08:00:00-07:00",
+                    "summary": "MWF Workout"
+                  },
+                  {
+                    "start": "2026-06-15T14:00:00-07:00",
+                    "end": "2026-06-15T14:30:00-07:00",
+                    "summary": "Daily Check"
+                  },
+                  {
+                    "start": "2026-06-16T15:00:00-07:00",
+                    "end": "2026-06-16T15:45:00-07:00",
+                    "summary": "Daily Check Special"
+                  },
+                  {
+                    "start": "2026-06-19T07:00:00-07:00",
+                    "end": "2026-06-19T08:00:00-07:00",
+                    "summary": "MWF Workout"
+                  },
+                  {
+                    "start": "2026-06-22T07:00:00-07:00",
+                    "end": "2026-06-22T08:00:00-07:00",
+                    "summary": "MWF Workout"
+                  },
+                  {
+                    "start": "2026-06-24T07:00:00-07:00",
+                    "end": "2026-06-24T08:00:00-07:00",
+                    "summary": "MWF Workout"
+                  },
+                  {
+                    "start": "2026-07-16",
+                    "end": "2026-07-17",
+                    "summary": "Payday Shifted"
+                  },
+                  {
+                    "start": "2026-08-16",
+                    "end": "2026-08-17",
+                    "summary": "Payday Shifted"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "ics_import_and_status",
+      "ics": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//test//imported 1.0//EN\r\nBEGIN:VEVENT\r\nUID:imp-confirmed\r\nDTSTART:20260615T093000\r\nDURATION:PT1H30M\r\nSUMMARY:Standup\\, Team\\; Daily\r\nDESCRIPTION:Line one\\nLine two with a very long folded\r\n  continuation text\r\nLOCATION:Room A\\, Floor 2\r\nSTATUS:CONFIRMED\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:imp-tentative\r\nDTSTART;VALUE=DATE:20260616\r\nDTEND;VALUE=DATE:20260617\r\nSUMMARY:Tentative Offsite\r\nSTATUS:TENTATIVE\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:imp-cancelled\r\nDTSTART:20260615T120000\r\nDTEND:20260615T130000\r\nSUMMARY:Cancelled Lunch\r\nSTATUS:CANCELLED\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:imp-recur\r\nDTSTART:20260617T140000\r\nDTEND:20260617T150000\r\nSUMMARY:Sync\r\nRRULE:FREQ=DAILY;COUNT=4\r\nEXDATE:20260618T140000\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:imp-recur\r\nRECURRENCE-ID:20260619T140000\r\nDTSTART:20260619T160000\r\nDTEND:20260619T170000\r\nSUMMARY:Sync Moved\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+      "state": {
+        "state": "on",
+        "attributes": {
+          "message": "Standup, Team; Daily",
+          "all_day": false,
+          "start_time": "2026-06-15 09:30:00",
+          "end_time": "2026-06-15 11:00:00",
+          "location": "Room A, Floor 2",
+          "description": "Line one\nLine two with a very long folded continuation text",
+          "friendly_name": "Imported",
+          "supported_features": 7
+        }
+      },
+      "service_get_events": {
+        "ok": true,
+        "response": {
+          "calendar.imported": {
+            "events": [
+              {
+                "start": "2026-06-15T09:30:00-07:00",
+                "end": "2026-06-15T11:00:00-07:00",
+                "summary": "Standup, Team; Daily",
+                "description": "Line one\nLine two with a very long folded continuation text",
+                "location": "Room A, Floor 2",
+                "status": "confirmed"
+              },
+              {
+                "start": "2026-06-16",
+                "end": "2026-06-17",
+                "summary": "Tentative Offsite",
+                "status": "tentative"
+              },
+              {
+                "start": "2026-06-17T14:00:00-07:00",
+                "end": "2026-06-17T15:00:00-07:00",
+                "summary": "Sync"
+              },
+              {
+                "start": "2026-06-19T16:00:00-07:00",
+                "end": "2026-06-19T17:00:00-07:00",
+                "summary": "Sync Moved"
+              },
+              {
+                "start": "2026-06-20T14:00:00-07:00",
+                "end": "2026-06-20T15:00:00-07:00",
+                "summary": "Sync"
+              }
+            ]
+          }
+        }
+      },
+      "api_events": [
+        {
+          "start": {
+            "dateTime": "2026-06-15T09:30:00-07:00"
+          },
+          "end": {
+            "dateTime": "2026-06-15T11:00:00-07:00"
+          },
+          "summary": "Standup, Team; Daily",
+          "description": "Line one\nLine two with a very long folded continuation text",
+          "location": "Room A, Floor 2",
+          "uid": "imp-confirmed",
+          "recurrence_id": null,
+          "rrule": null,
+          "status": "confirmed"
+        },
+        {
+          "start": {
+            "date": "2026-06-16"
+          },
+          "end": {
+            "date": "2026-06-17"
+          },
+          "summary": "Tentative Offsite",
+          "description": null,
+          "location": null,
+          "uid": "imp-tentative",
+          "recurrence_id": null,
+          "rrule": null,
+          "status": "tentative"
+        },
+        {
+          "start": {
+            "dateTime": "2026-06-17T14:00:00-07:00"
+          },
+          "end": {
+            "dateTime": "2026-06-17T15:00:00-07:00"
+          },
+          "summary": "Sync",
+          "description": null,
+          "location": null,
+          "uid": "imp-recur",
+          "recurrence_id": "20260617T140000",
+          "rrule": "FREQ=DAILY;COUNT=4",
+          "status": null
+        },
+        {
+          "start": {
+            "dateTime": "2026-06-19T16:00:00-07:00"
+          },
+          "end": {
+            "dateTime": "2026-06-19T17:00:00-07:00"
+          },
+          "summary": "Sync Moved",
+          "description": null,
+          "location": null,
+          "uid": "imp-recur",
+          "recurrence_id": "20260619T140000",
+          "rrule": null,
+          "status": null
+        },
+        {
+          "start": {
+            "dateTime": "2026-06-20T14:00:00-07:00"
+          },
+          "end": {
+            "dateTime": "2026-06-20T15:00:00-07:00"
+          },
+          "summary": "Sync",
+          "description": null,
+          "location": null,
+          "uid": "imp-recur",
+          "recurrence_id": "20260620T140000",
+          "rrule": "FREQ=DAILY;COUNT=4",
+          "status": null
+        }
+      ]
+    }
+  ]
+}

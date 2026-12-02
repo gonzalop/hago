@@ -33,6 +33,7 @@ import (
 	"github.com/gonzalop/hago/internal/components/backup"
 	"github.com/gonzalop/hago/internal/components/blueprint"
 	"github.com/gonzalop/hago/internal/components/brands"
+	"github.com/gonzalop/hago/internal/components/calendar"
 	"github.com/gonzalop/hago/internal/components/camera"
 	configcomp "github.com/gonzalop/hago/internal/components/config"
 	"github.com/gonzalop/hago/internal/components/counter"
@@ -54,6 +55,7 @@ import (
 	"github.com/gonzalop/hago/internal/components/inputselect"
 	"github.com/gonzalop/hago/internal/components/inputtext"
 	"github.com/gonzalop/hago/internal/components/labs"
+	"github.com/gonzalop/hago/internal/components/localcalendar"
 	"github.com/gonzalop/hago/internal/components/logbook"
 	"github.com/gonzalop/hago/internal/components/logger"
 	"github.com/gonzalop/hago/internal/components/lovelace"
@@ -457,6 +459,7 @@ func Start(o Options) (*Instance, error) {
 				return in.Webhooks.Register(domain, name, id, hd, localOnly, methods)
 			},
 			Unregister: in.Webhooks.Unregister})
+		calendar.RegisterTrigger(triggers, m)
 		systemlog.Setup(h, logStore, in.WS, section(yamlCfg, o.Log, systemlog.Domain, systemlog.ConfigSchema))
 		health := systemhealth.Setup(h, cfg, in.WS)
 		hagoVer := o.HagoVersion
@@ -665,8 +668,10 @@ func Start(o Options) (*Instance, error) {
 			automationsComp = ac
 			extra = append(extra, automationcomp.Domain)
 		}
+		var uploads *fileupload.Store
 		if !o.Offline {
-			uploads, err := fileupload.Setup(h, srv)
+			var err error
+			uploads, err = fileupload.Setup(h, srv)
 			if err != nil {
 				in.Stop(context.Background())
 				return nil, err
@@ -990,6 +995,7 @@ func Start(o Options) (*Instance, error) {
 			in.Stop(context.Background())
 			return nil, err
 		}
+		calendar.RegisterAPI(m, srv, in.WS, in.Frontend)
 		if o.Recorder {
 			if in.Recorder != nil {
 				recorderws.Setup(recorderws.Options{Hass: h, Recorder: in.Recorder, WS: in.WS, Log: o.Log})
@@ -1088,6 +1094,13 @@ func Start(o Options) (*Instance, error) {
 			ConfigEntries: entries,
 			Log:           o.Log,
 			Offline:       o.Offline,
+		})
+		localcalendar.Register(localcalendar.Options{
+			Hass:          h,
+			Entities:      m,
+			ConfigEntries: entries,
+			Uploads:       uploads,
+			Log:           o.Log,
 		})
 		tasmota.Register(tasmota.Options{
 			Hass:          h,

@@ -87,6 +87,8 @@ var enums = map[string]map[string]any{
 		"ARM_CUSTOM_BYPASS": alarmcontrolpanel.FeatureArmCustomBypass,
 		"ARM_VACATION":      alarmcontrolpanel.FeatureArmVacation,
 	},
+	// calendar.Feature* (calendar imports wsapi, which imports this package).
+	"calendar.CalendarEntityFeature": {"CREATE_EVENT": int64(1), "DELETE_EVENT": int64(2), "UPDATE_EVENT": int64(4)},
 	// camera.FeatureOnOff and FeatureStream (camera imports wsapi, which
 	// imports this package).
 	"camera.CameraEntityFeature": {"ON_OFF": int64(1), "STREAM": int64(2)},

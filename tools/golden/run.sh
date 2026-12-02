@@ -63,7 +63,7 @@ TEST_REQS=(
 	pytest-asyncio==1.4.1.post1 pytest-freezer==0.4.9 pytest-socket==0.8.1
 	pytest-xdist==3.8.0 pytest-timeout==2.4.0 pytest-unordered==0.8.0
 	requests-mock==1.12.1 respx==0.23.1 syrupy==6.1.1 mock-open==1.4.0
-	paho-mqtt==2.1.0 bleak-retry-connector==4.7.1 prometheus-client==0.21.0
+	paho-mqtt==2.1.0 bleak-retry-connector==4.7.1 prometheus-client==0.21.0 ical==14.3.1
 )
 
 ensure_venv() {
@@ -795,6 +795,18 @@ run_prometheus() {
 	echo ">> wrote $out" >&2
 }
 
+run_calendar() {
+	local out="$REPO/testdata/golden/calendar/cases.json"
+	common_env
+	echo ">> recording calendar goldens" >&2
+	(cd "$HA_CORE" && "$VENV/bin/python" "$HERE/calendar_cases.py" "$out") >"$TMP/calendar.log" 2>&1 || {
+		tail -n 30 "$TMP/calendar.log" >&2
+		echo "calendar failed; see $TMP/calendar.log" >&2
+		exit 1
+	}
+	echo ">> wrote $out" >&2
+}
+
 case "${1:-}" in
 template) ensure_venv && run_template ;;
 storage) ensure_venv && run_storage ;;
@@ -833,7 +845,8 @@ recorder-interop) ensure_venv && run_recorder_interop "${2:-}" ;;
 statistics) ensure_venv && run_statistics "${2:-}" ;;
 energy) ensure_venv && run_energy "${2:-}" ;;
 prometheus) ensure_venv && run_prometheus ;;
-all) ensure_venv && run_template && run_storage && run_entity && run_schema && run_platform && run_core && run_config && run_templates && run_http && run_auth && run_ws && run_onboarding && run_rest && run_browser && run_exitcheck && run_configentries && run_flow && run_mqtt && run_esphome && run_zwave_js && run_zwave_js_discovery && run_mobile_app && run_backup && run_script && run_automation && run_blueprint && run_scene && run_trace && run_device_automation && run_recorder && run_prometheus ;;
+calendar) ensure_venv && run_calendar ;;
+all) ensure_venv && run_template && run_storage && run_entity && run_schema && run_platform && run_core && run_config && run_templates && run_http && run_auth && run_ws && run_onboarding && run_rest && run_browser && run_exitcheck && run_configentries && run_flow && run_mqtt && run_esphome && run_zwave_js && run_zwave_js_discovery && run_mobile_app && run_backup && run_script && run_automation && run_blueprint && run_scene && run_trace && run_device_automation && run_recorder && run_prometheus && run_calendar ;;
 *)
 	echo "usage: $0 {template|storage|entity|schema|platform [domain]|core|config|templates|http|auth|ws|onboarding|rest|browser|browser-hago|exitcheck [dir]|mqtt-exitcheck [dir snap broker]|configentries|flow|mqtt|esphome|zwave_js|zwave_js_discovery|mobile_app|backup|backup-interop|recorder [mariadb url]|recorder-interop [mariadb url]|statistics [mariadb url]|energy [mariadb url]|script|automation|blueprint|scene|trace|device_automation|all}" >&2
 	exit 2

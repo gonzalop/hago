@@ -62,6 +62,7 @@ water_heater
 image
 vacuum
 weather
+calendar
 
 # Stage 3 helpers
 input_boolean
@@ -111,6 +112,7 @@ homekit_controller
 aws
 shell_command
 prometheus
+local_calendar
 
 # Purpose-specific trigger/condition domains
 battery
