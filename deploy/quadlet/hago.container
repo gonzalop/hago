@@ -13,6 +13,7 @@ Wants=network-online.target
 [Container]
 Image=localhost/hago:latest
 ContainerName=hago
+AutoUpdate=local
 # Host networking gives hago full mDNS/zeroconf and LAN discovery while HTTP
 # stays locked to the UNIX domain socket below (zero listening host TCP ports).
 Network=host
@@ -54,6 +55,9 @@ Restart=on-failure
 RestartSec=5s
 # hago allows up to 30s for graceful shutdown on SIGTERM.
 TimeoutStopSec=35
+MemoryMax=1536M
+MemorySwapMax=0
+TasksMax=256
 
 [Install]
 WantedBy=default.target

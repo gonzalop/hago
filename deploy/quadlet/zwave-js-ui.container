@@ -6,6 +6,7 @@ Wants=network-online.target
 [Container]
 Image=docker.io/zwavejs/zwave-js-ui:latest
 ContainerName=hago-zwave-js-ui
+AutoUpdate=registry
 
 # Completely air-gapped: no network interfaces other than loopback (lo).
 # hago reaches zwave-js-server via hago-zwave-bridge over a 0600 UNIX socket
@@ -21,8 +22,6 @@ Network=none
 User=1000:1000
 NoNewPrivileges=true
 DropCapability=ALL
-ReadOnly=true
-Tmpfs=/tmp:rw,noexec,nosuid
 
 # Replace with your USB controller's stable by-id path (`ls -l /dev/serial/by-id/`).
 # For rootless Podman:
@@ -53,6 +52,9 @@ HealthStartPeriod=30s
 Restart=on-failure
 RestartSec=10s
 TimeoutStopSec=30
+MemoryMax=768M
+MemorySwapMax=0
+TasksMax=128
 
 [Install]
 WantedBy=default.target

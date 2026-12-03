@@ -7,6 +7,7 @@ After=zwave-js-ui.service
 [Container]
 Image=localhost/hago:latest
 ContainerName=hago-zwave-bridge
+AutoUpdate=local
 Exec=bridge -mode 0600 unix:///run/zwave/zwave.sock 127.0.0.1:3000
 
 # Share hago-zwave-js-ui's Network=none namespace so we can reach its loopback
@@ -25,6 +26,9 @@ Volume=%h/.local/share/hago/zwave-run:/run/zwave:z
 Restart=on-failure
 RestartSec=5s
 TimeoutStopSec=15
+MemoryMax=128M
+MemorySwapMax=0
+TasksMax=64
 
 [Install]
 WantedBy=default.target
