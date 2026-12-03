@@ -11,6 +11,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/gonzalop/hago/internal/compat"
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/pyval"
 	"github.com/gonzalop/hago/internal/storage"
@@ -46,7 +47,7 @@ func newTestRegistries(t *testing.T, configDir string, entries fakeEntries) (*Re
 	t.Helper()
 	clk := &fakeClock{t: time.Date(2026, 6, 15, 12, 34, 56, 789012000, time.UTC)}
 	h := core.New(core.Options{ConfigDir: configDir, Clock: clk})
-	r := New(h, Options{ConfigEntries: entries, HAVersion: "2026.12.0.dev0", Store: storage.Options{AfterFunc: noTimers}})
+	r := New(h, Options{ConfigEntries: entries, HAVersion: compat.PinnedVersion, Store: storage.Options{AfterFunc: noTimers}})
 	if err := r.Load(); err != nil {
 		t.Fatal(err)
 	}

@@ -15,6 +15,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/gonzalop/hago/internal/compat"
 	"github.com/gonzalop/hago/internal/components/sensor"
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/entity"
@@ -258,7 +259,7 @@ func replay(t *testing.T, gs goldenScenario) {
 	if err := m.Load(); err != nil {
 		t.Fatal(err)
 	}
-	reg := registry.New(h, registry.Options{HAVersion: "2026.12.0.dev0", ConfigEntries: m, Store: storage.Options{AfterFunc: noTimers}})
+	reg := registry.New(h, registry.Options{HAVersion: compat.PinnedVersion, ConfigEntries: m, Store: storage.Options{AfterFunc: noTimers}})
 	if err := reg.Load(); err != nil {
 		t.Fatal(err)
 	}

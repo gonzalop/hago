@@ -11,6 +11,7 @@ import (
 	"github.com/gonzalop/hago/internal/auth"
 	acv "github.com/gonzalop/hago/internal/automation/cv"
 	"github.com/gonzalop/hago/internal/automation/script"
+	"github.com/gonzalop/hago/internal/compat"
 	"github.com/gonzalop/hago/internal/config"
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/entity"
@@ -28,7 +29,7 @@ func TestReloadIsAdmin(t *testing.T) {
 	}
 	log := slog.New(slog.DiscardHandler)
 	h := core.New(core.Options{ConfigDir: dir, Log: log})
-	reg := registry.New(h, registry.Options{HAVersion: "2026.12.0.dev0"})
+	reg := registry.New(h, registry.Options{HAVersion: compat.PinnedVersion})
 	if err := reg.Load(); err != nil {
 		t.Fatal(err)
 	}

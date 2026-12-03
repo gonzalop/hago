@@ -584,17 +584,7 @@ func TestBackupInterop(t *testing.T) {
 	}
 	script := filepath.Join(repo, "tools", "golden", "backup_cases.py")
 
-	// Read pinned core version from compat/HA_VERSION (e.g. "2026.12.0.dev0")
-	// so the pinned dev0 checkout's backup_restore version gate accepts it.
-	pinnedHAVersion := compat.HAVersion
-	if b, err := os.ReadFile(filepath.Join(repo, "compat", "HA_VERSION")); err == nil {
-		for line := range strings.SplitSeq(string(b), "\n") {
-			if fields := strings.Fields(line); len(fields) >= 2 && fields[0] == "core" {
-				pinnedHAVersion = fields[1]
-				break
-			}
-		}
-	}
+	pinnedHAVersion := compat.PinnedVersion
 
 	runPy := func(t *testing.T, args ...string) string {
 		t.Helper()

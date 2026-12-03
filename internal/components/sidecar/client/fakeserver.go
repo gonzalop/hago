@@ -11,6 +11,8 @@ import (
 	"sync"
 
 	"github.com/coder/websocket"
+
+	"github.com/gonzalop/hago/internal/compat"
 )
 
 // FakeWSError configures an error response from FakeServer WS handlers.
@@ -89,7 +91,7 @@ func NewTLSFakeServer(token string) *FakeServer {
 func newFakeServer(token string, useTLS bool) *FakeServer {
 	fs := &FakeServer{
 		token:      token,
-		haVersion:  "2026.12.0.dev0",
+		haVersion:  compat.PinnedVersion,
 		wsHandlers: make(map[string]FakeWSHandler),
 		subHandler: make(map[string]FakeSubscribeHandler),
 		httpRoutes: make(map[string]http.HandlerFunc),

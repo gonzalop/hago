@@ -5,6 +5,7 @@ import (
 	"path/filepath"
 	"testing"
 
+	"github.com/gonzalop/hago/internal/compat"
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/storage"
 )
@@ -80,7 +81,7 @@ func TestRegistryMigrations(t *testing.T) {
 
 	disabledByUser := "user"
 	reg := New(h, Options{
-		HAVersion: "2026.12.0.dev0",
+		HAVersion: compat.PinnedVersion,
 		ConfigEntries: fakeEntryLookup{
 			"e1": {EntryID: "e1", Domain: "demo"},
 			"e2": {EntryID: "e2", Domain: "other", DisabledBy: &disabledByUser},
@@ -170,7 +171,7 @@ func TestMigrateDevicesViaDeviceRemapAndDeletedSplit(t *testing.T) {
 		}
 	}`)
 	reg := New(h, Options{
-		HAVersion: "2026.12.0.dev0",
+		HAVersion: compat.PinnedVersion,
 		ConfigEntries: fakeEntryLookup{
 			"e1": {EntryID: "e1", Domain: "dom_a"},
 			"e2": {EntryID: "e2", Domain: "dom_b"},
@@ -238,7 +239,7 @@ func TestMigrateEntitiesV1_21AndCompatName(t *testing.T) {
 		}
 	}`)
 	reg := New(h, Options{
-		HAVersion:     "2026.12.0.dev0",
+		HAVersion:     compat.PinnedVersion,
 		ConfigEntries: fakeEntryLookup{"e1": {EntryID: "e1", Domain: "demo"}},
 	})
 	if err := reg.Load(); err != nil {

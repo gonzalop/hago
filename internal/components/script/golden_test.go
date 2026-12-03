@@ -15,6 +15,7 @@ import (
 
 	acv "github.com/gonzalop/hago/internal/automation/cv"
 	"github.com/gonzalop/hago/internal/automation/script"
+	"github.com/gonzalop/hago/internal/compat"
 	"github.com/gonzalop/hago/internal/config"
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/entity"
@@ -221,7 +222,7 @@ func replay(t *testing.T, gc goldenCase) {
 	clk := core.NewManualClock(time.Date(2026, 6, 15, 12, 0, 0, 0, time.UTC))
 	h := core.New(core.Options{ConfigDir: dir, Clock: clk, Timers: clk, Log: log})
 	noTimers := func(time.Duration, func()) func() bool { return func() bool { return true } }
-	reg := registry.New(h, registry.Options{HAVersion: "2026.12.0.dev0", Store: storage.Options{AfterFunc: noTimers}})
+	reg := registry.New(h, registry.Options{HAVersion: compat.PinnedVersion, Store: storage.Options{AfterFunc: noTimers}})
 	if err := reg.Load(); err != nil {
 		t.Fatal(err)
 	}

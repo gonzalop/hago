@@ -9,6 +9,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/gonzalop/hago/internal/compat"
 	"github.com/gonzalop/hago/internal/pyval"
 )
 
@@ -101,7 +102,7 @@ func TestLoadMissingInclude(t *testing.T) {
 
 func TestEnsureExists(t *testing.T) {
 	dir := filepath.Join(t.TempDir(), "fresh")
-	created, err := EnsureExists(dir, "2026.12.0.dev0")
+	created, err := EnsureExists(dir, compat.PinnedVersion)
 	if err != nil || !created {
 		t.Fatalf("EnsureExists(fresh) = (%v, %v), want (true, nil)", created, err)
 	}
@@ -112,7 +113,7 @@ func TestEnsureExists(t *testing.T) {
 	if _, ok := c.Data.GetStr("default_config"); !ok {
 		t.Fatalf("default_config missing from default configuration.yaml")
 	}
-	created2, err := EnsureExists(dir, "2026.12.0.dev0")
+	created2, err := EnsureExists(dir, compat.PinnedVersion)
 	if err != nil || created2 {
 		t.Fatalf("second EnsureExists = (%v, %v), want (false, nil)", created2, err)
 	}

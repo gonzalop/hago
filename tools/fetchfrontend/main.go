@@ -8,12 +8,14 @@
 // rare client without gzip). That turns ~173 MB into ~25 MB.
 //
 //	go run ./tools/fetchfrontend [-wheel file.whl] [-out internal/frontend/dist]
+//	go run ./tools/fetchfrontend -sync [-core scratch/github.com/home-assistant/core] [-version VER]
 package main
 
 import (
 	"archive/zip"
 	"crypto/sha256"
 	"encoding/hex"
+	"encoding/json"
 	"errors"
 	"flag"
 	"fmt"
@@ -21,6 +23,8 @@ import (
 	"net/http"
 	"os"
 	"path/filepath"
+	"regexp"
+	"strconv"
 	"strings"
 
 	"github.com/gonzalop/hago/internal/frontend"
@@ -32,27 +36,48 @@ const (
 	wheelSHA256 = "8b113579212f36ef74e76cd998e5690422d108f486c7ea4395fe2f5aa21206ac"
 )
 
+var pypiBaseURL = "https://pypi.org/pypi"
+
 func main() {
 	wheel := flag.String("wheel", "", "use this wheel instead of downloading (still hash-checked)")
 	out := flag.String("out", "internal/frontend/dist", "output directory")
+	syncFlag := flag.Bool("sync", false, "resolve the frontend wheel from core's frontend/manifest.json + PyPI, update pins, and fetch")
+	coreDir := flag.String("core", "scratch/github.com/home-assistant/core", "pinned HA core checkout (used with -sync)")
+	version := flag.String("version", "", "explicit home-assistant-frontend version (overrides manifest.json with -sync)")
 	flag.Parse()
-	if err := run(*wheel, *out); err != nil {
+
+	ver, url, sha := frontend.Version, wheelURL, wheelSHA256
+	if *syncFlag {
+		var err error
+		ver, url, sha, err = resolvePin(*coreDir, *version)
+		if err != nil {
+			fmt.Fprintln(os.Stderr, "fetchfrontend:", err)
+			os.Exit(1)
+		}
+	}
+	if err := run(*wheel, *out, ver, url, sha); err != nil {
 		fmt.Fprintln(os.Stderr, "fetchfrontend:", err)
 		os.Exit(1)
 	}
+	if *syncFlag {
+		if err := writePins(ver, url, sha); err != nil {
+			fmt.Fprintln(os.Stderr, "fetchfrontend:", err)
+			os.Exit(1)
+		}
+	}
 }
 
-func run(wheel, out string) error {
-	if !strings.Contains(wheelURL, frontend.Version) {
-		return fmt.Errorf("wheelURL is not for frontend.Version %s", frontend.Version)
+func run(wheel, out, ver, url, sha string) error {
+	if !strings.Contains(url, ver) {
+		return fmt.Errorf("wheelURL is not for frontend.Version %s", ver)
 	}
 	if wheel == "" {
 		var err error
-		if wheel, err = download(); err != nil {
+		if wheel, err = download(url, sha); err != nil {
 			return err
 		}
 	}
-	if err := checkHash(wheel); err != nil {
+	if err := checkHash(wheel, sha); err != nil {
 		return err
 	}
 	zr, err := zip.OpenReader(wheel)
@@ -126,20 +151,20 @@ func write(path string, f *zip.File) (int64, error) {
 }
 
 // download fetches the wheel into the user cache directory, once.
-func download() (string, error) {
+func download(url, sha string) (string, error) {
 	dir, err := os.UserCacheDir()
 	if err != nil {
 		return "", err
 	}
-	path := filepath.Join(dir, "hago", filepath.Base(wheelURL))
-	if checkHash(path) == nil {
+	path := filepath.Join(dir, "hago", filepath.Base(url))
+	if checkHash(path, sha) == nil {
 		return path, nil
 	}
 	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
 		return "", err
 	}
-	fmt.Println("downloading", wheelURL)
-	resp, err := http.Get(wheelURL)
+	fmt.Println("downloading", url)
+	resp, err := http.Get(url)
 	if err != nil {
 		return "", err
 	}
@@ -162,7 +187,7 @@ func download() (string, error) {
 	return path, os.Rename(tmp, path)
 }
 
-func checkHash(path string) error {
+func checkHash(path, want string) error {
 	f, err := os.Open(path)
 	if err != nil {
 		return err
@@ -172,8 +197,107 @@ func checkHash(path string) error {
 	if _, err := io.Copy(h, f); err != nil {
 		return err
 	}
-	if got := hex.EncodeToString(h.Sum(nil)); got != wheelSHA256 {
-		return errors.New(path + ": sha256 " + got + ", want " + wheelSHA256)
+	if got := hex.EncodeToString(h.Sum(nil)); got != want {
+		return errors.New(path + ": sha256 " + got + ", want " + want)
 	}
 	return nil
+}
+
+// resolvePin resolves the home-assistant-frontend wheel URL and sha256 from
+// PyPI, reading the version from core's frontend/manifest.json when version is
+// empty.
+func resolvePin(coreDir, version string) (ver, url, sha string, err error) {
+	if version == "" {
+		version, err = readManifestFrontendVersion(coreDir)
+		if err != nil {
+			return "", "", "", err
+		}
+	}
+	url, sha, err = lookupPyPIWheel(version)
+	if err != nil {
+		return "", "", "", err
+	}
+	return version, url, sha, nil
+}
+
+// writePins updates the pinned frontend version, wheel URL, and sha256 in the
+// repository source files after the wheel has been verified and unpacked.
+func writePins(version, url, sha string) error {
+	if err := replaceConst("internal/frontend/assets.go", "Version", version); err != nil {
+		return err
+	}
+	if err := replaceConst("tools/fetchfrontend/main.go", "wheelURL", url); err != nil {
+		return err
+	}
+	if err := replaceConst("tools/fetchfrontend/main.go", "wheelSHA256", sha); err != nil {
+		return err
+	}
+	fmt.Printf("pinned home-assistant-frontend %s (sha256 %s)\n", version, sha[:12])
+	return nil
+}
+
+func readManifestFrontendVersion(coreDir string) (string, error) {
+	p := filepath.Join(coreDir, "homeassistant", "components", "frontend", "manifest.json")
+	b, err := os.ReadFile(p)
+	if err != nil {
+		return "", err
+	}
+	var m struct {
+		Requirements []string `json:"requirements"`
+	}
+	if err := json.Unmarshal(b, &m); err != nil {
+		return "", fmt.Errorf("%s: %w", p, err)
+	}
+	for _, r := range m.Requirements {
+		if v, ok := strings.CutPrefix(r, "home-assistant-frontend=="); ok && v != "" {
+			return v, nil
+		}
+	}
+	return "", fmt.Errorf("%s: no home-assistant-frontend== requirement found", p)
+}
+
+func lookupPyPIWheel(version string) (url, sha string, err error) {
+	resp, err := http.Get(pypiBaseURL + "/home-assistant-frontend/" + version + "/json")
+	if err != nil {
+		return "", "", err
+	}
+	defer resp.Body.Close()
+	if resp.StatusCode != http.StatusOK {
+		return "", "", fmt.Errorf("pypi %s: %s", version, resp.Status)
+	}
+	var body struct {
+		URLs []struct {
+			Filename string            `json:"filename"`
+			URL      string            `json:"url"`
+			Digests  map[string]string `json:"digests"`
+		} `json:"urls"`
+	}
+	if err := json.NewDecoder(resp.Body).Decode(&body); err != nil {
+		return "", "", err
+	}
+	for _, u := range body.URLs {
+		if strings.HasSuffix(u.Filename, ".whl") {
+			if s := u.Digests["sha256"]; len(s) == 64 && u.URL != "" {
+				return u.URL, s, nil
+			}
+		}
+	}
+	return "", "", fmt.Errorf("pypi %s: no valid wheel found", version)
+}
+
+func replaceConst(path, name, value string) error {
+	b, err := os.ReadFile(path)
+	if err != nil {
+		return err
+	}
+	re := regexp.MustCompile(`(?m)^((?:const\s+|\t)` + regexp.QuoteMeta(name) + `\s*=\s*)"[^"]*"$`)
+	if !re.Match(b) {
+		return fmt.Errorf("%s: const %s not found", path, name)
+	}
+	quoted := strconv.Quote(value)
+	out := re.ReplaceAllStringFunc(string(b), func(m string) string {
+		prefix := re.FindStringSubmatch(m)[1]
+		return prefix + quoted
+	})
+	return os.WriteFile(path, []byte(out), 0o644)
 }

@@ -9,6 +9,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/gonzalop/hago/internal/compat"
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/pyval"
 	"github.com/gonzalop/hago/internal/registry"
@@ -60,7 +61,7 @@ func TestGoldenRestoreState(t *testing.T) {
 	copyFile(t, filepath.Join(restoreGolden, "core.restore_state.in"), filepath.Join(dir, storage.Dir, RestoreStorageKey))
 	clk := core.NewManualClock(now)
 	h := core.New(core.Options{ConfigDir: dir, Clock: clk, Timers: clk})
-	reg := registry.New(h, registry.Options{HAVersion: "2026.12.0.dev0", Store: storage.Options{AfterFunc: noTimers}})
+	reg := registry.New(h, registry.Options{HAVersion: compat.PinnedVersion, Store: storage.Options{AfterFunc: noTimers}})
 	if err := reg.Load(); err != nil {
 		t.Fatal(err)
 	}

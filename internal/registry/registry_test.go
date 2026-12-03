@@ -9,6 +9,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/gonzalop/hago/internal/compat"
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/pyval"
 	"github.com/gonzalop/hago/internal/storage"
@@ -449,7 +450,7 @@ func TestIssueRegistry(t *testing.T) {
 	o.Severity = SeverityWarning
 	must[*IssueEntry](t)(r.Issues.GetOrCreate("demo", "i1", o))
 	i := must[*IssueEntry](t)(r.Issues.Ignore("demo", "i1", true))
-	if *i.DismissedVersion != "2026.12.0.dev0" {
+	if *i.DismissedVersion != compat.PinnedVersion {
 		t.Fatal(i.DismissedVersion)
 	}
 	r.Issues.Delete("demo", "i1")

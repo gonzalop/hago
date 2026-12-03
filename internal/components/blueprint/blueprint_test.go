@@ -11,6 +11,7 @@ import (
 
 	"github.com/gonzalop/hago/internal/auth"
 	"github.com/gonzalop/hago/internal/checkconfig"
+	"github.com/gonzalop/hago/internal/compat"
 	automationcomp "github.com/gonzalop/hago/internal/components/automation"
 	"github.com/gonzalop/hago/internal/components/blueprint"
 	scriptcomp "github.com/gonzalop/hago/internal/components/script"
@@ -29,7 +30,7 @@ import (
 func TestDefaultBlueprintsPopulateAndValidate(t *testing.T) {
 	dir := t.TempDir()
 	h := core.New(core.Options{ConfigDir: dir, Log: slog.New(slog.DiscardHandler)})
-	reg := registry.New(h, registry.Options{HAVersion: "2026.12.0.dev0", Store: storage.Options{AfterFunc: func(time.Duration, func()) func() bool { return func() bool { return true } }}})
+	reg := registry.New(h, registry.Options{HAVersion: compat.PinnedVersion, Store: storage.Options{AfterFunc: func(time.Duration, func()) func() bool { return func() bool { return true } }}})
 	_ = reg.Load()
 	m := entity.NewManager(h, reg, entity.Options{Log: slog.New(slog.DiscardHandler), Translator: func(string, string, string) map[string]string { return nil }})
 
@@ -118,7 +119,7 @@ template:
 func TestWSRequiresAdmin(t *testing.T) {
 	dir := t.TempDir()
 	h := core.New(core.Options{ConfigDir: dir, Log: slog.New(slog.DiscardHandler)})
-	reg := registry.New(h, registry.Options{HAVersion: "2026.12.0.dev0", Store: storage.Options{AfterFunc: func(time.Duration, func()) func() bool { return func() bool { return true } }}})
+	reg := registry.New(h, registry.Options{HAVersion: compat.PinnedVersion, Store: storage.Options{AfterFunc: func(time.Duration, func()) func() bool { return func() bool { return true } }}})
 	_ = reg.Load()
 	m := entity.NewManager(h, reg, entity.Options{Log: slog.New(slog.DiscardHandler), Translator: func(string, string, string) map[string]string { return nil }})
 	am, err := auth.New(h, auth.Options{})

@@ -18,6 +18,7 @@ import (
 	"github.com/gonzalop/hago/internal/auth"
 	acv "github.com/gonzalop/hago/internal/automation/cv"
 	"github.com/gonzalop/hago/internal/automation/script"
+	"github.com/gonzalop/hago/internal/compat"
 	automationcomp "github.com/gonzalop/hago/internal/components/automation"
 	"github.com/gonzalop/hago/internal/components/blueprint"
 	scriptcomp "github.com/gonzalop/hago/internal/components/script"
@@ -271,7 +272,7 @@ func replayModel(t *testing.T, mc modelCase) {
 		t.Errorf("input_visibility:\n got %s\nwant %s", got, want)
 	}
 	var valErrs any
-	if errs := bp.Validate("2026.12.0.dev0"); len(errs) > 0 {
+	if errs := bp.Validate(compat.PinnedVersion); len(errs) > 0 {
 		l := pyval.NewList()
 		for _, e := range errs {
 			l.Items = append(l.Items, e)
@@ -340,7 +341,7 @@ func replayIntegration(t *testing.T, gc integrationCase, mocks map[string]import
 	clk := core.NewManualClock(time.Date(2026, 6, 15, 12, 0, 0, 0, time.UTC))
 	h := core.New(core.Options{ConfigDir: dir, Clock: clk, Timers: clk, Log: log})
 	noTimers := func(time.Duration, func()) func() bool { return func() bool { return true } }
-	reg := registry.New(h, registry.Options{HAVersion: "2026.12.0.dev0", Store: storage.Options{AfterFunc: noTimers}})
+	reg := registry.New(h, registry.Options{HAVersion: compat.PinnedVersion, Store: storage.Options{AfterFunc: noTimers}})
 	if err := reg.Load(); err != nil {
 		t.Fatal(err)
 	}
@@ -380,7 +381,7 @@ func replayIntegration(t *testing.T, gc integrationCase, mocks map[string]import
 		WS:         ws,
 		HTTPClient: &http.Client{Transport: &mockTransport{mocks: mocks}},
 	})
-	bpReg.SetHAVersion("2026.12.0.dev0")
+	bpReg.SetHAVersion(compat.PinnedVersion)
 
 	var mu sync.Mutex
 	var events []any

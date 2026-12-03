@@ -18,6 +18,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/gonzalop/hago/internal/compat"
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/entity"
 	"github.com/gonzalop/hago/internal/pyval"
@@ -301,7 +302,7 @@ func newEnvIn(t *testing.T, dir string) *Env {
 	clk := core.NewManualClock(time.Date(2026, 6, 15, 12, 0, 0, 0, time.UTC))
 	h := core.New(core.Options{ConfigDir: dir, Clock: clk, Timers: clk})
 	noTimers := func(time.Duration, func()) func() bool { return func() bool { return true } }
-	reg := registry.New(h, registry.Options{HAVersion: "2026.12.0.dev0", Store: storage.Options{AfterFunc: noTimers}})
+	reg := registry.New(h, registry.Options{HAVersion: compat.PinnedVersion, Store: storage.Options{AfterFunc: noTimers}})
 	if err := reg.Load(); err != nil {
 		t.Fatal(err)
 	}

@@ -13,6 +13,7 @@ import (
 
 	"github.com/gonzalop/hago/internal/automation/condition"
 	"github.com/gonzalop/hago/internal/automation/cv"
+	"github.com/gonzalop/hago/internal/compat"
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/entity"
 	"github.com/gonzalop/hago/internal/pyval"
@@ -192,7 +193,7 @@ func replayEntity(t *testing.T, c entityCase) {
 	}
 	h.SetTimeZone(loc)
 	reg := registry.New(h, registry.Options{ConfigEntries: oneEntry{"e1": {EntryID: "e1", Domain: "demo"}},
-		HAVersion: "2026.12.0.dev0", Store: storage.Options{AfterFunc: func(time.Duration, func()) func() bool {
+		HAVersion: compat.PinnedVersion, Store: storage.Options{AfterFunc: func(time.Duration, func()) func() bool {
 			return func() bool { return true }
 		}}})
 	if err := reg.Load(); err != nil {
