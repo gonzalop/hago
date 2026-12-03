@@ -93,6 +93,14 @@ type Options struct {
 	// CustomIntegrationDescriptions returns custom integration/helper
 	// descriptions (e.g. from sidecar) merged into integration/descriptions.
 	CustomIntegrationDescriptions func(ctx context.Context) (*pyval.Dict, error)
+	// NativeFlowDomains returns the native integration domains that register a
+	// config flow. Used by integration/descriptions to populate the "hago"
+	// native brand group and to filter out unsupported upstream domains when
+	// no sidecar is active (intentional deviation from upstream HA).
+	NativeFlowDomains func() []string
+	// HasSidecar reports whether an active sidecar is available to handle
+	// non-native integration config flows.
+	HasSidecar func() bool
 }
 
 // API is the set-up websocket_api component.
@@ -105,6 +113,8 @@ type API struct {
 	progress                      func() *pyval.Dict
 	manifestFallback              func(ctx context.Context, domain string) (*pyval.Dict, bool, error)
 	customIntegrationDescriptions func(ctx context.Context) (*pyval.Dict, error)
+	nativeFlowDomains             func() []string
+	hasSidecar                    func() bool
 	log                           *slog.Logger
 
 	mu       sync.RWMutex
@@ -121,7 +131,8 @@ func Setup(h *core.Hass, o Options) (*API, error) {
 		o.Log = h.Log
 	}
 	a := &API{hass: h, auth: o.Auth, http: o.HTTP, config: o.Config, entities: o.Entities, progress: o.Progress,
-		manifestFallback: o.ManifestFallback, customIntegrationDescriptions: o.CustomIntegrationDescriptions, tpl: o.Templates,
+		manifestFallback: o.ManifestFallback, customIntegrationDescriptions: o.CustomIntegrationDescriptions,
+		nativeFlowDomains: o.NativeFlowDomains, hasSidecar: o.HasSidecar, tpl: o.Templates,
 		log:      o.Log.With("component", Domain),
 		commands: map[string]*Command{}, unknown: map[string]int{}}
 	if err := o.HTTP.RegisterView(&httpapi.View{

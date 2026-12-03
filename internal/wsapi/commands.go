@@ -662,16 +662,145 @@ func (a *API) handleIntegrationDescriptions(c *Conn, m *Msg) error {
 	if err != nil {
 		return err
 	}
+	base, ok := v.(*pyval.Dict)
+	if !ok {
+		c.SendResult(m.ID, v)
+		return nil
+	}
+	coreFlows, _ := base.GetStr("core")
+	customFlows, _ := base.GetStr("custom")
 	if a.customIntegrationDescriptions != nil {
 		if custom, cerr := a.customIntegrationDescriptions(c.RunContext()); cerr == nil && custom != nil {
-			if base, ok := v.(*pyval.Dict); ok {
-				coreFlows, _ := base.GetStr("core")
-				v = pyval.DictOf("core", coreFlows, "custom", custom)
-			}
+			customFlows = custom
 		}
 	}
-	c.SendResult(m.ID, v)
+	if a.nativeFlowDomains != nil {
+		if coreDict, ok := coreFlows.(*pyval.Dict); ok {
+			doms := a.nativeFlowDomains()
+			native := make(map[string]bool, len(doms))
+			for _, d := range doms {
+				native[d] = true
+			}
+			hasSidecar := a.hasSidecar != nil && a.hasSidecar()
+			coreFlows = filterIntegrationDescriptions(coreDict, native, !hasSidecar)
+		}
+	}
+	c.SendResult(m.ID, pyval.DictOf("core", coreFlows, "custom", customFlows))
 	return nil
+}
+
+// filterIntegrationDescriptions adapts HA's generated integrations.json for
+// hago's Add Integration UI.
+//
+// Intentional deviation from upstream Home Assistant:
+//  1. Always adds a "hago" brand entry grouping every native integration with a
+//     config flow so users can find native integrations by searching "hago"
+//     even when a sidecar is connected (the unmodified upstream frontend does
+//     not allow adding custom "Browse by" categories from the backend).
+//  2. When filterToNative is true (no active sidecar), filters core.integration
+//     and core.helper down to domains hago actually handles natively so the
+//     Add Integration dialog doesn't list ~3,000 upstream integrations that
+//     would fail when clicked.
+func filterIntegrationDescriptions(coreDict *pyval.Dict, native map[string]bool, filterToNative bool) *pyval.Dict {
+	out := coreDict.Copy()
+	hagoNative := pyval.NewDict()
+
+	if intDict, ok := coreDict.DictOK("integration"); ok {
+		var dst *pyval.Dict
+		if filterToNative {
+			dst = pyval.NewDict()
+		} else {
+			dst = intDict.Copy()
+		}
+		for i := range intDict.Len() {
+			k, val := intDict.At(i)
+			ks, ok := k.(string)
+			if !ok {
+				continue
+			}
+			entry, ok := val.(*pyval.Dict)
+			if !ok {
+				continue
+			}
+			if sub, hasSub := entry.DictOK("integrations"); hasSub {
+				var keptSub *pyval.Dict
+				if filterToNative {
+					keptSub = pyval.NewDict()
+				}
+				for j := range sub.Len() {
+					sk, sval := sub.At(j)
+					sks, ok := sk.(string)
+					if !ok || !native[sks] {
+						continue
+					}
+					subEntry, ok := sval.(*pyval.Dict)
+					if !ok {
+						continue
+					}
+					if subEntry.BoolOr("config_flow", false) {
+						_ = hagoNative.Set(sks, subEntry)
+					}
+					if filterToNative {
+						_ = keptSub.Set(sks, subEntry)
+					}
+				}
+				if filterToNative && keptSub.Len() > 0 {
+					brand := entry.Copy()
+					_ = brand.Set("integrations", keptSub)
+					_ = dst.Set(ks, brand)
+				}
+				continue
+			}
+
+			if native[ks] {
+				if entry.BoolOr("config_flow", false) {
+					_ = hagoNative.Set(ks, entry)
+				}
+				if filterToNative {
+					_ = dst.Set(ks, entry)
+				}
+				continue
+			}
+			if filterToNative {
+				if sb, ok := entry.StrOK("supported_by"); ok && native[sb] {
+					_ = dst.Set(ks, entry)
+				}
+			}
+		}
+		if hagoNative.Len() > 0 {
+			_ = dst.Set("hago", pyval.DictOf(
+				"name", "hago (Native)",
+				"integrations", hagoNative,
+			))
+		}
+		_ = out.Set("integration", dst)
+	}
+
+	if filterToNative {
+		if helperDict, ok := coreDict.DictOK("helper"); ok {
+			dst := pyval.NewDict()
+			for i := range helperDict.Len() {
+				k, val := helperDict.At(i)
+				ks, ok := k.(string)
+				if !ok {
+					continue
+				}
+				entry, ok := val.(*pyval.Dict)
+				if !ok {
+					continue
+				}
+				// Storage helpers (counter, input_*, schedule, timer) have
+				// config_flow=false and are native in hago; config-flow helpers
+				// are kept only if registered natively.
+				if !entry.BoolOr("config_flow", false) || native[ks] {
+					_ = dst.Set(ks, entry)
+				}
+			}
+			_ = out.Set("helper", dst)
+		}
+	}
+
+	return out
 }
 
 func (a *API) handleIntegrationWait(c *Conn, m *Msg) error {

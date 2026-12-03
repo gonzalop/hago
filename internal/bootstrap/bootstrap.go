@@ -423,6 +423,10 @@ func Start(o Options) (*Instance, error) {
 					return nil, nil
 				}
 				return in.Sidecar.CustomIntegrationDescriptions(ctx)
+			},
+			NativeFlowDomains: entries.FlowDomains,
+			HasSidecar: func() bool {
+				return in.Sidecar != nil && in.Sidecar.HasActive()
 			}})
 		if err != nil {
 			in.Stop(context.Background())

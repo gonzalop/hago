@@ -1,6 +1,7 @@
 package wsapi
 
 import (
+	"context"
 	"encoding/json"
 	"strings"
 	"sync"
@@ -154,5 +155,154 @@ func TestIntegrationDescriptionsShape(t *testing.T) {
 		} else if _, ok := sub.(*pyval.Dict); !ok {
 			t.Errorf("custom.%s = %T, want *pyval.Dict", k, sub)
 		}
+	}
+}
+
+func TestFilterIntegrationDescriptions(t *testing.T) {
+	v, err := integrationDescriptions()
+	if err != nil {
+		t.Fatalf("integrationDescriptions: %v", err)
+	}
+	baseCore, ok := v.(*pyval.Dict).DictOK("core")
+	if !ok {
+		t.Fatal("missing core dict")
+	}
+	baseInt, _ := baseCore.DictOK("integration")
+	baseCount := baseInt.Len()
+
+	native := map[string]bool{
+		"esphome":            true,
+		"homekit_controller": true,
+		"local_calendar":     true,
+		"mqtt":               true,
+		"sidecar":            true,
+		"template":           true,
+	}
+
+	// Standalone (no sidecar): filtered down to native integrations + helpers,
+	// plus the "hago" brand grouping native config-flow integrations.
+	standalone := filterIntegrationDescriptions(baseCore, native, true)
+	stInt, ok := standalone.DictOK("integration")
+	if !ok {
+		t.Fatal("standalone missing integration")
+	}
+	for _, want := range []string{"esphome", "apollo_automation", "local_calendar", "sidecar", "mqtt", "apple", "hago"} {
+		if !stInt.HasStr(want) {
+			t.Errorf("standalone integration missing %q", want)
+		}
+	}
+	if stInt.HasStr("abode") {
+		t.Error("standalone integration should filter out non-native abode")
+	}
+	// Nested brand ("apple") should only retain native sub-integrations.
+	apple, _ := stInt.DictOK("apple")
+	appleSubs, _ := apple.DictOK("integrations")
+	if !appleSubs.HasStr("homekit_controller") || appleSubs.HasStr("apple_tv") {
+		t.Errorf("apple sub-integrations = %v, want only homekit_controller", appleSubs.Keys())
+	}
+	// "hago" brand should contain native config_flow integrations from both
+	// top-level and nested brands.
+	hagoBrand, _ := stInt.DictOK("hago")
+	if name, _ := hagoBrand.StrOK("name"); name != "hago (Native)" {
+		t.Errorf("hago brand name = %q, want %q", name, "hago (Native)")
+	}
+	hagoSubs, _ := hagoBrand.DictOK("integrations")
+	for _, want := range []string{"esphome", "homekit_controller", "local_calendar", "mqtt", "sidecar"} {
+		if !hagoSubs.HasStr(want) {
+			t.Errorf("hago brand missing %q", want)
+		}
+	}
+	// Helpers: keep storage helpers (config_flow=false) + native config_flow helpers,
+	// drop unsupported config_flow helpers.
+	stHelper, _ := standalone.DictOK("helper")
+	if !stHelper.HasStr("input_boolean") || !stHelper.HasStr("template") {
+		t.Error("standalone helper missing input_boolean or template")
+	}
+	if stHelper.HasStr("compensation") {
+		t.Error("standalone helper should filter out non-native compensation")
+	}
+
+	// With sidecar active: keep all upstream entries AND still include "hago" brand.
+	withSidecar := filterIntegrationDescriptions(baseCore, native, false)
+	scInt, _ := withSidecar.DictOK("integration")
+	if !scInt.HasStr("abode") || !scInt.HasStr("hago") {
+		t.Error("with-sidecar integration should have both abode and hago brand")
+	}
+	scHelper, _ := withSidecar.DictOK("helper")
+	if !scHelper.HasStr("compensation") {
+		t.Error("with-sidecar helper should keep compensation")
+	}
+
+	// Cached base dict must not have been mutated.
+	if baseInt.Len() != baseCount || baseInt.HasStr("hago") {
+		t.Errorf("cached base integration dict was mutated (len=%d, want %d)", baseInt.Len(), baseCount)
+	}
+}
+
+func TestHandleIntegrationDescriptionsWS(t *testing.T) {
+	e := newEnv(t)
+	hasSidecar := false
+	e.api.nativeFlowDomains = func() []string { return []string{"esphome", "local_calendar", "sidecar"} }
+	e.api.hasSidecar = func() bool { return hasSidecar }
+	e.api.customIntegrationDescriptions = func(context.Context) (*pyval.Dict, error) {
+		if !hasSidecar {
+			return nil, nil
+		}
+		return pyval.DictOf(
+			"integration", pyval.DictOf("hacs", pyval.DictOf("name", "HACS", "config_flow", true)),
+			"helper", pyval.NewDict(),
+		), nil
+	}
+
+	replies := make(chan map[string]any, 4)
+	conn := e.api.LocalConn(e.user, func(b []byte) {
+		var m map[string]any
+		if err := json.Unmarshal(b, &m); err != nil {
+			t.Errorf("invalid json: %v", err)
+			return
+		}
+		replies <- m
+	})
+	defer conn.CancelSubscriptions()
+
+	call := func(id int64) map[string]any {
+		t.Helper()
+		conn.Handle(pyval.DictOf("id", id, "type", "integration/descriptions"))
+		select {
+		case msg := <-replies:
+			if msg["success"] != true {
+				t.Fatalf("id=%d failed: %v", id, msg)
+			}
+			return msg["result"].(map[string]any)
+		case <-time.After(3 * time.Second):
+			t.Fatalf("id=%d timed out", id)
+			return nil
+		}
+	}
+
+	// Standalone: filtered to native + hago brand, empty custom.
+	res := call(1)
+	coreInt := res["core"].(map[string]any)["integration"].(map[string]any)
+	if coreInt["abode"] != nil {
+		t.Error("standalone WS reply should filter out abode")
+	}
+	if coreInt["esphome"] == nil || coreInt["hago"] == nil {
+		t.Error("standalone WS reply missing esphome or hago brand")
+	}
+	customInt := res["custom"].(map[string]any)["integration"].(map[string]any)
+	if len(customInt) != 0 {
+		t.Errorf("standalone WS custom integrations = %v, want empty", customInt)
+	}
+
+	// Sidecar active: full core + hago brand + merged custom integrations.
+	hasSidecar = true
+	res = call(2)
+	coreInt = res["core"].(map[string]any)["integration"].(map[string]any)
+	if coreInt["abode"] == nil || coreInt["hago"] == nil {
+		t.Error("sidecar WS reply missing abode or hago brand")
+	}
+	customInt = res["custom"].(map[string]any)["integration"].(map[string]any)
+	if customInt["hacs"] == nil {
+		t.Errorf("sidecar WS custom integrations missing hacs: %v", customInt)
 	}
 }

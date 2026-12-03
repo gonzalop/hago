@@ -20,6 +20,16 @@ type iconKey struct {
 	domain   string
 }
 
+// HasActive reports whether at least one sidecar entry runtime is active.
+func (s *Sidecar) HasActive() bool {
+	if s == nil {
+		return false
+	}
+	s.mu.RLock()
+	defer s.mu.RUnlock()
+	return len(s.entries) > 0
+}
+
 func (s *Sidecar) activeRuntimes() []*EntryRuntime {
 	if s == nil {
 		return nil
