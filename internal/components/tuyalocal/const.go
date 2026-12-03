@@ -1,5 +1,5 @@
 // Package tuyalocal implements a native Home Assistant tuya_local integration
-// speaking the Tuya Local LAN protocol v3.5 directly over TCP.
+// speaking the Tuya Local LAN protocols v3.3, v3.4, and v3.5 directly over TCP.
 package tuyalocal
 
 import (
@@ -24,10 +24,17 @@ const (
 
 	DefaultPort            = 6668
 	DefaultProtocolVersion = "3.5"
+
+	ProtocolVersionAuto = "auto"
+	ProtocolVersion33   = "3.3"
+	ProtocolVersion34   = "3.4"
+	ProtocolVersion35   = "3.5"
 )
 
-// Tuya v3.5 framing constants and command codes.
+// Tuya framing constants and command codes.
 const (
+	framePrefix55AA uint32 = 0x000055AA
+	frameSuffix55AA uint32 = 0x0000AA55
 	framePrefix6699 uint32 = 0x00006699
 	frameSuffix6699 uint32 = 0x00009966
 
@@ -43,8 +50,12 @@ const (
 	cmdUpdateDPs        uint32 = 0x12
 )
 
-// v35ProtocolHeader is prepended to CONTROL_NEW payloads in Tuya v3.5.
-var v35ProtocolHeader = []byte{'3', '.', '5', 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}
+// Protocol headers prepended to CONTROL / CONTROL_NEW payloads.
+var (
+	v33ProtocolHeader = []byte{'3', '.', '3', 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}
+	v34ProtocolHeader = []byte{'3', '.', '4', 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}
+	v35ProtocolHeader = []byte{'3', '.', '5', 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}
+)
 
 // supportedPlatforms are the entity platforms forwarded by tuya_local.
 var supportedPlatforms = []string{

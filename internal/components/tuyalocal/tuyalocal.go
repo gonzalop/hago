@@ -47,12 +47,13 @@ type Options struct {
 }
 
 type deviceRunner struct {
-	host       string
-	deviceID   string
-	localKey   string
-	deviceName string
-	profile    *Profile
-	log        *slog.Logger
+	host            string
+	deviceID        string
+	localKey        string
+	protocolVersion string
+	deviceName      string
+	profile         *Profile
+	log             *slog.Logger
 
 	retryInitial time.Duration
 	retryMax     time.Duration
@@ -203,7 +204,7 @@ func (r *deviceRunner) loop(ctx context.Context) {
 			return
 		}
 
-		cli, err := dialV35(ctx, r.host, r.deviceID, r.localKey)
+		cli, err := dial(ctx, r.host, r.deviceID, r.localKey, r.protocolVersion)
 		if err != nil {
 			if ctx.Err() != nil {
 				return
@@ -388,6 +389,10 @@ func Register(o Options) {
 			host := dataString(data, ConfHost)
 			deviceID := dataString(data, ConfDeviceID)
 			localKey := dataString(data, ConfLocalKey)
+			protoVer, err := normalizeProtocolVersion(dataString(data, ConfProtocolVersion))
+			if err != nil {
+				return err
+			}
 			profType := dataString(data, ConfType)
 			name := dataString(data, ConfName)
 			if name == "" {
@@ -403,18 +408,19 @@ func Register(o Options) {
 			}
 
 			r := &deviceRunner{
-				host:         host,
-				deviceID:     deviceID,
-				localKey:     localKey,
-				deviceName:   name,
-				profile:      prof,
-				log:          o.Log,
-				retryInitial: o.RetryInitial,
-				retryMax:     o.RetryMax,
-				heartbeat:    o.Heartbeat,
-				readTimeout:  o.ReadTimeout,
-				dps:          map[string]any{},
-				platforms:    map[string]*entity.Platform{},
+				host:            host,
+				deviceID:        deviceID,
+				localKey:        localKey,
+				protocolVersion: protoVer,
+				deviceName:      name,
+				profile:         prof,
+				log:             o.Log,
+				retryInitial:    o.RetryInitial,
+				retryMax:        o.RetryMax,
+				heartbeat:       o.Heartbeat,
+				readTimeout:     o.ReadTimeout,
+				dps:             map[string]any{},
+				platforms:       map[string]*entity.Platform{},
 			}
 			mu.Lock()
 			runners[entry.EntryID] = r
@@ -496,10 +502,7 @@ func (f *tuyaLocalFlow) stepUser(input *pyval.Dict) (*flow.Result, error) {
 		host := dataString(input, ConfHost)
 		deviceID := dataString(input, ConfDeviceID)
 		localKey := dataString(input, ConfLocalKey)
-		protoVer := dataString(input, ConfProtocolVersion)
-		if protoVer == "" {
-			protoVer = DefaultProtocolVersion
-		}
+		protoVer, protoErr := normalizeProtocolVersion(dataString(input, ConfProtocolVersion))
 		profType := dataString(input, ConfType)
 		name := dataString(input, ConfName)
 
@@ -511,6 +514,9 @@ func (f *tuyaLocalFlow) stepUser(input *pyval.Dict) (*flow.Result, error) {
 		}
 		if len(localKey) != 16 {
 			_ = errs.Set(ConfLocalKey, "invalid_local_key")
+		}
+		if protoErr != nil {
+			_ = errs.Set(ConfProtocolVersion, "invalid_protocol_version")
 		}
 		prof, ok := profiles[profType]
 		if !ok {
@@ -547,7 +553,10 @@ func (f *tuyaLocalFlow) stepUser(input *pyval.Dict) (*flow.Result, error) {
 		form.Field{Key: schema.Required(ConfHost), Value: form.Str},
 		form.Field{Key: schema.Required(ConfDeviceID), Value: form.Str},
 		form.Field{Key: schema.Required(ConfLocalKey), Value: form.Str},
-		form.Field{Key: schema.Optional(ConfProtocolVersion).WithDefault(DefaultProtocolVersion), Value: form.Str},
+		form.Field{
+			Key:   schema.Optional(ConfProtocolVersion).WithDefault(DefaultProtocolVersion),
+			Value: form.In(ProtocolVersionAuto, ProtocolVersion35, ProtocolVersion34, ProtocolVersion33),
+		},
 		form.Field{Key: schema.Required(ConfType).WithDefault(defaultType), Value: form.In(typeChoices...)},
 		form.Field{Key: schema.Optional(ConfName).WithDefault(""), Value: form.Str},
 	)

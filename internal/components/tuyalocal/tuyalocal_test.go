@@ -607,8 +607,8 @@ func TestHandshakeErrors(t *testing.T) {
 				}
 			}()
 
-			cl := &client{conn: c1}
-			if err := cl.handshake(key); err == nil {
+			cl := &client{conn: c1, version: ProtocolVersion35}
+			if err := cl.handshakeV35(key); err == nil {
 				t.Fatalf("%s: expected handshake error, got nil", tc.name)
 			}
 		})
