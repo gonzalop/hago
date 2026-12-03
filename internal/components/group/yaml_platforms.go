@@ -27,8 +27,8 @@ import (
 // yamlPlatformDefaults maps each supported YAML `<domain>: - platform: group`
 // domain to its DEFAULT_NAME in HA Core.
 //
-// shortcut: calendar and media_player base platforms are not ported;
-// notify: - platform: group is a legacy notify platform (not supported).
+// shortcut: calendar group is not wired yet and media_player base platform is
+// not ported; notify: - platform: group is a legacy notify platform (not supported).
 var yamlPlatformDefaults = map[string]string{
 	binarysensor.Domain: "Binary Sensor Group",
 	button.Domain:       "Button group",

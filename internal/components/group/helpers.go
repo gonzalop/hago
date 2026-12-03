@@ -38,7 +38,7 @@ const (
 // helperTypes are the GROUP_TYPES hago has.
 //
 // shortcut: HA's menu also offers calendar and media_player groups
-// (hago does not have those base platforms yet).
+// (calendar group is not wired yet; media_player base platform is not ported).
 var helperTypes = []string{
 	binarysensor.Domain, button.Domain, cover.Domain, event.Domain, fan.Domain,
 	light.Domain, lock.Domain, notify.Domain, sensor.Domain, switchcomp.Domain, valve.Domain,

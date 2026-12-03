@@ -240,7 +240,7 @@ func lookup(key string) (*platformCondition, error) {
 	}
 	if c == nil {
 		// shortcut: the entity condition platforms of integrations hago
-		// lacks (media_player, calendar, todo, air_quality, ...).
+		// lacks (media_player, todo, air_quality, ...).
 		return nil, &core.HomeAssistantError{Msg: "hago does not support the " + key + " condition yet"}
 	}
 	return c, nil

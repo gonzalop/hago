@@ -3,11 +3,12 @@
 // validation (the platform part of async_process_component_config and
 // check_config) and their setup (EntityComponent.async_setup).
 //
-// shortcut: of the YAML platforms, only scene's homeassistant, rest's,
-// statistics', switch's light and group's entity platforms are set up.
-// platform: template gets HA's repair issue (the pinned release no longer
-// sets it up); every other integration's platform is reported as not
-// supported, without its PLATFORM_SCHEMA.
+// shortcut: of the YAML platforms, only the integrations hago implements
+// (scene's homeassistant, rest, statistics, switch's light, group, integration,
+// derivative, min_max, threshold, trend, filter, tod, generic_thermostat, and
+// generic_hygrostat) are set up. platform: template gets HA's repair issue
+// (the pinned release no longer sets it up); every other integration's
+// platform is reported as not supported, without its PLATFORM_SCHEMA.
 package platforms
 
 import (

@@ -192,13 +192,12 @@ var frontendSchemas = map[string]func(c *config.Config, logErr func(string)) sch
 // Check is async_check_ha_config_file for the config dir. log gets what
 // HA logs while loading.
 //
-// shortcut: of the integrations HA knows, hago validates group, person,
-// template, automation, script, scene, zone, frontend, lovelace, http,
-// logger, logbook, recorder, system_log, the helpers (input_*, counter, timer, schedule),
-// the platform entries of the entity domains hago has (against
-// PLATFORM_SCHEMA_BASE only, see platforms.Check) and the ones without
-// options; every other section is reported as not supported (hago
-// ignores it). Domains are checked in config order (HA uses a set).
+// shortcut: of the integrations HA knows, hago validates the YAML integrations
+// it implements, the helpers (input_*, counter, timer, schedule, utility_meter,
+// generic_hygrostat, etc.), the platform entries of the entity domains hago has
+// (against PLATFORM_SCHEMA_BASE only for unported platforms, see platforms.Check)
+// and the ones without options; every other section is reported as not supported
+// (hago ignores it). Domains are checked in config order (HA uses a set).
 func Check(dir string, log *slog.Logger) *Result {
 	r := &Result{Components: pyval.NewDict()}
 	path := filepath.Join(dir, config.YAMLFile)

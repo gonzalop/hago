@@ -126,7 +126,7 @@ func (e *Env) lookup(key string) (*platform, error) {
 		}
 		if c == nil {
 			// shortcut: the entity trigger platforms of integrations hago
-			// lacks (media_player, calendar, todo, air_quality, ...).
+			// lacks (media_player, todo, air_quality, ...).
 			return nil, &core.HomeAssistantError{Msg: "hago does not support the " + key + " trigger yet"}
 		}
 		return c.platform(), nil
@@ -143,7 +143,7 @@ func (e *Env) lookup(key string) (*platform, error) {
 	if ok {
 		return p, nil
 	}
-	// shortcut: calendar and conversation (no such integrations yet) and
+	// shortcut: conversation (no such integration yet) and
 	// other integrations hago lacks.
 	return nil, &core.HomeAssistantError{Msg: "hago does not support " + domain + " triggers yet"}
 }
