@@ -190,6 +190,20 @@ func buildEntities(d *hkDevice, accessories []Accessory) []hkEntity {
 				if ch := svc.findChar(CharCurrentRelativeHumidity); ch != nil {
 					out = append(out, newHKCharSensor(d, acc, svc, *ch, devInfo, "Current humidity", "humidity", "%", "measurement"))
 				}
+			case SvcLightbulb:
+				out = append(out, newHKLight(d, acc, svc, devInfo))
+			case SvcSwitch, SvcOutlet, SvcFaucet, SvcValve:
+				out = append(out, newHKSwitch(d, acc, svc, devInfo, svcType))
+			case SvcLockMechanism:
+				out = append(out, newHKLock(d, acc, svc, devInfo))
+			case SvcGarageDoorOpener:
+				out = append(out, newHKGarageDoorCover(d, acc, svc, devInfo))
+			case SvcWindowCovering:
+				out = append(out, newHKWindowCover(d, acc, svc, devInfo, ""))
+			case SvcWindow:
+				out = append(out, newHKWindowCover(d, acc, svc, devInfo, "window"))
+			case SvcFan, SvcFanV2, SvcAirPurifier:
+				out = append(out, newHKFan(d, acc, svc, devInfo, svcType))
 			case SvcTemperatureSensor:
 				if ch := svc.findChar(CharCurrentTemperature); ch != nil {
 					out = append(out, newHKServiceSensor(d, acc, svc, *ch, devInfo, "Temperature", "temperature", "°C", "measurement"))

@@ -15,8 +15,13 @@ import (
 	"github.com/gonzalop/hago/internal/components/binarysensor"
 	"github.com/gonzalop/hago/internal/components/button"
 	"github.com/gonzalop/hago/internal/components/climate"
+	"github.com/gonzalop/hago/internal/components/cover"
+	"github.com/gonzalop/hago/internal/components/fan"
+	"github.com/gonzalop/hago/internal/components/light"
+	"github.com/gonzalop/hago/internal/components/lock"
 	selectent "github.com/gonzalop/hago/internal/components/select"
 	"github.com/gonzalop/hago/internal/components/sensor"
+	switchcomp "github.com/gonzalop/hago/internal/components/switch"
 	"github.com/gonzalop/hago/internal/components/zeroconf"
 	"github.com/gonzalop/hago/internal/configentries"
 	"github.com/gonzalop/hago/internal/core"
@@ -30,6 +35,11 @@ import (
 
 var platforms = []string{
 	climate.Domain,
+	light.Domain,
+	switchcomp.Domain,
+	lock.Domain,
+	cover.Domain,
+	fan.Domain,
 	sensor.Domain,
 	binarysensor.Domain,
 	selectent.Domain,
@@ -508,7 +518,15 @@ func (d *hkDevice) putCharacteristics(ctx context.Context, updates []CharValue) 
 			updates[i].Value = convertValue(ch, u.Value)
 		}
 	}
-	return c.PutCharacteristics(ctx, updates)
+	if err := c.PutCharacteristics(ctx, updates); err != nil {
+		return err
+	}
+	// Per HAP spec §5.8.2, accessories do not echo EVENT/1.0 notifications
+	// back to the controller that performed the PUT. Apply the written values
+	// locally (matching HA's aiohomekit cache update) so state reflects the
+	// write immediately instead of waiting for the 60s poll.
+	d.onEvent(updates)
+	return nil
 }
 
 func (d *hkDevice) pollOnce(ctx context.Context, c *hapClient) error {
