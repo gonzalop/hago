@@ -491,22 +491,22 @@ func queryAttributeLengths(ctx context.Context, tx *sql.Tx, dialectName string) 
 		lenExpr = "LENGTH(sa.shared_attrs)"
 	}
 	q := `WITH refs AS (
-	SELECT states.metadata_id + 0 AS metadata_id, states.attributes_id, COUNT(*) AS rows
+	SELECT states.metadata_id + 0 AS metadata_id, states.attributes_id, COUNT(*) AS cnt
 	FROM states
 	GROUP BY states.metadata_id + 0, states.attributes_id
 ),
 weighted AS (
-	SELECT metadata_id, attributes_id, rows,
-		SUM(rows) OVER (PARTITION BY attributes_id) AS total
+	SELECT metadata_id, attributes_id, cnt,
+		SUM(cnt) OVER (PARTITION BY attributes_id) AS total
 	FROM refs
 ),
 sub AS (
 	SELECT weighted.metadata_id AS owner,
-		COALESCE(1.0 * ` + lenExpr + ` * weighted.rows / weighted.total, ` + lenExpr + `) AS length
+		COALESCE(1.0 * ` + lenExpr + ` * weighted.cnt / weighted.total, ` + lenExpr + `) AS attr_len
 	FROM state_attributes AS sa
 	LEFT OUTER JOIN weighted ON weighted.attributes_id = sa.attributes_id
 )
-SELECT owner, COALESCE(SUM(length), 0) FROM sub GROUP BY owner`
+SELECT owner, COALESCE(SUM(attr_len), 0) FROM sub GROUP BY owner`
 	rows, err := tx.QueryContext(ctx, q)
 	if err != nil {
 		return nil, err
