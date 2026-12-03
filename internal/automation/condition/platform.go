@@ -2,6 +2,7 @@ package condition
 
 import (
 	"context"
+	"errors"
 	"math/big"
 	"strings"
 	"time"
@@ -69,19 +70,23 @@ var completeSchema = schema.NewDict(schema.PreventExtra, append(append([]schema.
 
 // validate is async_validate_complete_config.
 func (p *platformCondition) validate(_ *Env, config *pyval.Dict) (*pyval.Dict, error) {
+	var movedKeys map[string]bool
 	if _, ok := config.GetStr("options"); !ok && p.topLevel != nil {
 		config = config.Copy()
 		options := pyval.NewDict()
 		_ = config.Set("options", options)
+		movedKeys = make(map[string]bool, len(p.topLevel))
 		for _, k := range p.topLevel {
 			if v, ok := config.GetStr(k); ok {
 				_ = options.Set(k, v)
 				config.Delete(k)
+				movedKeys[k] = true
 			}
 		}
 	}
 	v, err := completeSchema(config)
 	if err != nil {
+		stripOptionsPath(err, movedKeys)
 		return nil, err
 	}
 	out := v.(*pyval.Dict)
@@ -94,6 +99,7 @@ func (p *platformCondition) validate(_ *Env, config *pyval.Dict) (*pyval.Dict, e
 	}
 	sv, err := p.options(specific)
 	if err != nil {
+		stripOptionsPath(err, movedKeys)
 		return nil, err
 	}
 	sd := sv.(*pyval.Dict)
@@ -103,6 +109,23 @@ func (p *platformCondition) validate(_ *Env, config *pyval.Dict) (*pyval.Dict, e
 		}
 	}
 	return out, nil
+}
+
+func stripOptionsPath(err error, movedKeys map[string]bool) {
+	if len(movedKeys) == 0 {
+		return
+	}
+	var iv *schema.Invalid
+	if !errors.As(err, &iv) {
+		return
+	}
+	for _, sub := range iv.Leaves() {
+		if len(sub.Path) > 1 && sub.Path[0] == "options" {
+			if k, ok := sub.Path[1].(string); ok && movedKeys[k] {
+				sub.Path = sub.Path[1:]
+			}
+		}
+	}
 }
 
 var sunEvent = schema.All(schema.Lower, schema.AnyLiteral(sun.EventSunset, sun.EventSunrise))

@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "ha_version": "2026.12.0.dev0",
+ "ha_version": "2026.12.0",
  "source": "tests/helpers/template/test_init.py",
  "fixtures": {
   "f1": {
@@ -185,6 +185,46 @@
    "registries": {}
   },
   "f5": {
+   "now": "2026-06-15T12:34:56.789012+00:00",
+   "time_frozen": true,
+   "default_time_zone": "US/Pacific",
+   "hass": true,
+   "config": {
+    "time_zone": "US/Pacific",
+    "latitude": {
+     "$t": "float",
+     "v": 32.87336
+    },
+    "longitude": {
+     "$t": "float",
+     "v": -117.22743
+    },
+    "elevation": 0,
+    "radius": 100,
+    "location_name": "test home",
+    "language": "en",
+    "country": null,
+    "currency": "EUR",
+    "internal_url": null,
+    "external_url": null,
+    "legacy_templates": true,
+    "unit_system_name": "metric",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "components": []
+   },
+   "states": [],
+   "registries": {}
+  },
+  "f6": {
    "now": "2000-01-01T10:00:00+00:00",
    "time_frozen": true,
    "default_time_zone": "US/Pacific",
@@ -224,7 +264,7 @@
    "states": [],
    "registries": {}
   },
-  "f6": {
+  "f7": {
    "now": "2026-06-15T12:34:56.789012+00:00",
    "time_frozen": true,
    "default_time_zone": "US/Pacific",
@@ -304,7 +344,7 @@
    ],
    "registries": {}
   },
-  "f7": {
+  "f8": {
    "now": "2026-06-15T12:34:56.789012+00:00",
    "time_frozen": true,
    "default_time_zone": "US/Pacific",
@@ -462,86 +502,6 @@
    ],
    "registries": {}
   },
-  "f8": {
-   "now": "2026-06-15T12:34:56.789012+00:00",
-   "time_frozen": true,
-   "default_time_zone": "US/Pacific",
-   "hass": true,
-   "config": {
-    "time_zone": "US/Pacific",
-    "latitude": {
-     "$t": "float",
-     "v": 32.87336
-    },
-    "longitude": {
-     "$t": "float",
-     "v": -117.22743
-    },
-    "elevation": 0,
-    "radius": 100,
-    "location_name": "test home",
-    "language": "en",
-    "country": null,
-    "currency": "EUR",
-    "internal_url": null,
-    "external_url": null,
-    "legacy_templates": false,
-    "unit_system_name": "metric",
-    "unit_system": {
-     "length": "km",
-     "accumulated_precipitation": "mm",
-     "area": "m²",
-     "mass": "g",
-     "pressure": "Pa",
-     "temperature": "°C",
-     "volume": "L",
-     "wind_speed": "m/s"
-    },
-    "components": []
-   },
-   "states": [
-    {
-     "entity_id": "cover.office_drapes",
-     "state": "closed",
-     "attributes": {},
-     "last_changed": "2026-06-15T12:34:56.789012+00:00",
-     "last_reported": "2026-06-15T12:34:56.789012+00:00",
-     "last_updated": "2026-06-15T12:34:56.789012+00:00",
-     "context": {
-      "id": "01KV5ME84N0000000000000001",
-      "parent_id": null,
-      "user_id": null
-     }
-    },
-    {
-     "entity_id": "cover.office_window",
-     "state": "closed",
-     "attributes": {},
-     "last_changed": "2026-06-15T12:34:56.789012+00:00",
-     "last_reported": "2026-06-15T12:34:56.789012+00:00",
-     "last_updated": "2026-06-15T12:34:56.789012+00:00",
-     "context": {
-      "id": "01KV5ME84N0000000000000002",
-      "parent_id": null,
-      "user_id": null
-     }
-    },
-    {
-     "entity_id": "cover.office_skylight",
-     "state": "open",
-     "attributes": {},
-     "last_changed": "2026-06-15T12:34:56.789012+00:00",
-     "last_reported": "2026-06-15T12:34:56.789012+00:00",
-     "last_updated": "2026-06-15T12:34:56.789012+00:00",
-     "context": {
-      "id": "01KV5ME84N0000000000000003",
-      "parent_id": null,
-      "user_id": null
-     }
-    }
-   ],
-   "registries": {}
-  },
   "f9": {
    "now": "2026-06-15T12:34:56.789012+00:00",
    "time_frozen": true,
@@ -615,32 +575,6 @@
      "last_updated": "2026-06-15T12:34:56.789012+00:00",
      "context": {
       "id": "01KV5ME84N0000000000000003",
-      "parent_id": null,
-      "user_id": null
-     }
-    },
-    {
-     "entity_id": "cover.x_skylight",
-     "state": "open",
-     "attributes": {},
-     "last_changed": "2026-06-15T12:34:56.789012+00:00",
-     "last_reported": "2026-06-15T12:34:56.789012+00:00",
-     "last_updated": "2026-06-15T12:34:56.789012+00:00",
-     "context": {
-      "id": "01KV5ME84N0000000000000004",
-      "parent_id": null,
-      "user_id": null
-     }
-    },
-    {
-     "entity_id": "binary_sensor.door",
-     "state": "on",
-     "attributes": {},
-     "last_changed": "2026-06-15T12:34:56.789012+00:00",
-     "last_reported": "2026-06-15T12:34:56.789012+00:00",
-     "last_updated": "2026-06-15T12:34:56.789012+00:00",
-     "context": {
-      "id": "01KV5ME84N0000000000000005",
       "parent_id": null,
       "user_id": null
      }
@@ -740,6 +674,112 @@
     },
     {
      "entity_id": "binary_sensor.door",
+     "state": "on",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000005",
+      "parent_id": null,
+      "user_id": null
+     }
+    }
+   ],
+   "registries": {}
+  },
+  "f11": {
+   "now": "2026-06-15T12:34:56.789012+00:00",
+   "time_frozen": true,
+   "default_time_zone": "US/Pacific",
+   "hass": true,
+   "config": {
+    "time_zone": "US/Pacific",
+    "latitude": {
+     "$t": "float",
+     "v": 32.87336
+    },
+    "longitude": {
+     "$t": "float",
+     "v": -117.22743
+    },
+    "elevation": 0,
+    "radius": 100,
+    "location_name": "test home",
+    "language": "en",
+    "country": null,
+    "currency": "EUR",
+    "internal_url": null,
+    "external_url": null,
+    "legacy_templates": false,
+    "unit_system_name": "metric",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "components": []
+   },
+   "states": [
+    {
+     "entity_id": "cover.office_drapes",
+     "state": "closed",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000001",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "cover.office_window",
+     "state": "closed",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000002",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "cover.office_skylight",
+     "state": "open",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000003",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "cover.x_skylight",
+     "state": "open",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000004",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "binary_sensor.door",
      "state": "off",
      "attributes": {},
      "last_changed": "2026-06-15T12:34:56.789012+00:00",
@@ -754,7 +794,7 @@
    ],
    "registries": {}
   },
-  "f11": {
+  "f12": {
    "now": "2026-06-15T12:34:56.789012+00:00",
    "time_frozen": true,
    "default_time_zone": "US/Pacific",
@@ -860,7 +900,7 @@
    ],
    "registries": {}
   },
-  "f12": {
+  "f13": {
    "now": "2026-06-15T12:34:56.789012+00:00",
    "time_frozen": true,
    "default_time_zone": "US/Pacific",
@@ -927,7 +967,7 @@
    ],
    "registries": {}
   },
-  "f13": {
+  "f14": {
    "now": "2026-06-15T12:34:56.789012+00:00",
    "time_frozen": true,
    "default_time_zone": "US/Pacific",
@@ -994,7 +1034,7 @@
    ],
    "registries": {}
   },
-  "f14": {
+  "f15": {
    "now": "2026-06-15T12:34:56.789012+00:00",
    "time_frozen": true,
    "default_time_zone": "US/Pacific",
@@ -1074,7 +1114,7 @@
    ],
    "registries": {}
   },
-  "f15": {
+  "f16": {
    "now": "2026-06-15T12:34:56.789012+00:00",
    "time_frozen": true,
    "default_time_zone": "US/Pacific",
@@ -1128,7 +1168,7 @@
    ],
    "registries": {}
   },
-  "f16": {
+  "f17": {
    "now": "2026-06-15T12:34:56.789012+00:00",
    "time_frozen": true,
    "default_time_zone": "US/Pacific",
@@ -1182,7 +1222,7 @@
    ],
    "registries": {}
   },
-  "f17": {
+  "f18": {
    "now": "2026-06-15T12:34:56.789012+00:00",
    "time_frozen": true,
    "default_time_zone": "US/Pacific",
@@ -1270,151 +1310,6 @@
      "last_updated": "2026-06-15T12:34:56.789012+00:00",
      "context": {
       "id": "01KV5ME84N0000000000000003",
-      "parent_id": null,
-      "user_id": null
-     }
-    }
-   ],
-   "registries": {
-    "entity": {
-     "entities": [
-      {
-       "aliases": [],
-       "aliases_v2": [
-        null
-       ],
-       "area_id": null,
-       "categories": {},
-       "capabilities": null,
-       "compat_name": null,
-       "config_entry_id": null,
-       "config_subentry_id": null,
-       "created_at": "2026-06-15T12:34:56.789012+00:00",
-       "device_class": null,
-       "device_id": null,
-       "disabled_by": null,
-       "entity_category": null,
-       "entity_id": "sensor.test",
-       "hidden_by": null,
-       "icon": null,
-       "id": "e3e70682c2094cac629f6fbed82c07cd",
-       "has_entity_name": false,
-       "labels": [],
-       "modified_at": "2026-06-15T12:34:56.789012+00:00",
-       "name": null,
-       "object_id_base": null,
-       "options": {
-        "sensor": {
-         "suggested_display_precision": 2
-        }
-       },
-       "original_device_class": null,
-       "original_icon": null,
-       "original_name": null,
-       "platform": "test",
-       "suggested_object_id": "test",
-       "supported_features": 0,
-       "translation_key": null,
-       "unique_id": "very_unique",
-       "previous_unique_id": null,
-       "unit_of_measurement": null
-      }
-     ],
-     "deleted_entities": [],
-     "settings": {
-      "entity_id_parts": null
-     }
-    }
-   }
-  },
-  "f18": {
-   "now": "2026-06-15T12:34:56.789012+00:00",
-   "time_frozen": true,
-   "default_time_zone": "US/Pacific",
-   "hass": true,
-   "config": {
-    "time_zone": "US/Pacific",
-    "latitude": {
-     "$t": "float",
-     "v": 32.87336
-    },
-    "longitude": {
-     "$t": "float",
-     "v": -117.22743
-    },
-    "elevation": 0,
-    "radius": 100,
-    "location_name": "test home",
-    "language": "en",
-    "country": null,
-    "currency": "EUR",
-    "internal_url": null,
-    "external_url": null,
-    "legacy_templates": false,
-    "unit_system_name": "metric",
-    "unit_system": {
-     "length": "km",
-     "accumulated_precipitation": "mm",
-     "area": "m²",
-     "mass": "g",
-     "pressure": "Pa",
-     "temperature": "°C",
-     "volume": "L",
-     "wind_speed": "m/s"
-    },
-    "components": []
-   },
-   "states": [
-    {
-     "entity_id": "sensor.test",
-     "state": "23.015",
-     "attributes": {
-      "$t": "dict",
-      "v": [
-       [
-        {
-         "$t": "enum",
-         "kind": "StrEnum",
-         "class": "EntityStateAttribute",
-         "name": "UNIT_OF_MEASUREMENT",
-         "v": "unit_of_measurement"
-        },
-        "beers"
-       ]
-      ]
-     },
-     "last_changed": "2026-06-15T12:34:56.789012+00:00",
-     "last_reported": "2026-06-15T12:34:56.789012+00:00",
-     "last_updated": "2026-06-15T12:34:56.789012+00:00",
-     "context": {
-      "id": "01KV5ME84N0000000000000004",
-      "parent_id": null,
-      "user_id": null
-     }
-    },
-    {
-     "entity_id": "sensor.test2",
-     "state": "23.015",
-     "attributes": {
-      "$t": "dict",
-      "v": [
-       [
-        {
-         "$t": "enum",
-         "kind": "StrEnum",
-         "class": "EntityStateAttribute",
-         "name": "UNIT_OF_MEASUREMENT",
-         "v": "unit_of_measurement"
-        },
-        "beers"
-       ]
-      ]
-     },
-     "last_changed": "2026-06-15T12:34:56.789012+00:00",
-     "last_reported": "2026-06-15T12:34:56.789012+00:00",
-     "last_updated": "2026-06-15T12:34:56.789012+00:00",
-     "context": {
-      "id": "01KV5ME84N0000000000000005",
       "parent_id": null,
       "user_id": null
      }
@@ -1511,6 +1406,151 @@
    },
    "states": [
     {
+     "entity_id": "sensor.test",
+     "state": "23.015",
+     "attributes": {
+      "$t": "dict",
+      "v": [
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "EntityStateAttribute",
+         "name": "UNIT_OF_MEASUREMENT",
+         "v": "unit_of_measurement"
+        },
+        "beers"
+       ]
+      ]
+     },
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000004",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "sensor.test2",
+     "state": "23.015",
+     "attributes": {
+      "$t": "dict",
+      "v": [
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "EntityStateAttribute",
+         "name": "UNIT_OF_MEASUREMENT",
+         "v": "unit_of_measurement"
+        },
+        "beers"
+       ]
+      ]
+     },
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000005",
+      "parent_id": null,
+      "user_id": null
+     }
+    }
+   ],
+   "registries": {
+    "entity": {
+     "entities": [
+      {
+       "aliases": [],
+       "aliases_v2": [
+        null
+       ],
+       "area_id": null,
+       "categories": {},
+       "capabilities": null,
+       "compat_name": null,
+       "config_entry_id": null,
+       "config_subentry_id": null,
+       "created_at": "2026-06-15T12:34:56.789012+00:00",
+       "device_class": null,
+       "device_id": null,
+       "disabled_by": null,
+       "entity_category": null,
+       "entity_id": "sensor.test",
+       "hidden_by": null,
+       "icon": null,
+       "id": "e3e70682c2094cac629f6fbed82c07cd",
+       "has_entity_name": false,
+       "labels": [],
+       "modified_at": "2026-06-15T12:34:56.789012+00:00",
+       "name": null,
+       "object_id_base": null,
+       "options": {
+        "sensor": {
+         "suggested_display_precision": 2
+        }
+       },
+       "original_device_class": null,
+       "original_icon": null,
+       "original_name": null,
+       "platform": "test",
+       "suggested_object_id": "test",
+       "supported_features": 0,
+       "translation_key": null,
+       "unique_id": "very_unique",
+       "previous_unique_id": null,
+       "unit_of_measurement": null
+      }
+     ],
+     "deleted_entities": [],
+     "settings": {
+      "entity_id_parts": null
+     }
+    }
+   }
+  },
+  "f20": {
+   "now": "2026-06-15T12:34:56.789012+00:00",
+   "time_frozen": true,
+   "default_time_zone": "US/Pacific",
+   "hass": true,
+   "config": {
+    "time_zone": "US/Pacific",
+    "latitude": {
+     "$t": "float",
+     "v": 32.87336
+    },
+    "longitude": {
+     "$t": "float",
+     "v": -117.22743
+    },
+    "elevation": 0,
+    "radius": 100,
+    "location_name": "test home",
+    "language": "en",
+    "country": null,
+    "currency": "EUR",
+    "internal_url": null,
+    "external_url": null,
+    "legacy_templates": false,
+    "unit_system_name": "metric",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "components": []
+   },
+   "states": [
+    {
      "entity_id": "sun.sun",
      "state": "above",
      "attributes": {
@@ -1555,7 +1595,7 @@
    ],
    "registries": {}
   },
-  "f20": {
+  "f21": {
    "now": "2026-06-15T12:34:56.789012+00:00",
    "time_frozen": true,
    "default_time_zone": "US/Pacific",
@@ -1651,7 +1691,7 @@
    ],
    "registries": {}
   },
-  "f21": {
+  "f22": {
    "now": null,
    "time_frozen": false,
    "default_time_zone": "US/Pacific",
@@ -1718,7 +1758,7 @@
    ],
    "registries": {}
   },
-  "f22": {
+  "f23": {
    "now": null,
    "time_frozen": false,
    "default_time_zone": "US/Pacific",
@@ -1758,7 +1798,7 @@
    "states": [],
    "registries": {}
   },
-  "f23": {
+  "f24": {
    "now": "2026-06-15T12:34:56.789012+00:00",
    "time_frozen": true,
    "default_time_zone": "US/Pacific",
@@ -1929,7 +1969,7 @@
    ],
    "registries": {}
   },
-  "f24": {
+  "f25": {
    "now": "2026-06-15T12:34:56.789012+00:00",
    "time_frozen": true,
    "default_time_zone": "US/Pacific",
@@ -1983,7 +2023,7 @@
    ],
    "registries": {}
   },
-  "f25": {
+  "f26": {
    "now": "2026-06-15T12:34:56.789012+00:00",
    "time_frozen": true,
    "default_time_zone": "US/Pacific",
@@ -2061,7 +2101,7 @@
    ],
    "registries": {}
   },
-  "f26": {
+  "f27": {
    "now": "2026-06-15T12:34:56.789012+00:00",
    "time_frozen": true,
    "default_time_zone": "US/Pacific",
@@ -2987,6 +3027,916 @@
    }
   },
   {
+   "id": "test_render_with_possible_json_value_json_path[attribute]#1",
+   "test": "test_render_with_possible_json_value_json_path[attribute]",
+   "op": "render_with_possible_json_value",
+   "template": "{{ value_json.temp }}",
+   "is_static": false,
+   "variables": null,
+   "args": {
+    "parse_result": false
+   },
+   "fixture": "f2",
+   "value": "{\"temp\": 21.5}",
+   "outcome": {
+    "result": "21.5",
+    "result_type": "str",
+    "rendered": "21.5"
+   }
+  },
+  {
+   "id": "test_render_with_possible_json_value_json_path[parse_result]#1",
+   "test": "test_render_with_possible_json_value_json_path[parse_result]",
+   "op": "render_with_possible_json_value",
+   "template": "{{value_json.temp}}",
+   "is_static": false,
+   "variables": null,
+   "args": {
+    "parse_result": true
+   },
+   "fixture": "f2",
+   "value": "{\"temp\": 21.5}",
+   "outcome": {
+    "result": {
+     "$t": "float",
+     "v": 21.5
+    },
+    "result_type": "float",
+    "rendered": "21.5"
+   }
+  },
+  {
+   "id": "test_render_with_possible_json_value_json_path[whitespace_control]#1",
+   "test": "test_render_with_possible_json_value_json_path[whitespace_control]",
+   "op": "render_with_possible_json_value",
+   "template": "{{- value_json.temp -}}",
+   "is_static": false,
+   "variables": null,
+   "args": {
+    "parse_result": false
+   },
+   "fixture": "f2",
+   "value": "{\"temp\": \" padded \"}",
+   "outcome": {
+    "result": "padded",
+    "result_type": "str",
+    "rendered": "padded"
+   }
+  },
+  {
+   "id": "test_render_with_possible_json_value_json_path[item_single_quotes]#1",
+   "test": "test_render_with_possible_json_value_json_path[item_single_quotes]",
+   "op": "render_with_possible_json_value",
+   "template": "{{ value_json['a b'] }}",
+   "is_static": false,
+   "variables": null,
+   "args": {
+    "parse_result": false
+   },
+   "fixture": "f2",
+   "value": "{\"a b\": true}",
+   "outcome": {
+    "result": "True",
+    "result_type": "str",
+    "rendered": "True"
+   }
+  },
+  {
+   "id": "test_render_with_possible_json_value_json_path[item_double_quotes]#1",
+   "test": "test_render_with_possible_json_value_json_path[item_double_quotes]",
+   "op": "render_with_possible_json_value",
+   "template": "{{ value_json[\"temp\"] }}",
+   "is_static": false,
+   "variables": null,
+   "args": {
+    "parse_result": false
+   },
+   "fixture": "f2",
+   "value": "{\"temp\": null}",
+   "outcome": {
+    "result": "None",
+    "result_type": "str",
+    "rendered": "None"
+   }
+  },
+  {
+   "id": "test_render_with_possible_json_value_json_path[item_named_like_dict_attribute]#1",
+   "test": "test_render_with_possible_json_value_json_path[item_named_like_dict_attribute]",
+   "op": "render_with_possible_json_value",
+   "template": "{{ value_json['items'] }}",
+   "is_static": false,
+   "variables": null,
+   "args": {
+    "parse_result": false
+   },
+   "fixture": "f2",
+   "value": "{\"items\": 5}",
+   "outcome": {
+    "result": "5",
+    "result_type": "str",
+    "rendered": "5"
+   }
+  },
+  {
+   "id": "test_render_with_possible_json_value_json_path[nested_key]#1",
+   "test": "test_render_with_possible_json_value_json_path[nested_key]",
+   "op": "render_with_possible_json_value",
+   "template": "{{ value_json.ENERGY['Power'] }}",
+   "is_static": false,
+   "variables": null,
+   "args": {
+    "parse_result": true
+   },
+   "fixture": "f2",
+   "value": "{\"ENERGY\": {\"Power\": 12}}",
+   "outcome": {
+    "result": 12,
+    "result_type": "int",
+    "rendered": "12"
+   }
+  },
+  {
+   "id": "test_render_with_possible_json_value_json_path[container]#1",
+   "test": "test_render_with_possible_json_value_json_path[container]",
+   "op": "render_with_possible_json_value",
+   "template": "{{ value_json.nested }}",
+   "is_static": false,
+   "variables": null,
+   "args": {
+    "parse_result": false
+   },
+   "fixture": "f2",
+   "value": "{\"nested\": {\"a\": [1, \"x\"]}}",
+   "outcome": {
+    "result": "{'a': [1, 'x']}",
+    "result_type": "str",
+    "rendered": "{'a': [1, 'x']}"
+   }
+  },
+  {
+   "id": "test_render_with_possible_json_value_json_path[value_json_argument]#1",
+   "test": "test_render_with_possible_json_value_json_path[value_json_argument]",
+   "op": "render_with_possible_json_value",
+   "template": "{{ value_json.temp }}",
+   "is_static": false,
+   "variables": null,
+   "args": {
+    "parse_result": false
+   },
+   "fixture": "f2",
+   "value": "raw",
+   "value_json": {
+    "temp": {
+     "$t": "float",
+     "v": 21.5
+    }
+   },
+   "outcome": {
+    "result": "21.5",
+    "result_type": "str",
+    "rendered": "21.5"
+   }
+  },
+  {
+   "id": "test_render_with_possible_json_value_json_path[guarded]#1",
+   "test": "test_render_with_possible_json_value_json_path[guarded]",
+   "op": "render_with_possible_json_value",
+   "template": "{% if \"battery\" in value_json %}{{ value_json[\"battery\"] }}{% endif %}",
+   "is_static": false,
+   "variables": null,
+   "args": {
+    "parse_result": true
+   },
+   "fixture": "f2",
+   "value": "{\"battery\": 87}",
+   "outcome": {
+    "result": 87,
+    "result_type": "int",
+    "rendered": "87"
+   }
+  },
+  {
+   "id": "test_render_with_possible_json_value_json_path[guarded_missing_key]#1",
+   "test": "test_render_with_possible_json_value_json_path[guarded_missing_key]",
+   "op": "render_with_possible_json_value",
+   "template": "{% if \"battery\" in value_json %}{{ value_json[\"battery\"] }}{% endif %}",
+   "is_static": false,
+   "variables": null,
+   "args": {
+    "parse_result": false
+   },
+   "fixture": "f2",
+   "value": "{\"linkquality\": 120}",
+   "outcome": {
+    "result": "",
+    "result_type": "str",
+    "rendered": ""
+   }
+  },
+  {
+   "id": "test_render_with_possible_json_value_json_path[guarded_single_quotes_whitespace_control]#1",
+   "test": "test_render_with_possible_json_value_json_path[guarded_single_quotes_whitespace_control]",
+   "op": "render_with_possible_json_value",
+   "template": "{%- if 'temp' in value_json -%}{{ value_json.temp }}{%- endif -%}",
+   "is_static": false,
+   "variables": null,
+   "args": {
+    "parse_result": false
+   },
+   "fixture": "f2",
+   "value": "{\"temp\": 21.5}",
+   "outcome": {
+    "result": "21.5",
+    "result_type": "str",
+    "rendered": "21.5"
+   }
+  },
+  {
+   "id": "test_render_with_possible_json_value_json_path[guarded_nested_key]#1",
+   "test": "test_render_with_possible_json_value_json_path[guarded_nested_key]",
+   "op": "render_with_possible_json_value",
+   "template": "{% if \"ENERGY\" in value_json %}{{ value_json.ENERGY.Power }}{% endif %}",
+   "is_static": false,
+   "variables": null,
+   "args": {
+    "parse_result": false
+   },
+   "fixture": "f2",
+   "value": "{\"ENERGY\": {\"Power\": 12}}",
+   "outcome": {
+    "result": "12",
+    "result_type": "str",
+    "rendered": "12"
+   }
+  },
+  {
+   "id": "test_render_with_possible_json_value_json_path[guarded_value_json_argument]#1",
+   "test": "test_render_with_possible_json_value_json_path[guarded_value_json_argument]",
+   "op": "render_with_possible_json_value",
+   "template": "{% if \"battery\" in value_json %}{{ value_json[\"battery\"] }}{% endif %}",
+   "is_static": false,
+   "variables": null,
+   "args": {
+    "parse_result": false
+   },
+   "fixture": "f2",
+   "value": "raw",
+   "value_json": {
+    "battery": 87
+   },
+   "outcome": {
+    "result": "87",
+    "result_type": "str",
+    "rendered": "87"
+   }
+  },
+  {
+   "id": "test_render_with_possible_json_value_json_path[guarded_missing_key_parse_result]#1",
+   "test": "test_render_with_possible_json_value_json_path[guarded_missing_key_parse_result]",
+   "op": "render_with_possible_json_value",
+   "template": "{% if \"battery\" in value_json %}{{ value_json[\"battery\"] }}{% endif %}",
+   "is_static": false,
+   "variables": null,
+   "args": {
+    "parse_result": true
+   },
+   "fixture": "f2",
+   "value": "{\"linkquality\": 120}",
+   "outcome": {
+    "result": "",
+    "result_type": "str",
+    "rendered": ""
+   }
+  },
+  {
+   "id": "test_render_with_possible_json_value_json_path[guarded_empty_single_quoted_key]#1",
+   "test": "test_render_with_possible_json_value_json_path[guarded_empty_single_quoted_key]",
+   "op": "render_with_possible_json_value",
+   "template": "{% if '' in value_json %}{{ value_json[''] }}{% endif %}",
+   "is_static": false,
+   "variables": null,
+   "args": {
+    "parse_result": false
+   },
+   "fixture": "f2",
+   "value": "{\"\": 1}",
+   "outcome": {
+    "result": "1",
+    "result_type": "str",
+    "rendered": "1"
+   }
+  },
+  {
+   "id": "test_render_with_possible_json_value_json_path_legacy_templates#1",
+   "test": "test_render_with_possible_json_value_json_path_legacy_templates",
+   "op": "render_with_possible_json_value",
+   "template": "{{ value_json.temp }}",
+   "is_static": false,
+   "variables": null,
+   "args": {
+    "parse_result": true
+   },
+   "fixture": "f5",
+   "value": "{\"temp\": 21.5}",
+   "outcome": {
+    "result": "21.5",
+    "result_type": "str",
+    "rendered": "21.5"
+   }
+  },
+  {
+   "id": "test_render_with_possible_json_value_json_path_fallback[missing_key]#1",
+   "test": "test_render_with_possible_json_value_json_path_fallback[missing_key]",
+   "op": "render_with_possible_json_value",
+   "template": "{{ value_json.goodbye }}",
+   "is_static": false,
+   "variables": null,
+   "args": {
+    "parse_result": false
+   },
+   "fixture": "f2",
+   "value": "{\"hello\": 1}",
+   "logs": [
+    {
+     "level": "WARNING",
+     "logger": "homeassistant.helpers.template",
+     "message": "Template variable warning: 'dict object' has no attribute 'goodbye' when rendering '{{ value_json.goodbye }}'"
+    }
+   ],
+   "outcome": {
+    "result": "",
+    "result_type": "str",
+    "rendered": ""
+   }
+  },
+  {
+   "id": "test_render_with_possible_json_value_json_path_fallback[nested_missing_key]#1",
+   "test": "test_render_with_possible_json_value_json_path_fallback[nested_missing_key]",
+   "op": "render_with_possible_json_value",
+   "template": "{{ value_json.a.b }}",
+   "is_static": false,
+   "variables": null,
+   "args": {
+    "parse_result": false
+   },
+   "fixture": "f2",
+   "value": "{\"a\": {}}",
+   "logs": [
+    {
+     "level": "WARNING",
+     "logger": "homeassistant.helpers.template",
+     "message": "Template variable warning: 'dict object' has no attribute 'b' when rendering '{{ value_json.a.b }}'"
+    }
+   ],
+   "outcome": {
+    "result": "",
+    "result_type": "str",
+    "rendered": ""
+   }
+  },
+  {
+   "id": "test_render_with_possible_json_value_json_path_fallback[nested_not_a_dict]#1",
+   "test": "test_render_with_possible_json_value_json_path_fallback[nested_not_a_dict]",
+   "op": "render_with_possible_json_value",
+   "template": "{{ value_json.a.b }}",
+   "is_static": false,
+   "variables": null,
+   "args": {
+    "parse_result": false
+   },
+   "fixture": "f2",
+   "value": "{\"a\": 1}",
+   "logs": [
+    {
+     "level": "WARNING",
+     "logger": "homeassistant.helpers.template",
+     "message": "Template variable warning: 'int object' has no attribute 'b' when rendering '{{ value_json.a.b }}'"
+    }
+   ],
+   "outcome": {
+    "result": "",
+    "result_type": "str",
+    "rendered": ""
+   }
+  },
+  {
+   "id": "test_render_with_possible_json_value_json_path_fallback[not_a_dict]#1",
+   "test": "test_render_with_possible_json_value_json_path_fallback[not_a_dict]",
+   "op": "render_with_possible_json_value",
+   "template": "{{ value_json.hello }}",
+   "is_static": false,
+   "variables": null,
+   "args": {
+    "parse_result": false
+   },
+   "fixture": "f2",
+   "value": "[1, 2]",
+   "logs": [
+    {
+     "level": "WARNING",
+     "logger": "homeassistant.helpers.template",
+     "message": "Template variable warning: 'list object' has no attribute 'hello' when rendering '{{ value_json.hello }}'"
+    }
+   ],
+   "outcome": {
+    "result": "",
+    "result_type": "str",
+    "rendered": ""
+   }
+  },
+  {
+   "id": "test_render_with_possible_json_value_json_path_fallback[not_json]#1",
+   "test": "test_render_with_possible_json_value_json_path_fallback[not_json]",
+   "op": "render_with_possible_json_value",
+   "template": "{{ value_json.hello }}",
+   "is_static": false,
+   "variables": null,
+   "args": {
+    "parse_result": false
+   },
+   "fixture": "f2",
+   "value": "not json",
+   "logs": [
+    {
+     "level": "ERROR",
+     "logger": "homeassistant.helpers.template",
+     "message": "Template variable error: 'value_json' is undefined when rendering '{{ value_json.hello }}'"
+    },
+    {
+     "level": "ERROR",
+     "logger": "homeassistant.helpers.template",
+     "message": "Error parsing value: 'value_json' is undefined (value: not json, template: {{ value_json.hello }})"
+    }
+   ],
+   "outcome": {
+    "result": "not json",
+    "result_type": "str",
+    "rendered": "not json"
+   }
+  },
+  {
+   "id": "test_render_with_possible_json_value_json_path_fallback[value_json_undefined]#1",
+   "test": "test_render_with_possible_json_value_json_path_fallback[value_json_undefined]",
+   "op": "render_with_possible_json_value",
+   "template": "{{ value_json.temp }}",
+   "is_static": false,
+   "variables": null,
+   "args": {
+    "parse_result": false
+   },
+   "fixture": "f2",
+   "value": "raw",
+   "value_json": {
+    "$t": "sentinel",
+    "name": "Undefined"
+   },
+   "logs": [
+    {
+     "level": "ERROR",
+     "logger": "homeassistant.helpers.template",
+     "message": "Template variable error: 'value_json' is undefined when rendering '{{ value_json.temp }}'"
+    },
+    {
+     "level": "ERROR",
+     "logger": "homeassistant.helpers.template",
+     "message": "Error parsing value: 'value_json' is undefined (value: raw, template: {{ value_json.temp }})"
+    }
+   ],
+   "outcome": {
+    "result": "raw",
+    "result_type": "str",
+    "rendered": "raw"
+   }
+  },
+  {
+   "id": "test_render_with_possible_json_value_json_path_fallback[filter]#1",
+   "test": "test_render_with_possible_json_value_json_path_fallback[filter]",
+   "op": "render_with_possible_json_value",
+   "template": "{{ value_json.hello | int }}",
+   "is_static": false,
+   "variables": null,
+   "args": {
+    "parse_result": false
+   },
+   "fixture": "f2",
+   "value": "{\"hello\": \"1\"}",
+   "outcome": {
+    "result": "1",
+    "result_type": "str",
+    "rendered": "1"
+   }
+  },
+  {
+   "id": "test_render_with_possible_json_value_json_path_fallback[carriage_return_in_key]#1",
+   "test": "test_render_with_possible_json_value_json_path_fallback[carriage_return_in_key]",
+   "op": "render_with_possible_json_value",
+   "template": "{{ value_json['a\rb'] }}",
+   "is_static": false,
+   "variables": null,
+   "args": {
+    "parse_result": false
+   },
+   "fixture": "f2",
+   "value": "{\"a\\rb\": 1, \"a\\nb\": 2}",
+   "outcome": {
+    "result": "2",
+    "result_type": "str",
+    "rendered": "2"
+   }
+  },
+  {
+   "id": "test_render_with_possible_json_value_json_path_fallback[crlf_in_key]#1",
+   "test": "test_render_with_possible_json_value_json_path_fallback[crlf_in_key]",
+   "op": "render_with_possible_json_value",
+   "template": "{{ value_json['a\r\nb'] }}",
+   "is_static": false,
+   "variables": null,
+   "args": {
+    "parse_result": false
+   },
+   "fixture": "f2",
+   "value": "{\"a\\r\\nb\": 1, \"a\\nb\": 2}",
+   "outcome": {
+    "result": "2",
+    "result_type": "str",
+    "rendered": "2"
+   }
+  },
+  {
+   "id": "test_render_with_possible_json_value_json_path_fallback[backslash_escape_in_key]#1",
+   "test": "test_render_with_possible_json_value_json_path_fallback[backslash_escape_in_key]",
+   "op": "render_with_possible_json_value",
+   "template": "{{ value_json['a\\nb'] }}",
+   "is_static": false,
+   "variables": null,
+   "args": {
+    "parse_result": false
+   },
+   "fixture": "f2",
+   "value": "{\"a\\\\nb\": 1, \"a\\nb\": 2}",
+   "outcome": {
+    "result": "2",
+    "result_type": "str",
+    "rendered": "2"
+   }
+  },
+  {
+   "id": "test_render_with_possible_json_value_json_path_fallback[cyclic_value]#1",
+   "test": "test_render_with_possible_json_value_json_path_fallback[cyclic_value]",
+   "op": "render_with_possible_json_value",
+   "template": "{{ value_json.a }}",
+   "is_static": false,
+   "variables": null,
+   "args": {
+    "parse_result": false
+   },
+   "fixture": "f2",
+   "value": "raw",
+   "error_value": "fallback",
+   "value_json": {
+    "a": [
+     [
+      [
+       [
+        [
+         [
+          [
+           [
+            [
+             [
+              [
+               [
+                [
+                 [
+                  [
+                   [
+                    [
+                     [
+                      [
+                       [
+                        [
+                         [
+                          [
+                           [
+                            [
+                             [
+                              [
+                               [
+                                [
+                                 [
+                                  [
+                                   [
+                                    [
+                                     [
+                                      [
+                                       [
+                                        [
+                                         [
+                                          [
+                                           [
+                                            {
+                                             "$t": "object",
+                                             "class": "list",
+                                             "repr": "<too deep>"
+                                            }
+                                           ]
+                                          ]
+                                         ]
+                                        ]
+                                       ]
+                                      ]
+                                     ]
+                                    ]
+                                   ]
+                                  ]
+                                 ]
+                                ]
+                               ]
+                              ]
+                             ]
+                            ]
+                           ]
+                          ]
+                         ]
+                        ]
+                       ]
+                      ]
+                     ]
+                    ]
+                   ]
+                  ]
+                 ]
+                ]
+               ]
+              ]
+             ]
+            ]
+           ]
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   "hints": [
+    "opaque_values"
+   ],
+   "outcome": {
+    "result": "fallback",
+    "result_type": "str",
+    "rendered": "fallback"
+   }
+  },
+  {
+   "id": "test_render_with_possible_json_value_json_path_fallback[strict_undefined_value_error_value]#1",
+   "test": "test_render_with_possible_json_value_json_path_fallback[strict_undefined_value_error_value]",
+   "op": "render_with_possible_json_value",
+   "template": "{{ value_json.a }}",
+   "is_static": false,
+   "variables": null,
+   "args": {
+    "parse_result": false
+   },
+   "fixture": "f2",
+   "value": "raw",
+   "error_value": "fallback",
+   "value_json": {
+    "a": {
+     "$t": "undefined",
+     "class": "StrictUndefined",
+     "name": "a"
+    }
+   },
+   "outcome": {
+    "result": "fallback",
+    "result_type": "str",
+    "rendered": "fallback"
+   }
+  },
+  {
+   "id": "test_render_with_possible_json_value_json_path_fallback[strict_undefined_value]#1",
+   "test": "test_render_with_possible_json_value_json_path_fallback[strict_undefined_value]",
+   "op": "render_with_possible_json_value",
+   "template": "{{ value_json.a }}",
+   "is_static": false,
+   "variables": null,
+   "args": {
+    "parse_result": false
+   },
+   "fixture": "f2",
+   "value": "raw",
+   "value_json": {
+    "a": {
+     "$t": "undefined",
+     "class": "StrictUndefined",
+     "name": "a"
+    }
+   },
+   "logs": [
+    {
+     "level": "ERROR",
+     "logger": "homeassistant.helpers.template",
+     "message": "Error parsing value: 'a' is undefined (value: raw, template: {{ value_json.a }})"
+    }
+   ],
+   "outcome": {
+    "result": "raw",
+    "result_type": "str",
+    "rendered": "raw"
+   }
+  },
+  {
+   "id": "test_render_with_possible_json_value_json_path_fallback[guarded_string_payload]#1",
+   "test": "test_render_with_possible_json_value_json_path_fallback[guarded_string_payload]",
+   "op": "render_with_possible_json_value",
+   "template": "{% if \"battery\" in value_json %}{{ value_json[\"battery\"] }}{% endif %}",
+   "is_static": false,
+   "variables": null,
+   "args": {
+    "parse_result": false
+   },
+   "fixture": "f2",
+   "value": "\"battery low\"",
+   "logs": [
+    {
+     "level": "WARNING",
+     "logger": "homeassistant.helpers.template",
+     "message": "Template variable warning: 'str object' has no attribute 'battery' when rendering '{% if \"battery\" in value_json %}{{ value_json[\"battery\"] }}{% endif %}'"
+    }
+   ],
+   "outcome": {
+    "result": "",
+    "result_type": "str",
+    "rendered": ""
+   }
+  },
+  {
+   "id": "test_render_with_possible_json_value_json_path_fallback[guarded_list_payload]#1",
+   "test": "test_render_with_possible_json_value_json_path_fallback[guarded_list_payload]",
+   "op": "render_with_possible_json_value",
+   "template": "{% if \"battery\" in value_json %}{{ value_json[\"battery\"] }}{% endif %}",
+   "is_static": false,
+   "variables": null,
+   "args": {
+    "parse_result": false
+   },
+   "fixture": "f2",
+   "value": "[\"battery\"]",
+   "logs": [
+    {
+     "level": "WARNING",
+     "logger": "homeassistant.helpers.template",
+     "message": "Template variable warning: 'list object' has no attribute 'battery' when rendering '{% if \"battery\" in value_json %}{{ value_json[\"battery\"] }}{% endif %}'"
+    }
+   ],
+   "outcome": {
+    "result": "",
+    "result_type": "str",
+    "rendered": ""
+   }
+  },
+  {
+   "id": "test_render_with_possible_json_value_json_path_fallback[guarded_other_key]#1",
+   "test": "test_render_with_possible_json_value_json_path_fallback[guarded_other_key]",
+   "op": "render_with_possible_json_value",
+   "template": "{% if \"a\" in value_json %}{{ value_json[\"b\"] }}{% endif %}",
+   "is_static": false,
+   "variables": null,
+   "args": {
+    "parse_result": false
+   },
+   "fixture": "f2",
+   "value": "{\"b\": 1}",
+   "outcome": {
+    "result": "",
+    "result_type": "str",
+    "rendered": ""
+   }
+  },
+  {
+   "id": "test_render_with_possible_json_value_json_path_fallback[guarded_nested_missing_key]#1",
+   "test": "test_render_with_possible_json_value_json_path_fallback[guarded_nested_missing_key]",
+   "op": "render_with_possible_json_value",
+   "template": "{% if \"a\" in value_json %}{{ value_json.a.b }}{% endif %}",
+   "is_static": false,
+   "variables": null,
+   "args": {
+    "parse_result": false
+   },
+   "fixture": "f2",
+   "value": "{\"a\": {}}",
+   "logs": [
+    {
+     "level": "WARNING",
+     "logger": "homeassistant.helpers.template",
+     "message": "Template variable warning: 'dict object' has no attribute 'b' when rendering '{% if \"a\" in value_json %}{{ value_json.a.b }}{% endif %}'"
+    }
+   ],
+   "outcome": {
+    "result": "",
+    "result_type": "str",
+    "rendered": ""
+   }
+  },
+  {
+   "id": "test_render_with_possible_json_value_json_path_fallback[guarded_with_text]#1",
+   "test": "test_render_with_possible_json_value_json_path_fallback[guarded_with_text]",
+   "op": "render_with_possible_json_value",
+   "template": "{% if \"a\" in value_json %}x{{ value_json.a }}{% endif %}",
+   "is_static": false,
+   "variables": null,
+   "args": {
+    "parse_result": false
+   },
+   "fixture": "f2",
+   "value": "{\"a\": 1}",
+   "outcome": {
+    "result": "x1",
+    "result_type": "str",
+    "rendered": "x1"
+   }
+  },
+  {
+   "id": "test_render_with_possible_json_value_json_path_fallback[dict_subclass]#1",
+   "test": "test_render_with_possible_json_value_json_path_fallback[dict_subclass]",
+   "op": "render_with_possible_json_value",
+   "template": "{{ value_json.temp }}",
+   "is_static": false,
+   "variables": null,
+   "args": {
+    "parse_result": false
+   },
+   "fixture": "f2",
+   "value": "raw",
+   "value_json": {
+    "temp": 1
+   },
+   "outcome": {
+    "result": "1",
+    "result_type": "str",
+    "rendered": "1"
+   }
+  },
+  {
+   "id": "test_render_with_possible_json_value_json_path_fallback[guarded_dict_subclass]#1",
+   "test": "test_render_with_possible_json_value_json_path_fallback[guarded_dict_subclass]",
+   "op": "render_with_possible_json_value",
+   "template": "{% if \"battery\" in value_json %}{{ value_json[\"battery\"] }}{% endif %}",
+   "is_static": false,
+   "variables": null,
+   "args": {
+    "parse_result": false
+   },
+   "fixture": "f2",
+   "value": "raw",
+   "value_json": {
+    "linkquality": 120
+   },
+   "outcome": {
+    "result": "",
+    "result_type": "str",
+    "rendered": ""
+   }
+  },
+  {
+   "id": "test_render_with_possible_json_value_json_path_dict_attribute[first_key]#1",
+   "test": "test_render_with_possible_json_value_json_path_dict_attribute[first_key]",
+   "op": "render_with_possible_json_value",
+   "template": "{{ value_json.items }}",
+   "is_static": false,
+   "variables": null,
+   "args": {
+    "parse_result": false
+   },
+   "fixture": "f2",
+   "value": "{\"items\": 1}",
+   "outcome": {
+    "result": "<built-in method items of dict object at 0x7fa95eff2540>",
+    "result_type": "str",
+    "rendered": "<built-in method items of dict object at 0x7fa95eff2540>"
+   }
+  },
+  {
+   "id": "test_render_with_possible_json_value_json_path_dict_attribute[nested_key]#1",
+   "test": "test_render_with_possible_json_value_json_path_dict_attribute[nested_key]",
+   "op": "render_with_possible_json_value",
+   "template": "{{ value_json.a.items }}",
+   "is_static": false,
+   "variables": null,
+   "args": {
+    "parse_result": false
+   },
+   "fixture": "f2",
+   "value": "{\"a\": {\"items\": 1}}",
+   "outcome": {
+    "result": "<built-in method items of dict object at 0x7fa95f220600>",
+    "result_type": "str",
+    "rendered": "<built-in method items of dict object at 0x7fa95f220600>"
+   }
+  },
+  {
    "id": "test_timedelta#1",
    "test": "test_timedelta",
    "op": "render",
@@ -2999,7 +3949,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f5",
+   "fixture": "f6",
    "hints": [
     "mock:is_safe_callable"
    ],
@@ -3022,7 +3972,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f5",
+   "fixture": "f6",
    "hints": [
     "mock:is_safe_callable"
    ],
@@ -3045,7 +3995,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f5",
+   "fixture": "f6",
    "hints": [
     "mock:is_safe_callable"
    ],
@@ -3068,7 +4018,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f5",
+   "fixture": "f6",
    "hints": [
     "mock:is_safe_callable"
    ],
@@ -3091,7 +4041,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f5",
+   "fixture": "f6",
    "hints": [
     "mock:is_safe_callable"
    ],
@@ -3114,7 +4064,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f5",
+   "fixture": "f6",
    "hints": [
     "mock:is_safe_callable"
    ],
@@ -3137,7 +4087,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f5",
+   "fixture": "f6",
    "hints": [
     "mock:is_safe_callable"
    ],
@@ -3160,7 +4110,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f6",
+   "fixture": "f7",
    "render_info": {
     "all_states": false,
     "all_states_lifecycle": false,
@@ -3193,7 +4143,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f6",
+   "fixture": "f7",
    "render_info": {
     "all_states": false,
     "all_states_lifecycle": false,
@@ -3228,7 +4178,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f7",
+   "fixture": "f8",
    "render_info": {
     "all_states": false,
     "all_states_lifecycle": false,
@@ -3270,7 +4220,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f8",
+   "fixture": "f9",
    "render_info": {
     "all_states": false,
     "all_states_lifecycle": false,
@@ -3305,7 +4255,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f9",
+   "fixture": "f10",
    "render_info": {
     "all_states": true,
     "all_states_lifecycle": false,
@@ -3338,7 +4288,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f10",
+   "fixture": "f11",
    "render_info": {
     "all_states": true,
     "all_states_lifecycle": false,
@@ -3371,7 +4321,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f11",
+   "fixture": "f12",
    "render_info": {
     "all_states": false,
     "all_states_lifecycle": false,
@@ -3406,7 +4356,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f12",
+   "fixture": "f13",
    "render_info": {
     "all_states": false,
     "all_states_lifecycle": false,
@@ -3471,7 +4421,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f13",
+   "fixture": "f14",
    "render_info": {
     "all_states": false,
     "all_states_lifecycle": false,
@@ -3504,7 +4454,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f14",
+   "fixture": "f15",
    "render_info": {
     "all_states": false,
     "all_states_lifecycle": false,
@@ -3537,7 +4487,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f15",
+   "fixture": "f16",
    "outcome": {
     "result": "a value",
     "result_type": "str",
@@ -3557,7 +4507,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f16",
+   "fixture": "f17",
    "outcome": {
     "result": "another value",
     "result_type": "str",
@@ -3577,7 +4527,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f17",
+   "fixture": "f18",
    "outcome": {
     "result": 23,
     "result_type": "int",
@@ -3597,7 +4547,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f17",
+   "fixture": "f18",
    "outcome": {
     "result": 23,
     "result_type": "int",
@@ -3617,7 +4567,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f18",
+   "fixture": "f19",
    "outcome": {
     "result": {
      "$t": "float",
@@ -3640,7 +4590,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f18",
+   "fixture": "f19",
    "outcome": {
     "result": {
      "$t": "float",
@@ -3663,7 +4613,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f17",
+   "fixture": "f18",
    "outcome": {
     "result": "23 beers",
     "result_type": "str",
@@ -3683,7 +4633,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f17",
+   "fixture": "f18",
    "outcome": {
     "result": "23 beers",
     "result_type": "str",
@@ -3703,7 +4653,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f18",
+   "fixture": "f19",
    "outcome": {
     "result": "23.015 beers",
     "result_type": "str",
@@ -3723,7 +4673,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f18",
+   "fixture": "f19",
    "outcome": {
     "result": "23.015 beers",
     "result_type": "str",
@@ -3743,7 +4693,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f17",
+   "fixture": "f18",
    "outcome": {
     "result": {
      "$t": "float",
@@ -3766,7 +4716,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f17",
+   "fixture": "f18",
    "outcome": {
     "result": 23,
     "result_type": "int",
@@ -3786,7 +4736,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f18",
+   "fixture": "f19",
    "outcome": {
     "result": {
      "$t": "float",
@@ -3809,7 +4759,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f18",
+   "fixture": "f19",
    "outcome": {
     "result": {
      "$t": "float",
@@ -3832,7 +4782,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f17",
+   "fixture": "f18",
    "outcome": {
     "result": "23.00 beers",
     "result_type": "str",
@@ -3852,7 +4802,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f17",
+   "fixture": "f18",
    "outcome": {
     "result": "23 beers",
     "result_type": "str",
@@ -3872,7 +4822,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f18",
+   "fixture": "f19",
    "outcome": {
     "result": "23.02 beers",
     "result_type": "str",
@@ -3892,7 +4842,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f18",
+   "fixture": "f19",
    "outcome": {
     "result": "23.015 beers",
     "result_type": "str",
@@ -4091,7 +5041,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f19",
+   "fixture": "f20",
    "outcome": {
     "result": "The temperature is 25 °C.\n\nThe sun will rise at 2022-05-11T20:00:08.503651-07:00.\n\nFor loop example getting 3 entity values:\n\nThe sun is above, the sensor0 is on and the sensor1 is on.",
     "result_type": "str",
@@ -4111,7 +5061,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f20",
+   "fixture": "f21",
    "render_info": {
     "all_states": false,
     "all_states_lifecycle": true,
@@ -4139,7 +5089,7 @@
     "limited": false,
     "strict": false
    },
-   "fixture": "f21",
+   "fixture": "f22",
    "hints": [
     "unfrozen_time"
    ],
@@ -4158,7 +5108,7 @@
     "limited": false,
     "strict": false
    },
-   "fixture": "f21",
+   "fixture": "f22",
    "hints": [
     "unfrozen_time"
    ],
@@ -4177,7 +5127,7 @@
     "limited": false,
     "strict": false
    },
-   "fixture": "f21",
+   "fixture": "f22",
    "hints": [
     "unfrozen_time"
    ],
@@ -4196,7 +5146,7 @@
     "limited": false,
     "strict": false
    },
-   "fixture": "f22",
+   "fixture": "f23",
    "hints": [
     "unfrozen_time"
    ],
@@ -4217,7 +5167,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f23",
+   "fixture": "f24",
    "render_info": {
     "all_states": false,
     "all_states_lifecycle": false,
@@ -4368,7 +5318,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f24",
+   "fixture": "f25",
    "outcome": {
     "result": "12",
     "result_type": "str",
@@ -4388,7 +5338,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f24",
+   "fixture": "f25",
    "outcome": {
     "result": "False",
     "result_type": "str",
@@ -4408,7 +5358,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f24",
+   "fixture": "f25",
    "outcome": {
     "result": "[1, 2, 3]",
     "result_type": "str",
@@ -7125,7 +8075,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f25",
+   "fixture": "f26",
    "outcome": {
     "result": {
      "red": "rainbow",
@@ -7614,7 +8564,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f26",
+   "fixture": "f27",
    "render_info": {
     "all_states": false,
     "all_states_lifecycle": false,

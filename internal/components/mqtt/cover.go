@@ -6,6 +6,7 @@ import (
 	"context"
 	"fmt"
 	"math"
+	"slices"
 
 	"github.com/gonzalop/hago/internal/color"
 	"github.com/gonzalop/hago/internal/components/cover"
@@ -131,8 +132,32 @@ func fromPercentage(r [2]float64, pct int64) int64 {
 func (c *mqttCover) setupFromConfig(conf *pyval.Dict) {
 	c.posRange = [2]float64{float64(cfgInt(conf, "position_closed") + 1), float64(cfgInt(conf, "position_open"))}
 	c.tiltRange = [2]float64{float64(cfgInt(conf, "tilt_min") + 1), float64(cfgInt(conf, "tilt_max"))}
-	c.tiltClosedPct = toPercentage(c.tiltRange, float64(cfgInt(conf, "tilt_closed_value")))
-	c.tiltOpenPct = toPercentage(c.tiltRange, float64(cfgInt(conf, "tilt_opened_value")))
+	c.tiltClosedPct = min(max(toPercentage(c.tiltRange, float64(cfgInt(conf, "tilt_closed_value"))), 0), 100)
+	c.tiltOpenPct = min(max(toPercentage(c.tiltRange, float64(cfgInt(conf, "tilt_opened_value"))), 0), 100)
+	// shortcut: MQTT cover open_tilt_position/closed_tilt_positions/tilt_start_angle/tilt_end_angle config options are not yet supported; legacy tilt_opened_value/tilt_closed_value are mapped to capability attributes.
+	closedAtEnd := c.tiltClosedPct == 0 || c.tiltClosedPct == 100
+	var closedPositions []int64
+	if closedAtEnd {
+		closedPositions = []int64{c.tiltClosedPct}
+	} else if c.tiltOpenPct == 0 {
+		closedPositions = []int64{100}
+	} else {
+		closedPositions = []int64{0}
+	}
+	consistent := !slices.Contains(closedPositions, c.tiltOpenPct)
+	if consistent {
+		openPos := c.tiltOpenPct
+		c.AttrOpenTiltPosition = &openPos
+	} else {
+		c.AttrOpenTiltPosition = nil
+	}
+	if consistent && closedAtEnd {
+		c.AttrClosedTiltPositions = closedPositions
+	} else {
+		c.AttrClosedTiltPositions = nil
+	}
+	c.AttrTiltStartAngle = nil
+	c.AttrTiltEndAngle = nil
 	set, get := hasKey(conf, "set_position_topic"), hasKey(conf, "position_topic")
 	cmd, state := hasKey(conf, "command_topic"), hasKey(conf, "state_topic")
 	tiltCmd, tiltStatus := hasKey(conf, "tilt_command_topic"), hasKey(conf, "tilt_status_topic")

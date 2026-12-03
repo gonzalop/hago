@@ -77,12 +77,6 @@ var sensorDescKeyUnitMap = map[sensorDescUnitKey]sensorDesc{
 	{"co2", "ppm"}: {
 		key: "co2", deviceClass: "carbon_dioxide", stateClass: "measurement", nativeUnit: "ppm",
 	},
-	{"humidity", "%"}: {
-		key: "humidity", deviceClass: "humidity", stateClass: "measurement", nativeUnit: "%",
-	},
-	{"illuminance", "lx"}: {
-		key: "illuminance", deviceClass: "illuminance", stateClass: "measurement", nativeUnit: "lx",
-	},
 	{"pressure", "kPa"}: {
 		key: "pressure", deviceClass: "pressure", stateClass: "measurement", nativeUnit: "kPa",
 	},
@@ -135,7 +129,6 @@ var sensorDescKeyMap = map[string]sensorDesc{
 	},
 	"measurement":      {key: "measurement", stateClass: "measurement"},
 	"total_increasing": {key: "total_increasing", stateClass: "total_increasing"},
-	"uv_index":         {key: "uv_index", stateClass: "measurement", nativeUnit: "UV index"},
 }
 
 func resolveSensorDesc(data NumericSensorData) sensorDesc {

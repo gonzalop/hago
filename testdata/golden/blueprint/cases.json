@@ -2097,7 +2097,17 @@
      },
      "status": 400,
      "body": {
-      "message": "Message malformed: Failed to load blueprint: Unable to find local/missing.yaml"
+      "message": "Message malformed: Failed to load blueprint: Unable to find local/missing.yaml",
+      "errors": [
+       {
+        "message": "Failed to load blueprint: Unable to find local/missing.yaml",
+        "path": [],
+        "code": null,
+        "translation_key": null,
+        "translation_domain": null,
+        "translation_placeholders": {}
+       }
+      ]
      },
      "logs": [],
      "events": [],

@@ -468,55 +468,9 @@ func Humanize(data any, err *schema.Invalid) string {
 	if len(err.Errors) == 1 {
 		err = err.Errors[0]
 	}
-	offending := pyval.Repr(nestedGet(data, err.Path))
+	offending := pyval.Repr(schema.NestedGet(data, err.Path))
 	if len(offending) > 500 {
 		offending = offending[:497] + "..."
 	}
 	return err.Error() + ". Got " + offending
-}
-
-func nestedGet(data any, path []any) any {
-	for _, p := range path {
-		switch d := data.(type) {
-		case *pyval.Dict:
-			// A group is probatio's VirtualPathComponent: a str of the
-			// group's name (shown as <name>), looked up as such.
-			if g, isGroup := p.(schema.Group); isGroup {
-				p = string(g)
-			}
-			v, ok := d.Get(p)
-			if !ok {
-				return nil
-			}
-			data = v
-		case *pyval.List:
-			i, ok := p.(int)
-			if i64, is64 := p.(int64); is64 {
-				i, ok = int(i64), true
-			}
-			if !ok || i < -len(d.Items) || i >= len(d.Items) {
-				return nil
-			}
-			if i < 0 {
-				i += len(d.Items)
-			}
-			data = d.Items[i]
-		case string:
-			i, ok := p.(int)
-			if i64, is64 := p.(int64); is64 {
-				i, ok = int(i64), true
-			}
-			rs := []rune(d)
-			if !ok || i < -len(rs) || i >= len(rs) {
-				return nil
-			}
-			if i < 0 {
-				i += len(rs)
-			}
-			data = string(rs[i])
-		default:
-			return nil
-		}
-	}
-	return data
 }

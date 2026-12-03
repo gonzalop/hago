@@ -11,9 +11,11 @@ import (
 	"net/http"
 	"os"
 	"path/filepath"
+	"sort"
 	"sync"
 
 	"github.com/gonzalop/hago/internal/auth"
+	"github.com/gonzalop/hago/internal/automation/script"
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/hayaml"
 	"github.com/gonzalop/hago/internal/httpapi"
@@ -39,6 +41,9 @@ type View struct {
 	// (EditIdBasedConfigView); otherwise a dict by key
 	// (EditKeyBasedConfigView).
 	IDBased bool
+	// StructuredErrors includes an "errors" list in HTTP 400 validation
+	// responses (HA's structured_errors).
+	StructuredErrors bool
 	// KeySchema validates the key.
 	KeySchema schema.Validator
 	// Validate is data_validator: it may change data in place (HA's
@@ -117,9 +122,14 @@ func (v *View) Post(h *core.Hass, key string, body io.Reader) (int, any, error) 
 		return http.StatusBadRequest, message("Key malformed: " + err.Error()), nil
 	}
 	if err := v.Validate(key, data); err != nil {
+		var ve *ValidationErrors
 		var iv *schema.Invalid
-		if errors.As(err, &iv) || isHomeAssistantError(err) {
-			return http.StatusBadRequest, message("Message malformed: " + err.Error()), nil
+		if errors.As(err, &ve) || errors.As(err, &iv) || isHomeAssistantError(err) {
+			res := message("Message malformed: " + err.Error())
+			if v.StructuredErrors {
+				_ = res.Set("errors", validationErrorsAsDicts(err))
+			}
+			return http.StatusBadRequest, res, nil
 		}
 		return 0, nil, err
 	}
@@ -162,6 +172,174 @@ func (v *View) Delete(h *core.Hass, key string) (int, any, error) {
 		h.Go(context.Background(), func(ctx context.Context) { v.Hook(ctx, ActionDelete, key) })
 	}
 	return http.StatusOK, pyval.DictOf("result", "ok"), nil
+}
+
+// ValidationErrors is a collection of located validation errors returned by
+// a View.Validate hook (HA's ValidationErrors).
+type ValidationErrors struct {
+	Errors []script.ValidationError
+}
+
+func (e *ValidationErrors) Error() string {
+	if len(e.Errors) == 0 {
+		return ""
+	}
+	return e.Errors[0].String()
+}
+
+func validationErrorsAsDicts(err error) *pyval.List {
+	var errs []script.ValidationError
+	if ve, ok := errors.AsType[*ValidationErrors](err); ok {
+		errs = ve.Errors
+	} else {
+		errs = script.IterValidationErrors(err)
+	}
+	out := pyval.NewList()
+	for _, info := range errs {
+		out.Items = append(out.Items, validationErrorAsDict(info))
+	}
+	return out
+}
+
+func validationErrorAsDict(info script.ValidationError) *pyval.Dict {
+	d := pyval.NewDict()
+	_ = d.Set("message", info.Message())
+	_ = d.Set("path", jsonPath(info.Path))
+	if iv, ok := info.Err.(*schema.Invalid); ok {
+		_ = d.Set("code", nilIfEmpty(iv.Code))
+		_ = d.Set("translation_key", nilIfEmpty(iv.TranslationKey))
+		_ = d.Set("translation_domain", nil)
+		_ = d.Set("translation_placeholders", jsonPlaceholdersAny(iv.Placeholders))
+		return d
+	}
+	var tr *core.Translation
+	if te, ok := info.Err.(interface{ Translation() *core.Translation }); ok {
+		tr = te.Translation()
+	}
+	_ = d.Set("code", nil)
+	if tr != nil {
+		_ = d.Set("translation_key", nilIfEmpty(tr.Key))
+		_ = d.Set("translation_domain", nilIfEmpty(tr.Domain))
+		_ = d.Set("translation_placeholders", jsonPlaceholdersStr(tr.Placeholders, tr.Order))
+	} else {
+		_ = d.Set("translation_key", nil)
+		_ = d.Set("translation_domain", nil)
+		_ = d.Set("translation_placeholders", pyval.NewDict())
+	}
+	return d
+}
+
+func nilIfEmpty(s string) any {
+	if s == "" {
+		return nil
+	}
+	return s
+}
+
+func jsonPath(path []any) *pyval.List {
+	if len(path) > 0 {
+		if _, isGroup := path[len(path)-1].(schema.Group); isGroup {
+			path = path[:len(path)-1]
+		}
+	}
+	out := pyval.NewList()
+	for _, seg := range path {
+		out.Items = append(out.Items, jsonSegment(seg))
+	}
+	return out
+}
+
+func jsonSegment(seg any) any {
+	if se, ok := seg.(pyval.StrEnum); ok {
+		return se.Value
+	}
+	switch v := seg.(type) {
+	case int:
+		return int64(v)
+	case int64:
+		return v
+	default:
+		return pyval.Str(seg)
+	}
+}
+
+func jsonValue(val any) any {
+	if se, ok := val.(pyval.StrEnum); ok {
+		return se.Value
+	}
+	switch v := val.(type) {
+	case nil, bool, float64, string, int64:
+		return v
+	case int:
+		return int64(v)
+	case *pyval.List:
+		out := pyval.NewList()
+		for _, item := range v.Items {
+			out.Items = append(out.Items, jsonValue(item))
+		}
+		return out
+	case pyval.Tuple:
+		out := pyval.NewList()
+		for _, item := range v {
+			out.Items = append(out.Items, jsonValue(item))
+		}
+		return out
+	case []any:
+		out := pyval.NewList()
+		for _, item := range v {
+			out.Items = append(out.Items, jsonValue(item))
+		}
+		return out
+	case []string:
+		out := pyval.NewList()
+		for _, item := range v {
+			out.Items = append(out.Items, item)
+		}
+		return out
+	default:
+		return pyval.Str(val)
+	}
+}
+
+func jsonPlaceholdersAny(m map[string]any) *pyval.Dict {
+	d := pyval.NewDict()
+	if len(m) == 0 {
+		return d
+	}
+	keys := make([]string, 0, len(m))
+	for k := range m {
+		keys = append(keys, k)
+	}
+	sort.Strings(keys)
+	for _, k := range keys {
+		_ = d.Set(k, jsonValue(m[k]))
+	}
+	return d
+}
+
+func jsonPlaceholdersStr(m map[string]string, order []string) *pyval.Dict {
+	d := pyval.NewDict()
+	if len(m) == 0 {
+		return d
+	}
+	seen := make(map[string]bool, len(order))
+	for _, k := range order {
+		if v, ok := m[k]; ok {
+			_ = d.Set(k, v)
+			seen[k] = true
+		}
+	}
+	var rest []string
+	for k := range m {
+		if !seen[k] {
+			rest = append(rest, k)
+		}
+	}
+	sort.Strings(rest)
+	for _, k := range rest {
+		_ = d.Set(k, m[k])
+	}
+	return d
 }
 
 func isHomeAssistantError(err error) bool {

@@ -7,6 +7,9 @@
    "max",
    "mode"
   ],
+  "calendar": [
+   "description"
+  ],
   "camera": [
    "access_token",
    "entity_picture"
@@ -24,7 +27,11 @@
    "target_temp_step"
   ],
   "cover": [
-   "supported_speeds"
+   "closed_tilt_positions",
+   "open_tilt_position",
+   "supported_speeds",
+   "tilt_end_angle",
+   "tilt_start_angle"
   ],
   "event": [
    "event_types"
@@ -120,7 +127,40 @@
    "max",
    "mode"
   ],
-  "climate.climate": [
+  "backup.event": [
+   "backup_stage",
+   "event_types",
+   "failed_reason"
+  ],
+  "backup.sensor": [
+   "options"
+  ],
+  "command_line.cover": [
+   "closed_tilt_positions",
+   "open_tilt_position",
+   "supported_speeds",
+   "tilt_end_angle",
+   "tilt_start_angle"
+  ],
+  "command_line.sensor": [
+   "options"
+  ],
+  "derivative.sensor": [
+   "options"
+  ],
+  "energy.sensor": [
+   "options"
+  ],
+  "filter.sensor": [
+   "options"
+  ],
+  "generic_hygrostat.humidifier": [
+   "available_modes",
+   "max_humidity",
+   "min_humidity",
+   "target_humidity_step"
+  ],
+  "generic_thermostat.climate": [
    "fan_modes",
    "hvac_modes",
    "max_humidity",
@@ -140,10 +180,19 @@
    "entity_id",
    "group_entities"
   ],
+  "group.calendar": [
+   "description",
+   "entity_id",
+   "group_entities"
+  ],
   "group.cover": [
+   "closed_tilt_positions",
    "entity_id",
    "group_entities",
-   "supported_speeds"
+   "open_tilt_position",
+   "supported_speeds",
+   "tilt_end_angle",
+   "tilt_start_angle"
   ],
   "group.event": [
    "entity_id",
@@ -226,6 +275,15 @@
    "mode",
    "pattern"
   ],
+  "integration.sensor": [
+   "options"
+  ],
+  "local_calendar.calendar": [
+   "description"
+  ],
+  "min_max.sensor": [
+   "options"
+  ],
   "mqtt.camera": [
    "access_token",
    "entity_picture"
@@ -243,7 +301,11 @@
    "target_temp_step"
   ],
   "mqtt.cover": [
-   "supported_speeds"
+   "closed_tilt_positions",
+   "open_tilt_position",
+   "supported_speeds",
+   "tilt_end_angle",
+   "tilt_start_angle"
   ],
   "mqtt.event": [
    "event_types"
@@ -301,6 +363,9 @@
   "person.person": [
    "device_trackers"
   ],
+  "rest.sensor": [
+   "options"
+  ],
   "schedule.schedule": [
    "editable",
    "next_event"
@@ -311,6 +376,23 @@
    "last_triggered",
    "max",
    "mode"
+  ],
+  "statistics.sensor": [
+   "options"
+  ],
+  "sun.sensor": [
+   "options"
+  ],
+  "sun.sun": [
+   "azimuth",
+   "elevation",
+   "next_dawn",
+   "next_dusk",
+   "next_midnight",
+   "next_noon",
+   "next_rising",
+   "next_setting",
+   "rising"
   ],
   "switch.light": [
    "brightness",
@@ -326,6 +408,34 @@
    "rgbww_color",
    "supported_color_modes",
    "xy_color"
+  ],
+  "switch_as_x.cover": [
+   "closed_tilt_positions",
+   "open_tilt_position",
+   "supported_speeds",
+   "tilt_end_angle",
+   "tilt_start_angle"
+  ],
+  "switch_as_x.fan": [
+   "preset_modes"
+  ],
+  "switch_as_x.light": [
+   "brightness",
+   "color_mode",
+   "color_temp_kelvin",
+   "effect",
+   "effect_list",
+   "hs_color",
+   "max_color_temp_kelvin",
+   "min_color_temp_kelvin",
+   "rgb_color",
+   "rgbw_color",
+   "rgbww_color",
+   "supported_color_modes",
+   "xy_color"
+  ],
+  "switch_as_x.siren": [
+   "available_tones"
   ],
   "tag.tag": [
    "tag_id"
@@ -343,7 +453,11 @@
    "target_temp_step"
   ],
   "template.cover": [
-   "supported_speeds"
+   "closed_tilt_positions",
+   "open_tilt_position",
+   "supported_speeds",
+   "tilt_end_angle",
+   "tilt_start_angle"
   ],
   "template.event": [
    "event_types"
@@ -404,8 +518,90 @@
    "mode",
    "pattern"
   ],
+  "threshold.binary_sensor": [
+   "entity_id",
+   "hysteresis",
+   "lower",
+   "type",
+   "upper"
+  ],
+  "utility_meter.select": [
+   "options"
+  ],
+  "utility_meter.sensor": [
+   "next_reset",
+   "options"
+  ],
   "websocket_api.sensor": [
    "options"
+  ],
+  "zwave_js.climate": [
+   "fan_modes",
+   "hvac_modes",
+   "max_humidity",
+   "max_temp",
+   "min_humidity",
+   "min_temp",
+   "preset_modes",
+   "swing_modes",
+   "target_humidity_step",
+   "target_temp_step"
+  ],
+  "zwave_js.cover": [
+   "closed_tilt_positions",
+   "open_tilt_position",
+   "supported_speeds",
+   "tilt_end_angle",
+   "tilt_start_angle"
+  ],
+  "zwave_js.event": [
+   "event_types"
+  ],
+  "zwave_js.fan": [
+   "preset_modes"
+  ],
+  "zwave_js.humidifier": [
+   "available_modes",
+   "max_humidity",
+   "min_humidity",
+   "target_humidity_step"
+  ],
+  "zwave_js.light": [
+   "brightness",
+   "color_mode",
+   "color_temp_kelvin",
+   "effect",
+   "effect_list",
+   "hs_color",
+   "max_color_temp_kelvin",
+   "min_color_temp_kelvin",
+   "rgb_color",
+   "rgbw_color",
+   "rgbww_color",
+   "supported_color_modes",
+   "xy_color"
+  ],
+  "zwave_js.number": [
+   "max",
+   "min",
+   "mode",
+   "step"
+  ],
+  "zwave_js.select": [
+   "options"
+  ],
+  "zwave_js.sensor": [
+   "options"
+  ],
+  "zwave_js.siren": [
+   "available_tones"
+  ],
+  "zwave_js.update": [
+   "display_precision",
+   "entity_picture",
+   "in_progress",
+   "release_summary",
+   "update_percentage"
   ]
  }
 }

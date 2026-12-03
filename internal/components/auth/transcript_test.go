@@ -26,7 +26,7 @@ const pinnedStorage = "../../../testdata/golden/storage/pinned/.storage"
 
 // transcriptServer is hago on a copy of the pinned storage with the
 // transcript's extra logins, serving on port 8123.
-func transcriptServer(t *testing.T, seed []any) http.Handler {
+func transcriptServer(t *testing.T, seed []any) (http.Handler, *core.ManualClock) {
 	t.Helper()
 	dir := t.TempDir()
 	sd := filepath.Join(dir, storage.Dir)
@@ -65,8 +65,9 @@ func transcriptServer(t *testing.T, seed []any) http.Handler {
 		t.Fatal(err)
 	}
 
-	// A fixed clock: HA answered within one second, so tokens minted from
-	// one refresh token were identical; hago must not depend on speed.
+	// A manual clock advanced per step so tokens minted in separate steps
+	// (e.g. token_ok and refresh_ok) get distinct iat timestamps without
+	// depending on wall-clock timing.
 	clk := core.NewManualClock(time.Now().UTC().Truncate(time.Second))
 	h := core.New(core.Options{ConfigDir: dir, Clock: clk, Timers: clk, Log: slog.New(slog.DiscardHandler)})
 	m, err := auth.New(h, auth.Options{})
@@ -85,7 +86,7 @@ func transcriptServer(t *testing.T, seed []any) http.Handler {
 	if _, err := Setup(h, Options{Auth: m, HTTP: srv}); err != nil {
 		t.Fatal(err)
 	}
-	return srv.Handler()
+	return srv.Handler(), clk
 }
 
 func subst(s string, env map[string]string) string {
@@ -127,11 +128,12 @@ func TestGoldenTranscript(t *testing.T) {
 		t.Fatal(err)
 	}
 	golden := gv.(*pyval.Dict)
-	handler := transcriptServer(t, items(get(golden, "seed_users")))
+	handler, clk := transcriptServer(t, items(get(golden, "seed_users")))
 	const base = "http://127.0.0.1:8123"
 	env := map[string]string{}
 	var order []string
 	for _, it := range items(get(golden, "steps")) {
+		clk.Advance(time.Second)
 		st := get(it.(*pyval.Dict), "step").(*pyval.Dict)
 		want := get(it.(*pyval.Dict), "response").(*pyval.Dict)
 		name := get(st, "name").(string)

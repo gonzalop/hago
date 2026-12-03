@@ -56,3 +56,39 @@ func TestFeaturesAndSpeeds(t *testing.T) {
 		t.Errorf("supported speed dropped")
 	}
 }
+
+func TestTiltCapabilityAttributes(t *testing.T) {
+	plain := &Entity{}
+	if caps := plain.CapabilityAttributes(); caps != nil {
+		t.Fatalf("plain cover capabilities = %s, want nil", pyval.Repr(caps))
+	}
+
+	sf := FeatureSetTiltPosition
+	def := &Entity{}
+	def.Attr.SupportedFeatures = &sf
+	wantDef := pyval.DictOf(AttrOpenTiltPosition, int64(100), AttrClosedTiltPositions, pyval.NewList(int64(0)))
+	if got := def.CapabilityAttributes(); !pyval.Equal(got, wantDef) {
+		t.Errorf("default tilt caps = %s, want %s", pyval.Repr(got), pyval.Repr(wantDef))
+	}
+
+	start, end := int64(-90), int64(90)
+	angled := &Entity{AttrTiltStartAngle: &start, AttrTiltEndAngle: &end}
+	angled.Attr.SupportedFeatures = &sf
+	wantAngled := pyval.DictOf(
+		AttrOpenTiltPosition, int64(50),
+		AttrClosedTiltPositions, pyval.NewList(int64(0), int64(100)),
+		AttrTiltStartAngle, int64(-90),
+		AttrTiltEndAngle, int64(90),
+	)
+	if got := angled.CapabilityAttributes(); !pyval.Equal(got, wantAngled) {
+		t.Errorf("angled tilt caps = %s, want %s", pyval.Repr(got), pyval.Repr(wantAngled))
+	}
+
+	zero := int64(0)
+	inverted := &Entity{AttrOpenTiltPosition: &zero}
+	inverted.Attr.SupportedFeatures = &sf
+	wantInv := pyval.DictOf(AttrOpenTiltPosition, int64(0), AttrClosedTiltPositions, pyval.NewList(int64(100)))
+	if got := inverted.CapabilityAttributes(); !pyval.Equal(got, wantInv) {
+		t.Errorf("inverted tilt caps = %s, want %s", pyval.Repr(got), pyval.Repr(wantInv))
+	}
+}

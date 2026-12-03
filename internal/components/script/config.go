@@ -8,11 +8,11 @@ import (
 	"github.com/gonzalop/hago/internal/automation/script"
 	"github.com/gonzalop/hago/internal/components/blueprint"
 	"github.com/gonzalop/hago/internal/config"
+	"github.com/gonzalop/hago/internal/configedit"
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/pyval"
 	"github.com/gonzalop/hago/internal/schema"
 	"github.com/gonzalop/hago/internal/selector"
-	"github.com/gonzalop/hago/internal/wsapi"
 )
 
 // Validation statuses (ValidationStatus).
@@ -78,10 +78,7 @@ func entitySchema(e *script.Engine) schema.Validator {
 }
 
 func humanize(err error, data any) string {
-	if iv, ok := errors.AsType[*schema.Invalid](err); ok {
-		return wsapi.Humanize(data, iv)
-	}
-	return err.Error()
+	return script.HumanizeValidationErrors(data, script.IterValidationErrors(err)...)
 }
 
 // validator is the per-instance state of async_validate_config_item.
@@ -190,6 +187,10 @@ func (v *validator) item(objectID string, conf any) (*itemConfig, error) {
 	}
 	vd := validated.(*pyval.Dict)
 	out := &itemConfig{key: objectID, conf: vd, raw: raw, blueprintInputs: rawBPInputs, status: statusOK}
+	rawData := conf
+	if raw != nil {
+		rawData = raw
+	}
 	seq, _ := vd.GetStr("sequence")
 	checked, err := v.e.ValidateActions(seq.(*pyval.List))
 	if err != nil {
@@ -198,15 +199,35 @@ func (v *validator) item(objectID string, conf any) (*itemConfig, error) {
 		} else if _, ok := errors.AsType[*core.HomeAssistantError](err); !ok {
 			return nil, err
 		}
-		logInvalid(err, name, "failed to setup sequence", vd)
 		if v.raise {
 			return nil, err
+		}
+		var errs []script.ValidationError
+		if d, ok := rawData.(*pyval.Dict); ok {
+			if rawSeq, ok := d.GetStr("sequence"); ok {
+				for _, e := range v.e.CollectBlockErrors("actions", rawSeq) {
+					fullPath := make([]any, 0, 1+len(e.Path))
+					fullPath = append(fullPath, "sequence")
+					fullPath = append(fullPath, e.Path...)
+					errs = append(errs, script.ValidationError{Err: e.Err, Path: fullPath})
+				}
+			}
+		}
+		if len(errs) == 0 {
+			errs = script.IterValidationErrors(err)
+		}
+		errorText := script.HumanizeValidationErrors(rawData, errs...)
+		if usesBP {
+			v.log.Error("Blueprint '"+bpInputs.Blueprint.Name()+"' generated invalid script with inputs "+
+				pyval.Repr(bpInputs.Inputs())+": "+errorText, "logger", logger)
+		} else {
+			v.log.Error(name+" failed to setup sequence and has been disabled: "+errorText, "logger", logger)
 		}
 		status := statusFailedSequence
 		if usesBP {
 			status = statusFailedBlueprint
 		}
-		out.status, out.errorText = status, humanize(err, vd)
+		out.status, out.errorText = status, errorText
 		return out, nil
 	}
 	_ = vd.Set("sequence", checked)
@@ -243,9 +264,87 @@ func (v *validator) validateConfig(c *config.Config) []*itemConfig {
 	return out
 }
 
-// ValidateItem is async_validate_config_item, for the config editor: the
-// first error of the script, unlogged.
+// ValidateItem is async_validate_config_item, for the config editor: all
+// errors of the script, unlogged, with paths relative to the submitted config.
 func ValidateItem(e *script.Engine, bp *blueprint.DomainBlueprints, key string, conf any) error {
-	_, err := (&validator{e: e, bp: bp, log: slog.New(slog.DiscardHandler), raise: true}).item(key, conf)
-	return err
+	submittedKeys := map[string]bool{}
+	if d, ok := conf.(*pyval.Dict); ok {
+		for i := range d.Len() {
+			if k, _ := d.At(i); k != nil {
+				if ks, ok := k.(string); ok {
+					submittedKeys[ks] = true
+				}
+			}
+		}
+	}
+	v := &validator{e: e, bp: bp, log: slog.New(slog.DiscardHandler), raise: true}
+	_, err := v.item(key, conf)
+	if err == nil {
+		return nil
+	}
+	var iv *schema.Invalid
+	if !errors.As(err, &iv) && !script.IsHomeAssistantError(err) {
+		return err
+	}
+	failFast := script.IterValidationErrors(err)
+	usesBP := blueprint.IsBlueprintInstanceConfig(conf) && bp != nil
+	if usesBP {
+		bpInputs, bpErr := bp.InputsFromConfig(conf.(*pyval.Dict))
+		if bpErr != nil {
+			return &configedit.ValidationErrors{Errors: failFast}
+		}
+		sub, subErr := bpInputs.Substitute()
+		if subErr != nil {
+			return &configedit.ValidationErrors{Errors: failFast}
+		}
+		conf = sub
+	}
+	if _, oerr := objectIDSchema(key); oerr != nil {
+		return &configedit.ValidationErrors{Errors: script.IterValidationErrors(oerr)}
+	}
+	var errs []script.ValidationError
+	if _, serr := entitySchema(e)(conf); serr != nil {
+		errs = script.IterValidationErrors(serr)
+	}
+	if d, ok := conf.(*pyval.Dict); ok {
+		if seq, ok := d.GetStr("sequence"); ok {
+			type errKey struct {
+				path string
+				msg  string
+			}
+			seen := make(map[errKey]bool, len(errs))
+			for _, info := range errs {
+				seen[errKey{schema.RenderPath(info.Path), info.Message()}] = true
+			}
+			for _, info := range e.CollectBlockErrors("actions", seq) {
+				fullPath := append([]any{"sequence"}, info.Path...)
+				k := errKey{schema.RenderPath(fullPath), info.Message()}
+				if !seen[k] {
+					seen[k] = true
+					errs = append(errs, script.ValidationError{Err: info.Err, Path: fullPath})
+				}
+			}
+		}
+	}
+	if len(errs) == 0 {
+		errs = failFast
+	}
+	if !usesBP {
+		return &configedit.ValidationErrors{Errors: errs}
+	}
+	located := make([]script.ValidationError, 0, len(errs))
+	for _, info := range errs {
+		path := info.Path
+		inSubmitted := false
+		if len(path) > 0 {
+			if first, ok := path[0].(string); ok && submittedKeys[first] {
+				inSubmitted = true
+			}
+		}
+		if !inSubmitted {
+			path = []any{"use_blueprint"}
+		}
+		located = append(located, script.ValidationError{Err: info.Err, Path: path})
+	}
+	return &configedit.ValidationErrors{Errors: located}
 }

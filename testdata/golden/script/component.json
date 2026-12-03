@@ -2426,8 +2426,8 @@
      "ERROR homeassistant.components.script: Script with object id 'turn_on' has invalid object id and has been disabled: A script's object_id must not be one of reload, toggle, turn_off, turn_on. Got 'turn_on'",
      "ERROR homeassistant.components.script: Script with alias 'Bad key' has invalid object id and has been disabled: invalid slug Bad Key (try bad_key). Got 'Bad Key'",
      "ERROR homeassistant.components.script: Script with alias 'Broken schema' could not be validated and has been disabled: not a valid option at 'unknown_key'. Got 1",
-     "ERROR homeassistant.components.script: Script with object id 'bad_mode' could not be validated and has been disabled: value must be at least 2 at 'max'. Got 1\nvalue must be one of ['parallel', 'queued', 'restart', 'single'] at 'mode'. Got 'sometimes'",
-     "ERROR homeassistant.components.script: Script with object id 'bad_sequence' failed to setup sequence and has been disabled: Integration 'http' does not provide trigger support at 'sequence[0].wait_for_trigger[0]'. Got {'platform': 'http'}",
+     "ERROR homeassistant.components.script: Script with object id 'bad_mode' could not be validated and has been disabled: value must be one of ['parallel', 'queued', 'restart', 'single'] at 'mode'. Got 'sometimes'\nvalue must be at least 2 at 'max'. Got 1",
+     "ERROR homeassistant.components.script: Script with object id 'bad_sequence' failed to setup sequence and has been disabled: Integration 'http' does not provide trigger support at 'sequence[0].wait_for_trigger[0]'. Got {'trigger': 'http'}",
      "ERROR homeassistant.components.script: Script with object id 'no_alias_bad' could not be validated and has been disabled: expected dictionary at 'sequence'. Got 5",
      "ERROR homeassistant.components.script: Script with object id 'bad_fields' could not be validated and has been disabled: Unknown selector type nope found at 'fields.f.selector'. Got {'nope': None}",
      "WARNING homeassistant.components.script: Duplicate script detected with name: 'dup'"
@@ -2504,7 +2504,7 @@
       "placeholders": {
        "edit": "/config/script/edit/bad_mode",
        "entity_id": "script.bad_mode",
-       "error": "value must be at least 2 at 'max'. Got 1\nvalue must be one of ['parallel', 'queued', 'restart', 'single'] at 'mode'. Got 'sometimes'",
+       "error": "value must be one of ['parallel', 'queued', 'restart', 'single'] at 'mode'. Got 'sometimes'\nvalue must be at least 2 at 'max'. Got 1",
        "name": "bad_mode"
       }
      },
@@ -2516,7 +2516,7 @@
       "placeholders": {
        "edit": "/config/script/edit/bad_sequence",
        "entity_id": "script.bad_sequence",
-       "error": "Integration 'http' does not provide trigger support at 'sequence[0].wait_for_trigger[0]'. Got {'platform': 'http'}",
+       "error": "Integration 'http' does not provide trigger support at 'sequence[0].wait_for_trigger[0]'. Got {'trigger': 'http'}",
        "name": "bad_sequence"
       }
      },
@@ -2733,7 +2733,7 @@
       "placeholders": {
        "edit": "/config/script/edit/bad_mode",
        "entity_id": "script.bad_mode",
-       "error": "value must be at least 2 at 'max'. Got 1\nvalue must be one of ['parallel', 'queued', 'restart', 'single'] at 'mode'. Got 'sometimes'",
+       "error": "value must be one of ['parallel', 'queued', 'restart', 'single'] at 'mode'. Got 'sometimes'\nvalue must be at least 2 at 'max'. Got 1",
        "name": "bad_mode"
       }
      },
@@ -2745,7 +2745,7 @@
       "placeholders": {
        "edit": "/config/script/edit/bad_sequence",
        "entity_id": "script.bad_sequence",
-       "error": "Integration 'http' does not provide trigger support at 'sequence[0].wait_for_trigger[0]'. Got {'platform': 'http'}",
+       "error": "Integration 'http' does not provide trigger support at 'sequence[0].wait_for_trigger[0]'. Got {'trigger': 'http'}",
        "name": "bad_sequence"
       }
      },
@@ -2858,7 +2858,7 @@
       "placeholders": {
        "edit": "/config/script/edit/bad_mode",
        "entity_id": "script.bad_mode",
-       "error": "value must be at least 2 at 'max'. Got 1\nvalue must be one of ['parallel', 'queued', 'restart', 'single'] at 'mode'. Got 'sometimes'",
+       "error": "value must be one of ['parallel', 'queued', 'restart', 'single'] at 'mode'. Got 'sometimes'\nvalue must be at least 2 at 'max'. Got 1",
        "name": "bad_mode"
       }
      },
@@ -2870,7 +2870,7 @@
       "placeholders": {
        "edit": "/config/script/edit/bad_sequence",
        "entity_id": "script.bad_sequence",
-       "error": "Integration 'http' does not provide trigger support at 'sequence[0].wait_for_trigger[0]'. Got {'platform': 'http'}",
+       "error": "Integration 'http' does not provide trigger support at 'sequence[0].wait_for_trigger[0]'. Got {'trigger': 'http'}",
        "name": "bad_sequence"
       }
      },

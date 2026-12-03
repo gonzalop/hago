@@ -165,7 +165,7 @@ func (d *Dict) Schema() Validator { return d.Validate }
 func (d *Dict) Validate(v any) (any, error) {
 	data, ok := v.(*pyval.Dict)
 	if !ok {
-		return nil, Errorf("expected a mapping")
+		return nil, &Invalid{Msg: "expected a mapping", Code: "not_a_dictionary", TranslationKey: "expected_mapping"}
 	}
 	out := pyval.NewDict()
 	var errs []*Invalid
@@ -213,7 +213,7 @@ func (d *Dict) Validate(v any) (any, error) {
 			_ = out.Set(k, val)
 		case RemoveExtra:
 		default:
-			e := &Invalid{Msg: "not a valid option", Path: []any{k}, Code: CodeExtraKeys}
+			e := &Invalid{Msg: "not a valid option", Path: []any{k}, Code: CodeExtraKeys, TranslationKey: "not_a_valid_option"}
 			pool := make([]string, 0, len(d.names))
 			for _, n := range d.names {
 				if n != ks {
@@ -237,7 +237,7 @@ func (d *Dict) Validate(v any) (any, error) {
 			if msg == "" {
 				msg = "required key not provided"
 			}
-			errs = append(errs, &Invalid{Msg: msg, Path: []any{f.Key.Name}})
+			errs = append(errs, &Invalid{Msg: msg, Path: []any{f.Key.Name}, Code: "required", TranslationKey: "required"})
 		}
 	}
 	if d.hasGroups {
@@ -276,7 +276,7 @@ func (d *Dict) checkGroups(seen []bool, store func(string, any, Validator)) []*I
 				if msg == "" {
 					msg = "two or more values in the same group of exclusion " + pyval.Repr(g.name)
 				}
-				errs = append(errs, &Invalid{Msg: msg, Path: []any{Group(g.name)}})
+				errs = append(errs, &Invalid{Msg: msg, Path: []any{Group(g.name)}, Code: "exclusive", TranslationKey: "exclusive_group", Placeholders: map[string]any{"group": g.name}})
 			case present == 0:
 				for _, i := range g.members {
 					if f := d.Fields[i]; f.Key.hasDefault {
@@ -292,7 +292,7 @@ func (d *Dict) checkGroups(seen []bool, store func(string, any, Validator)) []*I
 			if msg == "" {
 				msg = "some but not all values in the same group of inclusion " + pyval.Repr(g.name)
 			}
-			errs = append(errs, &Invalid{Msg: msg, Path: []any{Group(g.name)}})
+			errs = append(errs, &Invalid{Msg: msg, Path: []any{Group(g.name)}, Code: "inclusive", TranslationKey: "inclusive_group", Placeholders: map[string]any{"group": g.name}})
 		}
 	}
 	return errs

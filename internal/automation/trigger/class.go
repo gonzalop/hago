@@ -1,6 +1,8 @@
 package trigger
 
 import (
+	"errors"
+
 	"github.com/gonzalop/hago/internal/automation/cv"
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/entity"
@@ -54,19 +56,23 @@ func (c *class) platform() *platform {
 
 // validateComplete is async_validate_complete_config.
 func (c *class) validateComplete(e *Env, s *schemas, config *pyval.Dict) (*pyval.Dict, error) {
+	var movedKeys map[string]bool
 	if _, ok := config.GetStr("options"); !ok && c.topLevel != nil {
 		config = config.Copy()
 		options := pyval.NewDict()
 		_ = config.Set("options", options)
+		movedKeys = make(map[string]bool, len(c.topLevel))
 		for _, k := range c.topLevel {
 			if v, ok := config.GetStr(k); ok {
 				_ = options.Set(k, v)
 				config.Delete(k)
+				movedKeys[k] = true
 			}
 		}
 	}
 	v, err := s.complete(config)
 	if err != nil {
+		stripOptionsPath(err, movedKeys)
 		return nil, err
 	}
 	out := v.(*pyval.Dict)
@@ -79,6 +85,7 @@ func (c *class) validateComplete(e *Env, s *schemas, config *pyval.Dict) (*pyval
 	}
 	sd, err := c.validate(e, specific)
 	if err != nil {
+		stripOptionsPath(err, movedKeys)
 		return nil, err
 	}
 	for _, k := range []string{"options", "target"} {
@@ -87,6 +94,23 @@ func (c *class) validateComplete(e *Env, s *schemas, config *pyval.Dict) (*pyval
 		}
 	}
 	return out, nil
+}
+
+func stripOptionsPath(err error, movedKeys map[string]bool) {
+	if len(movedKeys) == 0 {
+		return
+	}
+	var iv *schema.Invalid
+	if !errors.As(err, &iv) {
+		return
+	}
+	for _, sub := range iv.Leaves() {
+		if len(sub.Path) > 1 && sub.Path[0] == "options" {
+			if k, ok := sub.Path[1].(string); ok && movedKeys[k] {
+				sub.Path = sub.Path[1:]
+			}
+		}
+	}
 }
 
 // attachAction is _async_attach_trigger_cls with Trigger.async_attach_action:

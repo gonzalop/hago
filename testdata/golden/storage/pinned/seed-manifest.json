@@ -1,5 +1,5 @@
 {
- "ha_version": "2026.12.0.dev0",
+ "ha_version": "2026.12.0",
  "owner": {
   "name": "Golden Owner",
   "username": "owner",
@@ -199,8 +199,6 @@
   "lovelace",
   "map_tiles",
   "marketplace",
-  "marketplace.switch",
-  "marketplace.update",
   "media_player",
   "media_source",
   "moisture",
@@ -235,6 +233,7 @@
   "text",
   "time",
   "timer",
+  "timer_list",
   "trace",
   "tts",
   "update",

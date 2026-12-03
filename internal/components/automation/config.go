@@ -7,10 +7,10 @@ import (
 	"github.com/gonzalop/hago/internal/automation/script"
 	"github.com/gonzalop/hago/internal/components/blueprint"
 	"github.com/gonzalop/hago/internal/config"
+	"github.com/gonzalop/hago/internal/configedit"
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/pyval"
 	"github.com/gonzalop/hago/internal/schema"
-	"github.com/gonzalop/hago/internal/wsapi"
 )
 
 // Validation statuses (ValidationStatus).
@@ -123,16 +123,95 @@ func (v *validator) deprecatedHideEntity(x any) (any, error) {
 		if v.near != nil {
 			near = v.near(d)
 		}
-		v.log.Warn("The 'hide_entity' option " + near + "is deprecated, please remove it from your configuration")
+		v.log.Warn("The 'hide_entity' option "+near+"is deprecated, please remove it from your configuration", "logger", logger)
 	}
 	return d, nil
 }
 
-func humanize(err error, data any) string {
-	if iv, ok := errors.AsType[*schema.Invalid](err); ok {
-		return wsapi.Humanize(data, iv)
+var renamedKeys = [][2]string{
+	{"triggers", "trigger"},
+	{"conditions", "condition"},
+	{"actions", "action"},
+}
+
+func hasKeyConflict(d *pyval.Dict) bool {
+	if d == nil {
+		return false
 	}
-	return err.Error()
+	for _, pair := range renamedKeys {
+		_, hasNew := d.GetStr(pair[0])
+		_, hasOld := d.GetStr(pair[1])
+		if hasNew && hasOld {
+			return true
+		}
+	}
+	return false
+}
+
+func remapSingularPath(path []any, hasKey func(string) bool) []any {
+	if len(path) == 0 {
+		return path
+	}
+	first, ok := path[0].(string)
+	if !ok {
+		return path
+	}
+	for _, pair := range renamedKeys {
+		if first == pair[0] && !hasKey(pair[0]) && hasKey(pair[1]) {
+			remapped := make([]any, len(path))
+			remapped[0] = pair[1]
+			copy(remapped[1:], path[1:])
+			return remapped
+		}
+	}
+	return path
+}
+
+// collectBlockErrors collects errors from triggers, conditions, and actions
+// blocks and merges them with baseErrors without duplicates.
+func (v *validator) collectBlockErrors(conf any, baseErrors []script.ValidationError) []script.ValidationError {
+	d, ok := conf.(*pyval.Dict)
+	if !ok {
+		return baseErrors
+	}
+	type errKey struct {
+		path string
+		msg  string
+	}
+	hasKey := func(k string) bool { _, ok := d.GetStr(k); return ok }
+	seen := make(map[errKey]bool, len(baseErrors))
+	out := make([]script.ValidationError, 0, len(baseErrors))
+	for _, e := range baseErrors {
+		e.Path = remapSingularPath(e.Path, hasKey)
+		k := errKey{schema.RenderPath(e.Path), e.Message()}
+		if !seen[k] {
+			seen[k] = true
+			out = append(out, e)
+		}
+	}
+	for _, pair := range renamedKeys {
+		key := pair[0]
+		val, found := d.GetStr(key)
+		pathKey := key
+		if !found {
+			val, found = d.GetStr(pair[1])
+			pathKey = pair[1]
+		}
+		if !found {
+			continue
+		}
+		for _, e := range v.e.CollectBlockErrors(key, val) {
+			fullPath := make([]any, 0, 1+len(e.Path))
+			fullPath = append(fullPath, pathKey)
+			fullPath = append(fullPath, e.Path...)
+			k := errKey{schema.RenderPath(fullPath), e.Message()}
+			if !seen[k] {
+				seen[k] = true
+				out = append(out, script.ValidationError{Err: e.Err, Path: fullPath})
+			}
+		}
+	}
+	return out
 }
 
 // errDropped is a config that is left out (the raise of
@@ -188,16 +267,22 @@ func (v *validator) item(conf any, raise, warn bool) (*itemConfig, error) {
 		conf = sub
 		raw = sub.Copy()
 	}
-	logInvalid := func(err error, name, problem string, data any) {
+	rawData := conf
+	if raw != nil {
+		rawData = raw
+	}
+	logInvalidErrs := func(errs []script.ValidationError, name, problem string) string {
+		text := script.HumanizeValidationErrors(rawData, errs...)
 		if !warn {
-			return
+			return text
 		}
 		if usesBP {
 			v.log.Error("Blueprint '"+bpInputs.Blueprint.Name()+"' generated invalid automation with inputs "+
-				pyval.Repr(bpInputs.Inputs())+": "+humanize(err, data), "logger", logger)
-			return
+				pyval.Repr(bpInputs.Inputs())+": "+text, "logger", logger)
+			return text
 		}
-		v.log.Error(name+" "+problem+" and has been disabled: "+humanize(err, data), "logger", logger)
+		v.log.Error(name+" "+problem+" and has been disabled: "+text, "logger", logger)
+		return text
 	}
 	name := "Unnamed automation"
 	if d, ok := conf.(*pyval.Dict); ok {
@@ -209,10 +294,14 @@ func (v *validator) item(conf any, raise, warn bool) (*itemConfig, error) {
 	}
 	validated, err := v.platformSchema()(conf)
 	if err != nil {
-		logInvalid(err, name, "could not be validated", conf)
 		if raise {
 			return nil, err
 		}
+		errs := script.IterValidationErrors(err)
+		if !hasKeyConflict(raw) {
+			errs = v.collectBlockErrors(rawData, errs)
+		}
+		errorText := logInvalidErrs(errs, name, "could not be validated")
 		m, merr := minimalSchema(conf)
 		if merr != nil {
 			return nil, errDropped
@@ -222,7 +311,7 @@ func (v *validator) item(conf any, raise, warn bool) (*itemConfig, error) {
 			status = statusFailedBlueprint
 		}
 		return &itemConfig{conf: m.(*pyval.Dict), raw: raw, blueprintInputs: rawBPInputs,
-			status: status, errorText: humanize(err, conf)}, nil
+			status: status, errorText: errorText}, nil
 	}
 	vd := validated.(*pyval.Dict)
 	out := &itemConfig{conf: vd, raw: raw, blueprintInputs: rawBPInputs, status: statusOK}
@@ -235,14 +324,24 @@ func (v *validator) item(conf any, raise, warn bool) (*itemConfig, error) {
 		} else if !isHomeAssistantError(err) {
 			return nil, err
 		}
-		logInvalid(err, name, problem, vd)
 		if raise {
 			return nil, err
 		}
+		errs := v.collectBlockErrors(rawData, nil)
+		if len(errs) == 0 {
+			errs = script.IterValidationErrors(err)
+			if raw != nil {
+				hasKey := func(k string) bool { _, ok := raw.GetStr(k); return ok }
+				for i := range errs {
+					errs[i].Path = remapSingularPath(errs[i].Path, hasKey)
+				}
+			}
+		}
+		errorText := logInvalidErrs(errs, name, problem)
 		if usesBP {
 			status = statusFailedBlueprint
 		}
-		out.status, out.errorText = status, humanize(err, vd)
+		out.status, out.errorText = status, errorText
 		return out, nil
 	}
 	triggers, _ := vd.GetStr("triggers")
@@ -285,11 +384,75 @@ func (v *validator) validateConfig(c *config.Config) []*itemConfig {
 	return out
 }
 
-// ValidateItem is async_validate_config_item, for the config editor: the
-// first error of conf, unlogged.
+// ValidateItem is async_validate_config_item, for the config editor: all
+// errors of conf, unlogged, with paths relative to the submitted config.
 func ValidateItem(e *script.Engine, bp *blueprint.DomainBlueprints, conf any) error {
-	_, err := (&validator{e: e, bp: bp, log: slog.New(slog.DiscardHandler)}).item(conf, true, false)
-	return err
+	submittedKeys := map[string]bool{}
+	if d, ok := conf.(*pyval.Dict); ok {
+		for i := range d.Len() {
+			if k, _ := d.At(i); k != nil {
+				if ks, ok := k.(string); ok {
+					submittedKeys[ks] = true
+				}
+			}
+		}
+	}
+	v := &validator{e: e, bp: bp, log: slog.New(slog.DiscardHandler)}
+	_, err := v.item(conf, true, false)
+	if err == nil {
+		return nil
+	}
+	var iv *schema.Invalid
+	if !errors.As(err, &iv) && !isHomeAssistantError(err) {
+		return err
+	}
+	failFast := script.IterValidationErrors(err)
+	for _, pair := range renamedKeys {
+		if submittedKeys[pair[0]] && submittedKeys[pair[1]] {
+			return &configedit.ValidationErrors{Errors: failFast}
+		}
+	}
+	usesBP := blueprint.IsBlueprintInstanceConfig(conf) && bp != nil
+	if usesBP {
+		compatConf := conf.(*pyval.Dict).Copy()
+		compatVal, _ := backwardCompat(compatConf)
+		compatDict, _ := compatVal.(*pyval.Dict)
+		bpInputs, bpErr := bp.InputsFromConfig(compatDict)
+		if bpErr != nil {
+			return &configedit.ValidationErrors{Errors: failFast}
+		}
+		sub, subErr := bpInputs.Substitute()
+		if subErr != nil {
+			return &configedit.ValidationErrors{Errors: failFast}
+		}
+		conf = sub
+	}
+	var errs []script.ValidationError
+	if _, serr := v.platformSchema()(conf); serr != nil {
+		errs = script.IterValidationErrors(serr)
+	}
+	errs = v.collectBlockErrors(conf, errs)
+	if len(errs) == 0 {
+		errs = failFast
+	}
+	hasSubmitted := func(k string) bool { return submittedKeys[k] }
+	located := make([]script.ValidationError, 0, len(errs))
+	for _, info := range errs {
+		path := remapSingularPath(info.Path, hasSubmitted)
+		if usesBP {
+			inSubmitted := false
+			if len(path) > 0 {
+				if first, ok := path[0].(string); ok && submittedKeys[first] {
+					inSubmitted = true
+				}
+			}
+			if !inSubmitted {
+				path = []any{"use_blueprint"}
+			}
+		}
+		located = append(located, script.ValidationError{Err: info.Err, Path: path})
+	}
+	return &configedit.ValidationErrors{Errors: located}
 }
 
 // Check validates the automation sections of cfg for check_config,

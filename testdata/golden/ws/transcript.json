@@ -5,7 +5,7 @@
   {
    "name": "auth_no_token",
    "steps": [],
-   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.0.dev0\"}",
+   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.0\"}",
    "auth": {
     "send": "{\"type\":\"auth\"}",
     "recv": [
@@ -17,7 +17,7 @@
   {
    "name": "auth_wrong_type",
    "steps": [],
-   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.0.dev0\"}",
+   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.0\"}",
    "auth": {
     "send": "{\"type\":\"login\"}",
     "recv": [
@@ -29,7 +29,7 @@
   {
    "name": "auth_both",
    "steps": [],
-   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.0.dev0\"}",
+   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.0\"}",
    "auth": {
     "send": "{\"type\":\"auth\",\"access_token\":\"x\",\"api_password\":\"y\"}",
     "recv": [
@@ -41,7 +41,7 @@
   {
    "name": "auth_int_token",
    "steps": [],
-   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.0.dev0\"}",
+   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.0\"}",
    "auth": {
     "send": "{\"type\":\"auth\",\"access_token\":5}",
     "recv": [
@@ -53,7 +53,7 @@
   {
    "name": "auth_bad_json",
    "steps": [],
-   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.0.dev0\"}",
+   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.0\"}",
    "auth": {
     "send": "not json",
     "recv": [],
@@ -63,7 +63,7 @@
   {
    "name": "auth_list",
    "steps": [],
-   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.0.dev0\"}",
+   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.0\"}",
    "auth": {
     "send": "[]",
     "recv": [
@@ -75,7 +75,7 @@
   {
    "name": "auth_extra",
    "steps": [],
-   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.0.dev0\"}",
+   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.0\"}",
    "auth": {
     "send": "{\"type\":\"auth\",\"access_token\":\"{token}\",\"extra\":1}",
     "recv": [
@@ -87,7 +87,7 @@
   {
    "name": "auth_bad_token",
    "steps": [],
-   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.0.dev0\"}",
+   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.0\"}",
    "auth": {
     "send": "{\"type\":\"auth\",\"access_token\":\"nope\"}",
     "recv": [
@@ -246,10 +246,10 @@
      "closed": false
     }
    ],
-   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.0.dev0\"}",
+   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.0\"}",
    "auth": {
     "recv": [
-     "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.0.dev0\"}"
+     "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.0\"}"
     ]
    }
   },
@@ -373,7 +373,7 @@
      "send": "{\"id\": 2900, \"type\": \"get_config\"}",
      "barrier": 2901,
      "recv": [
-      "{\"id\":2900,\"type\":\"result\",\"success\":true,\"result\":{\"allowlist_external_dirs\":[\"{config}/www\",\"{config}/media\"],\"allowlist_external_urls\":[],\"components\":[...],\"config_dir\":\"{config}\",\"config_source\":\"storage\",\"country\":\"NL\",\"currency\":\"EUR\",\"debug\":false,\"elevation\":2,\"external_url\":null,\"internal_url\":null,\"language\":\"en\",\"latitude\":52.3731,\"location_name\":\"Hago Golden\",\"logging\":{\"log_file_disabled_reason\":null},\"longitude\":4.8922,\"radius\":150,\"recovery_mode\":false,\"safe_mode\":false,\"state\":\"RUNNING\",\"time_zone\":\"Europe/Amsterdam\",\"unit_system\":{\"length\":\"km\",\"accumulated_precipitation\":\"mm\",\"area\":\"m²\",\"mass\":\"g\",\"pressure\":\"Pa\",\"temperature\":\"°C\",\"volume\":\"L\",\"wind_speed\":\"m/s\"},\"version\":\"2026.12.0.dev0\",\"whitelist_external_dirs\":[\"{config}/www\",\"{config}/media\"]}}"
+      "{\"id\":2900,\"type\":\"result\",\"success\":true,\"result\":{\"allowlist_external_dirs\":[\"{config}/www\",\"{config}/media\"],\"allowlist_external_urls\":[],\"components\":[...],\"config_dir\":\"{config}\",\"config_source\":\"storage\",\"country\":\"NL\",\"currency\":\"EUR\",\"debug\":false,\"elevation\":2,\"external_url\":null,\"internal_url\":null,\"language\":\"en\",\"latitude\":52.3731,\"location_name\":\"Hago Golden\",\"logging\":{\"log_file_disabled_reason\":null},\"longitude\":4.8922,\"radius\":150,\"recovery_mode\":false,\"safe_mode\":false,\"state\":\"RUNNING\",\"time_zone\":\"Europe/Amsterdam\",\"unit_system\":{\"length\":\"km\",\"accumulated_precipitation\":\"mm\",\"area\":\"m²\",\"mass\":\"g\",\"pressure\":\"Pa\",\"temperature\":\"°C\",\"volume\":\"L\",\"wind_speed\":\"m/s\"},\"version\":\"2026.12.0\",\"whitelist_external_dirs\":[\"{config}/www\",\"{config}/media\"]}}"
      ],
      "closed": false
     },
@@ -846,7 +846,7 @@
      "send": "{\"id\": 7600, \"type\": \"auth/refresh_tokens\"}",
      "barrier": 7601,
      "recv": [
-      "{\"id\":7600,\"type\":\"result\",\"success\":true,\"result\":[{\"auth_provider_type\":null,\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"328139cde3eb4728874c70c825f41aac\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":null,\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{hex1}\",\"is_current\":true,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{hex2}\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{hex3}\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"}]}"
+      "{\"id\":7600,\"type\":\"result\",\"success\":true,\"result\":[{\"auth_provider_type\":null,\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"b37119187abc413d871be05912bf5c2d\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":null,\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{hex1}\",\"is_current\":true,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{hex2}\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{hex3}\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"}]}"
      ],
      "closed": false
     },
@@ -905,7 +905,7 @@
      "send": "{\"id\": 8300, \"type\": \"auth/refresh_tokens\"}",
      "barrier": 8301,
      "recv": [
-      "{\"id\":8300,\"type\":\"result\",\"success\":true,\"result\":[{\"auth_provider_type\":null,\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"328139cde3eb4728874c70c825f41aac\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":null,\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{hex1}\",\"is_current\":true,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{hex2}\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{hex3}\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"},{\"auth_provider_type\":null,\"client_icon\":null,\"client_id\":null,\"client_name\":\"hago\",\"created_at\":\"{time}\",\"expire_at\":null,\"id\":\"{hex4}\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":null,\"type\":\"long_lived_access_token\"}]}"
+      "{\"id\":8300,\"type\":\"result\",\"success\":true,\"result\":[{\"auth_provider_type\":null,\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"b37119187abc413d871be05912bf5c2d\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":null,\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{hex1}\",\"is_current\":true,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{hex2}\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{hex3}\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"},{\"auth_provider_type\":null,\"client_icon\":null,\"client_id\":null,\"client_name\":\"hago\",\"created_at\":\"{time}\",\"expire_at\":null,\"id\":\"{hex4}\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":null,\"type\":\"long_lived_access_token\"}]}"
      ],
      "closed": false
     },
@@ -937,7 +937,7 @@
      "send": "{\"id\": 8700, \"type\": \"auth/refresh_tokens\"}",
      "barrier": 8701,
      "recv": [
-      "{\"id\":8700,\"type\":\"result\",\"success\":true,\"result\":[{\"auth_provider_type\":null,\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"328139cde3eb4728874c70c825f41aac\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":null,\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{hex1}\",\"is_current\":true,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{hex2}\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{hex3}\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"}]}"
+      "{\"id\":8700,\"type\":\"result\",\"success\":true,\"result\":[{\"auth_provider_type\":null,\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"b37119187abc413d871be05912bf5c2d\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":null,\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{hex1}\",\"is_current\":true,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{hex2}\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{hex3}\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"}]}"
      ],
      "closed": false
     },
@@ -945,7 +945,7 @@
      "send": "{\"id\": 8800, \"type\": \"config/auth/list\"}",
      "barrier": 8801,
      "recv": [
-      "{\"id\":8800,\"type\":\"result\",\"success\":true,\"result\":[{\"id\":\"ad967037cffe472e83a9c69032afc830\",\"username\":null,\"name\":\"Home Assistant Content\",\"is_owner\":false,\"is_active\":true,\"local_only\":false,\"system_generated\":true,\"group_ids\":[\"system-read-only\"],\"credentials\":[]},{\"id\":\"{owner_id}\",\"username\":\"owner\",\"name\":\"Golden Owner\",\"is_owner\":true,\"is_active\":true,\"local_only\":false,\"system_generated\":false,\"group_ids\":[\"system-admin\"],\"credentials\":[{\"type\":\"homeassistant\"}]}]}"
+      "{\"id\":8800,\"type\":\"result\",\"success\":true,\"result\":[{\"id\":\"dca7f8f896b94f66a971cbcfaaf6633f\",\"username\":null,\"name\":\"Home Assistant Content\",\"is_owner\":false,\"is_active\":true,\"local_only\":false,\"system_generated\":true,\"group_ids\":[\"system-read-only\"],\"credentials\":[]},{\"id\":\"{owner_id}\",\"username\":\"owner\",\"name\":\"Golden Owner\",\"is_owner\":true,\"is_active\":true,\"local_only\":false,\"system_generated\":false,\"group_ids\":[\"system-admin\"],\"credentials\":[{\"type\":\"homeassistant\"}]}]}"
      ],
      "closed": false
     },
@@ -1084,7 +1084,7 @@
      "send": "{\"id\": 10500, \"type\": \"config/auth/list\"}",
      "barrier": 10501,
      "recv": [
-      "{\"id\":10500,\"type\":\"result\",\"success\":true,\"result\":[{\"id\":\"ad967037cffe472e83a9c69032afc830\",\"username\":null,\"name\":\"Home Assistant Content\",\"is_owner\":false,\"is_active\":true,\"local_only\":false,\"system_generated\":true,\"group_ids\":[\"system-read-only\"],\"credentials\":[]},{\"id\":\"{owner_id}\",\"username\":\"owner\",\"name\":\"Golden Owner\",\"is_owner\":true,\"is_active\":true,\"local_only\":false,\"system_generated\":false,\"group_ids\":[\"system-admin\"],\"credentials\":[{\"type\":\"homeassistant\"}]},{\"id\":\"{kid}\",\"username\":\"kid\",\"name\":\"Kiddo\",\"is_owner\":false,\"is_active\":true,\"local_only\":true,\"system_generated\":false,\"group_ids\":[\"system-users\"],\"credentials\":[{\"type\":\"homeassistant\"}]}]}"
+      "{\"id\":10500,\"type\":\"result\",\"success\":true,\"result\":[{\"id\":\"dca7f8f896b94f66a971cbcfaaf6633f\",\"username\":null,\"name\":\"Home Assistant Content\",\"is_owner\":false,\"is_active\":true,\"local_only\":false,\"system_generated\":true,\"group_ids\":[\"system-read-only\"],\"credentials\":[]},{\"id\":\"{owner_id}\",\"username\":\"owner\",\"name\":\"Golden Owner\",\"is_owner\":true,\"is_active\":true,\"local_only\":false,\"system_generated\":false,\"group_ids\":[\"system-admin\"],\"credentials\":[{\"type\":\"homeassistant\"}]},{\"id\":\"{kid}\",\"username\":\"kid\",\"name\":\"Kiddo\",\"is_owner\":false,\"is_active\":true,\"local_only\":true,\"system_generated\":false,\"group_ids\":[\"system-users\"],\"credentials\":[{\"type\":\"homeassistant\"}]}]}"
      ],
      "closed": false
     },
@@ -1096,10 +1096,10 @@
      "capture": "kidtoken"
     }
    ],
-   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.0.dev0\"}",
+   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.0\"}",
    "auth": {
     "recv": [
-     "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.0.dev0\"}"
+     "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.0\"}"
     ]
    }
   },
@@ -1203,10 +1203,10 @@
      "closed": false
     }
    ],
-   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.0.dev0\"}",
+   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.0\"}",
    "auth": {
     "recv": [
-     "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.0.dev0\"}"
+     "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.0\"}"
     ]
    }
   },
@@ -1233,7 +1233,7 @@
      "send": "{\"id\": 12000, \"type\": \"config/auth/list\"}",
      "barrier": 12001,
      "recv": [
-      "{\"id\":12000,\"type\":\"result\",\"success\":true,\"result\":[{\"id\":\"ad967037cffe472e83a9c69032afc830\",\"username\":null,\"name\":\"Home Assistant Content\",\"is_owner\":false,\"is_active\":true,\"local_only\":false,\"system_generated\":true,\"group_ids\":[\"system-read-only\"],\"credentials\":[]},{\"id\":\"{owner_id}\",\"username\":\"owner\",\"name\":\"Golden Owner\",\"is_owner\":true,\"is_active\":true,\"local_only\":false,\"system_generated\":false,\"group_ids\":[\"system-admin\"],\"credentials\":[{\"type\":\"homeassistant\"}]},{\"id\":\"{kid}\",\"username\":\"kiddo\",\"name\":\"Kiddo\",\"is_owner\":false,\"is_active\":true,\"local_only\":true,\"system_generated\":false,\"group_ids\":[\"system-users\"],\"credentials\":[{\"type\":\"homeassistant\"}]}]}"
+      "{\"id\":12000,\"type\":\"result\",\"success\":true,\"result\":[{\"id\":\"dca7f8f896b94f66a971cbcfaaf6633f\",\"username\":null,\"name\":\"Home Assistant Content\",\"is_owner\":false,\"is_active\":true,\"local_only\":false,\"system_generated\":true,\"group_ids\":[\"system-read-only\"],\"credentials\":[]},{\"id\":\"{owner_id}\",\"username\":\"owner\",\"name\":\"Golden Owner\",\"is_owner\":true,\"is_active\":true,\"local_only\":false,\"system_generated\":false,\"group_ids\":[\"system-admin\"],\"credentials\":[{\"type\":\"homeassistant\"}]},{\"id\":\"{kid}\",\"username\":\"kiddo\",\"name\":\"Kiddo\",\"is_owner\":false,\"is_active\":true,\"local_only\":true,\"system_generated\":false,\"group_ids\":[\"system-users\"],\"credentials\":[{\"type\":\"homeassistant\"}]}]}"
      ],
      "closed": false
     },
@@ -1257,15 +1257,15 @@
      "send": "{\"id\": 12300, \"type\": \"config/auth/list\"}",
      "barrier": 12301,
      "recv": [
-      "{\"id\":12300,\"type\":\"result\",\"success\":true,\"result\":[{\"id\":\"ad967037cffe472e83a9c69032afc830\",\"username\":null,\"name\":\"Home Assistant Content\",\"is_owner\":false,\"is_active\":true,\"local_only\":false,\"system_generated\":true,\"group_ids\":[\"system-read-only\"],\"credentials\":[]},{\"id\":\"{owner_id}\",\"username\":\"owner\",\"name\":\"Golden Owner\",\"is_owner\":true,\"is_active\":true,\"local_only\":false,\"system_generated\":false,\"group_ids\":[\"system-admin\"],\"credentials\":[{\"type\":\"homeassistant\"}]}]}"
+      "{\"id\":12300,\"type\":\"result\",\"success\":true,\"result\":[{\"id\":\"dca7f8f896b94f66a971cbcfaaf6633f\",\"username\":null,\"name\":\"Home Assistant Content\",\"is_owner\":false,\"is_active\":true,\"local_only\":false,\"system_generated\":true,\"group_ids\":[\"system-read-only\"],\"credentials\":[]},{\"id\":\"{owner_id}\",\"username\":\"owner\",\"name\":\"Golden Owner\",\"is_owner\":true,\"is_active\":true,\"local_only\":false,\"system_generated\":false,\"group_ids\":[\"system-admin\"],\"credentials\":[{\"type\":\"homeassistant\"}]}]}"
      ],
      "closed": false
     }
    ],
-   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.0.dev0\"}",
+   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.0\"}",
    "auth": {
     "recv": [
-     "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.0.dev0\"}"
+     "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.0\"}"
     ]
    }
   },
@@ -1276,7 +1276,7 @@
      "send": "{\"id\": 12500, \"type\": \"frontend/get_version\"}",
      "barrier": 12501,
      "recv": [
-      "{\"id\":12500,\"type\":\"result\",\"success\":true,\"result\":{\"version\":\"20261028.6\"}}"
+      "{\"id\":12500,\"type\":\"result\",\"success\":true,\"result\":{\"version\":\"20261125.4\"}}"
      ],
      "closed": false
     },
@@ -1747,10 +1747,10 @@
      "closed": false
     }
    ],
-   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.0.dev0\"}",
+   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.0\"}",
    "auth": {
     "recv": [
-     "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.0.dev0\"}"
+     "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.0\"}"
     ]
    }
   },
@@ -2321,10 +2321,10 @@
      "closed": false
     }
    ],
-   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.0.dev0\"}",
+   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.0\"}",
    "auth": {
     "recv": [
-     "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.0.dev0\"}"
+     "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.0\"}"
     ]
    }
   },
@@ -2513,10 +2513,10 @@
      "closed": false
     }
    ],
-   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.0.dev0\"}",
+   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.0\"}",
    "auth": {
     "recv": [
-     "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.0.dev0\"}"
+     "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.0\"}"
     ]
    }
   },
@@ -2767,10 +2767,10 @@
      "closed": false
     }
    ],
-   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.0.dev0\"}",
+   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.0\"}",
    "auth": {
     "recv": [
-     "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.0.dev0\"}"
+     "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.0\"}"
     ]
    }
   },
@@ -4036,7 +4036,9 @@
      "send": "{\"id\": 44500, \"type\": \"call_service\", \"domain\": \"timer\", \"service\": \"change\", \"target\": {\"entity_id\": \"timer.tea\"}, \"service_data\": {\"duration\": 600}}",
      "barrier": 44501,
      "recv": [
-      "{\"id\":44500,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"service_validation_error\",\"message\":\"Validation error: Cannot change timer timer.tea beyond its duration\",\"translation_key\":\"change_beyond_duration\",\"translation_placeholders\":{\"entity_id\":\"timer.tea\"},\"translation_domain\":\"timer\"}}"
+      "{\"type\":\"event\",\"event\":{\"c\":{\"timer.tea\":{\"+\":{\"lc\":{ts},\"c\":\"{ulid111}\",\"a\":{\"duration\":\"0:12:30\",\"finishes_at\":\"{time}\",\"remaining\":\"{remaining}\"}}}}},\"id\":29800}",
+      "{\"type\":\"event\",\"event\":{\"event_type\":\"timer.changed\",\"data\":{\"entity_id\":\"timer.tea\"},\"origin\":\"LOCAL\",\"time_fired\":\"{time}\",\"context\":{\"id\":\"{ulid112}\",\"parent_id\":null,\"user_id\":null}},\"id\":42800}",
+      "{\"id\":44500,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid111}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
      ],
      "closed": false
     },
@@ -4052,9 +4054,9 @@
      "send": "{\"id\": 44700, \"type\": \"call_service\", \"domain\": \"timer\", \"service\": \"cancel\", \"target\": {\"entity_id\": \"timer.tea\"}, \"service_data\": {}}",
      "barrier": 44701,
      "recv": [
-      "{\"type\":\"event\",\"event\":{\"c\":{\"timer.tea\":{\"+\":{\"s\":\"idle\",\"lc\":{ts},\"c\":\"{ulid111}\",\"a\":{\"last_transition\":\"cancelled\"}},\"-\":{\"a\":[\"remaining\",\"finishes_at\"]}}}},\"id\":29800}",
-      "{\"type\":\"event\",\"event\":{\"event_type\":\"timer.cancelled\",\"data\":{\"entity_id\":\"timer.tea\"},\"origin\":\"LOCAL\",\"time_fired\":\"{time}\",\"context\":{\"id\":\"{ulid112}\",\"parent_id\":null,\"user_id\":null}},\"id\":42600}",
-      "{\"id\":44700,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid111}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+      "{\"type\":\"event\",\"event\":{\"c\":{\"timer.tea\":{\"+\":{\"s\":\"idle\",\"lc\":{ts},\"c\":\"{ulid113}\",\"a\":{\"duration\":\"0:03:00\",\"last_transition\":\"cancelled\"}},\"-\":{\"a\":[\"remaining\",\"finishes_at\"]}}}},\"id\":29800}",
+      "{\"type\":\"event\",\"event\":{\"event_type\":\"timer.cancelled\",\"data\":{\"entity_id\":\"timer.tea\"},\"origin\":\"LOCAL\",\"time_fired\":\"{time}\",\"context\":{\"id\":\"{ulid114}\",\"parent_id\":null,\"user_id\":null}},\"id\":42600}",
+      "{\"id\":44700,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid113}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
      ],
      "closed": false
     },
@@ -4062,7 +4064,7 @@
      "send": "{\"id\": 44800, \"type\": \"call_service\", \"domain\": \"timer\", \"service\": \"cancel\", \"target\": {\"entity_id\": \"timer.tea\"}, \"service_data\": {}}",
      "barrier": 44801,
      "recv": [
-      "{\"id\":44800,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid113}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+      "{\"id\":44800,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid115}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
      ],
      "closed": false
     },
@@ -4078,7 +4080,7 @@
      "send": "{\"id\": 45000, \"type\": \"call_service\", \"domain\": \"timer\", \"service\": \"finish\", \"target\": {\"entity_id\": \"timer.tea\"}, \"service_data\": {}}",
      "barrier": 45001,
      "recv": [
-      "{\"id\":45000,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid114}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+      "{\"id\":45000,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid116}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
      ],
      "closed": false
     },
@@ -4086,9 +4088,9 @@
      "send": "{\"id\": 45100, \"type\": \"call_service\", \"domain\": \"timer\", \"service\": \"start\", \"target\": {\"entity_id\": \"timer.egg\"}, \"service_data\": {\"duration\": \"0:00:05.5\"}}",
      "barrier": 45101,
      "recv": [
-      "{\"type\":\"event\",\"event\":{\"c\":{\"timer.egg\":{\"+\":{\"s\":\"active\",\"lc\":{ts},\"c\":{\"user_id\":\"{owner_id}\",\"id\":\"{ulid115}\"},\"a\":{\"duration\":\"0:00:05\",\"last_transition\":\"started\",\"finishes_at\":\"{time}\",\"remaining\":\"{remaining}\"}}}}},\"id\":29800}",
-      "{\"type\":\"event\",\"event\":{\"event_type\":\"timer.started\",\"data\":{\"entity_id\":\"timer.egg\"},\"origin\":\"LOCAL\",\"time_fired\":\"{time}\",\"context\":{\"id\":\"{ulid116}\",\"parent_id\":null,\"user_id\":null}},\"id\":42300}",
-      "{\"id\":45100,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid115}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+      "{\"type\":\"event\",\"event\":{\"c\":{\"timer.egg\":{\"+\":{\"s\":\"active\",\"lc\":{ts},\"c\":{\"user_id\":\"{owner_id}\",\"id\":\"{ulid117}\"},\"a\":{\"duration\":\"0:00:05\",\"last_transition\":\"started\",\"finishes_at\":\"{time}\",\"remaining\":\"{remaining}\"}}}}},\"id\":29800}",
+      "{\"type\":\"event\",\"event\":{\"event_type\":\"timer.started\",\"data\":{\"entity_id\":\"timer.egg\"},\"origin\":\"LOCAL\",\"time_fired\":\"{time}\",\"context\":{\"id\":\"{ulid118}\",\"parent_id\":null,\"user_id\":null}},\"id\":42300}",
+      "{\"id\":45100,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid117}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
      ],
      "closed": false
     },
@@ -4096,9 +4098,9 @@
      "send": "{\"id\": 45200, \"type\": \"call_service\", \"domain\": \"timer\", \"service\": \"finish\", \"target\": {\"entity_id\": \"timer.egg\"}, \"service_data\": {}}",
      "barrier": 45201,
      "recv": [
-      "{\"type\":\"event\",\"event\":{\"c\":{\"timer.egg\":{\"+\":{\"s\":\"idle\",\"lc\":{ts},\"c\":\"{ulid117}\",\"a\":{\"duration\":\"0:01:30\",\"last_transition\":\"finished\"}},\"-\":{\"a\":[\"remaining\",\"finishes_at\"]}}}},\"id\":29800}",
-      "{\"type\":\"event\",\"event\":{\"event_type\":\"timer.finished\",\"data\":{\"entity_id\":\"timer.egg\",\"finished_at\":\"{time}\"},\"origin\":\"LOCAL\",\"time_fired\":\"{time}\",\"context\":{\"id\":\"{ulid118}\",\"parent_id\":null,\"user_id\":null}},\"id\":42700}",
-      "{\"id\":45200,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid117}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+      "{\"type\":\"event\",\"event\":{\"c\":{\"timer.egg\":{\"+\":{\"s\":\"idle\",\"lc\":{ts},\"c\":\"{ulid119}\",\"a\":{\"duration\":\"0:01:30\",\"last_transition\":\"finished\"}},\"-\":{\"a\":[\"remaining\",\"finishes_at\"]}}}},\"id\":29800}",
+      "{\"type\":\"event\",\"event\":{\"event_type\":\"timer.finished\",\"data\":{\"entity_id\":\"timer.egg\",\"finished_at\":\"{time}\"},\"origin\":\"LOCAL\",\"time_fired\":\"{time}\",\"context\":{\"id\":\"{ulid120}\",\"parent_id\":null,\"user_id\":null}},\"id\":42700}",
+      "{\"id\":45200,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid119}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
      ],
      "closed": false
     },
@@ -4114,9 +4116,9 @@
      "send": "{\"id\": 45400, \"type\": \"call_service\", \"domain\": \"timer\", \"service\": \"start\", \"target\": {\"entity_id\": \"timer.long\"}, \"service_data\": {\"duration\": {\"minutes\": 2}}}",
      "barrier": 45401,
      "recv": [
-      "{\"type\":\"event\",\"event\":{\"c\":{\"timer.long\":{\"+\":{\"s\":\"active\",\"lc\":{ts},\"c\":{\"user_id\":\"{owner_id}\",\"id\":\"{ulid119}\"},\"a\":{\"duration\":\"0:02:00\",\"last_transition\":\"started\",\"finishes_at\":\"{time}\",\"remaining\":\"{remaining}\"}}}}},\"id\":29800}",
-      "{\"type\":\"event\",\"event\":{\"event_type\":\"timer.started\",\"data\":{\"entity_id\":\"timer.long\"},\"origin\":\"LOCAL\",\"time_fired\":\"{time}\",\"context\":{\"id\":\"{ulid120}\",\"parent_id\":null,\"user_id\":null}},\"id\":42300}",
-      "{\"id\":45400,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid119}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+      "{\"type\":\"event\",\"event\":{\"c\":{\"timer.long\":{\"+\":{\"s\":\"active\",\"lc\":{ts},\"c\":{\"user_id\":\"{owner_id}\",\"id\":\"{ulid121}\"},\"a\":{\"duration\":\"0:02:00\",\"last_transition\":\"started\",\"finishes_at\":\"{time}\",\"remaining\":\"{remaining}\"}}}}},\"id\":29800}",
+      "{\"type\":\"event\",\"event\":{\"event_type\":\"timer.started\",\"data\":{\"entity_id\":\"timer.long\"},\"origin\":\"LOCAL\",\"time_fired\":\"{time}\",\"context\":{\"id\":\"{ulid122}\",\"parent_id\":null,\"user_id\":null}},\"id\":42300}",
+      "{\"id\":45400,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid121}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
      ],
      "closed": false
     },
@@ -4134,7 +4136,7 @@
      "send": "{\"id\": 45600, \"type\": \"timer/update\", \"timer_id\": \"tea\", \"name\": \"Tea\", \"duration\": 300}",
      "barrier": 45601,
      "recv": [
-      "{\"type\":\"event\",\"event\":{\"c\":{\"timer.tea\":{\"+\":{\"lc\":{ts},\"c\":\"{ulid114}\"}}}},\"id\":29800}",
+      "{\"type\":\"event\",\"event\":{\"c\":{\"timer.tea\":{\"+\":{\"lc\":{ts},\"c\":\"{ulid116}\"}}}},\"id\":29800}",
       "{\"type\":\"event\",\"event\":{\"c\":{\"timer.tea\":{\"+\":{\"lc\":{ts},\"a\":{\"duration\":\"0:05:00\"}}}}},\"id\":29800}",
       "{\"id\":45600,\"type\":\"result\",\"success\":true,\"result\":{\"id\":\"tea\",\"name\":\"Tea\",\"duration\":\"0:05:00\",\"restore\":false}}"
      ],
@@ -4144,9 +4146,9 @@
      "send": "{\"id\": 45700, \"type\": \"call_service\", \"domain\": \"timer\", \"service\": \"pause\", \"target\": {\"entity_id\": \"timer.long\"}, \"service_data\": {}}",
      "barrier": 45701,
      "recv": [
-      "{\"type\":\"event\",\"event\":{\"c\":{\"timer.long\":{\"+\":{\"s\":\"paused\",\"lc\":{ts},\"c\":\"{ulid121}\",\"a\":{\"last_transition\":\"paused\"}},\"-\":{\"a\":[\"finishes_at\"]}}}},\"id\":29800}",
-      "{\"type\":\"event\",\"event\":{\"event_type\":\"timer.paused\",\"data\":{\"entity_id\":\"timer.long\"},\"origin\":\"LOCAL\",\"time_fired\":\"{time}\",\"context\":{\"id\":\"{ulid122}\",\"parent_id\":null,\"user_id\":null}},\"id\":42500}",
-      "{\"id\":45700,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid121}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+      "{\"type\":\"event\",\"event\":{\"c\":{\"timer.long\":{\"+\":{\"s\":\"paused\",\"lc\":{ts},\"c\":\"{ulid123}\",\"a\":{\"last_transition\":\"paused\"}},\"-\":{\"a\":[\"finishes_at\"]}}}},\"id\":29800}",
+      "{\"type\":\"event\",\"event\":{\"event_type\":\"timer.paused\",\"data\":{\"entity_id\":\"timer.long\"},\"origin\":\"LOCAL\",\"time_fired\":\"{time}\",\"context\":{\"id\":\"{ulid124}\",\"parent_id\":null,\"user_id\":null}},\"id\":42500}",
+      "{\"id\":45700,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid123}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
      ],
      "closed": false
     },
@@ -4162,7 +4164,7 @@
      "send": "{\"id\": 45900, \"type\": \"call_service\", \"domain\": \"timer\", \"service\": \"reload\"}",
      "barrier": 45901,
      "recv": [
-      "{\"id\":45900,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid123}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+      "{\"id\":45900,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid125}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
      ],
      "closed": false
     },
@@ -4188,7 +4190,7 @@
      "send": "{\"id\": 46200, \"type\": \"schedule/create\", \"name\": \"Always\", \"icon\": \"mdi:calendar\", \"monday\": [{\"from\": \"00:00\", \"to\": \"24:00\", \"data\": {\"mode\": \"eco\", \"level\": 2}}], \"tuesday\": [{\"from\": \"00:00\", \"to\": \"24:00\", \"data\": {\"mode\": \"eco\", \"level\": 2}}], \"wednesday\": [{\"from\": \"00:00\", \"to\": \"24:00\", \"data\": {\"mode\": \"eco\", \"level\": 2}}], \"thursday\": [{\"from\": \"00:00\", \"to\": \"24:00\", \"data\": {\"mode\": \"eco\", \"level\": 2}}], \"friday\": [{\"from\": \"00:00\", \"to\": \"24:00\", \"data\": {\"mode\": \"eco\", \"level\": 2}}], \"saturday\": [{\"from\": \"00:00\", \"to\": \"24:00\", \"data\": {\"mode\": \"eco\", \"level\": 2}}], \"sunday\": [{\"from\": \"00:00\", \"to\": \"24:00\", \"data\": {\"mode\": \"eco\", \"level\": 2}}]}",
      "barrier": 46201,
      "recv": [
-      "{\"type\":\"event\",\"event\":{\"a\":{\"schedule.always\":{\"s\":\"on\",\"a\":{\"editable\":true,\"next_event\":\"{time}\",\"mode\":\"eco\",\"level\":2,\"icon\":\"mdi:calendar\",\"friendly_name\":\"Always\"},\"c\":\"{ulid124}\",\"lc\":{ts}}}},\"id\":46100}",
+      "{\"type\":\"event\",\"event\":{\"a\":{\"schedule.always\":{\"s\":\"on\",\"a\":{\"editable\":true,\"next_event\":\"{time}\",\"mode\":\"eco\",\"level\":2,\"icon\":\"mdi:calendar\",\"friendly_name\":\"Always\"},\"c\":\"{ulid126}\",\"lc\":{ts}}}},\"id\":46100}",
       "{\"id\":46200,\"type\":\"result\",\"success\":true,\"result\":{\"id\":\"always\",\"name\":\"Always\",\"icon\":\"mdi:calendar\",\"monday\":[{\"from\":\"00:00:00\",\"to\":\"24:00:00\",\"data\":{\"mode\":\"eco\",\"level\":2}}],\"tuesday\":[{\"from\":\"00:00:00\",\"to\":\"24:00:00\",\"data\":{\"mode\":\"eco\",\"level\":2}}],\"wednesday\":[{\"from\":\"00:00:00\",\"to\":\"24:00:00\",\"data\":{\"mode\":\"eco\",\"level\":2}}],\"thursday\":[{\"from\":\"00:00:00\",\"to\":\"24:00:00\",\"data\":{\"mode\":\"eco\",\"level\":2}}],\"friday\":[{\"from\":\"00:00:00\",\"to\":\"24:00:00\",\"data\":{\"mode\":\"eco\",\"level\":2}}],\"saturday\":[{\"from\":\"00:00:00\",\"to\":\"24:00:00\",\"data\":{\"mode\":\"eco\",\"level\":2}}],\"sunday\":[{\"from\":\"00:00:00\",\"to\":\"24:00:00\",\"data\":{\"mode\":\"eco\",\"level\":2}}]}}"
      ],
      "closed": false
@@ -4197,7 +4199,7 @@
      "send": "{\"id\": 46300, \"type\": \"schedule/create\", \"name\": \"Never\"}",
      "barrier": 46301,
      "recv": [
-      "{\"type\":\"event\",\"event\":{\"a\":{\"schedule.never\":{\"s\":\"off\",\"a\":{\"editable\":true,\"next_event\":null,\"friendly_name\":\"Never\"},\"c\":\"{ulid125}\",\"lc\":{ts}}}},\"id\":46100}",
+      "{\"type\":\"event\",\"event\":{\"a\":{\"schedule.never\":{\"s\":\"off\",\"a\":{\"editable\":true,\"next_event\":null,\"friendly_name\":\"Never\"},\"c\":\"{ulid127}\",\"lc\":{ts}}}},\"id\":46100}",
       "{\"id\":46300,\"type\":\"result\",\"success\":true,\"result\":{\"id\":\"never\",\"name\":\"Never\",\"sunday\":[],\"friday\":[],\"wednesday\":[],\"thursday\":[],\"saturday\":[],\"monday\":[],\"tuesday\":[]}}"
      ],
      "closed": false
@@ -4334,7 +4336,7 @@
      "send": "{\"id\": 48000, \"type\": \"call_service\", \"domain\": \"schedule\", \"service\": \"get_schedule\", \"target\": {\"entity_id\": [\"schedule.week\", \"schedule.never\"]}, \"return_response\": true}",
      "barrier": 48001,
      "recv": [
-      "{\"id\":48000,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid126}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"},\"response\":{\"schedule.week\":{\"monday\":[{\"from\":\"07:00:00\",\"to\":\"10:00:00\",\"data\":{\"on\":true,\"x\":1.5}},{\"from\":\"10:00:00\",\"to\":\"23:59:59.999999\"}],\"tuesday\":[{\"from\":\"07:00:00\",\"to\":\"08:30:15\"}],\"wednesday\":[],\"thursday\":[],\"friday\":[],\"saturday\":[],\"sunday\":[]},\"schedule.never\":{\"monday\":[],\"tuesday\":[],\"wednesday\":[],\"thursday\":[],\"friday\":[],\"saturday\":[],\"sunday\":[]}}}}"
+      "{\"id\":48000,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid128}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"},\"response\":{\"schedule.week\":{\"monday\":[{\"from\":\"07:00:00\",\"to\":\"10:00:00\",\"data\":{\"on\":true,\"x\":1.5}},{\"from\":\"10:00:00\",\"to\":\"23:59:59.999999\"}],\"tuesday\":[{\"from\":\"07:00:00\",\"to\":\"08:30:15\"}],\"wednesday\":[],\"thursday\":[],\"friday\":[],\"saturday\":[],\"sunday\":[]},\"schedule.never\":{\"monday\":[],\"tuesday\":[],\"wednesday\":[],\"thursday\":[],\"friday\":[],\"saturday\":[],\"sunday\":[]}}}}"
      ],
      "closed": false
     },
@@ -4358,7 +4360,7 @@
      "send": "{\"id\": 48300, \"type\": \"schedule/update\", \"schedule_id\": \"never\", \"name\": \"Never\", \"icon\": \"mdi:cancel\", \"sunday\": []}",
      "barrier": 48301,
      "recv": [
-      "{\"type\":\"event\",\"event\":{\"c\":{\"schedule.never\":{\"+\":{\"lu\":{ts},\"c\":{\"user_id\":\"{owner_id}\",\"id\":\"{ulid126}\"},\"a\":{\"icon\":\"mdi:cancel\"}}}}},\"id\":46100}",
+      "{\"type\":\"event\",\"event\":{\"c\":{\"schedule.never\":{\"+\":{\"lu\":{ts},\"c\":{\"user_id\":\"{owner_id}\",\"id\":\"{ulid128}\"},\"a\":{\"icon\":\"mdi:cancel\"}}}}},\"id\":46100}",
       "{\"id\":48300,\"type\":\"result\",\"success\":true,\"result\":{\"id\":\"never\",\"name\":\"Never\",\"icon\":\"mdi:cancel\",\"sunday\":[],\"friday\":[],\"wednesday\":[],\"thursday\":[],\"saturday\":[],\"monday\":[],\"tuesday\":[]}}"
      ],
      "closed": false
@@ -4367,7 +4369,7 @@
      "send": "{\"id\": 48400, \"type\": \"schedule/update\", \"schedule_id\": \"always\", \"name\": \"Always\", \"monday\": [{\"from\": \"00:00\", \"to\": \"24:00\"}], \"tuesday\": [{\"from\": \"00:00\", \"to\": \"24:00\"}], \"wednesday\": [{\"from\": \"00:00\", \"to\": \"24:00\"}], \"thursday\": [{\"from\": \"00:00\", \"to\": \"24:00\"}], \"friday\": [{\"from\": \"00:00\", \"to\": \"24:00\"}], \"saturday\": [{\"from\": \"00:00\", \"to\": \"24:00\"}], \"sunday\": [{\"from\": \"00:00\", \"to\": \"24:00\"}]}",
      "barrier": 48401,
      "recv": [
-      "{\"type\":\"event\",\"event\":{\"c\":{\"schedule.always\":{\"+\":{\"lu\":{ts},\"c\":\"{ulid127}\"},\"-\":{\"a\":[\"level\",\"mode\",\"icon\"]}}}},\"id\":46100}",
+      "{\"type\":\"event\",\"event\":{\"c\":{\"schedule.always\":{\"+\":{\"lu\":{ts},\"c\":\"{ulid129}\"},\"-\":{\"a\":[\"level\",\"mode\",\"icon\"]}}}},\"id\":46100}",
       "{\"id\":48400,\"type\":\"result\",\"success\":true,\"result\":{\"id\":\"always\",\"name\":\"Always\",\"monday\":[{\"from\":\"00:00:00\",\"to\":\"24:00:00\"}],\"tuesday\":[{\"from\":\"00:00:00\",\"to\":\"24:00:00\"}],\"wednesday\":[{\"from\":\"00:00:00\",\"to\":\"24:00:00\"}],\"thursday\":[{\"from\":\"00:00:00\",\"to\":\"24:00:00\"}],\"friday\":[{\"from\":\"00:00:00\",\"to\":\"24:00:00\"}],\"saturday\":[{\"from\":\"00:00:00\",\"to\":\"24:00:00\"}],\"sunday\":[{\"from\":\"00:00:00\",\"to\":\"24:00:00\"}]}}"
      ],
      "closed": false
@@ -4384,7 +4386,7 @@
      "send": "{\"id\": 48600, \"type\": \"call_service\", \"domain\": \"schedule\", \"service\": \"reload\"}",
      "barrier": 48601,
      "recv": [
-      "{\"id\":48600,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid128}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+      "{\"id\":48600,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid130}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
      ],
      "closed": false
     },
@@ -4408,7 +4410,7 @@
      "send": "{\"id\": 48900, \"type\": \"call_service\", \"domain\": \"input_text\", \"service\": \"reload\"}",
      "barrier": 48901,
      "recv": [
-      "{\"id\":48900,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid129}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+      "{\"id\":48900,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid131}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
      ],
      "closed": false
     },
@@ -4416,7 +4418,7 @@
      "send": "{\"id\": 49000, \"type\": \"call_service\", \"domain\": \"input_select\", \"service\": \"reload\"}",
      "barrier": 49001,
      "recv": [
-      "{\"id\":49000,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid130}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+      "{\"id\":49000,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid132}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
      ],
      "closed": false
     },
@@ -4484,10 +4486,10 @@
      "closed": false
     }
    ],
-   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.0.dev0\"}",
+   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.0\"}",
    "auth": {
     "recv": [
-     "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.0.dev0\"}"
+     "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.0\"}"
     ]
    }
   },
@@ -4515,7 +4517,7 @@
      "send": "{\"id\": 50000, \"type\": \"input_boolean/create\", \"name\": \"Lamp\"}",
      "barrier": 50001,
      "recv": [
-      "{\"type\":\"event\",\"event\":{\"a\":{\"input_boolean.lamp\":{\"s\":\"off\",\"a\":{\"editable\":true,\"friendly_name\":\"Lamp\"},\"c\":\"{ulid131}\",\"lc\":{ts}}}},\"id\":49800}",
+      "{\"type\":\"event\",\"event\":{\"a\":{\"input_boolean.lamp\":{\"s\":\"off\",\"a\":{\"editable\":true,\"friendly_name\":\"Lamp\"},\"c\":\"{ulid133}\",\"lc\":{ts}}}},\"id\":49800}",
       "{\"id\":50000,\"type\":\"result\",\"success\":true,\"result\":{\"id\":\"lamp\",\"name\":\"Lamp\"}}"
      ],
      "closed": false
@@ -4524,7 +4526,7 @@
      "send": "{\"id\": 50100, \"type\": \"input_boolean/create\", \"name\": \"Fan\"}",
      "barrier": 50101,
      "recv": [
-      "{\"type\":\"event\",\"event\":{\"a\":{\"input_boolean.fan\":{\"s\":\"off\",\"a\":{\"editable\":true,\"friendly_name\":\"Fan\"},\"c\":\"{ulid132}\",\"lc\":{ts}}}},\"id\":49800}",
+      "{\"type\":\"event\",\"event\":{\"a\":{\"input_boolean.fan\":{\"s\":\"off\",\"a\":{\"editable\":true,\"friendly_name\":\"Fan\"},\"c\":\"{ulid134}\",\"lc\":{ts}}}},\"id\":49800}",
       "{\"id\":50100,\"type\":\"result\",\"success\":true,\"result\":{\"id\":\"fan\",\"name\":\"Fan\"}}"
      ],
      "closed": false
@@ -4533,8 +4535,8 @@
      "send": "{\"id\": 50200, \"type\": \"call_service\", \"domain\": \"homeassistant\", \"service\": \"turn_on\", \"service_data\": {}, \"target\": {\"entity_id\": \"input_boolean.lamp\"}}",
      "barrier": 50201,
      "recv": [
-      "{\"type\":\"event\",\"event\":{\"c\":{\"input_boolean.lamp\":{\"+\":{\"s\":\"on\",\"lc\":{ts},\"c\":{\"user_id\":\"{owner_id}\",\"id\":\"{ulid133}\"}}}}},\"id\":49800}",
-      "{\"id\":50200,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid133}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+      "{\"type\":\"event\",\"event\":{\"c\":{\"input_boolean.lamp\":{\"+\":{\"s\":\"on\",\"lc\":{ts},\"c\":{\"user_id\":\"{owner_id}\",\"id\":\"{ulid135}\"}}}}},\"id\":49800}",
+      "{\"id\":50200,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid135}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
      ],
      "closed": false
     },
@@ -4542,9 +4544,9 @@
      "send": "{\"id\": 50300, \"type\": \"call_service\", \"domain\": \"homeassistant\", \"service\": \"toggle\", \"service_data\": {}, \"target\": {\"entity_id\": [\"input_boolean.lamp\", \"input_boolean.fan\", \"sensor.nothing\"]}}",
      "barrier": 50301,
      "recv": [
-      "{\"type\":\"event\",\"event\":{\"c\":{\"input_boolean.lamp\":{\"+\":{\"s\":\"off\",\"lc\":{ts},\"c\":\"{ulid134}\"}}}},\"id\":49800}",
-      "{\"type\":\"event\",\"event\":{\"c\":{\"input_boolean.fan\":{\"+\":{\"s\":\"on\",\"lc\":{ts},\"c\":{\"user_id\":\"{owner_id}\",\"id\":\"{ulid134}\"}}}}},\"id\":49800}",
-      "{\"id\":50300,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid134}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+      "{\"type\":\"event\",\"event\":{\"c\":{\"input_boolean.lamp\":{\"+\":{\"s\":\"off\",\"lc\":{ts},\"c\":\"{ulid136}\"}}}},\"id\":49800}",
+      "{\"type\":\"event\",\"event\":{\"c\":{\"input_boolean.fan\":{\"+\":{\"s\":\"on\",\"lc\":{ts},\"c\":{\"user_id\":\"{owner_id}\",\"id\":\"{ulid136}\"}}}}},\"id\":49800}",
+      "{\"id\":50300,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid136}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
      ],
      "closed": false
     },
@@ -4552,7 +4554,7 @@
      "send": "{\"id\": 50400, \"type\": \"call_service\", \"domain\": \"homeassistant\", \"service\": \"turn_off\", \"service_data\": {}}",
      "barrier": 50401,
      "recv": [
-      "{\"id\":50400,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid135}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+      "{\"id\":50400,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid137}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
      ],
      "closed": false
     },
@@ -4560,7 +4562,7 @@
      "send": "{\"id\": 50500, \"type\": \"call_service\", \"domain\": \"homeassistant\", \"service\": \"turn_off\", \"service_data\": {}, \"target\": {\"entity_id\": \"homeassistant.x\"}}",
      "barrier": 50501,
      "recv": [
-      "{\"id\":50500,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid136}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+      "{\"id\":50500,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid138}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
      ],
      "closed": false
     },
@@ -4592,7 +4594,7 @@
      "send": "{\"id\": 50900, \"type\": \"call_service\", \"domain\": \"homeassistant\", \"service\": \"update_entity\", \"service_data\": {}, \"target\": {\"entity_id\": [\"input_boolean.lamp\", \"sensor.none\"]}}",
      "barrier": 50901,
      "recv": [
-      "{\"id\":50900,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid137}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+      "{\"id\":50900,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid139}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
      ],
      "closed": false
     },
@@ -4632,8 +4634,8 @@
      "send": "{\"id\": 51400, \"type\": \"call_service\", \"domain\": \"homeassistant\", \"service\": \"set_location\", \"service_data\": {\"latitude\": \"52.3\", \"longitude\": 4.8922, \"elevation\": 7.9}}",
      "barrier": 51401,
      "recv": [
-      "{\"type\":\"event\",\"event\":{\"event_type\":\"core_config_updated\",\"data\":{\"latitude\":52.3,\"longitude\":4.8922,\"elevation\":7},\"origin\":\"LOCAL\",\"time_fired\":\"{time}\",\"context\":{\"id\":\"{ulid138}\",\"parent_id\":null,\"user_id\":null}},\"id\":49900}",
-      "{\"id\":51400,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid139}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+      "{\"type\":\"event\",\"event\":{\"event_type\":\"core_config_updated\",\"data\":{\"latitude\":52.3,\"longitude\":4.8922,\"elevation\":7},\"origin\":\"LOCAL\",\"time_fired\":\"{time}\",\"context\":{\"id\":\"{ulid140}\",\"parent_id\":null,\"user_id\":null}},\"id\":49900}",
+      "{\"id\":51400,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid141}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
      ],
      "closed": false
     },
@@ -4641,7 +4643,7 @@
      "send": "{\"id\": 51500, \"type\": \"get_config\"}",
      "barrier": 51501,
      "recv": [
-      "{\"id\":51500,\"type\":\"result\",\"success\":true,\"result\":{\"allowlist_external_dirs\":[\"{config}/www\",\"{config}/media\"],\"allowlist_external_urls\":[],\"components\":[...],\"config_dir\":\"{config}\",\"config_source\":\"storage\",\"country\":\"NL\",\"currency\":\"EUR\",\"debug\":false,\"elevation\":7,\"external_url\":null,\"internal_url\":null,\"language\":\"en\",\"latitude\":52.3,\"location_name\":\"Hago Golden\",\"logging\":{\"log_file_disabled_reason\":null},\"longitude\":4.8922,\"radius\":150,\"recovery_mode\":false,\"safe_mode\":false,\"state\":\"RUNNING\",\"time_zone\":\"Europe/Amsterdam\",\"unit_system\":{\"length\":\"km\",\"accumulated_precipitation\":\"mm\",\"area\":\"m²\",\"mass\":\"g\",\"pressure\":\"Pa\",\"temperature\":\"°C\",\"volume\":\"L\",\"wind_speed\":\"m/s\"},\"version\":\"2026.12.0.dev0\",\"whitelist_external_dirs\":[\"{config}/www\",\"{config}/media\"]}}"
+      "{\"id\":51500,\"type\":\"result\",\"success\":true,\"result\":{\"allowlist_external_dirs\":[\"{config}/www\",\"{config}/media\"],\"allowlist_external_urls\":[],\"components\":[...],\"config_dir\":\"{config}\",\"config_source\":\"storage\",\"country\":\"NL\",\"currency\":\"EUR\",\"debug\":false,\"elevation\":7,\"external_url\":null,\"internal_url\":null,\"language\":\"en\",\"latitude\":52.3,\"location_name\":\"Hago Golden\",\"logging\":{\"log_file_disabled_reason\":null},\"longitude\":4.8922,\"radius\":150,\"recovery_mode\":false,\"safe_mode\":false,\"state\":\"RUNNING\",\"time_zone\":\"Europe/Amsterdam\",\"unit_system\":{\"length\":\"km\",\"accumulated_precipitation\":\"mm\",\"area\":\"m²\",\"mass\":\"g\",\"pressure\":\"Pa\",\"temperature\":\"°C\",\"volume\":\"L\",\"wind_speed\":\"m/s\"},\"version\":\"2026.12.0\",\"whitelist_external_dirs\":[\"{config}/www\",\"{config}/media\"]}}"
      ],
      "closed": false
     },
@@ -4649,8 +4651,8 @@
      "send": "{\"id\": 51600, \"type\": \"call_service\", \"domain\": \"homeassistant\", \"service\": \"set_location\", \"service_data\": {\"latitude\": 52.3731, \"longitude\": 4.8922}}",
      "barrier": 51601,
      "recv": [
-      "{\"type\":\"event\",\"event\":{\"event_type\":\"core_config_updated\",\"data\":{\"latitude\":52.3731,\"longitude\":4.8922},\"origin\":\"LOCAL\",\"time_fired\":\"{time}\",\"context\":{\"id\":\"{ulid140}\",\"parent_id\":null,\"user_id\":null}},\"id\":49900}",
-      "{\"id\":51600,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid141}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+      "{\"type\":\"event\",\"event\":{\"event_type\":\"core_config_updated\",\"data\":{\"latitude\":52.3731,\"longitude\":4.8922},\"origin\":\"LOCAL\",\"time_fired\":\"{time}\",\"context\":{\"id\":\"{ulid142}\",\"parent_id\":null,\"user_id\":null}},\"id\":49900}",
+      "{\"id\":51600,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid143}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
      ],
      "closed": false
     },
@@ -4674,7 +4676,7 @@
      "send": "{\"id\": 51900, \"type\": \"call_service\", \"domain\": \"homeassistant\", \"service\": \"check_config\", \"service_data\": {}}",
      "barrier": 51901,
      "recv": [
-      "{\"id\":51900,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid142}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+      "{\"id\":51900,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid144}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
      ],
      "closed": false
     },
@@ -4690,7 +4692,7 @@
      "send": "{\"id\": 52100, \"type\": \"call_service\", \"domain\": \"homeassistant\", \"service\": \"reload_core_config\", \"service_data\": {}}",
      "barrier": 52101,
      "recv": [
-      "{\"id\":52100,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid143}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+      "{\"id\":52100,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid145}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
      ],
      "closed": false
     },
@@ -4698,7 +4700,7 @@
      "send": "{\"id\": 52200, \"type\": \"call_service\", \"domain\": \"homeassistant\", \"service\": \"reload_custom_templates\", \"service_data\": {}}",
      "barrier": 52201,
      "recv": [
-      "{\"id\":52200,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid144}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+      "{\"id\":52200,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid146}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
      ],
      "closed": false
     },
@@ -4730,7 +4732,7 @@
      "send": "{\"id\": 52600, \"type\": \"call_service\", \"domain\": \"homeassistant\", \"service\": \"save_persistent_states\", \"service_data\": {}}",
      "barrier": 52601,
      "recv": [
-      "{\"id\":52600,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid145}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+      "{\"id\":52600,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid147}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
      ],
      "closed": false
     },
@@ -4738,7 +4740,7 @@
      "send": "{\"id\": 52700, \"type\": \"call_service\", \"domain\": \"homeassistant\", \"service\": \"reload_all\", \"service_data\": {}}",
      "barrier": 52701,
      "recv": [
-      "{\"id\":52700,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid146}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+      "{\"id\":52700,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid148}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
      ],
      "closed": false
     },
@@ -4761,10 +4763,10 @@
      "closed": false
     }
    ],
-   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.0.dev0\"}",
+   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.0\"}",
    "auth": {
     "recv": [
-     "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.0.dev0\"}"
+     "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.0\"}"
     ]
    }
   },
@@ -4776,7 +4778,7 @@
      "barrier": 53001,
      "recv": [
       "{\"id\":53000,\"type\":\"result\",\"success\":true,\"result\":null}",
-      "{\"id\":53000,\"type\":\"event\",\"event\":{\"a\":{\"input_boolean.guest_2\":{\"s\":\"on\",\"a\":{\"editable\":true,\"friendly_name\":\"Guest\"},\"c\":{\"id\":\"{ulid38}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"},\"lc\":{ts}},\"group.yaml_g\":{\"s\":\"unknown\",\"a\":{\"entity_id\":[\"input_boolean.ga\",\"cover.x\"],\"order\":4,\"friendly_name\":\"YAML group\"},\"c\":\"{ulid147}\",\"lc\":{ts}},\"group.kitchen_stuff\":{\"s\":\"unknown\",\"a\":{\"entity_id\":[\"input_boolean.gb\"],\"order\":5,\"friendly_name\":\"Kitchen Stuff\"},\"c\":\"{ulid148}\",\"lc\":{ts}},\"group.plain\":{\"s\":\"unknown\",\"a\":{\"entity_id\":[],\"order\":6,\"friendly_name\":\"plain\"},\"c\":\"{ulid149}\",\"lc\":{ts}},\"group.pkg_g\":{\"s\":\"unknown\",\"a\":{\"entity_id\":[\"input_boolean.ga\"],\"order\":7,\"friendly_name\":\"Package group\"},\"c\":\"{ulid150}\",\"lc\":{ts}}}}}"
+      "{\"id\":53000,\"type\":\"event\",\"event\":{\"a\":{\"input_boolean.guest_2\":{\"s\":\"on\",\"a\":{\"editable\":true,\"friendly_name\":\"Guest\"},\"c\":{\"id\":\"{ulid38}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"},\"lc\":{ts}},\"group.yaml_g\":{\"s\":\"unknown\",\"a\":{\"entity_id\":[\"input_boolean.ga\",\"cover.x\"],\"order\":4,\"friendly_name\":\"YAML group\"},\"c\":\"{ulid149}\",\"lc\":{ts}},\"group.kitchen_stuff\":{\"s\":\"unknown\",\"a\":{\"entity_id\":[\"input_boolean.gb\"],\"order\":5,\"friendly_name\":\"Kitchen Stuff\"},\"c\":\"{ulid150}\",\"lc\":{ts}},\"group.plain\":{\"s\":\"unknown\",\"a\":{\"entity_id\":[],\"order\":6,\"friendly_name\":\"plain\"},\"c\":\"{ulid151}\",\"lc\":{ts}},\"group.pkg_g\":{\"s\":\"unknown\",\"a\":{\"entity_id\":[\"input_boolean.ga\"],\"order\":7,\"friendly_name\":\"Package group\"},\"c\":\"{ulid152}\",\"lc\":{ts}}}}}"
      ],
      "closed": false
     },
@@ -4784,9 +4786,9 @@
      "send": "{\"id\": 53100, \"type\": \"input_boolean/create\", \"name\": \"Ga\"}",
      "barrier": 53101,
      "recv": [
-      "{\"type\":\"event\",\"event\":{\"a\":{\"input_boolean.ga\":{\"s\":\"off\",\"a\":{\"editable\":true,\"friendly_name\":\"Ga\"},\"c\":\"{ulid151}\",\"lc\":{ts}}}},\"id\":53000}",
-      "{\"type\":\"event\",\"event\":{\"c\":{\"group.yaml_g\":{\"+\":{\"s\":\"off\",\"lc\":{ts},\"c\":\"{ulid151}\"}}}},\"id\":53000}",
-      "{\"type\":\"event\",\"event\":{\"c\":{\"group.pkg_g\":{\"+\":{\"s\":\"off\",\"lc\":{ts},\"c\":\"{ulid151}\"}}}},\"id\":53000}",
+      "{\"type\":\"event\",\"event\":{\"a\":{\"input_boolean.ga\":{\"s\":\"off\",\"a\":{\"editable\":true,\"friendly_name\":\"Ga\"},\"c\":\"{ulid153}\",\"lc\":{ts}}}},\"id\":53000}",
+      "{\"type\":\"event\",\"event\":{\"c\":{\"group.yaml_g\":{\"+\":{\"s\":\"off\",\"lc\":{ts},\"c\":\"{ulid153}\"}}}},\"id\":53000}",
+      "{\"type\":\"event\",\"event\":{\"c\":{\"group.pkg_g\":{\"+\":{\"s\":\"off\",\"lc\":{ts},\"c\":\"{ulid153}\"}}}},\"id\":53000}",
       "{\"id\":53100,\"type\":\"result\",\"success\":true,\"result\":{\"id\":\"ga\",\"name\":\"Ga\"}}"
      ],
      "closed": false
@@ -4795,8 +4797,8 @@
      "send": "{\"id\": 53200, \"type\": \"input_boolean/create\", \"name\": \"Gb\"}",
      "barrier": 53201,
      "recv": [
-      "{\"type\":\"event\",\"event\":{\"a\":{\"input_boolean.gb\":{\"s\":\"off\",\"a\":{\"editable\":true,\"friendly_name\":\"Gb\"},\"c\":\"{ulid152}\",\"lc\":{ts}}}},\"id\":53000}",
-      "{\"type\":\"event\",\"event\":{\"c\":{\"group.kitchen_stuff\":{\"+\":{\"s\":\"off\",\"lc\":{ts},\"c\":\"{ulid152}\"}}}},\"id\":53000}",
+      "{\"type\":\"event\",\"event\":{\"a\":{\"input_boolean.gb\":{\"s\":\"off\",\"a\":{\"editable\":true,\"friendly_name\":\"Gb\"},\"c\":\"{ulid154}\",\"lc\":{ts}}}},\"id\":53000}",
+      "{\"type\":\"event\",\"event\":{\"c\":{\"group.kitchen_stuff\":{\"+\":{\"s\":\"off\",\"lc\":{ts},\"c\":\"{ulid154}\"}}}},\"id\":53000}",
       "{\"id\":53200,\"type\":\"result\",\"success\":true,\"result\":{\"id\":\"gb\",\"name\":\"Gb\"}}"
      ],
      "closed": false
@@ -4809,7 +4811,7 @@
      ],
      "barrier": 53202,
      "recv": [
-      "{\"type\":\"event\",\"event\":{\"c\":{\"group.yaml_g\":{\"+\":{\"s\":\"on\",\"lc\":{ts},\"c\":\"{ulid153}\"}}}},\"id\":53000}"
+      "{\"type\":\"event\",\"event\":{\"c\":{\"group.yaml_g\":{\"+\":{\"s\":\"on\",\"lc\":{ts},\"c\":\"{ulid155}\"}}}},\"id\":53000}"
      ],
      "closed": false
     },
@@ -4817,8 +4819,8 @@
      "send": "{\"id\": 53300, \"type\": \"call_service\", \"domain\": \"group\", \"service\": \"set\", \"service_data\": {\"object_id\": \"g\", \"name\": \"My Group\", \"entities\": [\"input_boolean.ga\", \"Input_Boolean.gb\"]}}",
      "barrier": 53301,
      "recv": [
-      "{\"type\":\"event\",\"event\":{\"a\":{\"group.g\":{\"s\":\"off\",\"a\":{\"entity_id\":[\"input_boolean.ga\",\"input_boolean.gb\"],\"order\":8,\"auto\":true,\"friendly_name\":\"My Group\"},\"c\":{\"id\":\"{ulid154}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"},\"lc\":{ts}}}},\"id\":53000}",
-      "{\"id\":53300,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid154}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+      "{\"type\":\"event\",\"event\":{\"a\":{\"group.g\":{\"s\":\"off\",\"a\":{\"entity_id\":[\"input_boolean.ga\",\"input_boolean.gb\"],\"order\":8,\"auto\":true,\"friendly_name\":\"My Group\"},\"c\":{\"id\":\"{ulid156}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"},\"lc\":{ts}}}},\"id\":53000}",
+      "{\"id\":53300,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid156}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
      ],
      "closed": false
     },
@@ -4826,10 +4828,10 @@
      "send": "{\"id\": 53400, \"type\": \"call_service\", \"domain\": \"input_boolean\", \"service\": \"turn_on\", \"target\": {\"entity_id\": \"input_boolean.ga\"}}",
      "barrier": 53401,
      "recv": [
-      "{\"type\":\"event\",\"event\":{\"c\":{\"input_boolean.ga\":{\"+\":{\"s\":\"on\",\"lc\":{ts},\"c\":{\"user_id\":\"{owner_id}\",\"id\":\"{ulid155}\"}}}}},\"id\":53000}",
-      "{\"type\":\"event\",\"event\":{\"c\":{\"group.pkg_g\":{\"+\":{\"s\":\"on\",\"lc\":{ts},\"c\":{\"user_id\":\"{owner_id}\",\"id\":\"{ulid155}\"}}}}},\"id\":53000}",
-      "{\"type\":\"event\",\"event\":{\"c\":{\"group.g\":{\"+\":{\"s\":\"on\",\"lc\":{ts},\"c\":\"{ulid155}\"}}}},\"id\":53000}",
-      "{\"id\":53400,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid155}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+      "{\"type\":\"event\",\"event\":{\"c\":{\"input_boolean.ga\":{\"+\":{\"s\":\"on\",\"lc\":{ts},\"c\":{\"user_id\":\"{owner_id}\",\"id\":\"{ulid157}\"}}}}},\"id\":53000}",
+      "{\"type\":\"event\",\"event\":{\"c\":{\"group.pkg_g\":{\"+\":{\"s\":\"on\",\"lc\":{ts},\"c\":{\"user_id\":\"{owner_id}\",\"id\":\"{ulid157}\"}}}}},\"id\":53000}",
+      "{\"type\":\"event\",\"event\":{\"c\":{\"group.g\":{\"+\":{\"s\":\"on\",\"lc\":{ts},\"c\":\"{ulid157}\"}}}},\"id\":53000}",
+      "{\"id\":53400,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid157}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
      ],
      "closed": false
     },
@@ -4837,8 +4839,8 @@
      "send": "{\"id\": 53500, \"type\": \"call_service\", \"domain\": \"group\", \"service\": \"set\", \"service_data\": {\"object_id\": \"nested\", \"entities\": [\"group.g\"]}}",
      "barrier": 53501,
      "recv": [
-      "{\"type\":\"event\",\"event\":{\"a\":{\"group.nested\":{\"s\":\"on\",\"a\":{\"entity_id\":[\"group.g\"],\"order\":9,\"auto\":true,\"friendly_name\":\"nested\"},\"c\":{\"id\":\"{ulid156}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"},\"lc\":{ts}}}},\"id\":53000}",
-      "{\"id\":53500,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid156}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+      "{\"type\":\"event\",\"event\":{\"a\":{\"group.nested\":{\"s\":\"on\",\"a\":{\"entity_id\":[\"group.g\"],\"order\":9,\"auto\":true,\"friendly_name\":\"nested\"},\"c\":{\"id\":\"{ulid158}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"},\"lc\":{ts}}}},\"id\":53000}",
+      "{\"id\":53500,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid158}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
      ],
      "closed": false
     },
@@ -4846,8 +4848,8 @@
      "send": "{\"id\": 53600, \"type\": \"call_service\", \"domain\": \"group\", \"service\": \"set\", \"service_data\": {\"object_id\": \"covers\", \"entities\": [\"cover.x\", \"sensor.y\"]}}",
      "barrier": 53601,
      "recv": [
-      "{\"type\":\"event\",\"event\":{\"a\":{\"group.covers\":{\"s\":\"on\",\"a\":{\"entity_id\":[\"cover.x\",\"sensor.y\"],\"order\":10,\"auto\":true,\"friendly_name\":\"covers\"},\"c\":{\"id\":\"{ulid157}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"},\"lc\":{ts}}}},\"id\":53000}",
-      "{\"id\":53600,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid157}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+      "{\"type\":\"event\",\"event\":{\"a\":{\"group.covers\":{\"s\":\"on\",\"a\":{\"entity_id\":[\"cover.x\",\"sensor.y\"],\"order\":10,\"auto\":true,\"friendly_name\":\"covers\"},\"c\":{\"id\":\"{ulid159}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"},\"lc\":{ts}}}},\"id\":53000}",
+      "{\"id\":53600,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid159}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
      ],
      "closed": false
     },
@@ -4855,8 +4857,8 @@
      "send": "{\"id\": 53700, \"type\": \"call_service\", \"domain\": \"group\", \"service\": \"set\", \"service_data\": {\"object_id\": \"mixed\", \"entities\": [\"cover.x\", \"group.g\"], \"all\": true}}",
      "barrier": 53701,
      "recv": [
-      "{\"type\":\"event\",\"event\":{\"a\":{\"group.mixed\":{\"s\":\"on\",\"a\":{\"entity_id\":[\"cover.x\",\"group.g\"],\"order\":11,\"auto\":true,\"friendly_name\":\"mixed\"},\"c\":{\"id\":\"{ulid158}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"},\"lc\":{ts}}}},\"id\":53000}",
-      "{\"id\":53700,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid158}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+      "{\"type\":\"event\",\"event\":{\"a\":{\"group.mixed\":{\"s\":\"on\",\"a\":{\"entity_id\":[\"cover.x\",\"group.g\"],\"order\":11,\"auto\":true,\"friendly_name\":\"mixed\"},\"c\":{\"id\":\"{ulid160}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"},\"lc\":{ts}}}},\"id\":53000}",
+      "{\"id\":53700,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid160}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
      ],
      "closed": false
     },
@@ -4864,8 +4866,8 @@
      "send": "{\"id\": 53800, \"type\": \"call_service\", \"domain\": \"group\", \"service\": \"set\", \"service_data\": {\"object_id\": \"empty\"}}",
      "barrier": 53801,
      "recv": [
-      "{\"type\":\"event\",\"event\":{\"a\":{\"group.empty\":{\"s\":\"unknown\",\"a\":{\"entity_id\":[],\"order\":12,\"auto\":true,\"friendly_name\":\"empty\"},\"c\":{\"id\":\"{ulid159}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"},\"lc\":{ts}}}},\"id\":53000}",
-      "{\"id\":53800,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid159}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+      "{\"type\":\"event\",\"event\":{\"a\":{\"group.empty\":{\"s\":\"unknown\",\"a\":{\"entity_id\":[],\"order\":12,\"auto\":true,\"friendly_name\":\"empty\"},\"c\":{\"id\":\"{ulid161}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"},\"lc\":{ts}}}},\"id\":53000}",
+      "{\"id\":53800,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid161}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
      ],
      "closed": false
     },
@@ -4879,9 +4881,9 @@
      ],
      "barrier": 53802,
      "recv": [
-      "{\"type\":\"event\",\"event\":{\"c\":{\"group.yaml_g\":{\"+\":{\"lu\":{ts},\"c\":\"{ulid160}\",\"a\":{\"assumed_state\":true}}}}},\"id\":53000}",
-      "{\"type\":\"event\",\"event\":{\"c\":{\"group.covers\":{\"+\":{\"s\":\"off\",\"lc\":{ts},\"c\":{\"user_id\":null,\"id\":\"{ulid160}\"},\"a\":{\"assumed_state\":true}}}}},\"id\":53000}",
-      "{\"type\":\"event\",\"event\":{\"c\":{\"group.mixed\":{\"+\":{\"s\":\"off\",\"lc\":{ts},\"c\":{\"user_id\":null,\"id\":\"{ulid160}\"},\"a\":{\"assumed_state\":true}}}}},\"id\":53000}"
+      "{\"type\":\"event\",\"event\":{\"c\":{\"group.yaml_g\":{\"+\":{\"lu\":{ts},\"c\":\"{ulid162}\",\"a\":{\"assumed_state\":true}}}}},\"id\":53000}",
+      "{\"type\":\"event\",\"event\":{\"c\":{\"group.covers\":{\"+\":{\"s\":\"off\",\"lc\":{ts},\"c\":{\"user_id\":null,\"id\":\"{ulid162}\"},\"a\":{\"assumed_state\":true}}}}},\"id\":53000}",
+      "{\"type\":\"event\",\"event\":{\"c\":{\"group.mixed\":{\"+\":{\"s\":\"off\",\"lc\":{ts},\"c\":{\"user_id\":null,\"id\":\"{ulid162}\"},\"a\":{\"assumed_state\":true}}}}},\"id\":53000}"
      ],
      "closed": false
     },
@@ -4889,10 +4891,10 @@
      "send": "{\"id\": 53900, \"type\": \"call_service\", \"domain\": \"group\", \"service\": \"set\", \"service_data\": {\"object_id\": \"g\", \"remove_entities\": [\"input_boolean.ga\"]}}",
      "barrier": 53901,
      "recv": [
-      "{\"type\":\"event\",\"event\":{\"c\":{\"group.g\":{\"+\":{\"s\":\"off\",\"lc\":{ts},\"c\":\"{ulid161}\",\"a\":{\"entity_id\":[\"input_boolean.gb\"]}}}}},\"id\":53000}",
-      "{\"type\":\"event\",\"event\":{\"c\":{\"group.nested\":{\"+\":{\"s\":\"off\",\"lc\":{ts},\"c\":\"{ulid161}\"}}}},\"id\":53000}",
-      "{\"type\":\"event\",\"event\":{\"c\":{\"group.mixed\":{\"+\":{\"lu\":{ts},\"c\":{\"user_id\":\"{owner_id}\",\"id\":\"{ulid161}\"}},\"-\":{\"a\":[\"assumed_state\"]}}}},\"id\":53000}",
-      "{\"id\":53900,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid161}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+      "{\"type\":\"event\",\"event\":{\"c\":{\"group.g\":{\"+\":{\"s\":\"off\",\"lc\":{ts},\"c\":\"{ulid163}\",\"a\":{\"entity_id\":[\"input_boolean.gb\"]}}}}},\"id\":53000}",
+      "{\"type\":\"event\",\"event\":{\"c\":{\"group.nested\":{\"+\":{\"s\":\"off\",\"lc\":{ts},\"c\":\"{ulid163}\"}}}},\"id\":53000}",
+      "{\"type\":\"event\",\"event\":{\"c\":{\"group.mixed\":{\"+\":{\"lu\":{ts},\"c\":{\"user_id\":\"{owner_id}\",\"id\":\"{ulid163}\"}},\"-\":{\"a\":[\"assumed_state\"]}}}},\"id\":53000}",
+      "{\"id\":53900,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid163}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
      ],
      "closed": false
     },
@@ -4900,7 +4902,7 @@
      "send": "{\"id\": 54000, \"type\": \"call_service\", \"domain\": \"group\", \"service\": \"set\", \"service_data\": {\"object_id\": \"g\", \"add_entities\": [\"input_boolean.gb\"]}}",
      "barrier": 54001,
      "recv": [
-      "{\"id\":54000,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid162}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+      "{\"id\":54000,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid164}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
      ],
      "closed": false
     },
@@ -4908,8 +4910,8 @@
      "send": "{\"id\": 54100, \"type\": \"call_service\", \"domain\": \"group\", \"service\": \"set\", \"service_data\": {\"object_id\": \"g\", \"icon\": \"mdi:x\", \"all\": true, \"name\": \"Renamed\"}}",
      "barrier": 54101,
      "recv": [
-      "{\"type\":\"event\",\"event\":{\"c\":{\"group.g\":{\"+\":{\"lu\":{ts},\"c\":\"{ulid163}\",\"a\":{\"icon\":\"mdi:x\",\"friendly_name\":\"Renamed\"}}}}},\"id\":53000}",
-      "{\"id\":54100,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid163}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+      "{\"type\":\"event\",\"event\":{\"c\":{\"group.g\":{\"+\":{\"lu\":{ts},\"c\":\"{ulid165}\",\"a\":{\"icon\":\"mdi:x\",\"friendly_name\":\"Renamed\"}}}}},\"id\":53000}",
+      "{\"id\":54100,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid165}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
      ],
      "closed": false
     },
@@ -4917,7 +4919,7 @@
      "send": "{\"id\": 54200, \"type\": \"call_service\", \"domain\": \"homeassistant\", \"service\": \"turn_off\", \"target\": {\"entity_id\": \"group.g\"}}",
      "barrier": 54201,
      "recv": [
-      "{\"id\":54200,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid164}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+      "{\"id\":54200,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid166}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
      ],
      "closed": false
     },
@@ -4957,7 +4959,7 @@
      "send": "{\"id\": 54700, \"type\": \"call_service\", \"domain\": \"group\", \"service\": \"remove\", \"service_data\": {\"object_id\": \"nope\"}}",
      "barrier": 54701,
      "recv": [
-      "{\"id\":54700,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid165}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+      "{\"id\":54700,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid167}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
      ],
      "closed": false
     },
@@ -4969,11 +4971,11 @@
       "{\"type\":\"event\",\"event\":{\"r\":[\"group.kitchen_stuff\"]},\"id\":53000}",
       "{\"type\":\"event\",\"event\":{\"r\":[\"group.plain\"]},\"id\":53000}",
       "{\"type\":\"event\",\"event\":{\"r\":[\"group.pkg_g\"]},\"id\":53000}",
-      "{\"type\":\"event\",\"event\":{\"a\":{\"group.yaml_g\":{\"s\":\"on\",\"a\":{\"entity_id\":[\"input_boolean.ga\",\"cover.x\"],\"order\":13,\"assumed_state\":true,\"friendly_name\":\"YAML group\"},\"c\":\"{ulid166}\",\"lc\":{ts}}}},\"id\":53000}",
-      "{\"type\":\"event\",\"event\":{\"a\":{\"group.kitchen_stuff\":{\"s\":\"off\",\"a\":{\"entity_id\":[\"input_boolean.gb\"],\"order\":14,\"friendly_name\":\"Kitchen Stuff\"},\"c\":\"{ulid167}\",\"lc\":{ts}}}},\"id\":53000}",
-      "{\"type\":\"event\",\"event\":{\"a\":{\"group.plain\":{\"s\":\"unknown\",\"a\":{\"entity_id\":[],\"order\":15,\"friendly_name\":\"plain\"},\"c\":\"{ulid168}\",\"lc\":{ts}}}},\"id\":53000}",
-      "{\"type\":\"event\",\"event\":{\"a\":{\"group.pkg_g\":{\"s\":\"on\",\"a\":{\"entity_id\":[\"input_boolean.ga\"],\"order\":16,\"friendly_name\":\"Package group\"},\"c\":\"{ulid169}\",\"lc\":{ts}}}},\"id\":53000}",
-      "{\"id\":54800,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid170}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+      "{\"type\":\"event\",\"event\":{\"a\":{\"group.yaml_g\":{\"s\":\"on\",\"a\":{\"entity_id\":[\"input_boolean.ga\",\"cover.x\"],\"order\":13,\"assumed_state\":true,\"friendly_name\":\"YAML group\"},\"c\":\"{ulid168}\",\"lc\":{ts}}}},\"id\":53000}",
+      "{\"type\":\"event\",\"event\":{\"a\":{\"group.kitchen_stuff\":{\"s\":\"off\",\"a\":{\"entity_id\":[\"input_boolean.gb\"],\"order\":14,\"friendly_name\":\"Kitchen Stuff\"},\"c\":\"{ulid169}\",\"lc\":{ts}}}},\"id\":53000}",
+      "{\"type\":\"event\",\"event\":{\"a\":{\"group.plain\":{\"s\":\"unknown\",\"a\":{\"entity_id\":[],\"order\":15,\"friendly_name\":\"plain\"},\"c\":\"{ulid170}\",\"lc\":{ts}}}},\"id\":53000}",
+      "{\"type\":\"event\",\"event\":{\"a\":{\"group.pkg_g\":{\"s\":\"on\",\"a\":{\"entity_id\":[\"input_boolean.ga\"],\"order\":16,\"friendly_name\":\"Package group\"},\"c\":\"{ulid171}\",\"lc\":{ts}}}},\"id\":53000}",
+      "{\"id\":54800,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid172}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
      ],
      "closed": false
     },
@@ -4981,7 +4983,7 @@
      "remove_state": "cover.x",
      "barrier": 54802,
      "recv": [
-      "{\"type\":\"event\",\"event\":{\"c\":{\"group.yaml_g\":{\"+\":{\"lu\":{ts},\"c\":\"{ulid171}\"},\"-\":{\"a\":[\"assumed_state\"]}}}},\"id\":53000}"
+      "{\"type\":\"event\",\"event\":{\"c\":{\"group.yaml_g\":{\"+\":{\"lu\":{ts},\"c\":\"{ulid173}\"},\"-\":{\"a\":[\"assumed_state\"]}}}},\"id\":53000}"
      ],
      "closed": false
     },
@@ -4990,7 +4992,7 @@
      "barrier": 54901,
      "recv": [
       "{\"type\":\"event\",\"event\":{\"r\":[\"group.g\"]},\"id\":53000}",
-      "{\"id\":54900,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid172}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+      "{\"id\":54900,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid174}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
      ],
      "closed": false
     },
@@ -4999,7 +5001,7 @@
      "barrier": 55001,
      "recv": [
       "{\"type\":\"event\",\"event\":{\"r\":[\"group.nested\"]},\"id\":53000}",
-      "{\"id\":55000,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid173}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+      "{\"id\":55000,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid175}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
      ],
      "closed": false
     },
@@ -5008,7 +5010,7 @@
      "barrier": 55101,
      "recv": [
       "{\"type\":\"event\",\"event\":{\"r\":[\"group.covers\"]},\"id\":53000}",
-      "{\"id\":55100,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid174}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+      "{\"id\":55100,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid176}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
      ],
      "closed": false
     },
@@ -5017,7 +5019,7 @@
      "barrier": 55201,
      "recv": [
       "{\"type\":\"event\",\"event\":{\"r\":[\"group.mixed\"]},\"id\":53000}",
-      "{\"id\":55200,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid175}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+      "{\"id\":55200,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid177}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
      ],
      "closed": false
     },
@@ -5026,7 +5028,7 @@
      "barrier": 55301,
      "recv": [
       "{\"type\":\"event\",\"event\":{\"r\":[\"group.empty\"]},\"id\":53000}",
-      "{\"id\":55300,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid176}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+      "{\"id\":55300,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid178}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
      ],
      "closed": false
     },
@@ -5049,10 +5051,10 @@
      "closed": false
     }
    ],
-   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.0.dev0\"}",
+   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.0\"}",
    "auth": {
     "recv": [
-     "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.0.dev0\"}"
+     "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.0\"}"
     ]
    }
   },
@@ -5071,7 +5073,7 @@
      "send": "{\"id\": 55700, \"type\": \"call_service\", \"domain\": \"template\", \"service\": \"reload\"}",
      "barrier": 55701,
      "recv": [
-      "{\"id\":55700,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid177}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+      "{\"id\":55700,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid179}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
      ],
      "closed": false
     },
@@ -5080,7 +5082,7 @@
      "barrier": 55801,
      "recv": [
       "{\"id\":55800,\"type\":\"result\",\"success\":true,\"result\":null}",
-      "{\"id\":55800,\"type\":\"event\",\"event\":{\"a\":{\"sensor.ws_template\":{\"s\":\"off\",\"a\":{\"icon\":\"mdi:close\",\"friendly_name\":\"WS template\"},\"c\":\"{ulid178}\",\"lc\":{ts}}}}}"
+      "{\"id\":55800,\"type\":\"event\",\"event\":{\"a\":{\"sensor.ws_template\":{\"s\":\"off\",\"a\":{\"icon\":\"mdi:close\",\"friendly_name\":\"WS template\"},\"c\":\"{ulid180}\",\"lc\":{ts}}}}}"
      ],
      "closed": false
     },
@@ -5088,8 +5090,8 @@
      "send": "{\"id\": 55900, \"type\": \"call_service\", \"domain\": \"input_boolean\", \"service\": \"turn_on\", \"target\": {\"entity_id\": \"input_boolean.tpl\"}}",
      "barrier": 55901,
      "recv": [
-      "{\"type\":\"event\",\"event\":{\"c\":{\"sensor.ws_template\":{\"+\":{\"s\":\"on\",\"lc\":{ts},\"c\":{\"user_id\":\"{owner_id}\",\"id\":\"{ulid179}\"},\"a\":{\"icon\":\"mdi:check\"}}}}},\"id\":55800}",
-      "{\"id\":55900,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid179}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+      "{\"type\":\"event\",\"event\":{\"c\":{\"sensor.ws_template\":{\"+\":{\"s\":\"on\",\"lc\":{ts},\"c\":{\"user_id\":\"{owner_id}\",\"id\":\"{ulid181}\"},\"a\":{\"icon\":\"mdi:check\"}}}}},\"id\":55800}",
+      "{\"id\":55900,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid181}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
      ],
      "closed": false
     },
@@ -5103,10 +5105,10 @@
      "closed": false
     }
    ],
-   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.0.dev0\"}",
+   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.0\"}",
    "auth": {
     "recv": [
-     "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.0.dev0\"}"
+     "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.0\"}"
     ]
    }
   },
@@ -5118,7 +5120,7 @@
      "barrier": 56101,
      "recv": [
       "{\"id\":56100,\"type\":\"result\",\"success\":true,\"result\":null}",
-      "{\"id\":56100,\"type\":\"event\",\"event\":{\"a\":{\"zone.home\":{\"s\":\"0\",\"a\":{\"latitude\":52.3731,\"longitude\":4.8922,\"radius\":150,\"passive\":false,\"persons\":[],\"device_trackers\":[],\"editable\":true,\"icon\":\"mdi:home\",\"friendly_name\":\"Hago Golden\"},\"c\":\"{ulid180}\",\"lc\":{ts},\"lu\":{ts}}}}}"
+      "{\"id\":56100,\"type\":\"event\",\"event\":{\"a\":{\"zone.home\":{\"s\":\"0\",\"a\":{\"latitude\":52.3731,\"longitude\":4.8922,\"radius\":150,\"passive\":false,\"persons\":[],\"device_trackers\":[],\"editable\":true,\"icon\":\"mdi:home\",\"friendly_name\":\"Hago Golden\"},\"c\":\"{ulid182}\",\"lc\":{ts},\"lu\":{ts}}}}}"
      ],
      "closed": false
     },
@@ -5132,9 +5134,9 @@
      "send": "{\"id\": 56200, \"type\": \"call_service\", \"domain\": \"zone\", \"service\": \"reload\"}",
      "barrier": 56201,
      "recv": [
-      "{\"type\":\"event\",\"event\":{\"a\":{\"zone.beach\":{\"s\":\"0\",\"a\":{\"latitude\":1.5,\"longitude\":2.5,\"radius\":50.0,\"passive\":false,\"persons\":[],\"device_trackers\":[],\"editable\":false,\"icon\":\"mdi:beach\",\"friendly_name\":\"Beach\"},\"c\":\"{ulid181}\",\"lc\":{ts}}}},\"id\":56100}",
-      "{\"type\":\"event\",\"event\":{\"a\":{\"zone.cave\":{\"s\":\"0\",\"a\":{\"latitude\":3.0,\"longitude\":4.0,\"radius\":100.0,\"passive\":true,\"persons\":[],\"device_trackers\":[],\"editable\":false,\"friendly_name\":\"Cave\"},\"c\":\"{ulid182}\",\"lc\":{ts}}}},\"id\":56100}",
-      "{\"id\":56200,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid183}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+      "{\"type\":\"event\",\"event\":{\"a\":{\"zone.beach\":{\"s\":\"0\",\"a\":{\"latitude\":1.5,\"longitude\":2.5,\"radius\":50.0,\"passive\":false,\"persons\":[],\"device_trackers\":[],\"editable\":false,\"icon\":\"mdi:beach\",\"friendly_name\":\"Beach\"},\"c\":\"{ulid183}\",\"lc\":{ts}}}},\"id\":56100}",
+      "{\"type\":\"event\",\"event\":{\"a\":{\"zone.cave\":{\"s\":\"0\",\"a\":{\"latitude\":3.0,\"longitude\":4.0,\"radius\":100.0,\"passive\":true,\"persons\":[],\"device_trackers\":[],\"editable\":false,\"friendly_name\":\"Cave\"},\"c\":\"{ulid184}\",\"lc\":{ts}}}},\"id\":56100}",
+      "{\"id\":56200,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid185}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
      ],
      "closed": false
     },
@@ -5142,8 +5144,8 @@
      "send": "{\"id\": 56300, \"type\": \"call_service\", \"domain\": \"person\", \"service\": \"reload\"}",
      "barrier": 56301,
      "recv": [
-      "{\"type\":\"event\",\"event\":{\"a\":{\"person.yann\":{\"s\":\"unknown\",\"a\":{\"editable\":false,\"id\":\"yann\",\"device_trackers\":[\"device_tracker.yphone\"],\"in_zones\":[],\"user_id\":\"{owner_id}\",\"friendly_name\":\"Yann\"},\"c\":\"{ulid184}\",\"lc\":{ts}}}},\"id\":56100}",
-      "{\"id\":56300,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid185}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+      "{\"type\":\"event\",\"event\":{\"a\":{\"person.yann\":{\"s\":\"unknown\",\"a\":{\"editable\":false,\"id\":\"yann\",\"device_trackers\":[\"device_tracker.yphone\"],\"in_zones\":[],\"user_id\":\"{owner_id}\",\"friendly_name\":\"Yann\"},\"c\":\"{ulid186}\",\"lc\":{ts}}}},\"id\":56100}",
+      "{\"id\":56300,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid187}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
      ],
      "closed": false
     },
@@ -5195,9 +5197,9 @@
      ],
      "barrier": 56702,
      "recv": [
-      "{\"type\":\"event\",\"event\":{\"c\":{\"zone.beach\":{\"+\":{\"lu\":{ts},\"c\":\"{ulid186}\",\"a\":{\"device_trackers\":[\"device_tracker.yphone\"]}}}}},\"id\":56100}",
-      "{\"type\":\"event\",\"event\":{\"c\":{\"person.yann\":{\"+\":{\"s\":\"home\",\"lc\":{ts},\"c\":\"{ulid187}\",\"a\":{\"in_zones\":[\"zone.beach\"],\"latitude\":1.5,\"longitude\":2.5,\"gps_accuracy\":5,\"source\":\"device_tracker.yphone\"}}}}},\"id\":56100}",
-      "{\"type\":\"event\",\"event\":{\"c\":{\"zone.beach\":{\"+\":{\"s\":\"1\",\"lc\":{ts},\"c\":\"{ulid188}\",\"a\":{\"persons\":[\"person.yann\"]}}}}},\"id\":56100}"
+      "{\"type\":\"event\",\"event\":{\"c\":{\"zone.beach\":{\"+\":{\"lu\":{ts},\"c\":\"{ulid188}\",\"a\":{\"device_trackers\":[\"device_tracker.yphone\"]}}}}},\"id\":56100}",
+      "{\"type\":\"event\",\"event\":{\"c\":{\"person.yann\":{\"+\":{\"s\":\"home\",\"lc\":{ts},\"c\":\"{ulid189}\",\"a\":{\"in_zones\":[\"zone.beach\"],\"latitude\":1.5,\"longitude\":2.5,\"gps_accuracy\":5,\"source\":\"device_tracker.yphone\"}}}}},\"id\":56100}",
+      "{\"type\":\"event\",\"event\":{\"c\":{\"zone.beach\":{\"+\":{\"s\":\"1\",\"lc\":{ts},\"c\":\"{ulid190}\",\"a\":{\"persons\":[\"person.yann\"]}}}}},\"id\":56100}"
      ],
      "closed": false
     },
@@ -5213,9 +5215,9 @@
      "recv": [
       "{\"type\":\"event\",\"event\":{\"r\":[\"zone.beach\"]},\"id\":56100}",
       "{\"type\":\"event\",\"event\":{\"r\":[\"zone.cave\"]},\"id\":56100}",
-      "{\"type\":\"event\",\"event\":{\"a\":{\"zone.beach\":{\"s\":\"1\",\"a\":{\"latitude\":1.5,\"longitude\":2.5,\"radius\":75.0,\"passive\":false,\"persons\":[\"person.yann\"],\"device_trackers\":[\"device_tracker.yphone\"],\"editable\":false,\"icon\":\"mdi:beach\",\"friendly_name\":\"Beach\"},\"c\":\"{ulid189}\",\"lc\":{ts}}}},\"id\":56100}",
-      "{\"type\":\"event\",\"event\":{\"a\":{\"zone.cave\":{\"s\":\"0\",\"a\":{\"latitude\":3.0,\"longitude\":4.0,\"radius\":100.0,\"passive\":true,\"persons\":[],\"device_trackers\":[],\"editable\":false,\"friendly_name\":\"Cave\"},\"c\":\"{ulid190}\",\"lc\":{ts}}}},\"id\":56100}",
-      "{\"id\":56800,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid191}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+      "{\"type\":\"event\",\"event\":{\"a\":{\"zone.beach\":{\"s\":\"1\",\"a\":{\"latitude\":1.5,\"longitude\":2.5,\"radius\":75.0,\"passive\":false,\"persons\":[\"person.yann\"],\"device_trackers\":[\"device_tracker.yphone\"],\"editable\":false,\"icon\":\"mdi:beach\",\"friendly_name\":\"Beach\"},\"c\":\"{ulid191}\",\"lc\":{ts}}}},\"id\":56100}",
+      "{\"type\":\"event\",\"event\":{\"a\":{\"zone.cave\":{\"s\":\"0\",\"a\":{\"latitude\":3.0,\"longitude\":4.0,\"radius\":100.0,\"passive\":true,\"persons\":[],\"device_trackers\":[],\"editable\":false,\"friendly_name\":\"Cave\"},\"c\":\"{ulid192}\",\"lc\":{ts}}}},\"id\":56100}",
+      "{\"id\":56800,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid193}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
      ],
      "closed": false
     },
@@ -5223,9 +5225,9 @@
      "send": "{\"id\": 56900, \"type\": \"call_service\", \"domain\": \"person\", \"service\": \"reload\"}",
      "barrier": 56901,
      "recv": [
-      "{\"type\":\"event\",\"event\":{\"c\":{\"person.yann\":{\"+\":{\"s\":\"unknown\",\"lc\":{ts},\"c\":\"{ulid192}\",\"a\":{\"device_trackers\":[],\"in_zones\":[],\"friendly_name\":\"Yann B\"}},\"-\":{\"a\":[\"gps_accuracy\",\"latitude\",\"source\",\"longitude\"]}}}},\"id\":56100}",
-      "{\"type\":\"event\",\"event\":{\"c\":{\"zone.beach\":{\"+\":{\"s\":\"0\",\"lc\":{ts},\"c\":\"{ulid193}\",\"a\":{\"persons\":[]}}}}},\"id\":56100}",
-      "{\"id\":56900,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid194}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+      "{\"type\":\"event\",\"event\":{\"c\":{\"person.yann\":{\"+\":{\"s\":\"unknown\",\"lc\":{ts},\"c\":\"{ulid194}\",\"a\":{\"device_trackers\":[],\"in_zones\":[],\"friendly_name\":\"Yann B\"}},\"-\":{\"a\":[\"gps_accuracy\",\"latitude\",\"source\",\"longitude\"]}}}},\"id\":56100}",
+      "{\"type\":\"event\",\"event\":{\"c\":{\"zone.beach\":{\"+\":{\"s\":\"0\",\"lc\":{ts},\"c\":\"{ulid195}\",\"a\":{\"persons\":[]}}}}},\"id\":56100}",
+      "{\"id\":56900,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid196}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
      ],
      "closed": false
     },
@@ -5271,7 +5273,7 @@
      "recv": [
       "{\"type\":\"event\",\"event\":{\"r\":[\"zone.beach\"]},\"id\":56100}",
       "{\"type\":\"event\",\"event\":{\"r\":[\"zone.cave\"]},\"id\":56100}",
-      "{\"id\":57300,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid195}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+      "{\"id\":57300,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid197}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
      ],
      "closed": false
     },
@@ -5280,7 +5282,7 @@
      "barrier": 57401,
      "recv": [
       "{\"type\":\"event\",\"event\":{\"r\":[\"person.yann\"]},\"id\":56100}",
-      "{\"id\":57400,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid196}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+      "{\"id\":57400,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid198}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
      ],
      "closed": false
     },
@@ -5299,10 +5301,10 @@
      "closed": false
     }
    ],
-   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.0.dev0\"}",
+   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.0\"}",
    "auth": {
     "recv": [
-     "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.0.dev0\"}"
+     "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.0\"}"
     ]
    }
   },
@@ -5314,7 +5316,7 @@
      "barrier": 57601,
      "recv": [
       "{\"id\":57600,\"type\":\"result\",\"success\":true,\"result\":null}",
-      "{\"id\":57600,\"type\":\"event\",\"event\":{\"a\":{\"input_boolean.guest_2\":{\"s\":\"on\",\"a\":{\"editable\":true,\"friendly_name\":\"Guest\"},\"c\":{\"id\":\"{ulid38}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"},\"lc\":{ts}},\"input_number.temp\":{\"s\":\"20.0\",\"a\":{\"min\":0.0,\"max\":30.0,\"step\":1.0,\"mode\":\"box\",\"initial\":20.0,\"editable\":true,\"unit_of_measurement\":\"°C\",\"device_class\":\"temperature\",\"friendly_name\":\"Temp\"},\"c\":{\"id\":\"{ulid46}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"},\"lc\":{ts}},\"input_text.pin\":{\"s\":\"unknown\",\"a\":{\"mode\":\"password\",\"min\":0,\"max\":100,\"pattern\":null,\"editable\":true,\"unit_of_measurement\":\"u\",\"icon\":\"mdi:key\",\"friendly_name\":\"Pin\"},\"c\":\"{ulid49}\",\"lc\":{ts}},\"input_select.one\":{\"s\":\"z\",\"a\":{\"options\":[\"z\"],\"editable\":true,\"friendly_name\":\"One\"},\"c\":{\"id\":\"{ulid63}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"},\"lc\":{ts}},\"input_datetime.birthday\":{\"s\":\"2022-05-06\",\"a\":{\"has_date\":true,\"has_time\":false,\"editable\":true,\"year\":2022,\"month\":5,\"day\":6,\"timestamp\":1651788000.0,\"friendly_name\":\"Birthday\"},\"c\":{\"id\":\"{ulid80}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"},\"lc\":{ts}},\"input_datetime.meeting\":{\"s\":\"08:09:10\",\"a\":{\"has_date\":false,\"has_time\":true,\"editable\":true,\"hour\":8,\"minute\":9,\"second\":10,\"timestamp\":29350,\"friendly_name\":\"Meeting\"},\"c\":{\"id\":\"{ulid83}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"},\"lc\":{ts}},\"input_datetime.clock\":{\"s\":\"02:02:05\",\"a\":{\"has_date\":false,\"has_time\":true,\"editable\":true,\"hour\":2,\"minute\":2,\"second\":5,\"timestamp\":7325,\"friendly_name\":\"Clock\"},\"c\":{\"id\":\"{ulid84}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"},\"lc\":{ts}},\"timer.tea\":{\"s\":\"idle\",\"a\":{\"duration\":\"0:05:00\",\"editable\":true,\"last_transition\":\"cancelled\",\"friendly_name\":\"Tea\"},\"c\":{\"id\":\"{ulid114}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"},\"lc\":{ts}},\"timer.egg\":{\"s\":\"idle\",\"a\":{\"duration\":\"0:01:30\",\"editable\":true,\"last_transition\":\"finished\",\"restore\":true,\"icon\":\"mdi:egg\",\"friendly_name\":\"Egg\"},\"c\":{\"id\":\"{ulid117}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"},\"lc\":{ts}},\"timer.back\":{\"s\":\"idle\",\"a\":{\"duration\":\"-2:00:05\",\"editable\":true,\"last_transition\":null,\"friendly_name\":\"Back\"},\"c\":\"{ulid99}\",\"lc\":{ts}},\"schedule.always\":{\"s\":\"on\",\"a\":{\"editable\":true,\"next_event\":\"{time}\",\"friendly_name\":\"Always\"},\"c\":\"{ulid127}\",\"lc\":{ts},\"lu\":{ts}},\"schedule.never\":{\"s\":\"off\",\"a\":{\"editable\":true,\"next_event\":null,\"icon\":\"mdi:cancel\",\"friendly_name\":\"Never\"},\"c\":{\"id\":\"{ulid126}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"},\"lc\":{ts},\"lu\":{ts}}}}}"
+      "{\"id\":57600,\"type\":\"event\",\"event\":{\"a\":{\"input_boolean.guest_2\":{\"s\":\"on\",\"a\":{\"editable\":true,\"friendly_name\":\"Guest\"},\"c\":{\"id\":\"{ulid38}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"},\"lc\":{ts}},\"input_number.temp\":{\"s\":\"20.0\",\"a\":{\"min\":0.0,\"max\":30.0,\"step\":1.0,\"mode\":\"box\",\"initial\":20.0,\"editable\":true,\"unit_of_measurement\":\"°C\",\"device_class\":\"temperature\",\"friendly_name\":\"Temp\"},\"c\":{\"id\":\"{ulid46}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"},\"lc\":{ts}},\"input_text.pin\":{\"s\":\"unknown\",\"a\":{\"mode\":\"password\",\"min\":0,\"max\":100,\"pattern\":null,\"editable\":true,\"unit_of_measurement\":\"u\",\"icon\":\"mdi:key\",\"friendly_name\":\"Pin\"},\"c\":\"{ulid49}\",\"lc\":{ts}},\"input_select.one\":{\"s\":\"z\",\"a\":{\"options\":[\"z\"],\"editable\":true,\"friendly_name\":\"One\"},\"c\":{\"id\":\"{ulid63}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"},\"lc\":{ts}},\"input_datetime.birthday\":{\"s\":\"2022-05-06\",\"a\":{\"has_date\":true,\"has_time\":false,\"editable\":true,\"year\":2022,\"month\":5,\"day\":6,\"timestamp\":1651788000.0,\"friendly_name\":\"Birthday\"},\"c\":{\"id\":\"{ulid80}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"},\"lc\":{ts}},\"input_datetime.meeting\":{\"s\":\"08:09:10\",\"a\":{\"has_date\":false,\"has_time\":true,\"editable\":true,\"hour\":8,\"minute\":9,\"second\":10,\"timestamp\":29350,\"friendly_name\":\"Meeting\"},\"c\":{\"id\":\"{ulid83}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"},\"lc\":{ts}},\"input_datetime.clock\":{\"s\":\"02:02:05\",\"a\":{\"has_date\":false,\"has_time\":true,\"editable\":true,\"hour\":2,\"minute\":2,\"second\":5,\"timestamp\":7325,\"friendly_name\":\"Clock\"},\"c\":{\"id\":\"{ulid84}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"},\"lc\":{ts}},\"timer.tea\":{\"s\":\"idle\",\"a\":{\"duration\":\"0:05:00\",\"editable\":true,\"last_transition\":\"cancelled\",\"friendly_name\":\"Tea\"},\"c\":{\"id\":\"{ulid116}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"},\"lc\":{ts}},\"timer.egg\":{\"s\":\"idle\",\"a\":{\"duration\":\"0:01:30\",\"editable\":true,\"last_transition\":\"finished\",\"restore\":true,\"icon\":\"mdi:egg\",\"friendly_name\":\"Egg\"},\"c\":{\"id\":\"{ulid119}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"},\"lc\":{ts}},\"timer.back\":{\"s\":\"idle\",\"a\":{\"duration\":\"-2:00:05\",\"editable\":true,\"last_transition\":null,\"friendly_name\":\"Back\"},\"c\":\"{ulid99}\",\"lc\":{ts}},\"schedule.always\":{\"s\":\"on\",\"a\":{\"editable\":true,\"next_event\":\"{time}\",\"friendly_name\":\"Always\"},\"c\":\"{ulid129}\",\"lc\":{ts},\"lu\":{ts}},\"schedule.never\":{\"s\":\"off\",\"a\":{\"editable\":true,\"next_event\":null,\"icon\":\"mdi:cancel\",\"friendly_name\":\"Never\"},\"c\":{\"id\":\"{ulid128}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"},\"lc\":{ts},\"lu\":{ts}}}}}"
      ],
      "closed": false
     },
@@ -5336,9 +5338,9 @@
      "send": "{\"id\": 57800, \"type\": \"call_service\", \"domain\": \"input_boolean\", \"service\": \"reload\"}",
      "barrier": 57801,
      "recv": [
-      "{\"type\":\"event\",\"event\":{\"a\":{\"input_boolean.y_bool\":{\"s\":\"on\",\"a\":{\"editable\":false,\"friendly_name\":\"YAML bool\"},\"c\":\"{ulid197}\",\"lc\":{ts}}}},\"id\":57600}",
-      "{\"type\":\"event\",\"event\":{\"a\":{\"input_boolean.y_bare\":{\"s\":\"off\",\"a\":{\"editable\":false},\"c\":\"{ulid198}\",\"lc\":{ts}}}},\"id\":57600}",
-      "{\"id\":57800,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid199}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+      "{\"type\":\"event\",\"event\":{\"a\":{\"input_boolean.y_bool\":{\"s\":\"on\",\"a\":{\"editable\":false,\"friendly_name\":\"YAML bool\"},\"c\":\"{ulid199}\",\"lc\":{ts}}}},\"id\":57600}",
+      "{\"type\":\"event\",\"event\":{\"a\":{\"input_boolean.y_bare\":{\"s\":\"off\",\"a\":{\"editable\":false},\"c\":\"{ulid200}\",\"lc\":{ts}}}},\"id\":57600}",
+      "{\"id\":57800,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid201}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
      ],
      "closed": false
     },
@@ -5346,8 +5348,8 @@
      "send": "{\"id\": 57900, \"type\": \"call_service\", \"domain\": \"input_button\", \"service\": \"reload\"}",
      "barrier": 57901,
      "recv": [
-      "{\"type\":\"event\",\"event\":{\"a\":{\"input_button.y_button\":{\"s\":\"unknown\",\"a\":{\"editable\":false},\"c\":\"{ulid200}\",\"lc\":{ts}}}},\"id\":57600}",
-      "{\"id\":57900,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid201}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+      "{\"type\":\"event\",\"event\":{\"a\":{\"input_button.y_button\":{\"s\":\"unknown\",\"a\":{\"editable\":false},\"c\":\"{ulid202}\",\"lc\":{ts}}}},\"id\":57600}",
+      "{\"id\":57900,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid203}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
      ],
      "closed": false
     },
@@ -5355,8 +5357,8 @@
      "send": "{\"id\": 58000, \"type\": \"call_service\", \"domain\": \"input_number\", \"service\": \"reload\"}",
      "barrier": 58001,
      "recv": [
-      "{\"type\":\"event\",\"event\":{\"a\":{\"input_number.y_num\":{\"s\":\"3.0\",\"a\":{\"min\":0.0,\"max\":10.0,\"step\":0.5,\"mode\":\"slider\",\"initial\":3.0,\"editable\":false},\"c\":\"{ulid202}\",\"lc\":{ts}}}},\"id\":57600}",
-      "{\"id\":58000,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid203}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+      "{\"type\":\"event\",\"event\":{\"a\":{\"input_number.y_num\":{\"s\":\"3.0\",\"a\":{\"min\":0.0,\"max\":10.0,\"step\":0.5,\"mode\":\"slider\",\"initial\":3.0,\"editable\":false},\"c\":\"{ulid204}\",\"lc\":{ts}}}},\"id\":57600}",
+      "{\"id\":58000,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid205}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
      ],
      "closed": false
     },
@@ -5364,9 +5366,9 @@
      "send": "{\"id\": 58100, \"type\": \"call_service\", \"domain\": \"input_text\", \"service\": \"reload\"}",
      "barrier": 58101,
      "recv": [
-      "{\"type\":\"event\",\"event\":{\"a\":{\"input_text.y_text\":{\"s\":\"hi\",\"a\":{\"mode\":\"text\",\"min\":0,\"max\":100,\"pattern\":null,\"editable\":false,\"friendly_name\":\"YAML text\"},\"c\":\"{ulid204}\",\"lc\":{ts}}}},\"id\":57600}",
-      "{\"type\":\"event\",\"event\":{\"a\":{\"input_text.y_empty\":{\"s\":\"unknown\",\"a\":{\"mode\":\"text\",\"min\":0,\"max\":100,\"pattern\":null,\"editable\":false},\"c\":\"{ulid205}\",\"lc\":{ts}}}},\"id\":57600}",
-      "{\"id\":58100,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid206}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+      "{\"type\":\"event\",\"event\":{\"a\":{\"input_text.y_text\":{\"s\":\"hi\",\"a\":{\"mode\":\"text\",\"min\":0,\"max\":100,\"pattern\":null,\"editable\":false,\"friendly_name\":\"YAML text\"},\"c\":\"{ulid206}\",\"lc\":{ts}}}},\"id\":57600}",
+      "{\"type\":\"event\",\"event\":{\"a\":{\"input_text.y_empty\":{\"s\":\"unknown\",\"a\":{\"mode\":\"text\",\"min\":0,\"max\":100,\"pattern\":null,\"editable\":false},\"c\":\"{ulid207}\",\"lc\":{ts}}}},\"id\":57600}",
+      "{\"id\":58100,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid208}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
      ],
      "closed": false
     },
@@ -5374,8 +5376,8 @@
      "send": "{\"id\": 58200, \"type\": \"call_service\", \"domain\": \"input_select\", \"service\": \"reload\"}",
      "barrier": 58201,
      "recv": [
-      "{\"type\":\"event\",\"event\":{\"a\":{\"input_select.y_sel\":{\"s\":\"b\",\"a\":{\"options\":[\"a\",\"b\"],\"editable\":false},\"c\":\"{ulid207}\",\"lc\":{ts}}}},\"id\":57600}",
-      "{\"id\":58200,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid208}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+      "{\"type\":\"event\",\"event\":{\"a\":{\"input_select.y_sel\":{\"s\":\"b\",\"a\":{\"options\":[\"a\",\"b\"],\"editable\":false},\"c\":\"{ulid209}\",\"lc\":{ts}}}},\"id\":57600}",
+      "{\"id\":58200,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid210}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
      ],
      "closed": false
     },
@@ -5383,8 +5385,8 @@
      "send": "{\"id\": 58300, \"type\": \"call_service\", \"domain\": \"input_datetime\", \"service\": \"reload\"}",
      "barrier": 58301,
      "recv": [
-      "{\"type\":\"event\",\"event\":{\"a\":{\"input_datetime.y_date\":{\"s\":\"2024-01-02\",\"a\":{\"has_date\":true,\"has_time\":false,\"editable\":false,\"year\":2024,\"month\":1,\"day\":2,\"timestamp\":1704150000.0},\"c\":\"{ulid209}\",\"lc\":{ts}}}},\"id\":57600}",
-      "{\"id\":58300,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid210}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+      "{\"type\":\"event\",\"event\":{\"a\":{\"input_datetime.y_date\":{\"s\":\"2024-01-02\",\"a\":{\"has_date\":true,\"has_time\":false,\"editable\":false,\"year\":2024,\"month\":1,\"day\":2,\"timestamp\":1704150000.0},\"c\":\"{ulid211}\",\"lc\":{ts}}}},\"id\":57600}",
+      "{\"id\":58300,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid212}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
      ],
      "closed": false
     },
@@ -5392,9 +5394,9 @@
      "send": "{\"id\": 58400, \"type\": \"call_service\", \"domain\": \"timer\", \"service\": \"reload\"}",
      "barrier": 58401,
      "recv": [
-      "{\"type\":\"event\",\"event\":{\"a\":{\"timer.y_timer\":{\"s\":\"idle\",\"a\":{\"duration\":\"0:01:30\",\"editable\":false,\"last_transition\":null},\"c\":\"{ulid211}\",\"lc\":{ts}}}},\"id\":57600}",
-      "{\"type\":\"event\",\"event\":{\"c\":{\"timer.y_timer\":{\"+\":{\"lc\":{ts},\"c\":\"{ulid212}\"}}}},\"id\":57600}",
-      "{\"id\":58400,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid213}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+      "{\"type\":\"event\",\"event\":{\"a\":{\"timer.y_timer\":{\"s\":\"idle\",\"a\":{\"duration\":\"0:01:30\",\"editable\":false,\"last_transition\":null},\"c\":\"{ulid213}\",\"lc\":{ts}}}},\"id\":57600}",
+      "{\"type\":\"event\",\"event\":{\"c\":{\"timer.y_timer\":{\"+\":{\"lc\":{ts},\"c\":\"{ulid214}\"}}}},\"id\":57600}",
+      "{\"id\":58400,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid215}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
      ],
      "closed": false
     },
@@ -5402,8 +5404,8 @@
      "send": "{\"id\": 58500, \"type\": \"call_service\", \"domain\": \"schedule\", \"service\": \"reload\"}",
      "barrier": 58501,
      "recv": [
-      "{\"type\":\"event\",\"event\":{\"a\":{\"schedule.y_sched\":{\"s\":\"off\",\"a\":{\"editable\":false,\"next_event\":null,\"friendly_name\":\"YAML schedule\"},\"c\":\"{ulid214}\",\"lc\":{ts}}}},\"id\":57600}",
-      "{\"id\":58500,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid215}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+      "{\"type\":\"event\",\"event\":{\"a\":{\"schedule.y_sched\":{\"s\":\"off\",\"a\":{\"editable\":false,\"next_event\":null,\"friendly_name\":\"YAML schedule\"},\"c\":\"{ulid216}\",\"lc\":{ts}}}},\"id\":57600}",
+      "{\"id\":58500,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid217}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
      ],
      "closed": false
     },
@@ -5419,7 +5421,7 @@
      "send": "{\"id\": 58700, \"type\": \"input_boolean/create\", \"name\": \"Y bool\"}",
      "barrier": 58701,
      "recv": [
-      "{\"type\":\"event\",\"event\":{\"a\":{\"input_boolean.y_bool_2\":{\"s\":\"off\",\"a\":{\"editable\":true,\"friendly_name\":\"Y bool\"},\"c\":\"{ulid216}\",\"lc\":{ts}}}},\"id\":57600}",
+      "{\"type\":\"event\",\"event\":{\"a\":{\"input_boolean.y_bool_2\":{\"s\":\"off\",\"a\":{\"editable\":true,\"friendly_name\":\"Y bool\"},\"c\":\"{ulid218}\",\"lc\":{ts}}}},\"id\":57600}",
       "{\"id\":58700,\"type\":\"result\",\"success\":true,\"result\":{\"id\":\"y_bool_2\",\"name\":\"Y bool\"}}"
      ],
      "closed": false
@@ -5437,8 +5439,8 @@
      "send": "{\"id\": 58900, \"type\": \"call_service\", \"domain\": \"input_boolean\", \"service\": \"toggle\", \"target\": {\"entity_id\": \"input_boolean.y_bool\"}}",
      "barrier": 58901,
      "recv": [
-      "{\"type\":\"event\",\"event\":{\"c\":{\"input_boolean.y_bool\":{\"+\":{\"s\":\"off\",\"lc\":{ts},\"c\":{\"user_id\":\"{owner_id}\",\"id\":\"{ulid217}\"}}}}},\"id\":57600}",
-      "{\"id\":58900,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid217}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+      "{\"type\":\"event\",\"event\":{\"c\":{\"input_boolean.y_bool\":{\"+\":{\"s\":\"off\",\"lc\":{ts},\"c\":{\"user_id\":\"{owner_id}\",\"id\":\"{ulid219}\"}}}}},\"id\":57600}",
+      "{\"id\":58900,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid219}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
      ],
      "closed": false
     },
@@ -5454,7 +5456,7 @@
      "recv": [
       "{\"type\":\"event\",\"event\":{\"c\":{\"input_boolean.y_bool\":{\"+\":{\"lu\":{ts},\"a\":{\"friendly_name\":\"YAML bool 2\"}}}}},\"id\":57600}",
       "{\"type\":\"event\",\"event\":{\"r\":[\"input_boolean.y_bare\"]},\"id\":57600}",
-      "{\"id\":59000,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid218}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+      "{\"id\":59000,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid220}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
      ],
      "closed": false
     },
@@ -5462,7 +5464,7 @@
      "send": "{\"id\": 59100, \"type\": \"call_service\", \"domain\": \"input_button\", \"service\": \"reload\"}",
      "barrier": 59101,
      "recv": [
-      "{\"id\":59100,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid219}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+      "{\"id\":59100,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid221}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
      ],
      "closed": false
     },
@@ -5470,7 +5472,7 @@
      "send": "{\"id\": 59200, \"type\": \"call_service\", \"domain\": \"input_number\", \"service\": \"reload\"}",
      "barrier": 59201,
      "recv": [
-      "{\"id\":59200,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid220}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+      "{\"id\":59200,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid222}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
      ],
      "closed": false
     },
@@ -5478,7 +5480,7 @@
      "send": "{\"id\": 59300, \"type\": \"call_service\", \"domain\": \"input_text\", \"service\": \"reload\"}",
      "barrier": 59301,
      "recv": [
-      "{\"id\":59300,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid221}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+      "{\"id\":59300,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid223}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
      ],
      "closed": false
     },
@@ -5486,7 +5488,7 @@
      "send": "{\"id\": 59400, \"type\": \"call_service\", \"domain\": \"input_select\", \"service\": \"reload\"}",
      "barrier": 59401,
      "recv": [
-      "{\"id\":59400,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid222}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+      "{\"id\":59400,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid224}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
      ],
      "closed": false
     },
@@ -5494,7 +5496,7 @@
      "send": "{\"id\": 59500, \"type\": \"call_service\", \"domain\": \"input_datetime\", \"service\": \"reload\"}",
      "barrier": 59501,
      "recv": [
-      "{\"id\":59500,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid223}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+      "{\"id\":59500,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid225}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
      ],
      "closed": false
     },
@@ -5502,8 +5504,8 @@
      "send": "{\"id\": 59600, \"type\": \"call_service\", \"domain\": \"timer\", \"service\": \"reload\"}",
      "barrier": 59601,
      "recv": [
-      "{\"type\":\"event\",\"event\":{\"c\":{\"timer.y_timer\":{\"+\":{\"lc\":{ts},\"c\":\"{ulid224}\"}}}},\"id\":57600}",
-      "{\"id\":59600,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid225}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+      "{\"type\":\"event\",\"event\":{\"c\":{\"timer.y_timer\":{\"+\":{\"lc\":{ts},\"c\":\"{ulid226}\"}}}},\"id\":57600}",
+      "{\"id\":59600,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid227}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
      ],
      "closed": false
     },
@@ -5511,7 +5513,7 @@
      "send": "{\"id\": 59700, \"type\": \"call_service\", \"domain\": \"schedule\", \"service\": \"reload\"}",
      "barrier": 59701,
      "recv": [
-      "{\"id\":59700,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid226}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+      "{\"id\":59700,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid228}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
      ],
      "closed": false
     },
@@ -5540,7 +5542,7 @@
      "barrier": 59901,
      "recv": [
       "{\"type\":\"event\",\"event\":{\"r\":[\"input_boolean.y_bool\"]},\"id\":57600}",
-      "{\"id\":59900,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid227}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+      "{\"id\":59900,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid229}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
      ],
      "closed": false
     },
@@ -5549,7 +5551,7 @@
      "barrier": 60001,
      "recv": [
       "{\"type\":\"event\",\"event\":{\"r\":[\"input_button.y_button\"]},\"id\":57600}",
-      "{\"id\":60000,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid228}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+      "{\"id\":60000,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid230}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
      ],
      "closed": false
     },
@@ -5558,7 +5560,7 @@
      "barrier": 60101,
      "recv": [
       "{\"type\":\"event\",\"event\":{\"r\":[\"input_number.y_num\"]},\"id\":57600}",
-      "{\"id\":60100,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid229}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+      "{\"id\":60100,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid231}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
      ],
      "closed": false
     },
@@ -5568,7 +5570,7 @@
      "recv": [
       "{\"type\":\"event\",\"event\":{\"r\":[\"input_text.y_empty\"]},\"id\":57600}",
       "{\"type\":\"event\",\"event\":{\"r\":[\"input_text.y_text\"]},\"id\":57600}",
-      "{\"id\":60200,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid230}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+      "{\"id\":60200,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid232}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
      ],
      "closed": false
     },
@@ -5577,7 +5579,7 @@
      "barrier": 60301,
      "recv": [
       "{\"type\":\"event\",\"event\":{\"r\":[\"input_select.y_sel\"]},\"id\":57600}",
-      "{\"id\":60300,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid231}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+      "{\"id\":60300,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid233}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
      ],
      "closed": false
     },
@@ -5586,7 +5588,7 @@
      "barrier": 60401,
      "recv": [
       "{\"type\":\"event\",\"event\":{\"r\":[\"input_datetime.y_date\"]},\"id\":57600}",
-      "{\"id\":60400,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid232}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+      "{\"id\":60400,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid234}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
      ],
      "closed": false
     },
@@ -5595,7 +5597,7 @@
      "barrier": 60501,
      "recv": [
       "{\"type\":\"event\",\"event\":{\"r\":[\"timer.y_timer\"]},\"id\":57600}",
-      "{\"id\":60500,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid233}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+      "{\"id\":60500,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid235}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
      ],
      "closed": false
     },
@@ -5604,15 +5606,15 @@
      "barrier": 60601,
      "recv": [
       "{\"type\":\"event\",\"event\":{\"r\":[\"schedule.y_sched\"]},\"id\":57600}",
-      "{\"id\":60600,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid234}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+      "{\"id\":60600,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid236}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
      ],
      "closed": false
     }
    ],
-   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.0.dev0\"}",
+   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.0\"}",
    "auth": {
     "recv": [
-     "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.0.dev0\"}"
+     "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.0\"}"
     ]
    }
   },
@@ -5727,7 +5729,7 @@
      "send": "{\"id\": 62000, \"type\": \"config/core/update\", \"location_name\": \"Moved\", \"latitude\": \"40.5\", \"elevation\": \"10\", \"external_url\": \" https://ext.example.com/ \", \"internal_url\": null, \"unit_system\": \"Imperial\", \"update_units\": true, \"country\": \"ES\", \"currency\": \"USD\", \"language\": \"es\", \"radius\": 200, \"time_zone\": \"Europe/Madrid\"}",
      "barrier": 62001,
      "recv": [
-      "{\"type\":\"event\",\"event\":{\"event_type\":\"core_config_updated\",\"data\":{\"location_name\":\"Moved\",\"latitude\":40.5,\"elevation\":10,\"external_url\":\"https://ext.example.com/\",\"internal_url\":null,\"unit_system\":\"us_customary\",\"country\":\"ES\",\"currency\":\"USD\",\"language\":\"es\",\"radius\":200,\"time_zone\":\"Europe/Madrid\"},\"origin\":\"LOCAL\",\"time_fired\":\"{time}\",\"context\":{\"id\":\"{ulid235}\",\"parent_id\":null,\"user_id\":null}},\"id\":60700}",
+      "{\"type\":\"event\",\"event\":{\"event_type\":\"core_config_updated\",\"data\":{\"location_name\":\"Moved\",\"latitude\":40.5,\"elevation\":10,\"external_url\":\"https://ext.example.com/\",\"internal_url\":null,\"unit_system\":\"us_customary\",\"country\":\"ES\",\"currency\":\"USD\",\"language\":\"es\",\"radius\":200,\"time_zone\":\"Europe/Madrid\"},\"origin\":\"LOCAL\",\"time_fired\":\"{time}\",\"context\":{\"id\":\"{ulid237}\",\"parent_id\":null,\"user_id\":null}},\"id\":60700}",
       "{\"id\":62000,\"type\":\"result\",\"success\":true,\"result\":null}"
      ],
      "closed": false
@@ -5736,7 +5738,7 @@
      "send": "{\"id\": 62100, \"type\": \"get_config\"}",
      "barrier": 62101,
      "recv": [
-      "{\"id\":62100,\"type\":\"result\",\"success\":true,\"result\":{\"allowlist_external_dirs\":[\"{config}/www\",\"{config}/media\"],\"allowlist_external_urls\":[],\"components\":[...],\"config_dir\":\"{config}\",\"config_source\":\"storage\",\"country\":\"ES\",\"currency\":\"USD\",\"debug\":false,\"elevation\":10,\"external_url\":\"https://ext.example.com/\",\"internal_url\":null,\"language\":\"es\",\"latitude\":40.5,\"location_name\":\"Moved\",\"logging\":{\"log_file_disabled_reason\":null},\"longitude\":4.8922,\"radius\":200,\"recovery_mode\":false,\"safe_mode\":false,\"state\":\"RUNNING\",\"time_zone\":\"Europe/Madrid\",\"unit_system\":{\"length\":\"mi\",\"accumulated_precipitation\":\"in\",\"area\":\"ft²\",\"mass\":\"lb\",\"pressure\":\"psi\",\"temperature\":\"°F\",\"volume\":\"gal\",\"wind_speed\":\"mph\"},\"version\":\"2026.12.0.dev0\",\"whitelist_external_dirs\":[\"{config}/www\",\"{config}/media\"]}}"
+      "{\"id\":62100,\"type\":\"result\",\"success\":true,\"result\":{\"allowlist_external_dirs\":[\"{config}/www\",\"{config}/media\"],\"allowlist_external_urls\":[],\"components\":[...],\"config_dir\":\"{config}\",\"config_source\":\"storage\",\"country\":\"ES\",\"currency\":\"USD\",\"debug\":false,\"elevation\":10,\"external_url\":\"https://ext.example.com/\",\"internal_url\":null,\"language\":\"es\",\"latitude\":40.5,\"location_name\":\"Moved\",\"logging\":{\"log_file_disabled_reason\":null},\"longitude\":4.8922,\"radius\":200,\"recovery_mode\":false,\"safe_mode\":false,\"state\":\"RUNNING\",\"time_zone\":\"Europe/Madrid\",\"unit_system\":{\"length\":\"mi\",\"accumulated_precipitation\":\"in\",\"area\":\"ft²\",\"mass\":\"lb\",\"pressure\":\"psi\",\"temperature\":\"°F\",\"volume\":\"gal\",\"wind_speed\":\"mph\"},\"version\":\"2026.12.0\",\"whitelist_external_dirs\":[\"{config}/www\",\"{config}/media\"]}}"
      ],
      "closed": false
     },
@@ -5744,7 +5746,7 @@
      "send": "{\"id\": 62200, \"type\": \"config/core/update\", \"location_name\": \"Hago Golden\", \"latitude\": 52.3731, \"elevation\": 2, \"external_url\": null, \"unit_system\": \"metric\", \"country\": \"NL\", \"currency\": \"EUR\", \"language\": \"en\", \"radius\": 150, \"time_zone\": \"Europe/Amsterdam\"}",
      "barrier": 62201,
      "recv": [
-      "{\"type\":\"event\",\"event\":{\"event_type\":\"core_config_updated\",\"data\":{\"location_name\":\"Hago Golden\",\"latitude\":52.3731,\"elevation\":2,\"external_url\":null,\"unit_system\":\"metric\",\"country\":\"NL\",\"currency\":\"EUR\",\"language\":\"en\",\"radius\":150,\"time_zone\":\"Europe/Amsterdam\"},\"origin\":\"LOCAL\",\"time_fired\":\"{time}\",\"context\":{\"id\":\"{ulid236}\",\"parent_id\":null,\"user_id\":null}},\"id\":60700}",
+      "{\"type\":\"event\",\"event\":{\"event_type\":\"core_config_updated\",\"data\":{\"location_name\":\"Hago Golden\",\"latitude\":52.3731,\"elevation\":2,\"external_url\":null,\"unit_system\":\"metric\",\"country\":\"NL\",\"currency\":\"EUR\",\"language\":\"en\",\"radius\":150,\"time_zone\":\"Europe/Amsterdam\"},\"origin\":\"LOCAL\",\"time_fired\":\"{time}\",\"context\":{\"id\":\"{ulid238}\",\"parent_id\":null,\"user_id\":null}},\"id\":60700}",
       "{\"id\":62200,\"type\":\"result\",\"success\":true,\"result\":null}"
      ],
      "closed": false
@@ -5782,10 +5784,10 @@
      "closed": false
     }
    ],
-   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.0.dev0\"}",
+   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.0\"}",
    "auth": {
     "recv": [
-     "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.0.dev0\"}"
+     "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.0\"}"
     ]
    }
   },
@@ -5813,7 +5815,7 @@
      "send": "{\"id\": 62900, \"type\": \"input_boolean/create\", \"name\": \"Lamp\"}",
      "barrier": 62901,
      "recv": [
-      "{\"type\":\"event\",\"event\":{\"a\":{\"input_boolean.lamp\":{\"s\":\"off\",\"a\":{\"editable\":true,\"friendly_name\":\"Lamp\"},\"c\":\"{ulid237}\",\"lc\":{ts}}}},\"id\":62700}",
+      "{\"type\":\"event\",\"event\":{\"a\":{\"input_boolean.lamp\":{\"s\":\"off\",\"a\":{\"editable\":true,\"friendly_name\":\"Lamp\"},\"c\":\"{ulid239}\",\"lc\":{ts}}}},\"id\":62700}",
       "{\"id\":62900,\"type\":\"result\",\"success\":true,\"result\":{\"id\":\"lamp\",\"name\":\"Lamp\"}}"
      ],
      "closed": false
@@ -5828,7 +5830,7 @@
      "send": "{\"id\": 63000, \"type\": \"call_service\", \"domain\": \"homeassistant\", \"service\": \"reload_core_config\"}",
      "barrier": 63001,
      "recv": [
-      "{\"id\":63000,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid238}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+      "{\"id\":63000,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid240}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
      ],
      "closed": false
     },
@@ -5836,7 +5838,7 @@
      "send": "{\"id\": 63100, \"type\": \"get_config\"}",
      "barrier": 63101,
      "recv": [
-      "{\"id\":63100,\"type\":\"result\",\"success\":true,\"result\":{\"allowlist_external_dirs\":[\"{config}/www\",\"{config}/media\"],\"allowlist_external_urls\":[],\"components\":[...],\"config_dir\":\"{config}\",\"config_source\":\"yaml\",\"country\":\"GB\",\"currency\":\"GBP\",\"debug\":false,\"elevation\":11,\"external_url\":null,\"internal_url\":null,\"language\":\"en-GB\",\"latitude\":51.5,\"location_name\":\"YAML Home\",\"logging\":{\"log_file_disabled_reason\":null},\"longitude\":-0.12,\"radius\":80,\"recovery_mode\":false,\"safe_mode\":false,\"state\":\"RUNNING\",\"time_zone\":\"Europe/Amsterdam\",\"unit_system\":{\"length\":\"mi\",\"accumulated_precipitation\":\"in\",\"area\":\"ft²\",\"mass\":\"lb\",\"pressure\":\"psi\",\"temperature\":\"°F\",\"volume\":\"gal\",\"wind_speed\":\"mph\"},\"version\":\"2026.12.0.dev0\",\"whitelist_external_dirs\":[\"{config}/www\",\"{config}/media\"]}}"
+      "{\"id\":63100,\"type\":\"result\",\"success\":true,\"result\":{\"allowlist_external_dirs\":[\"{config}/www\",\"{config}/media\"],\"allowlist_external_urls\":[],\"components\":[...],\"config_dir\":\"{config}\",\"config_source\":\"yaml\",\"country\":\"GB\",\"currency\":\"GBP\",\"debug\":false,\"elevation\":11,\"external_url\":null,\"internal_url\":null,\"language\":\"en-GB\",\"latitude\":51.5,\"location_name\":\"YAML Home\",\"logging\":{\"log_file_disabled_reason\":null},\"longitude\":-0.12,\"radius\":80,\"recovery_mode\":false,\"safe_mode\":false,\"state\":\"RUNNING\",\"time_zone\":\"Europe/Amsterdam\",\"unit_system\":{\"length\":\"mi\",\"accumulated_precipitation\":\"in\",\"area\":\"ft²\",\"mass\":\"lb\",\"pressure\":\"psi\",\"temperature\":\"°F\",\"volume\":\"gal\",\"wind_speed\":\"mph\"},\"version\":\"2026.12.0\",\"whitelist_external_dirs\":[\"{config}/www\",\"{config}/media\"]}}"
      ],
      "closed": false
     },
@@ -5844,8 +5846,8 @@
      "send": "{\"id\": 63200, \"type\": \"call_service\", \"domain\": \"homeassistant\", \"service\": \"update_entity\", \"service_data\": {\"entity_id\": \"input_boolean.lamp\"}}",
      "barrier": 63201,
      "recv": [
-      "{\"type\":\"event\",\"event\":{\"c\":{\"input_boolean.lamp\":{\"+\":{\"lu\":{ts},\"c\":\"{ulid239}\",\"a\":{\"friendly_name\":\"Lampy\",\"assumed_state\":true,\"x\":1,\"icon\":\"mdi:lamp\"}}}}},\"id\":62700}",
-      "{\"id\":63200,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid240}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+      "{\"type\":\"event\",\"event\":{\"c\":{\"input_boolean.lamp\":{\"+\":{\"lu\":{ts},\"c\":\"{ulid241}\",\"a\":{\"friendly_name\":\"Lampy\",\"assumed_state\":true,\"x\":1,\"icon\":\"mdi:lamp\"}}}}},\"id\":62700}",
+      "{\"id\":63200,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid242}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
      ],
      "closed": false
     },
@@ -5887,7 +5889,7 @@
      "send": "{\"id\": 63500, \"type\": \"call_service\", \"domain\": \"homeassistant\", \"service\": \"reload_core_config\"}",
      "barrier": 63501,
      "recv": [
-      "{\"id\":63500,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid241}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+      "{\"id\":63500,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid243}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
      ],
      "closed": false
     },
@@ -5895,7 +5897,7 @@
      "send": "{\"id\": 63600, \"type\": \"get_config\"}",
      "barrier": 63601,
      "recv": [
-      "{\"id\":63600,\"type\":\"result\",\"success\":true,\"result\":{\"allowlist_external_dirs\":[\"{config}/www\",\"{config}/media\"],\"allowlist_external_urls\":[],\"components\":[...],\"config_dir\":\"{config}\",\"config_source\":\"storage\",\"country\":\"NL\",\"currency\":\"EUR\",\"debug\":false,\"elevation\":2,\"external_url\":null,\"internal_url\":null,\"language\":\"en\",\"latitude\":52.3731,\"location_name\":\"Hago Golden\",\"logging\":{\"log_file_disabled_reason\":null},\"longitude\":4.8922,\"radius\":150,\"recovery_mode\":false,\"safe_mode\":false,\"state\":\"RUNNING\",\"time_zone\":\"Europe/Amsterdam\",\"unit_system\":{\"length\":\"km\",\"accumulated_precipitation\":\"mm\",\"area\":\"m²\",\"mass\":\"g\",\"pressure\":\"Pa\",\"temperature\":\"°C\",\"volume\":\"L\",\"wind_speed\":\"m/s\"},\"version\":\"2026.12.0.dev0\",\"whitelist_external_dirs\":[\"{config}/www\",\"{config}/media\"]}}"
+      "{\"id\":63600,\"type\":\"result\",\"success\":true,\"result\":{\"allowlist_external_dirs\":[\"{config}/www\",\"{config}/media\"],\"allowlist_external_urls\":[],\"components\":[...],\"config_dir\":\"{config}\",\"config_source\":\"storage\",\"country\":\"NL\",\"currency\":\"EUR\",\"debug\":false,\"elevation\":2,\"external_url\":null,\"internal_url\":null,\"language\":\"en\",\"latitude\":52.3731,\"location_name\":\"Hago Golden\",\"logging\":{\"log_file_disabled_reason\":null},\"longitude\":4.8922,\"radius\":150,\"recovery_mode\":false,\"safe_mode\":false,\"state\":\"RUNNING\",\"time_zone\":\"Europe/Amsterdam\",\"unit_system\":{\"length\":\"km\",\"accumulated_precipitation\":\"mm\",\"area\":\"m²\",\"mass\":\"g\",\"pressure\":\"Pa\",\"temperature\":\"°C\",\"volume\":\"L\",\"wind_speed\":\"m/s\"},\"version\":\"2026.12.0\",\"whitelist_external_dirs\":[\"{config}/www\",\"{config}/media\"]}}"
      ],
      "closed": false
     },
@@ -5903,8 +5905,8 @@
      "send": "{\"id\": 63700, \"type\": \"call_service\", \"domain\": \"homeassistant\", \"service\": \"update_entity\", \"service_data\": {\"entity_id\": \"input_boolean.lamp\"}}",
      "barrier": 63701,
      "recv": [
-      "{\"type\":\"event\",\"event\":{\"c\":{\"input_boolean.lamp\":{\"+\":{\"lu\":{ts},\"c\":\"{ulid242}\",\"a\":{\"friendly_name\":\"Lamp\"}},\"-\":{\"a\":[\"x\",\"icon\",\"assumed_state\"]}}}},\"id\":62700}",
-      "{\"id\":63700,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid243}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+      "{\"type\":\"event\",\"event\":{\"c\":{\"input_boolean.lamp\":{\"+\":{\"lu\":{ts},\"c\":\"{ulid244}\",\"a\":{\"friendly_name\":\"Lamp\"}},\"-\":{\"a\":[\"x\",\"icon\",\"assumed_state\"]}}}},\"id\":62700}",
+      "{\"id\":63700,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid245}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
      ],
      "closed": false
     },
@@ -5918,10 +5920,10 @@
      "closed": false
     }
    ],
-   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.0.dev0\"}",
+   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.0\"}",
    "auth": {
     "recv": [
-     "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.0.dev0\"}"
+     "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.0\"}"
     ]
    }
   },
@@ -5989,7 +5991,7 @@
      "send": "{\"id\": 64500, \"type\": \"lovelace/config\", \"url_path\": \"yaml-dash\", \"force\": true}",
      "barrier": 64501,
      "recv": [
-      "{\"type\":\"event\",\"event\":{\"event_type\":\"lovelace_updated\",\"data\":{\"url_path\":\"yaml-dash\"},\"origin\":\"LOCAL\",\"time_fired\":\"{time}\",\"context\":{\"id\":\"{ulid244}\",\"parent_id\":null,\"user_id\":null}},\"id\":63900}",
+      "{\"type\":\"event\",\"event\":{\"event_type\":\"lovelace_updated\",\"data\":{\"url_path\":\"yaml-dash\"},\"origin\":\"LOCAL\",\"time_fired\":\"{time}\",\"context\":{\"id\":\"{ulid246}\",\"parent_id\":null,\"user_id\":null}},\"id\":63900}",
       "{\"id\":64500,\"type\":\"result\",\"success\":true,\"result\":{\"title\":\"Hi\",\"views\":[{\"title\":\"V\",\"cards\":[]}]}}"
      ],
      "closed": false
@@ -6038,8 +6040,8 @@
      "send": "{\"id\": 65100, \"type\": \"call_service\", \"domain\": \"frontend\", \"service\": \"set_theme\", \"service_data\": {\"name\": \"golden\"}}",
      "barrier": 65101,
      "recv": [
-      "{\"type\":\"event\",\"event\":{\"event_type\":\"themes_updated\",\"data\":{},\"origin\":\"LOCAL\",\"time_fired\":\"{time}\",\"context\":{\"id\":\"{ulid245}\",\"parent_id\":null,\"user_id\":null}},\"id\":64000}",
-      "{\"id\":65100,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid246}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+      "{\"type\":\"event\",\"event\":{\"event_type\":\"themes_updated\",\"data\":{},\"origin\":\"LOCAL\",\"time_fired\":\"{time}\",\"context\":{\"id\":\"{ulid247}\",\"parent_id\":null,\"user_id\":null}},\"id\":64000}",
+      "{\"id\":65100,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid248}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
      ],
      "closed": false
     },
@@ -6047,8 +6049,8 @@
      "send": "{\"id\": 65200, \"type\": \"call_service\", \"domain\": \"frontend\", \"service\": \"set_theme\", \"service_data\": {\"name\": \"golden\", \"mode\": \"dark\"}}",
      "barrier": 65201,
      "recv": [
-      "{\"type\":\"event\",\"event\":{\"event_type\":\"themes_updated\",\"data\":{},\"origin\":\"LOCAL\",\"time_fired\":\"{time}\",\"context\":{\"id\":\"{ulid247}\",\"parent_id\":null,\"user_id\":null}},\"id\":64000}",
-      "{\"id\":65200,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid248}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+      "{\"type\":\"event\",\"event\":{\"event_type\":\"themes_updated\",\"data\":{},\"origin\":\"LOCAL\",\"time_fired\":\"{time}\",\"context\":{\"id\":\"{ulid249}\",\"parent_id\":null,\"user_id\":null}},\"id\":64000}",
+      "{\"id\":65200,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid250}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
      ],
      "closed": false
     },
@@ -6070,8 +6072,8 @@
      "send": "{\"id\": 65400, \"type\": \"call_service\", \"domain\": \"frontend\", \"service\": \"reload_themes\"}",
      "barrier": 65401,
      "recv": [
-      "{\"type\":\"event\",\"event\":{\"event_type\":\"themes_updated\",\"data\":{},\"origin\":\"LOCAL\",\"time_fired\":\"{time}\",\"context\":{\"id\":\"{ulid249}\",\"parent_id\":null,\"user_id\":null}},\"id\":64000}",
-      "{\"id\":65400,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid250}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+      "{\"type\":\"event\",\"event\":{\"event_type\":\"themes_updated\",\"data\":{},\"origin\":\"LOCAL\",\"time_fired\":\"{time}\",\"context\":{\"id\":\"{ulid251}\",\"parent_id\":null,\"user_id\":null}},\"id\":64000}",
+      "{\"id\":65400,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid252}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
      ],
      "closed": false
     },
@@ -6107,8 +6109,8 @@
      "send": "{\"id\": 65700, \"type\": \"call_service\", \"domain\": \"frontend\", \"service\": \"reload_themes\"}",
      "barrier": 65701,
      "recv": [
-      "{\"type\":\"event\",\"event\":{\"event_type\":\"themes_updated\",\"data\":{},\"origin\":\"LOCAL\",\"time_fired\":\"{time}\",\"context\":{\"id\":\"{ulid251}\",\"parent_id\":null,\"user_id\":null}},\"id\":64000}",
-      "{\"id\":65700,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid252}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+      "{\"type\":\"event\",\"event\":{\"event_type\":\"themes_updated\",\"data\":{},\"origin\":\"LOCAL\",\"time_fired\":\"{time}\",\"context\":{\"id\":\"{ulid253}\",\"parent_id\":null,\"user_id\":null}},\"id\":64000}",
+      "{\"id\":65700,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid254}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
      ],
      "closed": false
     },
@@ -6121,10 +6123,10 @@
      "closed": false
     }
    ],
-   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.0.dev0\"}",
+   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.0\"}",
    "auth": {
     "recv": [
-     "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.0.dev0\"}"
+     "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.0\"}"
     ]
    }
   },
@@ -6138,7 +6140,7 @@
      },
      "barrier": 65901,
      "recv": [
-      "{\"id\":65900,\"type\":\"result\",\"success\":true,\"result\":[{\"auth_provider_type\":null,\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"328139cde3eb4728874c70c825f41aac\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":null,\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{hex1}\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{cur}\",\"is_current\":true,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{hex3}\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"}]}"
+      "{\"id\":65900,\"type\":\"result\",\"success\":true,\"result\":[{\"auth_provider_type\":null,\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"b37119187abc413d871be05912bf5c2d\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":null,\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{hex1}\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{cur}\",\"is_current\":true,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{hex3}\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"}]}"
      ],
      "closed": false
     },
@@ -6149,10 +6151,10 @@
      "closed": true
     }
    ],
-   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.0.dev0\"}",
+   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.0\"}",
    "auth": {
     "recv": [
-     "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.0.dev0\"}"
+     "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.0\"}"
     ]
    }
   },
@@ -6168,10 +6170,10 @@
      "closed": true
     }
    ],
-   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.0.dev0\"}",
+   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.0\"}",
    "auth": {
     "recv": [
-     "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.0.dev0\"}"
+     "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.0\"}"
     ]
    }
   }

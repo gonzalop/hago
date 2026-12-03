@@ -978,7 +978,7 @@
     "step": {
      "reload": "scene: [\n"
     },
-    "error": "Failed to reload the Home Assistant scene platform configuration - while parsing a flow node\nexpected the node content, but found '<stream end>'\n  in \"/tmp/tmpzt_p31ys/configuration.yaml\", line 2, column 1",
+    "error": "Failed to reload the Home Assistant scene platform configuration - while parsing a flow node\nexpected the node content, but found '<stream end>'\n  in \"/tmp/tmpcyyv17ca/configuration.yaml\", line 2, column 1",
     "logs": [
      "ERROR annotatedyaml.loader: while parsing a flow node\nexpected the node content, but found '<stream end>'\n  in \"<config>/configuration.yaml\", line 2, column 1"
     ],
@@ -1936,8 +1936,8 @@
      "WARNING homeassistant.components.light.reproduce_state: Color mode rgb specified but attribute rgb_color missing for: light.missing_cm",
      "WARNING homeassistant.components.alarm_control_panel.reproduce_state: Unable to find entity alarm_control_panel.bad",
      "WARNING homeassistant.components.cover.reproduce_state: Supported features is not set for cover.no_feat",
-     "WARNING homeassistant.helpers.state: Integration sensor does not support reproduce state",
-     "WARNING homeassistant.components.select.reproduce_state: Unable to find entity select.bad"
+     "WARNING homeassistant.components.select.reproduce_state: Unable to find entity select.bad",
+     "WARNING homeassistant.helpers.state: Integration sensor does not support reproduce state"
     ],
     "events": [],
     "states": {},
@@ -1964,17 +1964,17 @@
       }
      ],
      [
-      "automation",
-      "turn_on",
-      {
-       "entity_id": "automation.a"
-      }
-     ],
-     [
       "alarm_control_panel",
       "alarm_arm_away",
       {
        "entity_id": "alarm_control_panel.a"
+      }
+     ],
+     [
+      "automation",
+      "turn_on",
+      {
+       "entity_id": "automation.a"
       }
      ],
      [
@@ -1983,6 +1983,166 @@
       {
        "entity_id": "counter.a",
        "value": "5"
+      }
+     ],
+     [
+      "cover",
+      "set_cover_position",
+      {
+       "entity_id": "cover.a",
+       "position": 60
+      }
+     ],
+     [
+      "cover",
+      "set_cover_tilt_position",
+      {
+       "entity_id": "cover.a",
+       "tilt_position": 40
+      }
+     ],
+     [
+      "cover",
+      "set_cover_position",
+      {
+       "entity_id": "cover.no_feat",
+       "position": 0
+      }
+     ],
+     [
+      "humidifier",
+      "turn_on",
+      {
+       "entity_id": "humidifier.a"
+      }
+     ],
+     [
+      "humidifier",
+      "set_mode",
+      {
+       "entity_id": "humidifier.a",
+       "mode": "boost"
+      }
+     ],
+     [
+      "humidifier",
+      "set_humidity",
+      {
+       "entity_id": "humidifier.a",
+       "humidity": 65
+      }
+     ],
+     [
+      "input_datetime",
+      "set_datetime",
+      {
+       "entity_id": "input_datetime.dt",
+       "datetime": "2026-06-15 12:30:00"
+      }
+     ],
+     [
+      "input_datetime",
+      "set_datetime",
+      {
+       "entity_id": "input_datetime.d",
+       "date": "2026-06-15"
+      }
+     ],
+     [
+      "input_datetime",
+      "set_datetime",
+      {
+       "entity_id": "input_datetime.t",
+       "time": "18:45:00"
+      }
+     ],
+     [
+      "fan",
+      "turn_on",
+      {
+       "entity_id": "fan.a",
+       "percentage": 50
+      }
+     ],
+     [
+      "fan",
+      "set_direction",
+      {
+       "entity_id": "fan.a",
+       "direction": "reverse"
+      }
+     ],
+     [
+      "fan",
+      "oscillate",
+      {
+       "entity_id": "fan.a",
+       "oscillating": true
+      }
+     ],
+     [
+      "fan",
+      "set_percentage",
+      {
+       "entity_id": "fan.on",
+       "percentage": 75
+      }
+     ],
+     [
+      "input_number",
+      "set_value",
+      {
+       "entity_id": "input_number.a",
+       "value": "42"
+      }
+     ],
+     [
+      "switch",
+      "turn_on",
+      {
+       "entity_id": "switch.g1"
+      }
+     ],
+     [
+      "input_text",
+      "set_value",
+      {
+       "entity_id": "input_text.a",
+       "value": "world"
+      }
+     ],
+     [
+      "input_boolean",
+      "turn_on",
+      {
+       "entity_id": "input_boolean.a"
+      }
+     ],
+     [
+      "number",
+      "set_value",
+      {
+       "entity_id": "number.a",
+       "value": "9"
+      }
+     ],
+     [
+      "input_select",
+      "set_options",
+      {
+       "entity_id": "input_select.a",
+       "options": [
+        "two",
+        "three"
+       ]
+      }
+     ],
+     [
+      "input_select",
+      "select_option",
+      {
+       "entity_id": "input_select.a",
+       "option": "three"
       }
      ],
      [
@@ -2042,163 +2202,27 @@
       }
      ],
      [
-      "fan",
-      "turn_on",
-      {
-       "entity_id": "fan.a",
-       "percentage": 50
-      }
-     ],
-     [
-      "fan",
-      "set_direction",
-      {
-       "entity_id": "fan.a",
-       "direction": "reverse"
-      }
-     ],
-     [
-      "fan",
-      "oscillate",
-      {
-       "entity_id": "fan.a",
-       "oscillating": true
-      }
-     ],
-     [
-      "fan",
-      "set_percentage",
-      {
-       "entity_id": "fan.on",
-       "percentage": 75
-      }
-     ],
-     [
-      "humidifier",
-      "turn_on",
-      {
-       "entity_id": "humidifier.a"
-      }
-     ],
-     [
-      "humidifier",
-      "set_mode",
-      {
-       "entity_id": "humidifier.a",
-       "mode": "boost"
-      }
-     ],
-     [
-      "humidifier",
-      "set_humidity",
-      {
-       "entity_id": "humidifier.a",
-       "humidity": 65
-      }
-     ],
-     [
-      "input_number",
-      "set_value",
-      {
-       "entity_id": "input_number.a",
-       "value": "42"
-      }
-     ],
-     [
-      "input_boolean",
-      "turn_on",
-      {
-       "entity_id": "input_boolean.a"
-      }
-     ],
-     [
-      "input_datetime",
-      "set_datetime",
-      {
-       "entity_id": "input_datetime.dt",
-       "datetime": "2026-06-15 12:30:00"
-      }
-     ],
-     [
-      "input_datetime",
-      "set_datetime",
-      {
-       "entity_id": "input_datetime.d",
-       "date": "2026-06-15"
-      }
-     ],
-     [
-      "input_datetime",
-      "set_datetime",
-      {
-       "entity_id": "input_datetime.t",
-       "time": "18:45:00"
-      }
-     ],
-     [
-      "input_select",
-      "set_options",
-      {
-       "entity_id": "input_select.a",
-       "options": [
-        "two",
-        "three"
-       ]
-      }
-     ],
-     [
-      "input_select",
+      "select",
       "select_option",
       {
-       "entity_id": "input_select.a",
-       "option": "three"
+       "entity_id": "select.a",
+       "option": "y"
       }
      ],
      [
-      "input_text",
+      "text",
       "set_value",
       {
-       "entity_id": "input_text.a",
-       "value": "world"
+       "entity_id": "text.a",
+       "value": "b"
       }
      ],
      [
-      "lock",
-      "unlock",
+      "timer",
+      "start",
       {
-       "entity_id": "lock.a"
-      }
-     ],
-     [
-      "cover",
-      "set_cover_position",
-      {
-       "entity_id": "cover.a",
-       "position": 60
-      }
-     ],
-     [
-      "cover",
-      "set_cover_tilt_position",
-      {
-       "entity_id": "cover.a",
-       "tilt_position": 40
-      }
-     ],
-     [
-      "cover",
-      "set_cover_position",
-      {
-       "entity_id": "cover.no_feat",
-       "position": 0
-      }
-     ],
-     [
-      "number",
-      "set_value",
-      {
-       "entity_id": "number.a",
-       "value": "9"
+       "entity_id": "timer.a",
+       "duration": "0:05:00"
       }
      ],
      [
@@ -2226,29 +2250,6 @@
       }
      ],
      [
-      "timer",
-      "start",
-      {
-       "entity_id": "timer.a",
-       "duration": "0:05:00"
-      }
-     ],
-     [
-      "text",
-      "set_value",
-      {
-       "entity_id": "text.a",
-       "value": "b"
-      }
-     ],
-     [
-      "switch",
-      "turn_on",
-      {
-       "entity_id": "switch.g1"
-      }
-     ],
-     [
       "vacuum",
       "start",
       {
@@ -2264,11 +2265,10 @@
       }
      ],
      [
-      "select",
-      "select_option",
+      "lock",
+      "unlock",
       {
-       "entity_id": "select.a",
-       "option": "y"
+       "entity_id": "lock.a"
       }
      ]
     ]

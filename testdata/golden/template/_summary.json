@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "ha_version": "2026.12.0.dev0",
+ "ha_version": "2026.12.0",
  "frozen_now": "2026-06-15 12:34:56.789012+00:00",
  "files": {
   "extensions_areas.json": {
@@ -51,11 +51,11 @@
   },
   "extensions_datetime.json": {
    "source": "tests/helpers/template/extensions/test_datetime.py",
-   "cases": 153,
+   "cases": 163,
    "errors": 9,
    "fixtures": 7,
    "ops": {
-    "render": 146,
+    "render": 156,
     "render_to_info": 7
    }
   },
@@ -145,12 +145,12 @@
   },
   "extensions_state.json": {
    "source": "tests/helpers/template/extensions/test_state.py",
-   "cases": 129,
-   "errors": 3,
-   "fixtures": 38,
+   "cases": 147,
+   "errors": 5,
+   "fixtures": 40,
    "ops": {
-    "render": 85,
-    "render_to_info": 44
+    "render": 87,
+    "render_to_info": 60
    }
   },
   "extensions_string.json": {
@@ -182,14 +182,14 @@
   },
   "init.json": {
    "source": "tests/helpers/template/test_init.py",
-   "cases": 177,
+   "cases": 216,
    "errors": 20,
-   "fixtures": 26,
+   "fixtures": 27,
    "ops": {
     "ensure_valid": 9,
     "render": 139,
     "render_to_info": 18,
-    "render_with_possible_json_value": 11
+    "render_with_possible_json_value": 50
    }
   },
   "render_info.json": {
@@ -212,8 +212,8 @@
    }
   }
  },
- "total_cases": 1324,
- "tests_collected": 494,
+ "total_cases": 1391,
+ "tests_collected": 550,
  "tests_not_passed": [
   "tests/helpers/template/extensions/test_state.py::test_state_translated"
  ],
@@ -255,6 +255,7 @@
   "tests/helpers/template/test_helpers.py::test_raise_no_default",
   "tests/helpers/template/test_helpers.py::test_resolve_area_id",
   "tests/helpers/template/test_init.py::test_template_equality",
+  "tests/helpers/template/test_init.py::test_render_json_path_matches_environment_finalize",
   "tests/helpers/template/test_init.py::test_result_as_boolean",
   "tests/helpers/template/test_init.py::test_is_template_string",
   "tests/helpers/template/test_render_info.py::test_render_info_initialization",

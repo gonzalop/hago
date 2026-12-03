@@ -7,6 +7,7 @@ package cover
 
 import (
 	"context"
+	"math"
 	"slices"
 	"time"
 
@@ -31,6 +32,10 @@ const (
 	AttrSpeed               = "speed"
 	AttrTiltPosition        = "tilt_position"
 	AttrSupportedSpeeds     = "supported_speeds"
+	AttrOpenTiltPosition    = "open_tilt_position"
+	AttrClosedTiltPositions = "closed_tilt_positions"
+	AttrTiltStartAngle      = "tilt_start_angle"
+	AttrTiltEndAngle        = "tilt_end_angle"
 )
 
 // Features (CoverEntityFeature).
@@ -94,6 +99,10 @@ type Cover interface {
 	IsClosing() *bool
 	IsClosed() *bool
 	SupportedSpeeds() []string
+	OpenTiltPosition() *int64
+	ClosedTiltPositions() []int64
+	TiltStartAngle() *int64
+	TiltEndAngle() *int64
 }
 
 // Cover entity methods; params is the service data without the target
@@ -148,6 +157,10 @@ type Entity struct {
 	AttrIsClosing                *bool
 	AttrIsClosed                 *bool
 	AttrSupportedSpeeds          []string
+	AttrOpenTiltPosition         *int64
+	AttrClosedTiltPositions      []int64
+	AttrTiltStartAngle           *int64
+	AttrTiltEndAngle             *int64
 
 	// lastToggleClose is not _cover_is_last_toggle_direction_open.
 	lastToggleClose bool
@@ -175,6 +188,18 @@ func (e *Entity) IsClosed() *bool { return e.AttrIsClosed }
 
 // SupportedSpeeds implements Cover.
 func (e *Entity) SupportedSpeeds() []string { return e.AttrSupportedSpeeds }
+
+// OpenTiltPosition implements Cover.
+func (e *Entity) OpenTiltPosition() *int64 { return e.AttrOpenTiltPosition }
+
+// ClosedTiltPositions implements Cover.
+func (e *Entity) ClosedTiltPositions() []int64 { return e.AttrClosedTiltPositions }
+
+// TiltStartAngle implements Cover.
+func (e *Entity) TiltStartAngle() *int64 { return e.AttrTiltStartAngle }
+
+// TiltEndAngle implements Cover.
+func (e *Entity) TiltEndAngle() *int64 { return e.AttrTiltEndAngle }
 
 // self returns the entity embedding e (so that its overrides are used),
 // or e itself before it is added.
@@ -246,21 +271,104 @@ func (e *Entity) SupportedFeatures() *int64 {
 	return &f
 }
 
+// tiltAngles returns the start and end angles if both are set and valid.
+//
+// shortcut: invalid tilt angles/positions are ignored rather than raising ValueError.
+func (e *Entity) tiltAngles() (int64, int64, bool) {
+	c := e.self()
+	start, end := c.TiltStartAngle(), c.TiltEndAngle()
+	if start == nil || end == nil {
+		return 0, 0, false
+	}
+	if *start < -90 || *start > 90 || *end < -90 || *end > 90 || *start == *end {
+		return 0, 0, false
+	}
+	return *start, *end, true
+}
+
+func (e *Entity) resolvedOpenTiltPosition() int64 {
+	if pos := e.self().OpenTiltPosition(); pos != nil && *pos >= 0 && *pos <= 100 {
+		return *pos
+	}
+	start, end, ok := e.tiltAngles()
+	if !ok {
+		return 100
+	}
+	p := int64(math.RoundToEven(float64(-start*100) / float64(end-start)))
+	return min(max(p, 0), 100)
+}
+
+func absInt64(x int64) int64 {
+	if x < 0 {
+		return -x
+	}
+	return x
+}
+
+func (e *Entity) resolvedClosedTiltPositions() []int64 {
+	openPos := e.resolvedOpenTiltPosition()
+	if closed := e.self().ClosedTiltPositions(); closed != nil {
+		positions := slices.Clone(closed)
+		slices.Sort(positions)
+		return positions
+	}
+	if start, end, ok := e.tiltAngles(); ok {
+		absStart, absEnd := absInt64(start), absInt64(end)
+		flattest := max(absStart, absEnd)
+		var positions []int64
+		if absStart == flattest {
+			positions = append(positions, 0)
+		}
+		if absEnd == flattest {
+			positions = append(positions, 100)
+		}
+		return positions
+	}
+	if openPos == 0 {
+		return []int64{100}
+	}
+	return []int64{0}
+}
+
 // CapabilityAttributes implements entity.Entity.
 func (e *Entity) CapabilityAttributes() *pyval.Dict {
-	speeds := e.self().SupportedSpeeds()
-	if len(speeds) == 0 {
+	c := e.self()
+	data := pyval.NewDict()
+	if speeds := c.SupportedSpeeds(); len(speeds) > 0 {
+		l := pyval.NewList()
+		for _, s := range speeds {
+			l.Items = append(l.Items, s)
+		}
+		_ = data.Set(AttrSupportedSpeeds, l)
+	}
+	if features(c)&FeatureSetTiltPosition != 0 {
+		_ = data.Set(AttrOpenTiltPosition, e.resolvedOpenTiltPosition())
+		closed := pyval.NewList()
+		for _, p := range e.resolvedClosedTiltPositions() {
+			closed.Items = append(closed.Items, p)
+		}
+		_ = data.Set(AttrClosedTiltPositions, closed)
+		if start, end, ok := e.tiltAngles(); ok {
+			_ = data.Set(AttrTiltStartAngle, start)
+			_ = data.Set(AttrTiltEndAngle, end)
+		}
+	}
+	if data.Len() == 0 {
 		return nil
 	}
-	l := pyval.NewList()
-	for _, s := range speeds {
-		l.Items = append(l.Items, s)
-	}
-	return pyval.DictOf(AttrSupportedSpeeds, l)
+	return data
 }
 
 // UnrecordedAttributes implements entity.UnrecordedAttributes.
-func (e *Entity) UnrecordedAttributes() []string { return []string{AttrSupportedSpeeds} }
+func (e *Entity) UnrecordedAttributes() []string {
+	return []string{
+		AttrSupportedSpeeds,
+		AttrOpenTiltPosition,
+		AttrClosedTiltPositions,
+		AttrTiltStartAngle,
+		AttrTiltEndAngle,
+	}
+}
 
 func features(c Cover) int64 {
 	if sf := c.SupportedFeatures(); sf != nil {
@@ -345,7 +453,15 @@ func ToggleTilt(ctx context.Context, c Cover, params *pyval.Dict) error {
 		return t.ToggleCoverTilt(ctx, params)
 	}
 	var closed bool
-	c.EntityBase().Mutate(func() { closed = pyval.Equal(c.CurrentCoverTiltPosition(), int64(0)) })
+	c.EntityBase().Mutate(func() {
+		pos := c.CurrentCoverTiltPosition()
+		for _, cp := range c.CoverEntity().resolvedClosedTiltPositions() {
+			if pyval.Equal(pos, cp) {
+				closed = true
+				break
+			}
+		}
+	})
 	if closed {
 		if o, ok := c.(TiltOpener); ok {
 			return o.OpenCoverTilt(ctx, params)

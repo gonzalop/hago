@@ -88,12 +88,16 @@ class FakeHKDevice:
         self.pollable_characteristics: list[tuple[int, int]] = []
         self.listeners: set[Any] = set()
         self.accessories = accs
+        self.child_devices: dict[tuple[int, int], Any] = {}
 
     @property
     def signal_state_updated(self) -> str:
         return f"homekit_controller_{self.unique_id}_state_updated"
 
     def device_info_for_accessory(self, accessory: Any) -> None:
+        return None
+
+    def child_device_info(self, aid: int, iid: int) -> None:
         return None
 
     def add_pollable_characteristics(self, chars: list[tuple[int, int]]) -> None:

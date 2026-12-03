@@ -8,6 +8,7 @@
 package trigger
 
 import (
+	"errors"
 	"log/slog"
 	"strconv"
 	"strings"
@@ -198,9 +199,40 @@ func (e *Env) Validate(x any) (*pyval.Dict, error) {
 	}
 	s := e.schemasFor(v)
 	if !p.newStyle {
+		orig := config
 		config = s.moveOptionsToTopLevel(config)
+		out, err := p.validate(e, s, config)
+		if err != nil && config != orig {
+			prependOptionsPath(err, orig)
+		}
+		return out, err
 	}
 	return p.validate(e, s, config)
+}
+
+func prependOptionsPath(err error, orig *pyval.Dict) {
+	var iv *schema.Invalid
+	if !errors.As(err, &iv) {
+		return
+	}
+	opts, _ := orig.GetStr("options")
+	od, _ := opts.(*pyval.Dict)
+	for _, sub := range iv.Leaves() {
+		if len(sub.Path) > 0 {
+			k, isStr := sub.Path[0].(string)
+			inOpts := false
+			if isStr && od != nil {
+				_, inOpts = od.GetStr(k)
+			}
+			inOrig := false
+			if isStr {
+				_, inOrig = orig.GetStr(k)
+			}
+			if inOpts || !inOrig {
+				sub.Path = append([]any{"options"}, sub.Path...)
+			}
+		}
+	}
 }
 
 // AttachConfig validates config and attaches it to action using info.

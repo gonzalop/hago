@@ -8974,7 +8974,7 @@
    ]
   },
   "steps": [],
-  "error": "expected 'sunset' or 'sunrise' at '[0].options.event'"
+  "error": "expected 'sunset' or 'sunrise' at '[0].event'"
  },
  {
   "name": "sun legacy no event",
@@ -11175,7 +11175,7 @@
    ]
   },
   "steps": [],
-  "error": "expected 'enter' or 'leave' at '[0].options.event'"
+  "error": "expected 'enter' or 'leave' at '[0].event'"
  },
  {
   "name": "zone bad zone",
@@ -11237,7 +11237,7 @@
    ]
   },
   "steps": [],
-  "error": "value should be a string at '[0].options.zone'"
+  "error": "value should be a string at '[0].zone'"
  },
  {
   "name": "zone new style",

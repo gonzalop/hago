@@ -302,11 +302,11 @@ var gasSourceSchema = schema.All(schema.NewDict(schema.PreventExtra,
 	schema.F(schema.Required("type"), schema.Literal("gas")),
 	schema.F(schema.Required("stat_energy_from"), schema.Str),
 	schema.F(schema.Optional("stat_rate"), schema.Str),
-	schema.F(schema.Optional("stat_cost"), strOrNone),
+	schema.F(schema.Default("stat_cost", nil), strOrNone),
 	// entity_energy_from was removed in HA Core 2022.10.
 	schema.F(schema.Remove("entity_energy_from"), strOrNone),
-	schema.F(schema.Optional("entity_energy_price"), strOrNone),
-	schema.F(schema.Optional("number_energy_price"), floatOrNone),
+	schema.F(schema.Default("entity_energy_price", nil), strOrNone),
+	schema.F(schema.Default("number_energy_price", nil), floatOrNone),
 	schema.F(schema.Optional("name"), schema.Str),
 ).Validate, rejectPrice("stat_energy_from"))
 
@@ -315,9 +315,9 @@ var waterSourceSchema = schema.All(schema.NewDict(schema.PreventExtra,
 	schema.F(schema.Required("type"), schema.Literal("water")),
 	schema.F(schema.Required("stat_energy_from"), schema.Str),
 	schema.F(schema.Optional("stat_rate"), schema.Str),
-	schema.F(schema.Optional("stat_cost"), strOrNone),
-	schema.F(schema.Optional("entity_energy_price"), strOrNone),
-	schema.F(schema.Optional("number_energy_price"), floatOrNone),
+	schema.F(schema.Default("stat_cost", nil), strOrNone),
+	schema.F(schema.Default("entity_energy_price", nil), strOrNone),
+	schema.F(schema.Default("number_energy_price", nil), floatOrNone),
 	schema.F(schema.Optional("name"), schema.Str),
 ).Validate, rejectPrice("stat_energy_from"))
 

@@ -8,7 +8,7 @@
      "event_type": "homeassistant_stop",
      "data": {},
      "ctx": "h0",
-     "time": 1795296238.258719
+     "time": 1796184076.156981
     },
     {
      "op": "set",
@@ -17,14 +17,14 @@
      "attributes": {
       "friendly_name": "Kitchen"
      },
-     "time": 1795378838.258719
+     "time": 1796266676.156981
     },
     {
      "op": "set",
      "entity_id": "switch.fan",
      "state": "off",
      "attributes": null,
-     "time": 1795378838.258719
+     "time": 1796266676.156981
     },
     {
      "op": "set",
@@ -33,7 +33,7 @@
      "attributes": {
       "unit_of_measurement": "°C"
      },
-     "time": 1795378838.258719
+     "time": 1796266676.156981
     },
     {
      "op": "set",
@@ -42,14 +42,14 @@
      "attributes": {
       "friendly_name": "Mode"
      },
-     "time": 1795378838.258719
+     "time": 1796266676.156981
     },
     {
      "op": "set",
      "entity_id": "counter.c",
      "state": "1",
      "attributes": null,
-     "time": 1795378838.258719
+     "time": 1796266676.156981
     },
     {
      "op": "set",
@@ -61,14 +61,14 @@
       ],
       "friendly_name": "Doorbell"
      },
-     "time": 1795378838.258719
+     "time": 1796266676.156981
     },
     {
      "op": "fire",
      "event_type": "homeassistant_start",
      "data": {},
      "ctx": "h1",
-     "time": 1795378938.258719
+     "time": 1796266776.156981
     },
     {
      "op": "fire",
@@ -81,7 +81,7 @@
       }
      },
      "ctx": "svc",
-     "time": 1795379038.258719
+     "time": 1796266876.156981
     },
     {
      "op": "set",
@@ -92,7 +92,7 @@
       "icon": "mdi:lamp"
      },
      "ctx": "svc",
-     "time": 1795379039.258719
+     "time": 1796266877.156981
     },
     {
      "op": "set",
@@ -102,7 +102,7 @@
       "friendly_name": "Kitchen",
       "brightness": 5
      },
-     "time": 1795379138.258719
+     "time": 1796266976.156981
     },
     {
      "op": "fire",
@@ -115,7 +115,7 @@
       "run_id": "r1"
      },
      "ctx": "auto",
-     "time": 1795379238.258719
+     "time": 1796267076.156981
     },
     {
      "op": "fire",
@@ -125,7 +125,7 @@
       "entity_id": "script.morning"
      },
      "ctx": "scr",
-     "time": 1795379239.258719
+     "time": 1796267077.156981
     },
     {
      "op": "fire",
@@ -140,7 +140,7 @@
       }
      },
      "ctx": "scr_call",
-     "time": 1795379240.258719
+     "time": 1796267078.156981
     },
     {
      "op": "set",
@@ -148,7 +148,7 @@
      "state": "on",
      "attributes": null,
      "ctx": "scr_call",
-     "time": 1795379241.258719
+     "time": 1796267079.156981
     },
     {
      "op": "set",
@@ -157,7 +157,7 @@
      "attributes": {
       "unit_of_measurement": "°C"
      },
-     "time": 1795379338.258719
+     "time": 1796267176.156981
     },
     {
      "op": "set",
@@ -167,7 +167,7 @@
       "friendly_name": "Mode"
      },
      "ctx": "child",
-     "time": 1795379438.258719
+     "time": 1796267276.156981
     },
     {
      "op": "commit"
@@ -185,7 +185,7 @@
       }
      },
      "ctx": "log1",
-     "time": 1795379488.258719
+     "time": 1796267326.156981
     },
     {
      "op": "fire",
@@ -196,7 +196,7 @@
       "entity_id": "light.kitchen"
      },
      "ctx": "log1",
-     "time": 1795379488.758719
+     "time": 1796267326.656981
     },
     {
      "op": "fire",
@@ -210,7 +210,7 @@
       }
      },
      "ctx": "log2",
-     "time": 1795379498.258719
+     "time": 1796267336.156981
     },
     {
      "op": "fire",
@@ -221,7 +221,7 @@
       "domain": "logbook"
      },
      "ctx": "log2",
-     "time": 1795379498.758719
+     "time": 1796267336.656981
     },
     {
      "op": "fire",
@@ -236,7 +236,7 @@
       }
      },
      "ctx": "log3",
-     "time": 1795379508.258719
+     "time": 1796267346.156981
     },
     {
      "op": "fire",
@@ -247,14 +247,14 @@
       "domain": "alarm"
      },
      "ctx": "log3",
-     "time": 1795379508.758719
+     "time": 1796267346.656981
     },
     {
      "op": "set",
      "entity_id": "counter.c",
      "state": "2",
      "attributes": null,
-     "time": 1795379638.258719
+     "time": 1796267476.156981
     },
     {
      "op": "set",
@@ -268,7 +268,7 @@
       "friendly_name": "Doorbell"
      },
      "ctx": "door",
-     "time": 1795379738.258719
+     "time": 1796267576.156981
     },
     {
      "op": "fire",
@@ -277,7 +277,7 @@
       "entity_id": "light.kitchen"
      },
      "ctx": "other",
-     "time": 1795379838.258719
+     "time": 1796267676.156981
     },
     {
      "op": "fire",
@@ -287,7 +287,7 @@
       "entity_id": "automation.night"
      },
      "ctx": "auto2",
-     "time": 1795379937.258719
+     "time": 1796267775.156981
     },
     {
      "op": "set",
@@ -297,7 +297,7 @@
       "friendly_name": "Kitchen"
      },
      "ctx": "auto2",
-     "time": 1795379938.258719
+     "time": 1796267776.156981
     },
     {
      "op": "fire",
@@ -310,7 +310,7 @@
       }
      },
      "ctx": "svc2",
-     "time": 1795380038.258719
+     "time": 1796267876.156981
     },
     {
      "op": "set",
@@ -320,7 +320,7 @@
       "friendly_name": "Kitchen"
      },
      "ctx": "svc3",
-     "time": 1795380138.258719
+     "time": 1796267976.156981
     },
     {
      "op": "commit"
@@ -329,22 +329,22 @@
      "op": "ws",
      "msg": {
       "type": "logbook/get_events",
-      "start_time": "2026-11-22T20:18:58.258719+00:00"
+      "start_time": "2026-12-03T02:56:16.156981+00:00"
      }
     },
     {
      "op": "ws",
      "msg": {
       "type": "logbook/get_events",
-      "start_time": "2026-11-22T20:18:58.258719+00:00",
-      "end_time": "2026-11-22T20:28:08.258719+00:00"
+      "start_time": "2026-12-03T02:56:16.156981+00:00",
+      "end_time": "2026-12-03T03:05:26.156981+00:00"
      }
     },
     {
      "op": "ws",
      "msg": {
       "type": "logbook/get_events",
-      "start_time": "2026-11-22T20:18:58.258719+00:00",
+      "start_time": "2026-12-03T02:56:16.156981+00:00",
       "entity_ids": [
        "light.kitchen"
       ]
@@ -354,7 +354,7 @@
      "op": "ws",
      "msg": {
       "type": "logbook/get_events",
-      "start_time": "2026-11-22T20:18:58.258719+00:00",
+      "start_time": "2026-12-03T02:56:16.156981+00:00",
       "entity_ids": [
        "switch.fan"
       ]
@@ -364,7 +364,7 @@
      "op": "ws",
      "msg": {
       "type": "logbook/get_events",
-      "start_time": "2026-11-22T20:18:58.258719+00:00",
+      "start_time": "2026-12-03T02:56:16.156981+00:00",
       "entity_ids": [
        "sensor.temp"
       ]
@@ -374,7 +374,7 @@
      "op": "ws",
      "msg": {
       "type": "logbook/get_events",
-      "start_time": "2026-11-22T20:18:58.258719+00:00",
+      "start_time": "2026-12-03T02:56:16.156981+00:00",
       "entity_ids": [
        "sensor.mode",
        "counter.c",
@@ -386,7 +386,7 @@
      "op": "ws",
      "msg": {
       "type": "logbook/get_events",
-      "start_time": "2026-11-22T20:18:58.258719+00:00",
+      "start_time": "2026-12-03T02:56:16.156981+00:00",
       "device_ids": [
        "nope"
       ]
@@ -396,7 +396,7 @@
      "op": "ws",
      "msg": {
       "type": "logbook/get_events",
-      "start_time": "2026-11-22T20:18:58.258719+00:00",
+      "start_time": "2026-12-03T02:56:16.156981+00:00",
       "entity_ids": [
        "light.kitchen"
       ],
@@ -409,7 +409,7 @@
      "op": "ws",
      "msg": {
       "type": "logbook/get_events",
-      "start_time": "2026-11-22T20:18:58.258719+00:00",
+      "start_time": "2026-12-03T02:56:16.156981+00:00",
       "context_id": "01J00000000000000000000004"
      }
     },
@@ -417,7 +417,7 @@
      "op": "ws",
      "msg": {
       "type": "logbook/get_events",
-      "start_time": "2026-11-22T20:18:58.258719+00:00",
+      "start_time": "2026-12-03T02:56:16.156981+00:00",
       "context_id": "01J00000000000000000000003"
      }
     },
@@ -425,8 +425,8 @@
      "op": "ws",
      "msg": {
       "type": "logbook/get_events",
-      "start_time": "2026-11-22T20:18:58.258719+00:00",
-      "end_time": "2026-11-22T20:27:18.258719+00:00",
+      "start_time": "2026-12-03T02:56:16.156981+00:00",
+      "end_time": "2026-12-03T03:04:36.156981+00:00",
       "context_id": "not a ulid"
      }
     },
@@ -434,7 +434,7 @@
      "op": "ws",
      "msg": {
       "type": "logbook/get_events",
-      "start_time": "2026-11-22T23:23:58.258719+00:00"
+      "start_time": "2026-12-03T06:01:16.156981+00:00"
      }
     },
     {
@@ -448,7 +448,7 @@
      "op": "ws",
      "msg": {
       "type": "logbook/get_events",
-      "start_time": "2026-11-22T20:18:58.258719+00:00",
+      "start_time": "2026-12-03T02:56:16.156981+00:00",
       "end_time": "nope"
      }
     },
@@ -456,31 +456,31 @@
      "op": "ws",
      "msg": {
       "type": "logbook/get_events",
-      "start_time": "2026-11-21T18:37:18.258719+00:00",
-      "end_time": "2026-11-22T20:21:28.258719+00:00"
+      "start_time": "2026-12-02T01:14:36.156981+00:00",
+      "end_time": "2026-12-03T02:58:46.156981+00:00"
      }
     },
     {
      "op": "ws",
      "msg": {
       "type": "logbook/get_events",
-      "start_time": "2026-11-22T12:18:58.258719",
-      "end_time": "2026-11-22T12:27:18.258719"
+      "start_time": "2026-12-02T18:56:16.156981",
+      "end_time": "2026-12-02T19:04:36.156981"
      }
     },
     {
      "op": "ws",
      "msg": {
       "type": "logbook/get_action_calls",
-      "start_time": "2026-11-22T20:18:58.258719+00:00"
+      "start_time": "2026-12-03T02:56:16.156981+00:00"
      }
     },
     {
      "op": "ws",
      "msg": {
       "type": "logbook/get_action_calls",
-      "start_time": "2026-11-22T20:18:58.258719+00:00",
-      "end_time": "2026-11-22T20:35:38.258719+00:00"
+      "start_time": "2026-12-03T02:56:16.156981+00:00",
+      "end_time": "2026-12-03T03:12:56.156981+00:00"
      }
     },
     {
@@ -492,31 +492,31 @@
     },
     {
      "op": "rest",
-     "path": "/api/logbook/2026-11-22T20:18:58.258719+00:00?end_time=2026-11-22T20:43:58.258719%2B00:00"
+     "path": "/api/logbook/2026-12-03T02:56:16.156981+00:00?end_time=2026-12-03T03:21:16.156981%2B00:00"
     },
     {
      "op": "rest",
-     "path": "/api/logbook/2026-11-22T20:18:58.258719+00:00?entity=light.kitchen&end_time=2026-11-22T20:43:58.258719%2B00:00"
+     "path": "/api/logbook/2026-12-03T02:56:16.156981+00:00?entity=light.kitchen&end_time=2026-12-03T03:21:16.156981%2B00:00"
     },
     {
      "op": "rest",
-     "path": "/api/logbook/2026-11-22T20:18:58.258719+00:00?entity=sensor.mode,switch.fan&end_time=2026-11-22T20:43:58.258719%2B00:00"
+     "path": "/api/logbook/2026-12-03T02:56:16.156981+00:00?entity=sensor.mode,switch.fan&end_time=2026-12-03T03:21:16.156981%2B00:00"
     },
     {
      "op": "rest",
-     "path": "/api/logbook/2026-11-22T20:18:58.258719+00:00"
+     "path": "/api/logbook/2026-12-03T02:56:16.156981+00:00"
     },
     {
      "op": "rest",
-     "path": "/api/logbook/2026-11-22T20:18:58.258719+00:00?period=2"
+     "path": "/api/logbook/2026-12-03T02:56:16.156981+00:00?period=2"
     },
     {
      "op": "rest",
-     "path": "/api/logbook/2026-11-22T20:18:58.258719+00:00?context_id=01J00000000000000000000005&end_time=2026-11-22T20:43:58.258719%2B00:00"
+     "path": "/api/logbook/2026-12-03T02:56:16.156981+00:00?context_id=01J00000000000000000000005&end_time=2026-12-03T03:21:16.156981%2B00:00"
     },
     {
      "op": "rest",
-     "path": "/api/logbook/2026-11-22T20:18:58.258719+00:00?entity=light.kitchen&context_id=01J00000000000000000000005"
+     "path": "/api/logbook/2026-12-03T02:56:16.156981+00:00?entity=light.kitchen&context_id=01J00000000000000000000005"
     },
     {
      "op": "rest",
@@ -524,11 +524,11 @@
     },
     {
      "op": "rest",
-     "path": "/api/logbook/2026-11-22T20:18:58.258719+00:00?end_time=nope"
+     "path": "/api/logbook/2026-12-03T02:56:16.156981+00:00?end_time=nope"
     },
     {
      "op": "rest",
-     "path": "/api/logbook/2026-11-22T12:18:58.258719?entity=light.kitchen"
+     "path": "/api/logbook/2026-12-02T18:56:16.156981?entity=light.kitchen"
     },
     {
      "op": "service",
@@ -575,7 +575,7 @@
      "ctx": "l4"
     }
    ],
-   "now": 1795386238.258719,
+   "now": 1796274076.156981,
    "tz": "US/Pacific",
    "contexts": {
     "h0": {
@@ -671,13 +671,13 @@
         "message": "started",
         "icon": "mdi:home-assistant",
         "domain": "homeassistant",
-        "when": 1795378938.258719
+        "when": 1796266776.156981
        },
        {
         "state": "on",
         "entity_id": "light.kitchen",
         "icon": "mdi:lamp",
-        "when": 1795379039.258719,
+        "when": 1796266877.156981,
         "context_user_id": "0123456789abcdef0123456789abcdef",
         "context_domain": "light",
         "context_service": "turn_on",
@@ -692,7 +692,7 @@
         "item_id": "wake",
         "run_id": "r1",
         "domain": "automation",
-        "when": 1795379238.258719
+        "when": 1796267076.156981
        },
        {
         "name": "Morning",
@@ -700,7 +700,7 @@
         "entity_id": "script.morning",
         "context_id": "01J00000000000000000000005",
         "domain": "script",
-        "when": 1795379239.258719,
+        "when": 1796267077.156981,
         "context_event_type": "automation_triggered",
         "context_domain": "automation",
         "context_name": "Wake",
@@ -711,7 +711,7 @@
        {
         "state": "on",
         "entity_id": "switch.fan",
-        "when": 1795379241.258719,
+        "when": 1796267079.156981,
         "context_domain": "switch",
         "context_service": "turn_on",
         "context_event_type": "call_service"
@@ -719,7 +719,7 @@
        {
         "state": "heating",
         "entity_id": "sensor.mode",
-        "when": 1795379438.258719,
+        "when": 1796267276.156981,
         "context_domain": "light",
         "context_service": "turn_on",
         "context_event_type": "call_service",
@@ -730,7 +730,7 @@
         "message": "was cleaned",
         "domain": "light",
         "entity_id": "light.kitchen",
-        "when": 1795379488.758719,
+        "when": 1796267326.656981,
         "context_user_id": "fedcba9876543210fedcba9876543210",
         "context_domain": "logbook",
         "context_service": "log",
@@ -741,7 +741,7 @@
         "message": "hello",
         "domain": "logbook",
         "entity_id": null,
-        "when": 1795379498.758719,
+        "when": 1796267336.656981,
         "context_user_id": "fedcba9876543210fedcba9876543210",
         "context_domain": "logbook",
         "context_service": "log",
@@ -752,7 +752,7 @@
         "message": "armed",
         "domain": "alarm",
         "entity_id": null,
-        "when": 1795379508.758719,
+        "when": 1796267346.656981,
         "context_domain": "logbook",
         "context_service": "log",
         "context_event_type": "call_service"
@@ -763,7 +763,7 @@
         "attributes": {
          "event_type": "pressed"
         },
-        "when": 1795379738.258719
+        "when": 1796267576.156981
        },
        {
         "name": "Night",
@@ -772,12 +772,12 @@
         "entity_id": "automation.night",
         "context_id": "01J00000000000000000000011",
         "domain": "automation",
-        "when": 1795379937.258719
+        "when": 1796267775.156981
        },
        {
         "state": "off",
         "entity_id": "light.kitchen",
-        "when": 1795379938.258719,
+        "when": 1796267776.156981,
         "context_event_type": "automation_triggered",
         "context_domain": "automation",
         "context_name": "Night",
@@ -787,7 +787,7 @@
        {
         "state": "on",
         "entity_id": "light.kitchen",
-        "when": 1795380138.258719,
+        "when": 1796267976.156981,
         "context_domain": "light",
         "context_service": "turn_on",
         "context_event_type": "call_service",
@@ -807,13 +807,13 @@
         "message": "started",
         "icon": "mdi:home-assistant",
         "domain": "homeassistant",
-        "when": 1795378938.258719
+        "when": 1796266776.156981
        },
        {
         "state": "on",
         "entity_id": "light.kitchen",
         "icon": "mdi:lamp",
-        "when": 1795379039.258719,
+        "when": 1796266877.156981,
         "context_user_id": "0123456789abcdef0123456789abcdef",
         "context_domain": "light",
         "context_service": "turn_on",
@@ -828,7 +828,7 @@
         "item_id": "wake",
         "run_id": "r1",
         "domain": "automation",
-        "when": 1795379238.258719
+        "when": 1796267076.156981
        },
        {
         "name": "Morning",
@@ -836,7 +836,7 @@
         "entity_id": "script.morning",
         "context_id": "01J00000000000000000000005",
         "domain": "script",
-        "when": 1795379239.258719,
+        "when": 1796267077.156981,
         "context_event_type": "automation_triggered",
         "context_domain": "automation",
         "context_name": "Wake",
@@ -847,7 +847,7 @@
        {
         "state": "on",
         "entity_id": "switch.fan",
-        "when": 1795379241.258719,
+        "when": 1796267079.156981,
         "context_domain": "switch",
         "context_service": "turn_on",
         "context_event_type": "call_service"
@@ -865,7 +865,7 @@
         "state": "on",
         "entity_id": "light.kitchen",
         "icon": "mdi:lamp",
-        "when": 1795379039.258719,
+        "when": 1796266877.156981,
         "context_user_id": "0123456789abcdef0123456789abcdef",
         "context_domain": "light",
         "context_service": "turn_on",
@@ -876,7 +876,7 @@
         "message": "was cleaned",
         "domain": "light",
         "entity_id": "light.kitchen",
-        "when": 1795379488.758719,
+        "when": 1796267326.656981,
         "context_user_id": "fedcba9876543210fedcba9876543210",
         "context_domain": "logbook",
         "context_service": "log",
@@ -885,7 +885,7 @@
        {
         "state": "off",
         "entity_id": "light.kitchen",
-        "when": 1795379938.258719,
+        "when": 1796267776.156981,
         "context_event_type": "automation_triggered",
         "context_domain": "automation",
         "context_name": "Night",
@@ -895,7 +895,7 @@
        {
         "state": "on",
         "entity_id": "light.kitchen",
-        "when": 1795380138.258719,
+        "when": 1796267976.156981,
         "context_domain": "light",
         "context_service": "turn_on",
         "context_event_type": "call_service",
@@ -913,7 +913,7 @@
        {
         "state": "on",
         "entity_id": "switch.fan",
-        "when": 1795379241.258719,
+        "when": 1796267079.156981,
         "context_domain": "switch",
         "context_service": "turn_on",
         "context_event_type": "call_service"
@@ -938,7 +938,7 @@
        {
         "state": "heating",
         "entity_id": "sensor.mode",
-        "when": 1795379438.258719,
+        "when": 1796267276.156981,
         "context_user_id": "0123456789abcdef0123456789abcdef"
        },
        {
@@ -947,7 +947,7 @@
         "attributes": {
          "event_type": "pressed"
         },
-        "when": 1795379738.258719
+        "when": 1796267576.156981
        }
       ]
      }
@@ -970,7 +970,7 @@
         "state": "on",
         "entity_id": "light.kitchen",
         "icon": "mdi:lamp",
-        "when": 1795379039.258719,
+        "when": 1796266877.156981,
         "context_user_id": "0123456789abcdef0123456789abcdef",
         "context_domain": "light",
         "context_service": "turn_on",
@@ -981,7 +981,7 @@
         "message": "was cleaned",
         "domain": "light",
         "entity_id": "light.kitchen",
-        "when": 1795379488.758719,
+        "when": 1796267326.656981,
         "context_user_id": "fedcba9876543210fedcba9876543210",
         "context_domain": "logbook",
         "context_service": "log",
@@ -990,7 +990,7 @@
        {
         "state": "off",
         "entity_id": "light.kitchen",
-        "when": 1795379938.258719,
+        "when": 1796267776.156981,
         "context_event_type": "automation_triggered",
         "context_domain": "automation",
         "context_name": "Night",
@@ -1000,7 +1000,7 @@
        {
         "state": "on",
         "entity_id": "light.kitchen",
-        "when": 1795380138.258719,
+        "when": 1796267976.156981,
         "context_domain": "light",
         "context_service": "turn_on",
         "context_event_type": "call_service",
@@ -1024,7 +1024,7 @@
         "item_id": "wake",
         "run_id": "r1",
         "domain": "automation",
-        "when": 1795379238.258719
+        "when": 1796267076.156981
        }
       ]
      }
@@ -1039,7 +1039,7 @@
         "state": "on",
         "entity_id": "light.kitchen",
         "icon": "mdi:lamp",
-        "when": 1795379039.258719,
+        "when": 1796266877.156981,
         "context_user_id": "0123456789abcdef0123456789abcdef",
         "context_domain": "light",
         "context_service": "turn_on",
@@ -1059,13 +1059,13 @@
         "message": "started",
         "icon": "mdi:home-assistant",
         "domain": "homeassistant",
-        "when": 1795378938.258719
+        "when": 1796266776.156981
        },
        {
         "state": "on",
         "entity_id": "light.kitchen",
         "icon": "mdi:lamp",
-        "when": 1795379039.258719,
+        "when": 1796266877.156981,
         "context_user_id": "0123456789abcdef0123456789abcdef",
         "context_domain": "light",
         "context_service": "turn_on",
@@ -1115,7 +1115,7 @@
         "message": "stopped",
         "icon": "mdi:home-assistant",
         "domain": "homeassistant",
-        "when": 1795296238.258719
+        "when": 1796184076.156981
        }
       ]
      }
@@ -1131,13 +1131,13 @@
         "message": "started",
         "icon": "mdi:home-assistant",
         "domain": "homeassistant",
-        "when": 1795378938.258719
+        "when": 1796266776.156981
        },
        {
         "state": "on",
         "entity_id": "light.kitchen",
         "icon": "mdi:lamp",
-        "when": 1795379039.258719,
+        "when": 1796266877.156981,
         "context_user_id": "0123456789abcdef0123456789abcdef",
         "context_domain": "light",
         "context_service": "turn_on",
@@ -1159,7 +1159,7 @@
          "entity_id": "light.kitchen"
         },
         "context_id": "01J00000000000000000000003",
-        "when": 1795379038.258719,
+        "when": 1796266876.156981,
         "context_user_id": "0123456789abcdef0123456789abcdef"
        },
        {
@@ -1171,7 +1171,7 @@
          ]
         },
         "context_id": "01J00000000000000000000006",
-        "when": 1795379240.258719,
+        "when": 1796267078.156981,
         "context_event_type": "script_started",
         "context_domain": "script",
         "context_name": "Morning",
@@ -1187,7 +1187,7 @@
          "entity_id": "light.kitchen"
         },
         "context_id": "01J00000000000000000000008",
-        "when": 1795379488.258719,
+        "when": 1796267326.156981,
         "context_user_id": "fedcba9876543210fedcba9876543210"
        },
        {
@@ -1198,7 +1198,7 @@
          "message": "hello"
         },
         "context_id": "01J00000000000000000000009",
-        "when": 1795379498.258719,
+        "when": 1796267336.156981,
         "context_user_id": "fedcba9876543210fedcba9876543210"
        },
        {
@@ -1210,7 +1210,7 @@
          "domain": "alarm"
         },
         "context_id": "01J00000000000000000000010",
-        "when": 1795379508.258719
+        "when": 1796267346.156981
        },
        {
         "domain": "light",
@@ -1219,7 +1219,7 @@
          "entity_id": "light.kitchen"
         },
         "context_id": "01J00000000000000000000012",
-        "when": 1795380038.258719,
+        "when": 1796267876.156981,
         "context_user_id": "0123456789abcdef0123456789abcdef"
        }
       ]
@@ -1238,7 +1238,7 @@
          "entity_id": "light.kitchen"
         },
         "context_id": "01J00000000000000000000003",
-        "when": 1795379038.258719,
+        "when": 1796266876.156981,
         "context_user_id": "0123456789abcdef0123456789abcdef"
        },
        {
@@ -1250,7 +1250,7 @@
          ]
         },
         "context_id": "01J00000000000000000000006",
-        "when": 1795379240.258719,
+        "when": 1796267078.156981,
         "context_event_type": "script_started",
         "context_domain": "script",
         "context_name": "Morning",
@@ -1266,7 +1266,7 @@
          "entity_id": "light.kitchen"
         },
         "context_id": "01J00000000000000000000008",
-        "when": 1795379488.258719,
+        "when": 1796267326.156981,
         "context_user_id": "fedcba9876543210fedcba9876543210"
        },
        {
@@ -1277,7 +1277,7 @@
          "message": "hello"
         },
         "context_id": "01J00000000000000000000009",
-        "when": 1795379498.258719,
+        "when": 1796267336.156981,
         "context_user_id": "fedcba9876543210fedcba9876543210"
        },
        {
@@ -1289,7 +1289,7 @@
          "domain": "alarm"
         },
         "context_id": "01J00000000000000000000010",
-        "when": 1795379508.258719
+        "when": 1796267346.156981
        }
       ]
      }
@@ -1313,14 +1313,14 @@
        "message": "started",
        "icon": "mdi:home-assistant",
        "domain": "homeassistant",
-       "when": "2026-11-22T20:22:18.258719+00:00"
+       "when": "2026-12-03T02:59:36.156981+00:00"
       },
       {
        "state": "on",
        "entity_id": "light.kitchen",
        "name": "Kitchen",
        "icon": "mdi:lamp",
-       "when": "2026-11-22T20:23:59.258719+00:00",
+       "when": "2026-12-03T03:01:17.156981+00:00",
        "context_user_id": "0123456789abcdef0123456789abcdef",
        "context_domain": "light",
        "context_service": "turn_on",
@@ -1335,7 +1335,7 @@
        "item_id": "wake",
        "run_id": "r1",
        "domain": "automation",
-       "when": "2026-11-22T20:27:18.258719+00:00"
+       "when": "2026-12-03T03:04:36.156981+00:00"
       },
       {
        "name": "Morning",
@@ -1343,7 +1343,7 @@
        "entity_id": "script.morning",
        "context_id": "01J00000000000000000000005",
        "domain": "script",
-       "when": "2026-11-22T20:27:19.258719+00:00",
+       "when": "2026-12-03T03:04:37.156981+00:00",
        "context_event_type": "automation_triggered",
        "context_domain": "automation",
        "context_name": "Wake",
@@ -1356,7 +1356,7 @@
        "state": "on",
        "entity_id": "switch.fan",
        "name": "fan",
-       "when": "2026-11-22T20:27:21.258719+00:00",
+       "when": "2026-12-03T03:04:39.156981+00:00",
        "context_domain": "switch",
        "context_service": "turn_on",
        "context_event_type": "call_service"
@@ -1365,7 +1365,7 @@
        "state": "heating",
        "entity_id": "sensor.mode",
        "name": "Mode",
-       "when": "2026-11-22T20:30:38.258719+00:00",
+       "when": "2026-12-03T03:07:56.156981+00:00",
        "context_domain": "light",
        "context_service": "turn_on",
        "context_event_type": "call_service",
@@ -1376,7 +1376,7 @@
        "message": "was cleaned",
        "domain": "light",
        "entity_id": "light.kitchen",
-       "when": "2026-11-22T20:31:28.758719+00:00",
+       "when": "2026-12-03T03:08:46.656981+00:00",
        "context_user_id": "fedcba9876543210fedcba9876543210",
        "context_domain": "logbook",
        "context_service": "log",
@@ -1387,7 +1387,7 @@
        "message": "hello",
        "domain": "logbook",
        "entity_id": null,
-       "when": "2026-11-22T20:31:38.758719+00:00",
+       "when": "2026-12-03T03:08:56.656981+00:00",
        "context_user_id": "fedcba9876543210fedcba9876543210",
        "context_domain": "logbook",
        "context_service": "log",
@@ -1398,7 +1398,7 @@
        "message": "armed",
        "domain": "alarm",
        "entity_id": null,
-       "when": "2026-11-22T20:31:48.758719+00:00",
+       "when": "2026-12-03T03:09:06.656981+00:00",
        "context_domain": "logbook",
        "context_service": "log",
        "context_event_type": "call_service"
@@ -1410,7 +1410,7 @@
        "attributes": {
         "event_type": "pressed"
        },
-       "when": "2026-11-22T20:35:38.258719+00:00"
+       "when": "2026-12-03T03:12:56.156981+00:00"
       },
       {
        "name": "Night",
@@ -1419,13 +1419,13 @@
        "entity_id": "automation.night",
        "context_id": "01J00000000000000000000011",
        "domain": "automation",
-       "when": "2026-11-22T20:38:57.258719+00:00"
+       "when": "2026-12-03T03:16:15.156981+00:00"
       },
       {
        "state": "off",
        "entity_id": "light.kitchen",
        "name": "Kitchen",
-       "when": "2026-11-22T20:38:58.258719+00:00",
+       "when": "2026-12-03T03:16:16.156981+00:00",
        "context_event_type": "automation_triggered",
        "context_domain": "automation",
        "context_name": "Night",
@@ -1437,7 +1437,7 @@
        "state": "on",
        "entity_id": "light.kitchen",
        "name": "Kitchen",
-       "when": "2026-11-22T20:42:18.258719+00:00",
+       "when": "2026-12-03T03:19:36.156981+00:00",
        "context_domain": "light",
        "context_service": "turn_on",
        "context_event_type": "call_service",
@@ -1453,7 +1453,7 @@
        "entity_id": "light.kitchen",
        "name": "Kitchen",
        "icon": "mdi:lamp",
-       "when": "2026-11-22T20:23:59.258719+00:00",
+       "when": "2026-12-03T03:01:17.156981+00:00",
        "context_user_id": "0123456789abcdef0123456789abcdef",
        "context_domain": "light",
        "context_service": "turn_on",
@@ -1464,7 +1464,7 @@
        "message": "was cleaned",
        "domain": "light",
        "entity_id": "light.kitchen",
-       "when": "2026-11-22T20:31:28.758719+00:00",
+       "when": "2026-12-03T03:08:46.656981+00:00",
        "context_user_id": "fedcba9876543210fedcba9876543210",
        "context_domain": "logbook",
        "context_service": "log",
@@ -1474,7 +1474,7 @@
        "state": "off",
        "entity_id": "light.kitchen",
        "name": "Kitchen",
-       "when": "2026-11-22T20:38:58.258719+00:00",
+       "when": "2026-12-03T03:16:16.156981+00:00",
        "context_event_type": "automation_triggered",
        "context_domain": "automation",
        "context_name": "Night",
@@ -1486,7 +1486,7 @@
        "state": "on",
        "entity_id": "light.kitchen",
        "name": "Kitchen",
-       "when": "2026-11-22T20:42:18.258719+00:00",
+       "when": "2026-12-03T03:19:36.156981+00:00",
        "context_domain": "light",
        "context_service": "turn_on",
        "context_event_type": "call_service",
@@ -1501,7 +1501,7 @@
        "state": "on",
        "entity_id": "switch.fan",
        "name": "fan",
-       "when": "2026-11-22T20:27:21.258719+00:00",
+       "when": "2026-12-03T03:04:39.156981+00:00",
        "context_domain": "switch",
        "context_service": "turn_on",
        "context_event_type": "call_service"
@@ -1510,7 +1510,7 @@
        "state": "heating",
        "entity_id": "sensor.mode",
        "name": "Mode",
-       "when": "2026-11-22T20:30:38.258719+00:00",
+       "when": "2026-12-03T03:07:56.156981+00:00",
        "context_user_id": "0123456789abcdef0123456789abcdef"
       }
      ]
@@ -1523,14 +1523,14 @@
        "message": "started",
        "icon": "mdi:home-assistant",
        "domain": "homeassistant",
-       "when": "2026-11-22T20:22:18.258719+00:00"
+       "when": "2026-12-03T02:59:36.156981+00:00"
       },
       {
        "state": "on",
        "entity_id": "light.kitchen",
        "name": "Kitchen",
        "icon": "mdi:lamp",
-       "when": "2026-11-22T20:23:59.258719+00:00",
+       "when": "2026-12-03T03:01:17.156981+00:00",
        "context_user_id": "0123456789abcdef0123456789abcdef",
        "context_domain": "light",
        "context_service": "turn_on",
@@ -1545,7 +1545,7 @@
        "item_id": "wake",
        "run_id": "r1",
        "domain": "automation",
-       "when": "2026-11-22T20:27:18.258719+00:00"
+       "when": "2026-12-03T03:04:36.156981+00:00"
       },
       {
        "name": "Morning",
@@ -1553,7 +1553,7 @@
        "entity_id": "script.morning",
        "context_id": "01J00000000000000000000005",
        "domain": "script",
-       "when": "2026-11-22T20:27:19.258719+00:00",
+       "when": "2026-12-03T03:04:37.156981+00:00",
        "context_event_type": "automation_triggered",
        "context_domain": "automation",
        "context_name": "Wake",
@@ -1566,7 +1566,7 @@
        "state": "on",
        "entity_id": "switch.fan",
        "name": "fan",
-       "when": "2026-11-22T20:27:21.258719+00:00",
+       "when": "2026-12-03T03:04:39.156981+00:00",
        "context_domain": "switch",
        "context_service": "turn_on",
        "context_event_type": "call_service"
@@ -1575,7 +1575,7 @@
        "state": "heating",
        "entity_id": "sensor.mode",
        "name": "Mode",
-       "when": "2026-11-22T20:30:38.258719+00:00",
+       "when": "2026-12-03T03:07:56.156981+00:00",
        "context_domain": "light",
        "context_service": "turn_on",
        "context_event_type": "call_service",
@@ -1586,7 +1586,7 @@
        "message": "was cleaned",
        "domain": "light",
        "entity_id": "light.kitchen",
-       "when": "2026-11-22T20:31:28.758719+00:00",
+       "when": "2026-12-03T03:08:46.656981+00:00",
        "context_user_id": "fedcba9876543210fedcba9876543210",
        "context_domain": "logbook",
        "context_service": "log",
@@ -1597,7 +1597,7 @@
        "message": "hello",
        "domain": "logbook",
        "entity_id": null,
-       "when": "2026-11-22T20:31:38.758719+00:00",
+       "when": "2026-12-03T03:08:56.656981+00:00",
        "context_user_id": "fedcba9876543210fedcba9876543210",
        "context_domain": "logbook",
        "context_service": "log",
@@ -1608,7 +1608,7 @@
        "message": "armed",
        "domain": "alarm",
        "entity_id": null,
-       "when": "2026-11-22T20:31:48.758719+00:00",
+       "when": "2026-12-03T03:09:06.656981+00:00",
        "context_domain": "logbook",
        "context_service": "log",
        "context_event_type": "call_service"
@@ -1620,7 +1620,7 @@
        "attributes": {
         "event_type": "pressed"
        },
-       "when": "2026-11-22T20:35:38.258719+00:00"
+       "when": "2026-12-03T03:12:56.156981+00:00"
       },
       {
        "name": "Night",
@@ -1629,13 +1629,13 @@
        "entity_id": "automation.night",
        "context_id": "01J00000000000000000000011",
        "domain": "automation",
-       "when": "2026-11-22T20:38:57.258719+00:00"
+       "when": "2026-12-03T03:16:15.156981+00:00"
       },
       {
        "state": "off",
        "entity_id": "light.kitchen",
        "name": "Kitchen",
-       "when": "2026-11-22T20:38:58.258719+00:00",
+       "when": "2026-12-03T03:16:16.156981+00:00",
        "context_event_type": "automation_triggered",
        "context_domain": "automation",
        "context_name": "Night",
@@ -1647,7 +1647,7 @@
        "state": "on",
        "entity_id": "light.kitchen",
        "name": "Kitchen",
-       "when": "2026-11-22T20:42:18.258719+00:00",
+       "when": "2026-12-03T03:19:36.156981+00:00",
        "context_domain": "light",
        "context_service": "turn_on",
        "context_event_type": "call_service",
@@ -1663,21 +1663,21 @@
        "message": "stopped",
        "icon": "mdi:home-assistant",
        "domain": "homeassistant",
-       "when": "2026-11-21T21:23:58.258719+00:00"
+       "when": "2026-12-02T04:01:16.156981+00:00"
       },
       {
        "name": "Home Assistant",
        "message": "started",
        "icon": "mdi:home-assistant",
        "domain": "homeassistant",
-       "when": "2026-11-22T20:22:18.258719+00:00"
+       "when": "2026-12-03T02:59:36.156981+00:00"
       },
       {
        "state": "on",
        "entity_id": "light.kitchen",
        "name": "Kitchen",
        "icon": "mdi:lamp",
-       "when": "2026-11-22T20:23:59.258719+00:00",
+       "when": "2026-12-03T03:01:17.156981+00:00",
        "context_user_id": "0123456789abcdef0123456789abcdef",
        "context_domain": "light",
        "context_service": "turn_on",
@@ -1692,7 +1692,7 @@
        "item_id": "wake",
        "run_id": "r1",
        "domain": "automation",
-       "when": "2026-11-22T20:27:18.258719+00:00"
+       "when": "2026-12-03T03:04:36.156981+00:00"
       },
       {
        "name": "Morning",
@@ -1700,7 +1700,7 @@
        "entity_id": "script.morning",
        "context_id": "01J00000000000000000000005",
        "domain": "script",
-       "when": "2026-11-22T20:27:19.258719+00:00",
+       "when": "2026-12-03T03:04:37.156981+00:00",
        "context_event_type": "automation_triggered",
        "context_domain": "automation",
        "context_name": "Wake",
@@ -1713,7 +1713,7 @@
        "state": "on",
        "entity_id": "switch.fan",
        "name": "fan",
-       "when": "2026-11-22T20:27:21.258719+00:00",
+       "when": "2026-12-03T03:04:39.156981+00:00",
        "context_domain": "switch",
        "context_service": "turn_on",
        "context_event_type": "call_service"
@@ -1722,7 +1722,7 @@
        "state": "heating",
        "entity_id": "sensor.mode",
        "name": "Mode",
-       "when": "2026-11-22T20:30:38.258719+00:00",
+       "when": "2026-12-03T03:07:56.156981+00:00",
        "context_domain": "light",
        "context_service": "turn_on",
        "context_event_type": "call_service",
@@ -1733,7 +1733,7 @@
        "message": "was cleaned",
        "domain": "light",
        "entity_id": "light.kitchen",
-       "when": "2026-11-22T20:31:28.758719+00:00",
+       "when": "2026-12-03T03:08:46.656981+00:00",
        "context_user_id": "fedcba9876543210fedcba9876543210",
        "context_domain": "logbook",
        "context_service": "log",
@@ -1744,7 +1744,7 @@
        "message": "hello",
        "domain": "logbook",
        "entity_id": null,
-       "when": "2026-11-22T20:31:38.758719+00:00",
+       "when": "2026-12-03T03:08:56.656981+00:00",
        "context_user_id": "fedcba9876543210fedcba9876543210",
        "context_domain": "logbook",
        "context_service": "log",
@@ -1755,7 +1755,7 @@
        "message": "armed",
        "domain": "alarm",
        "entity_id": null,
-       "when": "2026-11-22T20:31:48.758719+00:00",
+       "when": "2026-12-03T03:09:06.656981+00:00",
        "context_domain": "logbook",
        "context_service": "log",
        "context_event_type": "call_service"
@@ -1767,7 +1767,7 @@
        "attributes": {
         "event_type": "pressed"
        },
-       "when": "2026-11-22T20:35:38.258719+00:00"
+       "when": "2026-12-03T03:12:56.156981+00:00"
       },
       {
        "name": "Night",
@@ -1776,13 +1776,13 @@
        "entity_id": "automation.night",
        "context_id": "01J00000000000000000000011",
        "domain": "automation",
-       "when": "2026-11-22T20:38:57.258719+00:00"
+       "when": "2026-12-03T03:16:15.156981+00:00"
       },
       {
        "state": "off",
        "entity_id": "light.kitchen",
        "name": "Kitchen",
-       "when": "2026-11-22T20:38:58.258719+00:00",
+       "when": "2026-12-03T03:16:16.156981+00:00",
        "context_event_type": "automation_triggered",
        "context_domain": "automation",
        "context_name": "Night",
@@ -1794,7 +1794,7 @@
        "state": "on",
        "entity_id": "light.kitchen",
        "name": "Kitchen",
-       "when": "2026-11-22T20:42:18.258719+00:00",
+       "when": "2026-12-03T03:19:36.156981+00:00",
        "context_domain": "light",
        "context_service": "turn_on",
        "context_event_type": "call_service",
@@ -1811,7 +1811,7 @@
        "entity_id": "script.morning",
        "context_id": "01J00000000000000000000005",
        "domain": "script",
-       "when": "2026-11-22T20:27:19.258719+00:00"
+       "when": "2026-12-03T03:04:37.156981+00:00"
       }
      ]
     },
@@ -1841,7 +1841,7 @@
        "entity_id": "light.kitchen",
        "name": "Kitchen",
        "icon": "mdi:lamp",
-       "when": "2026-11-22T20:23:59.258719+00:00",
+       "when": "2026-12-03T03:01:17.156981+00:00",
        "context_user_id": "0123456789abcdef0123456789abcdef",
        "context_domain": "light",
        "context_service": "turn_on",
@@ -1852,7 +1852,7 @@
        "message": "was cleaned",
        "domain": "light",
        "entity_id": "light.kitchen",
-       "when": "2026-11-22T20:31:28.758719+00:00",
+       "when": "2026-12-03T03:08:46.656981+00:00",
        "context_user_id": "fedcba9876543210fedcba9876543210",
        "context_domain": "logbook",
        "context_service": "log",
@@ -1862,7 +1862,7 @@
        "state": "off",
        "entity_id": "light.kitchen",
        "name": "Kitchen",
-       "when": "2026-11-22T20:38:58.258719+00:00",
+       "when": "2026-12-03T03:16:16.156981+00:00",
        "context_event_type": "automation_triggered",
        "context_domain": "automation",
        "context_name": "Night",
@@ -1874,7 +1874,7 @@
        "state": "on",
        "entity_id": "light.kitchen",
        "name": "Kitchen",
-       "when": "2026-11-22T20:42:18.258719+00:00",
+       "when": "2026-12-03T03:19:36.156981+00:00",
        "context_domain": "light",
        "context_service": "turn_on",
        "context_event_type": "call_service",
@@ -1966,7 +1966,7 @@
      "event_type": "homeassistant_stop",
      "data": {},
      "ctx": "h0",
-     "time": 1795296244.315014
+     "time": 1796184082.1793
     },
     {
      "op": "set",
@@ -1975,14 +1975,14 @@
      "attributes": {
       "friendly_name": "Kitchen"
      },
-     "time": 1795378844.315014
+     "time": 1796266682.1793
     },
     {
      "op": "set",
      "entity_id": "switch.fan",
      "state": "off",
      "attributes": null,
-     "time": 1795378844.315014
+     "time": 1796266682.1793
     },
     {
      "op": "set",
@@ -1991,7 +1991,7 @@
      "attributes": {
       "unit_of_measurement": "°C"
      },
-     "time": 1795378844.315014
+     "time": 1796266682.1793
     },
     {
      "op": "set",
@@ -2000,14 +2000,14 @@
      "attributes": {
       "friendly_name": "Mode"
      },
-     "time": 1795378844.315014
+     "time": 1796266682.1793
     },
     {
      "op": "set",
      "entity_id": "counter.c",
      "state": "1",
      "attributes": null,
-     "time": 1795378844.315014
+     "time": 1796266682.1793
     },
     {
      "op": "set",
@@ -2019,14 +2019,14 @@
       ],
       "friendly_name": "Doorbell"
      },
-     "time": 1795378844.315014
+     "time": 1796266682.1793
     },
     {
      "op": "fire",
      "event_type": "homeassistant_start",
      "data": {},
      "ctx": "h1",
-     "time": 1795378944.315014
+     "time": 1796266782.1793
     },
     {
      "op": "fire",
@@ -2039,7 +2039,7 @@
       }
      },
      "ctx": "svc",
-     "time": 1795379044.315014
+     "time": 1796266882.1793
     },
     {
      "op": "set",
@@ -2050,7 +2050,7 @@
       "icon": "mdi:lamp"
      },
      "ctx": "svc",
-     "time": 1795379045.315014
+     "time": 1796266883.1793
     },
     {
      "op": "set",
@@ -2060,7 +2060,7 @@
       "friendly_name": "Kitchen",
       "brightness": 5
      },
-     "time": 1795379144.315014
+     "time": 1796266982.1793
     },
     {
      "op": "fire",
@@ -2073,7 +2073,7 @@
       "run_id": "r1"
      },
      "ctx": "auto",
-     "time": 1795379244.315014
+     "time": 1796267082.1793
     },
     {
      "op": "fire",
@@ -2083,7 +2083,7 @@
       "entity_id": "script.morning"
      },
      "ctx": "scr",
-     "time": 1795379245.315014
+     "time": 1796267083.1793
     },
     {
      "op": "fire",
@@ -2098,7 +2098,7 @@
       }
      },
      "ctx": "scr_call",
-     "time": 1795379246.315014
+     "time": 1796267084.1793
     },
     {
      "op": "set",
@@ -2106,7 +2106,7 @@
      "state": "on",
      "attributes": null,
      "ctx": "scr_call",
-     "time": 1795379247.315014
+     "time": 1796267085.1793
     },
     {
      "op": "set",
@@ -2115,7 +2115,7 @@
      "attributes": {
       "unit_of_measurement": "°C"
      },
-     "time": 1795379344.315014
+     "time": 1796267182.1793
     },
     {
      "op": "set",
@@ -2125,7 +2125,7 @@
       "friendly_name": "Mode"
      },
      "ctx": "child",
-     "time": 1795379444.315014
+     "time": 1796267282.1793
     },
     {
      "op": "commit"
@@ -2143,7 +2143,7 @@
       }
      },
      "ctx": "log1",
-     "time": 1795379494.315014
+     "time": 1796267332.1793
     },
     {
      "op": "fire",
@@ -2154,7 +2154,7 @@
       "entity_id": "light.kitchen"
      },
      "ctx": "log1",
-     "time": 1795379494.815014
+     "time": 1796267332.6793
     },
     {
      "op": "fire",
@@ -2168,7 +2168,7 @@
       }
      },
      "ctx": "log2",
-     "time": 1795379504.315014
+     "time": 1796267342.1793
     },
     {
      "op": "fire",
@@ -2179,7 +2179,7 @@
       "domain": "logbook"
      },
      "ctx": "log2",
-     "time": 1795379504.815014
+     "time": 1796267342.6793
     },
     {
      "op": "fire",
@@ -2194,7 +2194,7 @@
       }
      },
      "ctx": "log3",
-     "time": 1795379514.315014
+     "time": 1796267352.1793
     },
     {
      "op": "fire",
@@ -2205,14 +2205,14 @@
       "domain": "alarm"
      },
      "ctx": "log3",
-     "time": 1795379514.815014
+     "time": 1796267352.6793
     },
     {
      "op": "set",
      "entity_id": "counter.c",
      "state": "2",
      "attributes": null,
-     "time": 1795379644.315014
+     "time": 1796267482.1793
     },
     {
      "op": "set",
@@ -2226,7 +2226,7 @@
       "friendly_name": "Doorbell"
      },
      "ctx": "door",
-     "time": 1795379744.315014
+     "time": 1796267582.1793
     },
     {
      "op": "fire",
@@ -2235,7 +2235,7 @@
       "entity_id": "light.kitchen"
      },
      "ctx": "other",
-     "time": 1795379844.315014
+     "time": 1796267682.1793
     },
     {
      "op": "fire",
@@ -2245,7 +2245,7 @@
       "entity_id": "automation.night"
      },
      "ctx": "auto2",
-     "time": 1795379943.315014
+     "time": 1796267781.1793
     },
     {
      "op": "set",
@@ -2255,7 +2255,7 @@
       "friendly_name": "Kitchen"
      },
      "ctx": "auto2",
-     "time": 1795379944.315014
+     "time": 1796267782.1793
     },
     {
      "op": "fire",
@@ -2268,7 +2268,7 @@
       }
      },
      "ctx": "svc2",
-     "time": 1795380044.315014
+     "time": 1796267882.1793
     },
     {
      "op": "set",
@@ -2278,7 +2278,7 @@
       "friendly_name": "Kitchen"
      },
      "ctx": "svc3",
-     "time": 1795380144.315014
+     "time": 1796267982.1793
     },
     {
      "op": "commit"
@@ -2288,28 +2288,28 @@
      "entity_id": "light.other",
      "state": "on",
      "attributes": null,
-     "time": 1795380194.315014
+     "time": 1796268032.1793
     },
     {
      "op": "set",
      "entity_id": "light.other",
      "state": "off",
      "attributes": null,
-     "time": 1795380204.315014
+     "time": 1796268042.1793
     },
     {
      "op": "set",
      "entity_id": "light.third",
      "state": "on",
      "attributes": null,
-     "time": 1795380214.315014
+     "time": 1796268052.1793
     },
     {
      "op": "set",
      "entity_id": "light.third",
      "state": "off",
      "attributes": null,
-     "time": 1795380224.315014
+     "time": 1796268062.1793
     },
     {
      "op": "commit"
@@ -2318,14 +2318,14 @@
      "op": "ws",
      "msg": {
       "type": "logbook/get_events",
-      "start_time": "2026-11-22T20:19:04.315014+00:00"
+      "start_time": "2026-12-03T02:56:22.179300+00:00"
      }
     },
     {
      "op": "ws",
      "msg": {
       "type": "logbook/get_events",
-      "start_time": "2026-11-22T20:19:04.315014+00:00",
+      "start_time": "2026-12-03T02:56:22.179300+00:00",
       "entity_ids": [
        "switch.fan"
       ]
@@ -2335,7 +2335,7 @@
      "op": "ws",
      "msg": {
       "type": "logbook/event_stream",
-      "start_time": "2026-11-22T22:22:24.315014+00:00"
+      "start_time": "2026-12-03T04:59:42.179300+00:00"
      }
     },
     {
@@ -2346,14 +2346,14 @@
        "entity_id": "light.third",
        "state": "on",
        "attributes": null,
-       "time": 1795386344.315014
+       "time": 1796274182.1793
       },
       {
        "op": "set",
        "entity_id": "switch.fan",
        "state": "off",
        "attributes": null,
-       "time": 1795386345.315014
+       "time": 1796274183.1793
       },
       {
        "op": "set",
@@ -2362,7 +2362,7 @@
        "attributes": {
         "friendly_name": "Mode"
        },
-       "time": 1795386346.315014
+       "time": 1796274184.1793
       },
       {
        "op": "fire",
@@ -2373,7 +2373,7 @@
         "domain": "alarm"
        },
        "ctx": "l4",
-       "time": 1795386347.315014
+       "time": 1796274185.1793
       },
       {
        "op": "fire",
@@ -2384,7 +2384,7 @@
         "domain": "switch"
        },
        "ctx": "l4",
-       "time": 1795386348.315014
+       "time": 1796274186.1793
       },
       {
        "op": "fire",
@@ -2395,7 +2395,7 @@
         "entity_id": "switch.fan"
        },
        "ctx": "l4",
-       "time": 1795386349.315014
+       "time": 1796274187.1793
       },
       {
        "op": "fire",
@@ -2406,7 +2406,7 @@
         "entity_id": "light.third,switch.fan"
        },
        "ctx": "l4",
-       "time": 1795386350.315014
+       "time": 1796274188.1793
       },
       {
        "op": "fire",
@@ -2416,7 +2416,7 @@
         "message": "x"
        },
        "ctx": "l4",
-       "time": 1795386351.315014
+       "time": 1796274189.1793
       }
      ]
     },
@@ -2424,7 +2424,7 @@
      "op": "unsub"
     }
    ],
-   "now": 1795386244.315014,
+   "now": 1796274082.1793,
    "tz": "US/Pacific",
    "contexts": {
     "h0": {
@@ -2520,7 +2520,7 @@
         "message": "started",
         "icon": "mdi:home-assistant",
         "domain": "homeassistant",
-        "when": 1795378944.315014
+        "when": 1796266782.1793
        },
        {
         "name": "Wake",
@@ -2531,12 +2531,12 @@
         "item_id": "wake",
         "run_id": "r1",
         "domain": "automation",
-        "when": 1795379244.315014
+        "when": 1796267082.1793
        },
        {
         "state": "heating",
         "entity_id": "sensor.mode",
-        "when": 1795379444.315014,
+        "when": 1796267282.1793,
         "context_domain": "light",
         "context_service": "turn_on",
         "context_event_type": "call_service",
@@ -2547,7 +2547,7 @@
         "message": "hello",
         "domain": "logbook",
         "entity_id": null,
-        "when": 1795379504.815014,
+        "when": 1796267342.6793,
         "context_user_id": "fedcba9876543210fedcba9876543210",
         "context_domain": "logbook",
         "context_service": "log",
@@ -2558,7 +2558,7 @@
         "message": "armed",
         "domain": "alarm",
         "entity_id": null,
-        "when": 1795379514.815014,
+        "when": 1796267352.6793,
         "context_domain": "logbook",
         "context_service": "log",
         "context_event_type": "call_service"
@@ -2570,12 +2570,12 @@
         "entity_id": "automation.night",
         "context_id": "01J00000000000000000000011",
         "domain": "automation",
-        "when": 1795379943.315014
+        "when": 1796267781.1793
        },
        {
         "state": "off",
         "entity_id": "light.third",
-        "when": 1795380224.315014
+        "when": 1796268062.1793
        }
       ]
      }
@@ -2589,7 +2589,7 @@
        {
         "state": "on",
         "entity_id": "switch.fan",
-        "when": 1795379247.315014,
+        "when": 1796267085.1793,
         "context_domain": "switch",
         "context_service": "turn_on",
         "context_event_type": "call_service"
@@ -2609,7 +2609,7 @@
       "type": "event",
       "event": {
        "events": [],
-       "start_time": 1795386144.315014,
+       "start_time": 1796273982.1793,
        "end_time": "<now>",
        "partial": true
       }
@@ -2619,7 +2619,7 @@
       "type": "event",
       "event": {
        "events": [],
-       "start_time": 1795386144.315015,
+       "start_time": 1796273982.179301,
        "end_time": "<now>"
       }
      }
@@ -2633,19 +2633,19 @@
         {
          "state": "on",
          "entity_id": "light.third",
-         "when": 1795386344.315014
+         "when": 1796274182.1793
         },
         {
          "state": "off",
          "entity_id": "sensor.mode",
-         "when": 1795386346.315014
+         "when": 1796274184.1793
         },
         {
          "name": "A",
          "message": "x",
          "domain": "alarm",
          "entity_id": null,
-         "when": 1795386347.315014,
+         "when": 1796274185.1793,
          "context_user_id": "fedcba9876543210fedcba9876543210"
         },
         {
@@ -2653,7 +2653,7 @@
          "message": "x",
          "domain": "light",
          "entity_id": "light.third,switch.fan",
-         "when": 1795386350.315014,
+         "when": 1796274188.1793,
          "context_user_id": "fedcba9876543210fedcba9876543210"
         },
         {
@@ -2661,7 +2661,7 @@
          "message": "x",
          "domain": null,
          "entity_id": null,
-         "when": 1795386351.315014,
+         "when": 1796274189.1793,
          "context_user_id": "fedcba9876543210fedcba9876543210"
         }
        ]
@@ -2706,7 +2706,7 @@
      "event_type": "homeassistant_stop",
      "data": {},
      "ctx": "h0",
-     "time": 1795296246.954796
+     "time": 1796184084.807739
     },
     {
      "op": "set",
@@ -2715,14 +2715,14 @@
      "attributes": {
       "friendly_name": "Kitchen"
      },
-     "time": 1795378846.954796
+     "time": 1796266684.807739
     },
     {
      "op": "set",
      "entity_id": "switch.fan",
      "state": "off",
      "attributes": null,
-     "time": 1795378846.954796
+     "time": 1796266684.807739
     },
     {
      "op": "set",
@@ -2731,7 +2731,7 @@
      "attributes": {
       "unit_of_measurement": "°C"
      },
-     "time": 1795378846.954796
+     "time": 1796266684.807739
     },
     {
      "op": "set",
@@ -2740,14 +2740,14 @@
      "attributes": {
       "friendly_name": "Mode"
      },
-     "time": 1795378846.954796
+     "time": 1796266684.807739
     },
     {
      "op": "set",
      "entity_id": "counter.c",
      "state": "1",
      "attributes": null,
-     "time": 1795378846.954796
+     "time": 1796266684.807739
     },
     {
      "op": "set",
@@ -2759,14 +2759,14 @@
       ],
       "friendly_name": "Doorbell"
      },
-     "time": 1795378846.954796
+     "time": 1796266684.807739
     },
     {
      "op": "fire",
      "event_type": "homeassistant_start",
      "data": {},
      "ctx": "h1",
-     "time": 1795378946.954796
+     "time": 1796266784.807739
     },
     {
      "op": "fire",
@@ -2779,7 +2779,7 @@
       }
      },
      "ctx": "svc",
-     "time": 1795379046.954796
+     "time": 1796266884.807739
     },
     {
      "op": "set",
@@ -2790,7 +2790,7 @@
       "icon": "mdi:lamp"
      },
      "ctx": "svc",
-     "time": 1795379047.954796
+     "time": 1796266885.807739
     },
     {
      "op": "set",
@@ -2800,7 +2800,7 @@
       "friendly_name": "Kitchen",
       "brightness": 5
      },
-     "time": 1795379146.954796
+     "time": 1796266984.807739
     },
     {
      "op": "fire",
@@ -2813,7 +2813,7 @@
       "run_id": "r1"
      },
      "ctx": "auto",
-     "time": 1795379246.954796
+     "time": 1796267084.807739
     },
     {
      "op": "fire",
@@ -2823,7 +2823,7 @@
       "entity_id": "script.morning"
      },
      "ctx": "scr",
-     "time": 1795379247.954796
+     "time": 1796267085.807739
     },
     {
      "op": "fire",
@@ -2838,7 +2838,7 @@
       }
      },
      "ctx": "scr_call",
-     "time": 1795379248.954796
+     "time": 1796267086.807739
     },
     {
      "op": "set",
@@ -2846,7 +2846,7 @@
      "state": "on",
      "attributes": null,
      "ctx": "scr_call",
-     "time": 1795379249.954796
+     "time": 1796267087.807739
     },
     {
      "op": "set",
@@ -2855,7 +2855,7 @@
      "attributes": {
       "unit_of_measurement": "°C"
      },
-     "time": 1795379346.954796
+     "time": 1796267184.807739
     },
     {
      "op": "set",
@@ -2865,7 +2865,7 @@
       "friendly_name": "Mode"
      },
      "ctx": "child",
-     "time": 1795379446.954796
+     "time": 1796267284.807739
     },
     {
      "op": "commit"
@@ -2883,7 +2883,7 @@
       }
      },
      "ctx": "log1",
-     "time": 1795379496.954796
+     "time": 1796267334.807739
     },
     {
      "op": "fire",
@@ -2894,7 +2894,7 @@
       "entity_id": "light.kitchen"
      },
      "ctx": "log1",
-     "time": 1795379497.454796
+     "time": 1796267335.307739
     },
     {
      "op": "fire",
@@ -2908,7 +2908,7 @@
       }
      },
      "ctx": "log2",
-     "time": 1795379506.954796
+     "time": 1796267344.807739
     },
     {
      "op": "fire",
@@ -2919,7 +2919,7 @@
       "domain": "logbook"
      },
      "ctx": "log2",
-     "time": 1795379507.454796
+     "time": 1796267345.307739
     },
     {
      "op": "fire",
@@ -2934,7 +2934,7 @@
       }
      },
      "ctx": "log3",
-     "time": 1795379516.954796
+     "time": 1796267354.807739
     },
     {
      "op": "fire",
@@ -2945,14 +2945,14 @@
       "domain": "alarm"
      },
      "ctx": "log3",
-     "time": 1795379517.454796
+     "time": 1796267355.307739
     },
     {
      "op": "set",
      "entity_id": "counter.c",
      "state": "2",
      "attributes": null,
-     "time": 1795379646.954796
+     "time": 1796267484.807739
     },
     {
      "op": "set",
@@ -2966,7 +2966,7 @@
       "friendly_name": "Doorbell"
      },
      "ctx": "door",
-     "time": 1795379746.954796
+     "time": 1796267584.807739
     },
     {
      "op": "fire",
@@ -2975,7 +2975,7 @@
       "entity_id": "light.kitchen"
      },
      "ctx": "other",
-     "time": 1795379846.954796
+     "time": 1796267684.807739
     },
     {
      "op": "fire",
@@ -2985,7 +2985,7 @@
       "entity_id": "automation.night"
      },
      "ctx": "auto2",
-     "time": 1795379945.954796
+     "time": 1796267783.807739
     },
     {
      "op": "set",
@@ -2995,7 +2995,7 @@
       "friendly_name": "Kitchen"
      },
      "ctx": "auto2",
-     "time": 1795379946.954796
+     "time": 1796267784.807739
     },
     {
      "op": "fire",
@@ -3008,7 +3008,7 @@
       }
      },
      "ctx": "svc2",
-     "time": 1795380046.954796
+     "time": 1796267884.807739
     },
     {
      "op": "set",
@@ -3018,7 +3018,7 @@
       "friendly_name": "Kitchen"
      },
      "ctx": "svc3",
-     "time": 1795380146.954796
+     "time": 1796267984.807739
     },
     {
      "op": "commit"
@@ -3027,15 +3027,15 @@
      "op": "ws",
      "msg": {
       "type": "logbook/get_events",
-      "start_time": "2026-11-22T20:19:06.954796+00:00"
+      "start_time": "2026-12-03T02:56:24.807739+00:00"
      }
     },
     {
      "op": "rest",
-     "path": "/api/logbook/2026-11-22T20:19:06.954796+00:00?end_time=2026-11-22T20:44:06.954796%2B00:00"
+     "path": "/api/logbook/2026-12-03T02:56:24.807739+00:00?end_time=2026-12-03T03:21:24.807739%2B00:00"
     }
    ],
-   "now": 1795386246.954796,
+   "now": 1796274084.807739,
    "tz": "US/Pacific",
    "contexts": {
     "h0": {
@@ -3131,13 +3131,13 @@
         "message": "started",
         "icon": "mdi:home-assistant",
         "domain": "homeassistant",
-        "when": 1795378946.954796
+        "when": 1796266784.807739
        },
        {
         "state": "on",
         "entity_id": "light.kitchen",
         "icon": "mdi:lamp",
-        "when": 1795379047.954796,
+        "when": 1796266885.807739,
         "context_user_id": "0123456789abcdef0123456789abcdef",
         "context_domain": "light",
         "context_service": "turn_on",
@@ -3149,12 +3149,12 @@
         "entity_id": "script.morning",
         "context_id": "01J00000000000000000000005",
         "domain": "script",
-        "when": 1795379247.954796
+        "when": 1796267085.807739
        },
        {
         "state": "heating",
         "entity_id": "sensor.mode",
-        "when": 1795379446.954796,
+        "when": 1796267284.807739,
         "context_domain": "light",
         "context_service": "turn_on",
         "context_event_type": "call_service",
@@ -3165,7 +3165,7 @@
         "message": "was cleaned",
         "domain": "light",
         "entity_id": "light.kitchen",
-        "when": 1795379497.454796,
+        "when": 1796267335.307739,
         "context_user_id": "fedcba9876543210fedcba9876543210",
         "context_domain": "logbook",
         "context_service": "log",
@@ -3176,7 +3176,7 @@
         "message": "hello",
         "domain": "logbook",
         "entity_id": null,
-        "when": 1795379507.454796,
+        "when": 1796267345.307739,
         "context_user_id": "fedcba9876543210fedcba9876543210",
         "context_domain": "logbook",
         "context_service": "log",
@@ -3187,7 +3187,7 @@
         "message": "armed",
         "domain": "alarm",
         "entity_id": null,
-        "when": 1795379517.454796,
+        "when": 1796267355.307739,
         "context_domain": "logbook",
         "context_service": "log",
         "context_event_type": "call_service"
@@ -3198,7 +3198,7 @@
         "attributes": {
          "event_type": "pressed"
         },
-        "when": 1795379746.954796
+        "when": 1796267584.807739
        },
        {
         "name": "Night",
@@ -3207,12 +3207,12 @@
         "entity_id": "automation.night",
         "context_id": "01J00000000000000000000011",
         "domain": "automation",
-        "when": 1795379945.954796
+        "when": 1796267783.807739
        },
        {
         "state": "off",
         "entity_id": "light.kitchen",
-        "when": 1795379946.954796,
+        "when": 1796267784.807739,
         "context_event_type": "automation_triggered",
         "context_domain": "automation",
         "context_name": "Night",
@@ -3222,7 +3222,7 @@
        {
         "state": "on",
         "entity_id": "light.kitchen",
-        "when": 1795380146.954796,
+        "when": 1796267984.807739,
         "context_domain": "light",
         "context_service": "turn_on",
         "context_event_type": "call_service",
@@ -3239,14 +3239,14 @@
        "message": "started",
        "icon": "mdi:home-assistant",
        "domain": "homeassistant",
-       "when": "2026-11-22T20:22:26.954796+00:00"
+       "when": "2026-12-03T02:59:44.807739+00:00"
       },
       {
        "state": "on",
        "entity_id": "light.kitchen",
        "name": "Kitchen",
        "icon": "mdi:lamp",
-       "when": "2026-11-22T20:24:07.954796+00:00",
+       "when": "2026-12-03T03:01:25.807739+00:00",
        "context_user_id": "0123456789abcdef0123456789abcdef",
        "context_domain": "light",
        "context_service": "turn_on",
@@ -3258,13 +3258,13 @@
        "entity_id": "script.morning",
        "context_id": "01J00000000000000000000005",
        "domain": "script",
-       "when": "2026-11-22T20:27:27.954796+00:00"
+       "when": "2026-12-03T03:04:45.807739+00:00"
       },
       {
        "state": "heating",
        "entity_id": "sensor.mode",
        "name": "Mode",
-       "when": "2026-11-22T20:30:46.954796+00:00",
+       "when": "2026-12-03T03:08:04.807739+00:00",
        "context_domain": "light",
        "context_service": "turn_on",
        "context_event_type": "call_service",
@@ -3275,7 +3275,7 @@
        "message": "was cleaned",
        "domain": "light",
        "entity_id": "light.kitchen",
-       "when": "2026-11-22T20:31:37.454796+00:00",
+       "when": "2026-12-03T03:08:55.307739+00:00",
        "context_user_id": "fedcba9876543210fedcba9876543210",
        "context_domain": "logbook",
        "context_service": "log",
@@ -3286,7 +3286,7 @@
        "message": "hello",
        "domain": "logbook",
        "entity_id": null,
-       "when": "2026-11-22T20:31:47.454796+00:00",
+       "when": "2026-12-03T03:09:05.307739+00:00",
        "context_user_id": "fedcba9876543210fedcba9876543210",
        "context_domain": "logbook",
        "context_service": "log",
@@ -3297,7 +3297,7 @@
        "message": "armed",
        "domain": "alarm",
        "entity_id": null,
-       "when": "2026-11-22T20:31:57.454796+00:00",
+       "when": "2026-12-03T03:09:15.307739+00:00",
        "context_domain": "logbook",
        "context_service": "log",
        "context_event_type": "call_service"
@@ -3309,7 +3309,7 @@
        "attributes": {
         "event_type": "pressed"
        },
-       "when": "2026-11-22T20:35:46.954796+00:00"
+       "when": "2026-12-03T03:13:04.807739+00:00"
       },
       {
        "name": "Night",
@@ -3318,13 +3318,13 @@
        "entity_id": "automation.night",
        "context_id": "01J00000000000000000000011",
        "domain": "automation",
-       "when": "2026-11-22T20:39:05.954796+00:00"
+       "when": "2026-12-03T03:16:23.807739+00:00"
       },
       {
        "state": "off",
        "entity_id": "light.kitchen",
        "name": "Kitchen",
-       "when": "2026-11-22T20:39:06.954796+00:00",
+       "when": "2026-12-03T03:16:24.807739+00:00",
        "context_event_type": "automation_triggered",
        "context_domain": "automation",
        "context_name": "Night",
@@ -3336,7 +3336,7 @@
        "state": "on",
        "entity_id": "light.kitchen",
        "name": "Kitchen",
-       "when": "2026-11-22T20:42:26.954796+00:00",
+       "when": "2026-12-03T03:19:44.807739+00:00",
        "context_domain": "light",
        "context_service": "turn_on",
        "context_event_type": "call_service",
@@ -3355,7 +3355,7 @@
      "event_type": "homeassistant_stop",
      "data": {},
      "ctx": "h0",
-     "time": 1795296247.342785
+     "time": 1796184085.182672
     },
     {
      "op": "set",
@@ -3364,14 +3364,14 @@
      "attributes": {
       "friendly_name": "Kitchen"
      },
-     "time": 1795378847.342785
+     "time": 1796266685.182672
     },
     {
      "op": "set",
      "entity_id": "switch.fan",
      "state": "off",
      "attributes": null,
-     "time": 1795378847.342785
+     "time": 1796266685.182672
     },
     {
      "op": "set",
@@ -3380,7 +3380,7 @@
      "attributes": {
       "unit_of_measurement": "°C"
      },
-     "time": 1795378847.342785
+     "time": 1796266685.182672
     },
     {
      "op": "set",
@@ -3389,14 +3389,14 @@
      "attributes": {
       "friendly_name": "Mode"
      },
-     "time": 1795378847.342785
+     "time": 1796266685.182672
     },
     {
      "op": "set",
      "entity_id": "counter.c",
      "state": "1",
      "attributes": null,
-     "time": 1795378847.342785
+     "time": 1796266685.182672
     },
     {
      "op": "set",
@@ -3408,14 +3408,14 @@
       ],
       "friendly_name": "Doorbell"
      },
-     "time": 1795378847.342785
+     "time": 1796266685.182672
     },
     {
      "op": "fire",
      "event_type": "homeassistant_start",
      "data": {},
      "ctx": "h1",
-     "time": 1795378947.342785
+     "time": 1796266785.182672
     },
     {
      "op": "fire",
@@ -3428,7 +3428,7 @@
       }
      },
      "ctx": "svc",
-     "time": 1795379047.342785
+     "time": 1796266885.182672
     },
     {
      "op": "set",
@@ -3439,7 +3439,7 @@
       "icon": "mdi:lamp"
      },
      "ctx": "svc",
-     "time": 1795379048.342785
+     "time": 1796266886.182672
     },
     {
      "op": "set",
@@ -3449,7 +3449,7 @@
       "friendly_name": "Kitchen",
       "brightness": 5
      },
-     "time": 1795379147.342785
+     "time": 1796266985.182672
     },
     {
      "op": "fire",
@@ -3462,7 +3462,7 @@
       "run_id": "r1"
      },
      "ctx": "auto",
-     "time": 1795379247.342785
+     "time": 1796267085.182672
     },
     {
      "op": "fire",
@@ -3472,7 +3472,7 @@
       "entity_id": "script.morning"
      },
      "ctx": "scr",
-     "time": 1795379248.342785
+     "time": 1796267086.182672
     },
     {
      "op": "fire",
@@ -3487,7 +3487,7 @@
       }
      },
      "ctx": "scr_call",
-     "time": 1795379249.342785
+     "time": 1796267087.182672
     },
     {
      "op": "set",
@@ -3495,7 +3495,7 @@
      "state": "on",
      "attributes": null,
      "ctx": "scr_call",
-     "time": 1795379250.342785
+     "time": 1796267088.182672
     },
     {
      "op": "set",
@@ -3504,7 +3504,7 @@
      "attributes": {
       "unit_of_measurement": "°C"
      },
-     "time": 1795379347.342785
+     "time": 1796267185.182672
     },
     {
      "op": "set",
@@ -3514,7 +3514,7 @@
       "friendly_name": "Mode"
      },
      "ctx": "child",
-     "time": 1795379447.342785
+     "time": 1796267285.182672
     },
     {
      "op": "commit"
@@ -3532,7 +3532,7 @@
       }
      },
      "ctx": "log1",
-     "time": 1795379497.342785
+     "time": 1796267335.182672
     },
     {
      "op": "fire",
@@ -3543,7 +3543,7 @@
       "entity_id": "light.kitchen"
      },
      "ctx": "log1",
-     "time": 1795379497.842785
+     "time": 1796267335.682672
     },
     {
      "op": "fire",
@@ -3557,7 +3557,7 @@
       }
      },
      "ctx": "log2",
-     "time": 1795379507.342785
+     "time": 1796267345.182672
     },
     {
      "op": "fire",
@@ -3568,7 +3568,7 @@
       "domain": "logbook"
      },
      "ctx": "log2",
-     "time": 1795379507.842785
+     "time": 1796267345.682672
     },
     {
      "op": "fire",
@@ -3583,7 +3583,7 @@
       }
      },
      "ctx": "log3",
-     "time": 1795379517.342785
+     "time": 1796267355.182672
     },
     {
      "op": "fire",
@@ -3594,14 +3594,14 @@
       "domain": "alarm"
      },
      "ctx": "log3",
-     "time": 1795379517.842785
+     "time": 1796267355.682672
     },
     {
      "op": "set",
      "entity_id": "counter.c",
      "state": "2",
      "attributes": null,
-     "time": 1795379647.342785
+     "time": 1796267485.182672
     },
     {
      "op": "set",
@@ -3615,7 +3615,7 @@
       "friendly_name": "Doorbell"
      },
      "ctx": "door",
-     "time": 1795379747.342785
+     "time": 1796267585.182672
     },
     {
      "op": "fire",
@@ -3624,7 +3624,7 @@
       "entity_id": "light.kitchen"
      },
      "ctx": "other",
-     "time": 1795379847.342785
+     "time": 1796267685.182672
     },
     {
      "op": "fire",
@@ -3634,7 +3634,7 @@
       "entity_id": "automation.night"
      },
      "ctx": "auto2",
-     "time": 1795379946.342785
+     "time": 1796267784.182672
     },
     {
      "op": "set",
@@ -3644,7 +3644,7 @@
       "friendly_name": "Kitchen"
      },
      "ctx": "auto2",
-     "time": 1795379947.342785
+     "time": 1796267785.182672
     },
     {
      "op": "fire",
@@ -3657,7 +3657,7 @@
       }
      },
      "ctx": "svc2",
-     "time": 1795380047.342785
+     "time": 1796267885.182672
     },
     {
      "op": "set",
@@ -3667,7 +3667,7 @@
       "friendly_name": "Kitchen"
      },
      "ctx": "svc3",
-     "time": 1795380147.342785
+     "time": 1796267985.182672
     },
     {
      "op": "commit"
@@ -3676,16 +3676,16 @@
      "op": "ws",
      "msg": {
       "type": "logbook/event_stream",
-      "start_time": "2026-11-22T20:19:07.342785+00:00",
-      "end_time": "2026-11-22T20:28:17.342785+00:00"
+      "start_time": "2026-12-03T02:56:25.182672+00:00",
+      "end_time": "2026-12-03T03:05:35.182672+00:00"
      }
     },
     {
      "op": "ws",
      "msg": {
       "type": "logbook/event_stream",
-      "start_time": "2026-11-22T20:19:07.342785+00:00",
-      "end_time": "2026-11-22T20:28:17.342785+00:00",
+      "start_time": "2026-12-03T02:56:25.182672+00:00",
+      "end_time": "2026-12-03T03:05:35.182672+00:00",
       "entity_ids": [
        "light.kitchen"
       ]
@@ -3695,15 +3695,15 @@
      "op": "ws",
      "msg": {
       "type": "logbook/event_stream",
-      "start_time": "2026-11-21T18:37:27.342785+00:00",
-      "end_time": "2026-11-22T20:21:37.342785+00:00"
+      "start_time": "2026-12-02T01:14:45.182672+00:00",
+      "end_time": "2026-12-03T02:58:55.182672+00:00"
      }
     },
     {
      "op": "ws",
      "msg": {
       "type": "logbook/event_stream",
-      "start_time": "2026-11-22T20:19:07.342785+00:00",
+      "start_time": "2026-12-03T02:56:25.182672+00:00",
       "entity_ids": [
        "sensor.temp"
       ]
@@ -3713,22 +3713,22 @@
      "op": "ws",
      "msg": {
       "type": "logbook/event_stream",
-      "start_time": "2026-11-22T23:24:07.342785+00:00"
+      "start_time": "2026-12-03T06:01:25.182672+00:00"
      }
     },
     {
      "op": "ws",
      "msg": {
       "type": "logbook/event_stream",
-      "start_time": "2026-11-22T21:34:07.342785+00:00",
-      "end_time": "2026-11-22T21:17:27.342785+00:00"
+      "start_time": "2026-12-03T04:11:25.182672+00:00",
+      "end_time": "2026-12-03T03:54:45.182672+00:00"
      }
     },
     {
      "op": "ws",
      "msg": {
       "type": "logbook/event_stream",
-      "start_time": "2026-11-22T21:34:07.342785+00:00",
+      "start_time": "2026-12-03T04:11:25.182672+00:00",
       "end_time": "nope"
      }
     },
@@ -3743,7 +3743,7 @@
      "op": "ws",
      "msg": {
       "type": "logbook/event_stream",
-      "start_time": "2026-11-22T20:19:07.342785+00:00"
+      "start_time": "2026-12-03T02:56:25.182672+00:00"
      }
     },
     {
@@ -3760,7 +3760,7 @@
         }
        },
        "ctx": "l1",
-       "time": 1795386347.342785
+       "time": 1796274185.182672
       },
       {
        "op": "set",
@@ -3770,7 +3770,7 @@
         "friendly_name": "Kitchen"
        },
        "ctx": "l1",
-       "time": 1795386348.342785
+       "time": 1796274186.182672
       },
       {
        "op": "set",
@@ -3778,7 +3778,7 @@
        "state": "off",
        "attributes": null,
        "ctx": "l2",
-       "time": 1795386349.342785
+       "time": 1796274187.182672
       },
       {
        "op": "fire",
@@ -3788,7 +3788,7 @@
         "entity_id": "automation.live"
        },
        "ctx": "l3",
-       "time": 1795386350.342785
+       "time": 1796274188.182672
       },
       {
        "op": "set",
@@ -3798,7 +3798,7 @@
         "friendly_name": "Mode"
        },
        "ctx": "l3",
-       "time": 1795386351.342785
+       "time": 1796274189.182672
       },
       {
        "op": "set",
@@ -3807,14 +3807,14 @@
        "attributes": {
         "unit_of_measurement": "°C"
        },
-       "time": 1795386352.342785
+       "time": 1796274190.182672
       },
       {
        "op": "set",
        "entity_id": "counter.c",
        "state": "3",
        "attributes": null,
-       "time": 1795386353.342785
+       "time": 1796274191.182672
       },
       {
        "op": "set",
@@ -3824,7 +3824,7 @@
         "friendly_name": "Kitchen",
         "brightness": 9
        },
-       "time": 1795386354.342785
+       "time": 1796274192.182672
       },
       {
        "op": "fire",
@@ -3835,14 +3835,14 @@
         "domain": "logbook"
        },
        "ctx": "l4",
-       "time": 1795386355.342785
+       "time": 1796274193.182672
       },
       {
        "op": "fire",
        "event_type": "some_other_event",
        "data": {},
        "ctx": "l5",
-       "time": 1795386356.342785
+       "time": 1796274194.182672
       }
      ]
     },
@@ -3853,7 +3853,7 @@
      "op": "ws",
      "msg": {
       "type": "logbook/event_stream",
-      "start_time": "2026-11-22T20:19:07.342785+00:00",
+      "start_time": "2026-12-03T02:56:25.182672+00:00",
       "entity_ids": [
        "light.kitchen"
       ]
@@ -3870,14 +3870,14 @@
         "friendly_name": "Kitchen"
        },
        "ctx": "l6",
-       "time": 1795386447.342785
+       "time": 1796274285.182672
       },
       {
        "op": "set",
        "entity_id": "switch.fan",
        "state": "on",
        "attributes": null,
-       "time": 1795386448.342785
+       "time": 1796274286.182672
       },
       {
        "op": "fire",
@@ -3888,7 +3888,7 @@
         "entity_id": "light.kitchen"
        },
        "ctx": "l6",
-       "time": 1795386449.342785
+       "time": 1796274287.182672
       },
       {
        "op": "fire",
@@ -3899,7 +3899,7 @@
         "entity_id": "switch.fan"
        },
        "ctx": "l6",
-       "time": 1795386450.342785
+       "time": 1796274288.182672
       },
       {
        "op": "fire",
@@ -3909,7 +3909,7 @@
         "entity_id": "light.kitchen"
        },
        "ctx": "l5",
-       "time": 1795386451.342785
+       "time": 1796274289.182672
       }
      ]
     },
@@ -3917,7 +3917,7 @@
      "op": "unsub"
     }
    ],
-   "now": 1795386247.342785,
+   "now": 1796274085.182672,
    "tz": "US/Pacific",
    "contexts": {
     "h0": {
@@ -4019,13 +4019,13 @@
          "message": "started",
          "icon": "mdi:home-assistant",
          "domain": "homeassistant",
-         "when": 1795378947.342785
+         "when": 1796266785.182672
         },
         {
          "state": "on",
          "entity_id": "light.kitchen",
          "icon": "mdi:lamp",
-         "when": 1795379048.342785,
+         "when": 1796266886.182672,
          "context_user_id": "0123456789abcdef0123456789abcdef",
          "context_domain": "light",
          "context_service": "turn_on",
@@ -4040,7 +4040,7 @@
          "item_id": "wake",
          "run_id": "r1",
          "domain": "automation",
-         "when": 1795379247.342785
+         "when": 1796267085.182672
         },
         {
          "name": "Morning",
@@ -4048,7 +4048,7 @@
          "entity_id": "script.morning",
          "context_id": "01J00000000000000000000005",
          "domain": "script",
-         "when": 1795379248.342785,
+         "when": 1796267086.182672,
          "context_event_type": "automation_triggered",
          "context_domain": "automation",
          "context_name": "Wake",
@@ -4059,14 +4059,14 @@
         {
          "state": "on",
          "entity_id": "switch.fan",
-         "when": 1795379250.342785,
+         "when": 1796267088.182672,
          "context_domain": "switch",
          "context_service": "turn_on",
          "context_event_type": "call_service"
         }
        ],
-       "start_time": 1795378747.342785,
-       "end_time": 1795379297.342785
+       "start_time": 1796266585.182672,
+       "end_time": 1796267135.182672
       }
      }
     ],
@@ -4086,15 +4086,15 @@
          "state": "on",
          "entity_id": "light.kitchen",
          "icon": "mdi:lamp",
-         "when": 1795379048.342785,
+         "when": 1796266886.182672,
          "context_user_id": "0123456789abcdef0123456789abcdef",
          "context_domain": "light",
          "context_service": "turn_on",
          "context_event_type": "call_service"
         }
        ],
-       "start_time": 1795378747.342785,
-       "end_time": 1795379297.342785
+       "start_time": 1796266585.182672,
+       "end_time": 1796267135.182672
       }
      }
     ],
@@ -4115,11 +4115,11 @@
          "message": "stopped",
          "icon": "mdi:home-assistant",
          "domain": "homeassistant",
-         "when": 1795296247.342785
+         "when": 1796184085.182672
         }
        ],
-       "start_time": 1795292497.342785,
-       "end_time": 1795378897.342785,
+       "start_time": 1796180335.182672,
+       "end_time": 1796266735.182672,
        "partial": true
       }
      },
@@ -4128,8 +4128,8 @@
       "type": "event",
       "event": {
        "events": [],
-       "start_time": 1795286247.342785,
-       "end_time": 1795292497.342785
+       "start_time": 1796174085.182672,
+       "end_time": 1796180335.182672
       }
      }
     ],
@@ -4145,7 +4145,7 @@
       "type": "event",
       "event": {
        "events": [],
-       "start_time": 1795378747.342785,
+       "start_time": 1796266585.182672,
        "end_time": "<now>"
       }
      }
@@ -4211,13 +4211,13 @@
          "message": "started",
          "icon": "mdi:home-assistant",
          "domain": "homeassistant",
-         "when": 1795378947.342785
+         "when": 1796266785.182672
         },
         {
          "state": "on",
          "entity_id": "light.kitchen",
          "icon": "mdi:lamp",
-         "when": 1795379048.342785,
+         "when": 1796266886.182672,
          "context_user_id": "0123456789abcdef0123456789abcdef",
          "context_domain": "light",
          "context_service": "turn_on",
@@ -4232,7 +4232,7 @@
          "item_id": "wake",
          "run_id": "r1",
          "domain": "automation",
-         "when": 1795379247.342785
+         "when": 1796267085.182672
         },
         {
          "name": "Morning",
@@ -4240,7 +4240,7 @@
          "entity_id": "script.morning",
          "context_id": "01J00000000000000000000005",
          "domain": "script",
-         "when": 1795379248.342785,
+         "when": 1796267086.182672,
          "context_event_type": "automation_triggered",
          "context_domain": "automation",
          "context_name": "Wake",
@@ -4251,7 +4251,7 @@
         {
          "state": "on",
          "entity_id": "switch.fan",
-         "when": 1795379250.342785,
+         "when": 1796267088.182672,
          "context_domain": "switch",
          "context_service": "turn_on",
          "context_event_type": "call_service"
@@ -4259,7 +4259,7 @@
         {
          "state": "heating",
          "entity_id": "sensor.mode",
-         "when": 1795379447.342785,
+         "when": 1796267285.182672,
          "context_domain": "light",
          "context_service": "turn_on",
          "context_event_type": "call_service",
@@ -4270,7 +4270,7 @@
          "message": "was cleaned",
          "domain": "light",
          "entity_id": "light.kitchen",
-         "when": 1795379497.842785,
+         "when": 1796267335.682672,
          "context_user_id": "fedcba9876543210fedcba9876543210",
          "context_domain": "logbook",
          "context_service": "log",
@@ -4281,7 +4281,7 @@
          "message": "hello",
          "domain": "logbook",
          "entity_id": null,
-         "when": 1795379507.842785,
+         "when": 1796267345.682672,
          "context_user_id": "fedcba9876543210fedcba9876543210",
          "context_domain": "logbook",
          "context_service": "log",
@@ -4292,7 +4292,7 @@
          "message": "armed",
          "domain": "alarm",
          "entity_id": null,
-         "when": 1795379517.842785,
+         "when": 1796267355.682672,
          "context_domain": "logbook",
          "context_service": "log",
          "context_event_type": "call_service"
@@ -4303,7 +4303,7 @@
          "attributes": {
           "event_type": "pressed"
          },
-         "when": 1795379747.342785
+         "when": 1796267585.182672
         },
         {
          "name": "Night",
@@ -4312,12 +4312,12 @@
          "entity_id": "automation.night",
          "context_id": "01J00000000000000000000011",
          "domain": "automation",
-         "when": 1795379946.342785
+         "when": 1796267784.182672
         },
         {
          "state": "off",
          "entity_id": "light.kitchen",
-         "when": 1795379947.342785,
+         "when": 1796267785.182672,
          "context_event_type": "automation_triggered",
          "context_domain": "automation",
          "context_name": "Night",
@@ -4327,14 +4327,14 @@
         {
          "state": "on",
          "entity_id": "light.kitchen",
-         "when": 1795380147.342785,
+         "when": 1796267985.182672,
          "context_domain": "light",
          "context_service": "turn_on",
          "context_event_type": "call_service",
          "context_user_id": "0123456789abcdef0123456789abcdef"
         }
        ],
-       "start_time": 1795378747.342785,
+       "start_time": 1796266585.182672,
        "end_time": "<now>",
        "partial": true
       }
@@ -4344,7 +4344,7 @@
       "type": "event",
       "event": {
        "events": [],
-       "start_time": 1795380147.342786,
+       "start_time": 1796267985.182673,
        "end_time": "<now>"
       }
      }
@@ -4358,7 +4358,7 @@
         {
          "state": "off",
          "entity_id": "light.kitchen",
-         "when": 1795386348.342785,
+         "when": 1796274186.182672,
          "context_user_id": "0123456789abcdef0123456789abcdef",
          "context_domain": "light",
          "context_service": "turn_off",
@@ -4367,7 +4367,7 @@
         {
          "state": "off",
          "entity_id": "switch.fan",
-         "when": 1795386349.342785,
+         "when": 1796274187.182672,
          "context_user_id": "0123456789abcdef0123456789abcdef"
         },
         {
@@ -4377,12 +4377,12 @@
          "entity_id": "automation.live",
          "context_id": "01J00000000000000000000022",
          "domain": "automation",
-         "when": 1795386350.342785
+         "when": 1796274188.182672
         },
         {
          "state": "cooling",
          "entity_id": "sensor.mode",
-         "when": 1795386351.342785,
+         "when": 1796274189.182672,
          "context_event_type": "automation_triggered",
          "context_domain": "automation",
          "context_name": "Live",
@@ -4394,7 +4394,7 @@
          "message": "noted",
          "domain": "logbook",
          "entity_id": null,
-         "when": 1795386355.342785,
+         "when": 1796274193.182672,
          "context_user_id": "fedcba9876543210fedcba9876543210"
         }
        ]
@@ -4425,7 +4425,7 @@
          "state": "on",
          "entity_id": "light.kitchen",
          "icon": "mdi:lamp",
-         "when": 1795379048.342785,
+         "when": 1796266886.182672,
          "context_user_id": "0123456789abcdef0123456789abcdef",
          "context_domain": "light",
          "context_service": "turn_on",
@@ -4436,7 +4436,7 @@
          "message": "was cleaned",
          "domain": "light",
          "entity_id": "light.kitchen",
-         "when": 1795379497.842785,
+         "when": 1796267335.682672,
          "context_user_id": "fedcba9876543210fedcba9876543210",
          "context_domain": "logbook",
          "context_service": "log",
@@ -4445,7 +4445,7 @@
         {
          "state": "off",
          "entity_id": "light.kitchen",
-         "when": 1795379947.342785,
+         "when": 1796267785.182672,
          "context_event_type": "automation_triggered",
          "context_domain": "automation",
          "context_name": "Night",
@@ -4455,14 +4455,14 @@
         {
          "state": "on",
          "entity_id": "light.kitchen",
-         "when": 1795380147.342785,
+         "when": 1796267985.182672,
          "context_domain": "light",
          "context_service": "turn_on",
          "context_event_type": "call_service",
          "context_user_id": "0123456789abcdef0123456789abcdef"
         }
        ],
-       "start_time": 1795378747.342785,
+       "start_time": 1796266585.182672,
        "end_time": "<now>",
        "partial": true
       }
@@ -4472,7 +4472,7 @@
       "type": "event",
       "event": {
        "events": [],
-       "start_time": 1795380147.342786,
+       "start_time": 1796267985.182673,
        "end_time": "<now>"
       }
      }
@@ -4486,14 +4486,14 @@
         {
          "state": "on",
          "entity_id": "light.kitchen",
-         "when": 1795386447.342785
+         "when": 1796274285.182672
         },
         {
          "name": "Kitchen",
          "message": "live",
          "domain": "light",
          "entity_id": "light.kitchen",
-         "when": 1795386449.342785,
+         "when": 1796274287.182672,
          "context_state": "on",
          "context_entity_id": "light.kitchen"
         },
@@ -4503,7 +4503,7 @@
          "entity_id": "light.kitchen",
          "context_id": "01J00000000000000000000024",
          "domain": "script",
-         "when": 1795386451.342785
+         "when": 1796274289.182672
         }
        ]
       }

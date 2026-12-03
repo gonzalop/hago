@@ -8450,7 +8450,9 @@
   "validated": [
    {
     "platform": "button.pressed",
-    "options": {},
+    "options": {
+     "press_count": 1
+    },
     "target": {
      "entity_id": [
       "button.b",

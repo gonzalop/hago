@@ -115,7 +115,14 @@ func Msg(f Validator, msg string) Validator {
 		out, err := f(v)
 		if err != nil {
 			iv := asInvalid(err)
-			return nil, &Invalid{Msg: msg, Path: iv.Path}
+			return nil, &Invalid{
+				Msg:            msg,
+				Path:           iv.Path,
+				Candidates:     iv.Candidates,
+				Code:           iv.Code,
+				TranslationKey: iv.TranslationKey,
+				Placeholders:   iv.Placeholders,
+			}
 		}
 		return out, nil
 	}
@@ -460,17 +467,28 @@ func In(members ...any) Validator {
 				return v, nil
 			}
 		}
-		return nil, suggestAs(Errorf(msg), v, pool, func(s string) string { return reprs[s] })
+		return nil, suggestAs(&Invalid{
+			Msg:            msg,
+			Code:           "not_in_list",
+			TranslationKey: "value_one_of",
+			Placeholders:   map[string]any{"values": sorted},
+		}, v, pool, func(s string) string { return reprs[s] })
 	}
 }
 
 // NotIn requires absence (probatio.NotIn).
 func NotIn(members ...any) Validator {
-	msg := "value must not be one of " + listed(sortedForMessage(members))
+	sorted := sortedForMessage(members)
+	msg := "value must not be one of " + listed(sorted)
 	return func(v any) (any, error) {
 		for _, m := range members {
 			if pyval.Equal(v, m) {
-				return nil, Errorf(msg)
+				return nil, &Invalid{
+					Msg:            msg,
+					Code:           "in_list",
+					TranslationKey: "value_not_one_of",
+					Placeholders:   map[string]any{"values": sorted},
+				}
 			}
 		}
 		return v, nil

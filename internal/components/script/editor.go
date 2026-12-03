@@ -27,7 +27,7 @@ func (s *Scripts) RegisterEditor(srv *httpapi.Server, reg *registry.EntityRegist
 func (s *Scripts) Editor(reg *registry.EntityRegistry) *configedit.View {
 	h := s.m.Hass()
 	return &configedit.View{
-		Component: Domain, ConfigType: "config", Path: ConfigPath, KeySchema: schema.Slug,
+		Component: Domain, ConfigType: "config", Path: ConfigPath, StructuredErrors: true, KeySchema: schema.Slug,
 		Validate: func(key string, data any) error { return ValidateItem(s.engine, s.bp, key, data) },
 		Write: func(data any, key string, value any) any {
 			_ = data.(*pyval.Dict).Set(key, value)

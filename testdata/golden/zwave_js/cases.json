@@ -8064,6 +8064,10 @@
           "domain": "cover",
           "state": "open",
           "attributes": {
+            "open_tilt_position": 100,
+            "closed_tilt_positions": [
+              0
+            ],
             "is_closed": false,
             "current_position": 100,
             "current_tilt_position": 0,

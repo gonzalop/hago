@@ -6300,19 +6300,7 @@
     "calls": [],
     "entities": [],
     "devices": [],
-    "issues": [
-     [
-      "homeassistant",
-      "config_entry_unique_id_collision_golden_abc",
-      "config_entry_unique_id_collision",
-      {
-       "domain": "golden",
-       "configure_url": "/config/integrations/integration/golden",
-       "unique_id": "abc",
-       "titles": "'U1', 'U2'"
-      }
-     ]
-    ],
+    "issues": [],
     "states": {},
     "logs": []
    },

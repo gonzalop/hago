@@ -525,6 +525,8 @@ func clientConfig(d *pyval.Dict) (Config, error) {
 			}
 		}
 	}
+	// shortcut: certificate_file, client_cert_file and client_key_file
+	// are validated by the config flow but not loaded at runtime yet.
 	if cert, ok := d.GetStr("certificate"); ok && cert != nil {
 		tc := &tls.Config{}
 		if s, _ := cert.(string); s != "auto" {

@@ -1898,107 +1898,107 @@
  ],
  "bcrypt": [
   {
-   "hash": "$2b$04$7jRaEPDSFG/dokV48ffEneh/fNm53l4dajGwMwuw8dOn8cwfNzk1G",
+   "hash": "$2b$04$CKUfrcjGWDHpI8/nEMpuUOHGRHVIo/Zs6WccncHLMMJum2fSg6mDO",
    "password": "",
    "ok": true
   },
   {
-   "hash": "$2b$04$7jRaEPDSFG/dokV48ffEneh/fNm53l4dajGwMwuw8dOn8cwfNzk1G",
+   "hash": "$2b$04$CKUfrcjGWDHpI8/nEMpuUOHGRHVIo/Zs6WccncHLMMJum2fSg6mDO",
    "password": "x",
    "ok": false
   },
   {
-   "hash": "$2b$04$7jRaEPDSFG/dokV48ffEneh/fNm53l4dajGwMwuw8dOn8cwfNzk1G",
+   "hash": "$2b$04$CKUfrcjGWDHpI8/nEMpuUOHGRHVIo/Zs6WccncHLMMJum2fSg6mDO",
    "password": "",
    "ok": true
   },
   {
-   "hash": "$2b$04$66NQP8g6/iph0UTGCT0tNeJ8NbILcTfyKXtWAISsGm/wS4zCUN0PS",
+   "hash": "$2b$04$K44koqBCdNpwq3W23zW8FuZTp3EnT8uoN2Kdwu2JYUUiF2cVMtrMW",
    "password": "hago",
    "ok": true
   },
   {
-   "hash": "$2b$04$66NQP8g6/iph0UTGCT0tNeJ8NbILcTfyKXtWAISsGm/wS4zCUN0PS",
+   "hash": "$2b$04$K44koqBCdNpwq3W23zW8FuZTp3EnT8uoN2Kdwu2JYUUiF2cVMtrMW",
    "password": "hagox",
    "ok": false
   },
   {
-   "hash": "$2b$04$66NQP8g6/iph0UTGCT0tNeJ8NbILcTfyKXtWAISsGm/wS4zCUN0PS",
+   "hash": "$2b$04$K44koqBCdNpwq3W23zW8FuZTp3EnT8uoN2Kdwu2JYUUiF2cVMtrMW",
    "password": "hag",
    "ok": false
   },
   {
-   "hash": "$2b$04$qtBhl3Qt7LQodIhPlJGSV.a/p73Pa7fGFPmJqLTVwDw6qmelg3UMq",
+   "hash": "$2b$04$ReimBjj8AQAlvkwvq/wRJ.zBTXg.4wq1WsLbxD1KG7DXbBcG6oLSq",
    "password": "Pässwörd",
    "ok": true
   },
   {
-   "hash": "$2b$04$qtBhl3Qt7LQodIhPlJGSV.a/p73Pa7fGFPmJqLTVwDw6qmelg3UMq",
+   "hash": "$2b$04$ReimBjj8AQAlvkwvq/wRJ.zBTXg.4wq1WsLbxD1KG7DXbBcG6oLSq",
    "password": "Pässwördx",
    "ok": false
   },
   {
-   "hash": "$2b$04$qtBhl3Qt7LQodIhPlJGSV.a/p73Pa7fGFPmJqLTVwDw6qmelg3UMq",
+   "hash": "$2b$04$ReimBjj8AQAlvkwvq/wRJ.zBTXg.4wq1WsLbxD1KG7DXbBcG6oLSq",
    "password": "Pässwör",
    "ok": false
   },
   {
-   "hash": "$2b$04$qEhJSXrNiWAM/uT8k1WtDONykAD.Se2/Q1CFaFGhm3IVxTqIuRXQC",
+   "hash": "$2b$04$VDkH9i0yUZK6qA7qjal3V.WWHEw8iqRxSUOvVJiy8h6SN7B7Ct8rm",
    "password": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
    "ok": true
   },
   {
-   "hash": "$2b$04$qEhJSXrNiWAM/uT8k1WtDONykAD.Se2/Q1CFaFGhm3IVxTqIuRXQC",
+   "hash": "$2b$04$VDkH9i0yUZK6qA7qjal3V.WWHEw8iqRxSUOvVJiy8h6SN7B7Ct8rm",
    "password": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaax",
    "ok": true
   },
   {
-   "hash": "$2b$04$qEhJSXrNiWAM/uT8k1WtDONykAD.Se2/Q1CFaFGhm3IVxTqIuRXQC",
+   "hash": "$2b$04$VDkH9i0yUZK6qA7qjal3V.WWHEw8iqRxSUOvVJiy8h6SN7B7Ct8rm",
    "password": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
    "ok": false
   },
   {
-   "hash": "$2b$04$A/Gh1kDgNzQlvFkTboFJNeHUGeLS034Qxx0SeaQRLYZBn3.bbHOiW",
+   "hash": "$2b$04$PUy6HDc6UH5SGylVhJkpVeMidDePqjSUTAPpX0Eyije9N3c0bd35y",
    "password": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaab",
    "ok": true
   },
   {
-   "hash": "$2b$04$A/Gh1kDgNzQlvFkTboFJNeHUGeLS034Qxx0SeaQRLYZBn3.bbHOiW",
+   "hash": "$2b$04$PUy6HDc6UH5SGylVhJkpVeMidDePqjSUTAPpX0Eyije9N3c0bd35y",
    "password": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabx",
    "ok": true
   },
   {
-   "hash": "$2b$04$A/Gh1kDgNzQlvFkTboFJNeHUGeLS034Qxx0SeaQRLYZBn3.bbHOiW",
+   "hash": "$2b$04$PUy6HDc6UH5SGylVhJkpVeMidDePqjSUTAPpX0Eyije9N3c0bd35y",
    "password": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
    "ok": true
   },
   {
-   "hash": "$2b$04$5zZHmQHKnZQHsp5/q/efauaN.x.eJDXxMl7TkcYDgm0V9NfqbB5h.",
+   "hash": "$2b$04$Kh3Q9f6QHbWmd3fpIXERjuGb7KJR90YjVwAmeImZAxXUMWV86FPAa",
    "password": "€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€",
    "ok": true
   },
   {
-   "hash": "$2b$04$5zZHmQHKnZQHsp5/q/efauaN.x.eJDXxMl7TkcYDgm0V9NfqbB5h.",
+   "hash": "$2b$04$Kh3Q9f6QHbWmd3fpIXERjuGb7KJR90YjVwAmeImZAxXUMWV86FPAa",
    "password": "€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€x",
    "ok": true
   },
   {
-   "hash": "$2b$04$5zZHmQHKnZQHsp5/q/efauaN.x.eJDXxMl7TkcYDgm0V9NfqbB5h.",
+   "hash": "$2b$04$Kh3Q9f6QHbWmd3fpIXERjuGb7KJR90YjVwAmeImZAxXUMWV86FPAa",
    "password": "€€€€€€€€€€€€€€€€€€€€€€€€€€€€€",
    "ok": true
   },
   {
-   "hash": "$2b$04$QeLTebGfdOk92uudiNaXYegQfYmSF4eZk2rqzCf6wMldOX1V4T2TW",
+   "hash": "$2b$04$YiNECDHgwpuCY6tHWDdpteJC6JK2D9AeVuFISq4MKkDcMNNpZ/rru",
    "password": " spaces ",
    "ok": true
   },
   {
-   "hash": "$2b$04$QeLTebGfdOk92uudiNaXYegQfYmSF4eZk2rqzCf6wMldOX1V4T2TW",
+   "hash": "$2b$04$YiNECDHgwpuCY6tHWDdpteJC6JK2D9AeVuFISq4MKkDcMNNpZ/rru",
    "password": " spaces x",
    "ok": false
   },
   {
-   "hash": "$2b$04$QeLTebGfdOk92uudiNaXYegQfYmSF4eZk2rqzCf6wMldOX1V4T2TW",
+   "hash": "$2b$04$YiNECDHgwpuCY6tHWDdpteJC6JK2D9AeVuFISq4MKkDcMNNpZ/rru",
    "password": " spaces",
    "ok": false
   }
@@ -2069,7 +2069,7 @@
    "stored": {
     "users": [
      {
-      "id": "ad967037cffe472e83a9c69032afc830",
+      "id": "dca7f8f896b94f66a971cbcfaaf6633f",
       "group_ids": [
        "system-read-only"
       ],
@@ -2080,7 +2080,7 @@
       "local_only": false
      },
      {
-      "id": "0a52d22ca83c4dbfb8a535562fb184ce",
+      "id": "ffb4555b4c244cfab30302744c153425",
       "group_ids": [
        "system-admin"
       ],
@@ -2107,8 +2107,8 @@
     ],
     "credentials": [
      {
-      "id": "366f81e28a21443390a52ad143480c69",
-      "user_id": "0a52d22ca83c4dbfb8a535562fb184ce",
+      "id": "68766cc42df349edb65cec6282ce670a",
+      "user_id": "ffb4555b4c244cfab30302744c153425",
       "auth_provider_type": "homeassistant",
       "auth_provider_id": null,
       "data": {
@@ -2118,45 +2118,45 @@
     ],
     "refresh_tokens": [
      {
-      "id": "0e2106a9ea094efdaab6180742abbf87",
-      "user_id": "ad967037cffe472e83a9c69032afc830",
+      "id": "7033f172ac414459a25c313da76a16ca",
+      "user_id": "dca7f8f896b94f66a971cbcfaaf6633f",
       "client_id": null,
       "client_name": null,
       "client_icon": null,
       "token_type": "system",
-      "created_at": "2026-11-17T01:29:26.230103+00:00",
+      "created_at": "2026-12-03T04:51:31.764074+00:00",
       "access_token_expiration": 1800.0,
-      "token": "82370de784aef7de707918b3d6c12963f64ee26bf37aeb9a8d06da98a5e2b709b300e13073774ef17818abaf501475f99b519a202cf9598dc1841ce2447cce8a",
-      "jwt_key": "97901dae505ed0f0b0220a9caf87e47c355775ca8db4a205d2d94ff4e16115b9df2d70aee112041e2dc24f847c32e32dc49d1e9ffa6a17da7c22d7a668d161a7",
+      "token": "342b4e52ae37ddcf5cdc459e8ff43248f82ee5af7169bb57345df8494820d0126e8ba2eeefba12d239a894ebb61723c47fa48170d05d540f2b4d326493925ba5",
+      "jwt_key": "318d76074f3873160c33110d315b95ea9dcb7ca336bd572f7272b6460f5ff3d7b554fd67f740ab326a0da96a7a5846ec4913029cd734df83a679007db28ceb4b",
       "last_used_at": null,
       "last_used_ip": null,
       "expire_at": null,
       "credential_id": null,
-      "version": "2026.12.0.dev0"
+      "version": "2026.12.0"
      },
      {
-      "id": "328139cde3eb4728874c70c825f41aac",
-      "user_id": "0a52d22ca83c4dbfb8a535562fb184ce",
+      "id": "b37119187abc413d871be05912bf5c2d",
+      "user_id": "ffb4555b4c244cfab30302744c153425",
       "client_id": "http://127.0.0.1:8123/",
       "client_name": null,
       "client_icon": null,
       "token_type": "normal",
-      "created_at": "2026-11-17T01:29:27.277469+00:00",
+      "created_at": "2026-12-03T04:51:32.637224+00:00",
       "access_token_expiration": 1800.0,
-      "token": "3e38813a5622254efe15ce7385c780ee1101189267b2092eced243eeec78a61b00348fbc4e706714d2808c7150f7ae7019af113373af6412977bfc51ece77063",
-      "jwt_key": "c32448d8664ad3de1b1fbd8f40f31243563f8d2cb92b5f1345fcf7768974c6d55560d31e361a4af39b4ac7e323649f0dd73a426e48628f54e2d02bfbba6645b3",
-      "last_used_at": "2026-11-17T01:29:27.277506+00:00",
+      "token": "5abc83bb4ca59952090190f6a11eee1bd322dac9cd5085474bccf07f129e6115762d17580b12dce43ba038496bb4c070f5941ae77bd1ea1b6cc6c204803d5827",
+      "jwt_key": "2871eb374f46b7c1d40803c975ec829fcd51c13296497f7a9e4b4d73970de2729a144a954513b8ec32ab2d236a3e3480aec2e073f56108297aad3c61c97d427d",
+      "last_used_at": "2026-12-03T04:51:32.637241+00:00",
       "last_used_ip": null,
-      "expire_at": 1802654967.277506,
+      "expire_at": 1804049492.637241,
       "credential_id": null,
-      "version": "2026.12.0.dev0"
+      "version": "2026.12.0"
      }
     ]
    },
    "saved": {
     "users": [
      {
-      "id": "ad967037cffe472e83a9c69032afc830",
+      "id": "dca7f8f896b94f66a971cbcfaaf6633f",
       "group_ids": [
        "system-read-only"
       ],
@@ -2167,7 +2167,7 @@
       "local_only": false
      },
      {
-      "id": "0a52d22ca83c4dbfb8a535562fb184ce",
+      "id": "ffb4555b4c244cfab30302744c153425",
       "group_ids": [
        "system-admin"
       ],
@@ -2194,8 +2194,8 @@
     ],
     "credentials": [
      {
-      "id": "366f81e28a21443390a52ad143480c69",
-      "user_id": "0a52d22ca83c4dbfb8a535562fb184ce",
+      "id": "68766cc42df349edb65cec6282ce670a",
+      "user_id": "ffb4555b4c244cfab30302744c153425",
       "auth_provider_type": "homeassistant",
       "auth_provider_id": null,
       "data": {
@@ -2205,44 +2205,44 @@
     ],
     "refresh_tokens": [
      {
-      "id": "0e2106a9ea094efdaab6180742abbf87",
-      "user_id": "ad967037cffe472e83a9c69032afc830",
+      "id": "7033f172ac414459a25c313da76a16ca",
+      "user_id": "dca7f8f896b94f66a971cbcfaaf6633f",
       "client_id": null,
       "client_name": null,
       "client_icon": null,
       "token_type": "system",
-      "created_at": "2026-11-17T01:29:26.230103+00:00",
+      "created_at": "2026-12-03T04:51:31.764074+00:00",
       "access_token_expiration": 1800.0,
-      "token": "82370de784aef7de707918b3d6c12963f64ee26bf37aeb9a8d06da98a5e2b709b300e13073774ef17818abaf501475f99b519a202cf9598dc1841ce2447cce8a",
-      "jwt_key": "97901dae505ed0f0b0220a9caf87e47c355775ca8db4a205d2d94ff4e16115b9df2d70aee112041e2dc24f847c32e32dc49d1e9ffa6a17da7c22d7a668d161a7",
+      "token": "342b4e52ae37ddcf5cdc459e8ff43248f82ee5af7169bb57345df8494820d0126e8ba2eeefba12d239a894ebb61723c47fa48170d05d540f2b4d326493925ba5",
+      "jwt_key": "318d76074f3873160c33110d315b95ea9dcb7ca336bd572f7272b6460f5ff3d7b554fd67f740ab326a0da96a7a5846ec4913029cd734df83a679007db28ceb4b",
       "last_used_at": null,
       "last_used_ip": null,
       "expire_at": null,
       "credential_id": null,
-      "version": "2026.12.0.dev0"
+      "version": "2026.12.0"
      },
      {
-      "id": "328139cde3eb4728874c70c825f41aac",
-      "user_id": "0a52d22ca83c4dbfb8a535562fb184ce",
+      "id": "b37119187abc413d871be05912bf5c2d",
+      "user_id": "ffb4555b4c244cfab30302744c153425",
       "client_id": "http://127.0.0.1:8123/",
       "client_name": null,
       "client_icon": null,
       "token_type": "normal",
-      "created_at": "2026-11-17T01:29:27.277469+00:00",
+      "created_at": "2026-12-03T04:51:32.637224+00:00",
       "access_token_expiration": 1800.0,
-      "token": "3e38813a5622254efe15ce7385c780ee1101189267b2092eced243eeec78a61b00348fbc4e706714d2808c7150f7ae7019af113373af6412977bfc51ece77063",
-      "jwt_key": "c32448d8664ad3de1b1fbd8f40f31243563f8d2cb92b5f1345fcf7768974c6d55560d31e361a4af39b4ac7e323649f0dd73a426e48628f54e2d02bfbba6645b3",
-      "last_used_at": "2026-11-17T01:29:27.277506+00:00",
+      "token": "5abc83bb4ca59952090190f6a11eee1bd322dac9cd5085474bccf07f129e6115762d17580b12dce43ba038496bb4c070f5941ae77bd1ea1b6cc6c204803d5827",
+      "jwt_key": "2871eb374f46b7c1d40803c975ec829fcd51c13296497f7a9e4b4d73970de2729a144a954513b8ec32ab2d236a3e3480aec2e073f56108297aad3c61c97d427d",
+      "last_used_at": "2026-12-03T04:51:32.637241+00:00",
       "last_used_ip": null,
-      "expire_at": 1802654967.277506,
+      "expire_at": 1804049492.637241,
       "credential_id": null,
-      "version": "2026.12.0.dev0"
+      "version": "2026.12.0"
      }
     ]
    },
    "is_admin": {
-    "ad967037cffe472e83a9c69032afc830": false,
-    "0a52d22ca83c4dbfb8a535562fb184ce": true
+    "dca7f8f896b94f66a971cbcfaaf6633f": false,
+    "ffb4555b4c244cfab30302744c153425": true
    }
   },
   "no_groups": {

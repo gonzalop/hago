@@ -3,6 +3,7 @@
   "name": "fresh_no_yaml",
   "conf": {
    "server_port": 8123,
+   "ssl_peer_certificate_remote": false,
    "cors_allowed_origins": [
     "https://cast.home-assistant.io"
    ],
@@ -23,11 +24,12 @@
   ],
   "stored": {
    "version": 3,
-   "minor_version": 1,
+   "minor_version": 2,
    "key": "http",
    "data": {
     "stable": {
      "server_port": 8123,
+     "ssl_peer_certificate_remote": false,
      "cors_allowed_origins": [
       "https://cast.home-assistant.io"
      ],
@@ -71,6 +73,7 @@
    "login_attempts_threshold": -1,
    "ip_ban_enabled": true,
    "use_x_frame_options": true,
+   "ssl_peer_certificate_remote": false,
    "created_at": "2026-11-17T12:00:00+00:00",
    "error": null,
    "error_message": null
@@ -92,11 +95,12 @@
   ],
   "stored": {
    "version": 3,
-   "minor_version": 1,
+   "minor_version": 2,
    "key": "http",
    "data": {
     "stable": {
      "server_port": 8123,
+     "ssl_peer_certificate_remote": false,
      "cors_allowed_origins": [
       "https://cast.home-assistant.io"
      ],
@@ -122,6 +126,7 @@
      "login_attempts_threshold": -1,
      "ip_ban_enabled": true,
      "use_x_frame_options": true,
+     "ssl_peer_certificate_remote": false,
      "created_at": "2026-11-17T12:00:00+00:00",
      "error": null,
      "error_message": null
@@ -135,6 +140,7 @@
   "yaml": {},
   "conf": {
    "server_port": 8123,
+   "ssl_peer_certificate_remote": false,
    "cors_allowed_origins": [
     "https://cast.home-assistant.io"
    ],
@@ -163,11 +169,12 @@
   ],
   "stored": {
    "version": 3,
-   "minor_version": 1,
+   "minor_version": 2,
    "key": "http",
    "data": {
     "stable": {
      "server_port": 8123,
+     "ssl_peer_certificate_remote": false,
      "cors_allowed_origins": [
       "https://cast.home-assistant.io"
      ],
@@ -203,6 +210,7 @@
    "login_attempts_threshold": -1,
    "ip_ban_enabled": true,
    "use_x_frame_options": true,
+   "ssl_peer_certificate_remote": false,
    "created_at": "2026-11-17T12:00:00+00:00",
    "error": null,
    "error_message": null
@@ -224,11 +232,12 @@
   ],
   "stored": {
    "version": 3,
-   "minor_version": 1,
+   "minor_version": 2,
    "key": "http",
    "data": {
     "stable": {
      "server_port": 8123,
+     "ssl_peer_certificate_remote": false,
      "cors_allowed_origins": [
       "https://cast.home-assistant.io"
      ],
@@ -251,6 +260,7 @@
      "login_attempts_threshold": -1,
      "ip_ban_enabled": true,
      "use_x_frame_options": true,
+     "ssl_peer_certificate_remote": false,
      "created_at": "2026-11-17T12:00:00+00:00",
      "error": null,
      "error_message": null
@@ -294,7 +304,8 @@
    "use_x_frame_options": true,
    "created_at": "2026-01-01T00:00:00+00:00",
    "error": null,
-   "error_message": null
+   "error_message": null,
+   "ssl_peer_certificate_remote": false
   },
   "issues": [],
   "logs": [
@@ -305,7 +316,7 @@
   ],
   "stored": {
    "version": 3,
-   "minor_version": 1,
+   "minor_version": 2,
    "key": "http",
    "data": {
     "stable": {
@@ -319,7 +330,8 @@
      "use_x_frame_options": true,
      "created_at": "2026-01-01T00:00:00+00:00",
      "error": null,
-     "error_message": null
+     "error_message": null,
+     "ssl_peer_certificate_remote": false
     },
     "pending": null,
     "yaml_migration_done": true
@@ -364,7 +376,8 @@
    "use_x_frame_options": true,
    "created_at": "2026-01-01T00:00:00+00:00",
    "error": null,
-   "error_message": null
+   "error_message": null,
+   "ssl_peer_certificate_remote": false
   },
   "issues": [
    {
@@ -383,7 +396,7 @@
   ],
   "stored": {
    "version": 3,
-   "minor_version": 1,
+   "minor_version": 2,
    "key": "http",
    "data": {
     "stable": {
@@ -397,7 +410,8 @@
      "use_x_frame_options": true,
      "created_at": "2026-01-01T00:00:00+00:00",
      "error": null,
-     "error_message": null
+     "error_message": null,
+     "ssl_peer_certificate_remote": false
     },
     "pending": null,
     "yaml_migration_done": true
@@ -442,7 +456,8 @@
    "use_x_frame_options": true,
    "created_at": "2026-01-01T00:00:00+00:00",
    "error": null,
-   "error_message": null
+   "error_message": null,
+   "ssl_peer_certificate_remote": false
   },
   "issues": [
    {
@@ -461,7 +476,7 @@
   ],
   "stored": {
    "version": 3,
-   "minor_version": 1,
+   "minor_version": 2,
    "key": "http",
    "data": {
     "stable": {
@@ -475,7 +490,8 @@
      "use_x_frame_options": true,
      "created_at": "2026-01-01T00:00:00+00:00",
      "error": null,
-     "error_message": null
+     "error_message": null,
+     "ssl_peer_certificate_remote": false
     },
     "pending": null,
     "yaml_migration_done": true
@@ -522,7 +538,8 @@
    "use_x_frame_options": true,
    "created_at": "2026-01-01T00:00:00+00:00",
    "error": null,
-   "error_message": null
+   "error_message": null,
+   "ssl_peer_certificate_remote": false
   },
   "issues": [],
   "logs": [
@@ -533,7 +550,7 @@
   ],
   "stored": {
    "version": 3,
-   "minor_version": 1,
+   "minor_version": 2,
    "key": "http",
    "data": {
     "stable": {
@@ -547,7 +564,8 @@
      "use_x_frame_options": true,
      "created_at": "2026-01-01T00:00:00+00:00",
      "error": null,
-     "error_message": null
+     "error_message": null,
+     "ssl_peer_certificate_remote": false
     },
     "pending": null,
     "yaml_migration_done": true
@@ -601,6 +619,7 @@
    "ip_ban_enabled": true,
    "ssl_profile": "intermediate_v6",
    "use_x_frame_options": true,
+   "ssl_peer_certificate_remote": false,
    "created_at": "2026-01-01T00:00:00+00:00",
    "error": null,
    "error_message": null
@@ -622,7 +641,7 @@
   ],
   "stored": {
    "version": 3,
-   "minor_version": 1,
+   "minor_version": 2,
    "key": "http",
    "data": {
     "stable": {
@@ -638,6 +657,7 @@
      "ip_ban_enabled": true,
      "ssl_profile": "intermediate_v6",
      "use_x_frame_options": true,
+     "ssl_peer_certificate_remote": false,
      "created_at": "2026-01-01T00:00:00+00:00",
      "error": null,
      "error_message": null
@@ -656,6 +676,7 @@
   },
   "conf": {
    "server_port": 8123,
+   "ssl_peer_certificate_remote": false,
    "cors_allowed_origins": [
     "https://cast.home-assistant.io"
    ],

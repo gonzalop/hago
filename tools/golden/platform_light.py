@@ -47,9 +47,9 @@ def _load_profile_data(self):
     return _orig_load(self)
 
 
-async def _run_scenario(domain, cls, desc_cls, scenario, config):
+async def _run_scenario(domain, cls, desc_cls, scenario, config, bind=False):
     _CSV["text"] = scenario["entities"][0].get("properties", {}).get("profiles_csv")
-    return await _orig_run_scenario(domain, cls, desc_cls, scenario, config)
+    return await _orig_run_scenario(domain, cls, desc_cls, scenario, config, bind)
 
 
 light.Profiles._load_profile_data = _load_profile_data

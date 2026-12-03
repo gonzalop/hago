@@ -9,4 +9,4 @@ const HAVersion = "2026.12.0"
 // PinnedVersion is the exact core version in compat/HA_VERSION (including any
 // .dev0 suffix while tracking a pre-release commit). Golden tests use it to
 // match artifacts produced by the pinned checkout.
-const PinnedVersion = "2026.12.0.dev0"
+const PinnedVersion = "2026.12.0"

@@ -857,6 +857,7 @@ run_scripting_helpers() {
 
 run_homekit_controller() {
 	local out="$REPO/testdata/golden/homekit_controller"
+	common_env
 	mkdir -p "$out"
 	echo ">> recording homekit_controller_cases" >&2
 	(cd "$HA_CORE" && "$VENV/bin/python" "$HERE/homekit_controller_cases.py" "$out/platforms.json") \

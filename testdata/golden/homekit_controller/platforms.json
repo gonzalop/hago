@@ -1362,10 +1362,14 @@
     },
     "aa:bb:cc:dd:ee:01_8_10": {
       "attributes": {
+        "closed_tilt_positions": [
+          0
+        ],
         "current_position": 40,
         "current_tilt_position": 50,
         "friendly_name": "Living Blinds",
         "is_closed": false,
+        "open_tilt_position": 100,
         "supported_features": 191
       },
       "entity_id": "cover.living_blinds",

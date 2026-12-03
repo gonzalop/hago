@@ -3,11 +3,11 @@
  "seed_users": [
   {
    "username": "spare",
-   "password": "JDJiJDA0JFFPM3RtNXp3cnh0cWVNUzhIQVJTYnVDbThQY3RLd3M3Q3RqMW9mWGZoYms0UmRhdk5DWFRL"
+   "password": "JDJiJDA0JE9yRkdMNlQzbFFtbUxSM3JIaVgubS5IVjBTd2ZOVlFGbmkySDg4STNSNzk2cUdDazlmRVB1"
   },
   {
    "username": "spare2",
-   "password": "JDJiJDA0JFFPM3RtNXp3cnh0cWVNUzhIQVJTYnVDbThQY3RLd3M3Q3RqMW9mWGZoYms0UmRhdk5DWFRL"
+   "password": "JDJiJDA0JE9yRkdMNlQzbFFtbUxSM3JIaVgubS5IVjBTd2ZOVlFGbmkySDg4STNSNzk2cUdDazlmRVB1"
   }
  ],
  "steps": [
@@ -871,7 +871,7 @@
     "Content-Type": "application/json",
     "Cache-Control": "no-store",
     "Pragma": "no-cache",
-    "body": "{\"access_token\":\"{a1}\",\"token_type\":\"Bearer\",\"expires_in\":1800}"
+    "body": "{\"access_token\":\"{a2}\",\"token_type\":\"Bearer\",\"expires_in\":1800}"
    }
   },
   {

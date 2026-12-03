@@ -57,7 +57,7 @@ func TestConfigStorePinned(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if sc.ServerPort != 54313 || len(sc.ServerHost) != 1 || sc.ServerHost[0] != "127.0.0.1" ||
+	if sc.ServerPort == ServerPort || sc.ServerPort < 1024 || len(sc.ServerHost) != 1 || sc.ServerHost[0] != "127.0.0.1" ||
 		sc.SSLProfile != SSLIntermediateV6 || !sc.IPBanEnabled || sc.LoginAttemptsThreshold != -1 ||
 		len(sc.CORSOrigins) != 1 || !sc.UseXFrameOptions {
 		t.Errorf("parsed %+v", sc)

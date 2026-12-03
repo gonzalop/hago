@@ -138,6 +138,8 @@ func generateSchema(domain string, config bool) *form.Schema {
 			f(opt("position"), tpl),
 			f(opt("set_cover_position"), action))
 	case light.Domain:
+		// shortcut: HA's options flow also shows a read-only deprecated
+		// temperature field for existing helpers and checks _REQUIRED_OPTIONS.
 		fields = append(fields,
 			f(opt("state"), tpl),
 			f(req("turn_on"), action),
@@ -146,7 +148,7 @@ func generateSchema(domain string, config bool) *form.Schema {
 			f(opt("set_level"), action),
 			f(opt("hs"), tpl),
 			f(opt("set_hs"), action),
-			f(opt("temperature"), tpl),
+			f(opt("temperature_kelvin"), tpl),
 			f(opt("set_temperature"), action))
 	case number.Domain:
 		box := func() form.Value { return sel("number", "mode", "box") }

@@ -105,9 +105,9 @@ CREATE TABLE events (
 
 CREATE INDEX ix_events_data_id ON events (data_id);
 
-CREATE INDEX ix_events_event_type_id_time_fired_ts ON events (event_type_id, time_fired_ts);
-
 CREATE INDEX ix_events_time_fired_ts ON events (time_fired_ts);
+
+CREATE INDEX ix_events_event_type_id_time_fired_ts ON events (event_type_id, time_fired_ts);
 
 CREATE INDEX ix_events_context_id_bin ON events (context_id_bin);
 
@@ -138,13 +138,13 @@ CREATE TABLE states (
 	FOREIGN KEY(metadata_id) REFERENCES states_meta (metadata_id)
 );
 
-CREATE INDEX ix_states_last_updated_ts ON states (last_updated_ts);
+CREATE INDEX ix_states_metadata_id_last_updated_ts ON states (metadata_id, last_updated_ts);
 
 CREATE INDEX ix_states_old_state_id ON states (old_state_id);
 
-CREATE INDEX ix_states_metadata_id_last_updated_ts ON states (metadata_id, last_updated_ts);
-
 CREATE INDEX ix_states_context_id_bin ON states (context_id_bin);
+
+CREATE INDEX ix_states_last_updated_ts ON states (last_updated_ts);
 
 CREATE INDEX ix_states_attributes_id ON states (attributes_id);
 
@@ -167,9 +167,9 @@ CREATE TABLE statistics (
 	FOREIGN KEY(metadata_id) REFERENCES statistics_meta (id) ON DELETE CASCADE
 );
 
-CREATE UNIQUE INDEX ix_statistics_statistic_id_start_ts ON statistics (metadata_id, start_ts);
-
 CREATE INDEX ix_statistics_start_ts ON statistics (start_ts);
+
+CREATE UNIQUE INDEX ix_statistics_statistic_id_start_ts ON statistics (metadata_id, start_ts);
 
 CREATE TABLE statistics_short_term (
 	id INTEGER NOT NULL, 

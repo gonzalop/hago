@@ -5689,6 +5689,10 @@
      "cover.blind": {
       "state": "open",
       "attributes": {
+       "open_tilt_position": 100,
+       "closed_tilt_positions": [
+        0
+       ],
        "is_closed": false,
        "current_position": 7.0,
        "current_tilt_position": 20.0,
@@ -5732,6 +5736,10 @@
      "cover.blind": {
       "state": "open",
       "attributes": {
+       "open_tilt_position": 100,
+       "closed_tilt_positions": [
+        0
+       ],
        "is_closed": false,
        "current_position": 7.0,
        "current_tilt_position": 20.0,
@@ -5776,6 +5784,10 @@
      "cover.blind": {
       "state": "open",
       "attributes": {
+       "open_tilt_position": 100,
+       "closed_tilt_positions": [
+        0
+       ],
        "is_closed": false,
        "current_position": 7.0,
        "current_tilt_position": 20.0,
@@ -5820,6 +5832,10 @@
      "cover.blind": {
       "state": "open",
       "attributes": {
+       "open_tilt_position": 100,
+       "closed_tilt_positions": [
+        0
+       ],
        "is_closed": false,
        "current_position": 7.0,
        "current_tilt_position": 20.0,
@@ -5866,6 +5882,10 @@
      "cover.blind": {
       "state": "open",
       "attributes": {
+       "open_tilt_position": 100,
+       "closed_tilt_positions": [
+        0
+       ],
        "is_closed": false,
        "current_position": 7.0,
        "current_tilt_position": 20.0,
@@ -5909,6 +5929,10 @@
      "cover.blind": {
       "state": "open",
       "attributes": {
+       "open_tilt_position": 100,
+       "closed_tilt_positions": [
+        0
+       ],
        "is_closed": false,
        "current_position": 7.0,
        "current_tilt_position": 20.0,
@@ -5953,6 +5977,10 @@
      "cover.blind": {
       "state": "open",
       "attributes": {
+       "open_tilt_position": 100,
+       "closed_tilt_positions": [
+        0
+       ],
        "is_closed": false,
        "current_position": 40.0,
        "current_tilt_position": 20.0,
@@ -5997,6 +6025,10 @@
      "cover.blind": {
       "state": "open",
       "attributes": {
+       "open_tilt_position": 100,
+       "closed_tilt_positions": [
+        0
+       ],
        "is_closed": false,
        "current_position": 40.0,
        "current_tilt_position": 0.0,
@@ -6044,6 +6076,10 @@
      "cover.blind": {
       "state": "unknown",
       "attributes": {
+       "open_tilt_position": 100,
+       "closed_tilt_positions": [
+        0
+       ],
        "is_closed": null,
        "current_tilt_position": 0.0,
        "friendly_name": "Blind",
@@ -6086,6 +6122,10 @@
      "cover.blind": {
       "state": "closed",
       "attributes": {
+       "open_tilt_position": 100,
+       "closed_tilt_positions": [
+        0
+       ],
        "is_closed": true,
        "current_position": 0.0,
        "current_tilt_position": 0.0,
@@ -6130,6 +6170,10 @@
      "cover.blind": {
       "state": "closed",
       "attributes": {
+       "open_tilt_position": 100,
+       "closed_tilt_positions": [
+        0
+       ],
        "is_closed": true,
        "current_position": 0.0,
        "current_tilt_position": 0.0,
@@ -6176,6 +6220,10 @@
      "cover.blind": {
       "state": "closed",
       "attributes": {
+       "open_tilt_position": 100,
+       "closed_tilt_positions": [
+        0
+       ],
        "is_closed": true,
        "current_position": 0.0,
        "friendly_name": "Blind",
@@ -6222,6 +6270,10 @@
      "cover.blind": {
       "state": "closed",
       "attributes": {
+       "open_tilt_position": 100,
+       "closed_tilt_positions": [
+        0
+       ],
        "is_closed": true,
        "current_position": 0.0,
        "friendly_name": "Blind",
@@ -6284,6 +6336,10 @@
      "cover.opt": {
       "state": "unknown",
       "attributes": {
+       "open_tilt_position": 100,
+       "closed_tilt_positions": [
+        0
+       ],
        "is_closed": null,
        "assumed_state": true,
        "friendly_name": "Opt",
@@ -6314,6 +6370,10 @@
      "cover.tilt_opt": {
       "state": "closed",
       "attributes": {
+       "open_tilt_position": 100,
+       "closed_tilt_positions": [
+        0
+       ],
        "is_closed": true,
        "current_position": 0,
        "current_tilt_position": 10.0,
@@ -6338,6 +6398,10 @@
      "cover.opt": {
       "state": "open",
       "attributes": {
+       "open_tilt_position": 100,
+       "closed_tilt_positions": [
+        0
+       ],
        "is_closed": false,
        "current_position": 100,
        "assumed_state": true,
@@ -6369,6 +6433,10 @@
      "cover.tilt_opt": {
       "state": "closed",
       "attributes": {
+       "open_tilt_position": 100,
+       "closed_tilt_positions": [
+        0
+       ],
        "is_closed": true,
        "current_position": 0,
        "current_tilt_position": 10.0,
@@ -6394,6 +6462,10 @@
      "cover.opt": {
       "state": "open",
       "attributes": {
+       "open_tilt_position": 100,
+       "closed_tilt_positions": [
+        0
+       ],
        "is_closed": false,
        "current_position": 42,
        "assumed_state": true,
@@ -6425,6 +6497,10 @@
      "cover.tilt_opt": {
       "state": "closed",
       "attributes": {
+       "open_tilt_position": 100,
+       "closed_tilt_positions": [
+        0
+       ],
        "is_closed": true,
        "current_position": 0,
        "current_tilt_position": 10.0,
@@ -6449,6 +6525,10 @@
      "cover.opt": {
       "state": "closed",
       "attributes": {
+       "open_tilt_position": 100,
+       "closed_tilt_positions": [
+        0
+       ],
        "is_closed": true,
        "current_position": 0,
        "assumed_state": true,
@@ -6480,6 +6560,10 @@
      "cover.tilt_opt": {
       "state": "closed",
       "attributes": {
+       "open_tilt_position": 100,
+       "closed_tilt_positions": [
+        0
+       ],
        "is_closed": true,
        "current_position": 0,
        "current_tilt_position": 10.0,
@@ -6504,6 +6588,10 @@
      "cover.opt": {
       "state": "open",
       "attributes": {
+       "open_tilt_position": 100,
+       "closed_tilt_positions": [
+        0
+       ],
        "is_closed": false,
        "current_position": 100,
        "assumed_state": true,
@@ -6535,6 +6623,10 @@
      "cover.tilt_opt": {
       "state": "closed",
       "attributes": {
+       "open_tilt_position": 100,
+       "closed_tilt_positions": [
+        0
+       ],
        "is_closed": true,
        "current_position": 0,
        "current_tilt_position": 10.0,
@@ -6560,6 +6652,10 @@
      "cover.opt": {
       "state": "open",
       "attributes": {
+       "open_tilt_position": 100,
+       "closed_tilt_positions": [
+        0
+       ],
        "is_closed": false,
        "current_position": 100,
        "current_tilt_position": 30,
@@ -6592,6 +6688,10 @@
      "cover.tilt_opt": {
       "state": "closed",
       "attributes": {
+       "open_tilt_position": 100,
+       "closed_tilt_positions": [
+        0
+       ],
        "is_closed": true,
        "current_position": 0,
        "current_tilt_position": 10.0,
@@ -6616,6 +6716,10 @@
      "cover.opt": {
       "state": "open",
       "attributes": {
+       "open_tilt_position": 100,
+       "closed_tilt_positions": [
+        0
+       ],
        "is_closed": false,
        "current_position": 100,
        "current_tilt_position": 0,
@@ -6648,6 +6752,10 @@
      "cover.tilt_opt": {
       "state": "closed",
       "attributes": {
+       "open_tilt_position": 100,
+       "closed_tilt_positions": [
+        0
+       ],
        "is_closed": true,
        "current_position": 0,
        "current_tilt_position": 10.0,
@@ -6672,6 +6780,10 @@
      "cover.opt": {
       "state": "open",
       "attributes": {
+       "open_tilt_position": 100,
+       "closed_tilt_positions": [
+        0
+       ],
        "is_closed": false,
        "current_position": 100,
        "current_tilt_position": 100,
@@ -6704,6 +6816,10 @@
      "cover.tilt_opt": {
       "state": "closed",
       "attributes": {
+       "open_tilt_position": 100,
+       "closed_tilt_positions": [
+        0
+       ],
        "is_closed": true,
        "current_position": 0,
        "current_tilt_position": 10.0,
@@ -6728,6 +6844,10 @@
      "cover.opt": {
       "state": "open",
       "attributes": {
+       "open_tilt_position": 100,
+       "closed_tilt_positions": [
+        0
+       ],
        "is_closed": false,
        "current_position": 100,
        "current_tilt_position": 100,
@@ -6761,6 +6881,10 @@
      "cover.tilt_opt": {
       "state": "closed",
       "attributes": {
+       "open_tilt_position": 100,
+       "closed_tilt_positions": [
+        0
+       ],
        "is_closed": true,
        "current_position": 0,
        "current_tilt_position": 10.0,
@@ -6786,6 +6910,10 @@
      "cover.opt": {
       "state": "open",
       "attributes": {
+       "open_tilt_position": 100,
+       "closed_tilt_positions": [
+        0
+       ],
        "is_closed": false,
        "current_position": 100,
        "current_tilt_position": 100,
@@ -6819,6 +6947,10 @@
      "cover.tilt_opt": {
       "state": "closed",
       "attributes": {
+       "open_tilt_position": 100,
+       "closed_tilt_positions": [
+        0
+       ],
        "is_closed": true,
        "current_position": 0,
        "current_tilt_position": 10.0,
@@ -6844,6 +6976,10 @@
      "cover.opt": {
       "state": "open",
       "attributes": {
+       "open_tilt_position": 100,
+       "closed_tilt_positions": [
+        0
+       ],
        "is_closed": false,
        "current_position": 100,
        "current_tilt_position": 100,
@@ -6877,6 +7013,10 @@
      "cover.tilt_opt": {
       "state": "closed",
       "attributes": {
+       "open_tilt_position": 100,
+       "closed_tilt_positions": [
+        0
+       ],
        "is_closed": true,
        "current_position": 0,
        "current_tilt_position": 10.0,
@@ -6901,6 +7041,10 @@
      "cover.opt": {
       "state": "open",
       "attributes": {
+       "open_tilt_position": 100,
+       "closed_tilt_positions": [
+        0
+       ],
        "is_closed": false,
        "current_position": 100,
        "current_tilt_position": 100,
@@ -6934,6 +7078,10 @@
      "cover.tilt_opt": {
       "state": "closed",
       "attributes": {
+       "open_tilt_position": 100,
+       "closed_tilt_positions": [
+        0
+       ],
        "is_closed": true,
        "current_position": 0,
        "current_tilt_position": 100,
@@ -6958,6 +7106,10 @@
      "cover.opt": {
       "state": "open",
       "attributes": {
+       "open_tilt_position": 100,
+       "closed_tilt_positions": [
+        0
+       ],
        "is_closed": false,
        "current_position": 100,
        "current_tilt_position": 100,
@@ -6991,6 +7143,10 @@
      "cover.tilt_opt": {
       "state": "closed",
       "attributes": {
+       "open_tilt_position": 100,
+       "closed_tilt_positions": [
+        0
+       ],
        "is_closed": true,
        "current_position": 0,
        "current_tilt_position": 0,
@@ -7017,6 +7173,10 @@
      "cover.opt": {
       "state": "open",
       "attributes": {
+       "open_tilt_position": 100,
+       "closed_tilt_positions": [
+        0
+       ],
        "is_closed": false,
        "current_position": 100,
        "current_tilt_position": 100,
@@ -7050,6 +7210,10 @@
      "cover.tilt_opt": {
       "state": "closed",
       "attributes": {
+       "open_tilt_position": 100,
+       "closed_tilt_positions": [
+        0
+       ],
        "is_closed": true,
        "current_position": 0,
        "current_tilt_position": 0,
@@ -7076,6 +7240,10 @@
      "cover.opt": {
       "state": "open",
       "attributes": {
+       "open_tilt_position": 100,
+       "closed_tilt_positions": [
+        0
+       ],
        "is_closed": false,
        "current_position": 100,
        "current_tilt_position": 100,
@@ -7109,6 +7277,10 @@
      "cover.tilt_opt": {
       "state": "closed",
       "attributes": {
+       "open_tilt_position": 100,
+       "closed_tilt_positions": [
+        0
+       ],
        "is_closed": true,
        "current_position": 0,
        "current_tilt_position": 0,
@@ -7202,6 +7374,10 @@
      "cover.opt_cover": {
       "state": "opening",
       "attributes": {
+       "open_tilt_position": 100,
+       "closed_tilt_positions": [
+        0
+       ],
        "is_closed": false,
        "current_position": 30,
        "current_tilt_position": 20,
@@ -7245,6 +7421,10 @@
      "cover.opt_cover": {
       "state": "opening",
       "attributes": {
+       "open_tilt_position": 100,
+       "closed_tilt_positions": [
+        0
+       ],
        "is_closed": true,
        "current_position": 0,
        "current_tilt_position": 20,
@@ -7316,6 +7496,10 @@
     "cover.opt_cover": {
      "state": "opening",
      "attributes": {
+      "open_tilt_position": 100,
+      "closed_tilt_positions": [
+       0
+      ],
       "is_closed": false,
       "current_position": 30,
       "current_tilt_position": 20,
@@ -7371,6 +7555,10 @@
      "cover.cv": {
       "state": "unknown",
       "attributes": {
+       "open_tilt_position": 100,
+       "closed_tilt_positions": [
+        0
+       ],
        "is_closed": null,
        "assumed_state": true,
        "friendly_name": "Cv",
@@ -7467,6 +7655,10 @@
      "cover.cv": {
       "state": "unknown",
       "attributes": {
+       "open_tilt_position": 100,
+       "closed_tilt_positions": [
+        0
+       ],
        "is_closed": null,
        "assumed_state": true,
        "friendly_name": "Cv",
@@ -7563,6 +7755,10 @@
      "cover.cv": {
       "state": "unknown",
       "attributes": {
+       "open_tilt_position": 100,
+       "closed_tilt_positions": [
+        0
+       ],
        "is_closed": null,
        "assumed_state": true,
        "friendly_name": "Cv",
@@ -7660,6 +7856,10 @@
      "cover.cv": {
       "state": "unknown",
       "attributes": {
+       "open_tilt_position": 100,
+       "closed_tilt_positions": [
+        0
+       ],
        "is_closed": null,
        "assumed_state": true,
        "friendly_name": "Cv",
@@ -7757,6 +7957,10 @@
      "cover.cv": {
       "state": "unknown",
       "attributes": {
+       "open_tilt_position": 100,
+       "closed_tilt_positions": [
+        0
+       ],
        "is_closed": null,
        "assumed_state": true,
        "friendly_name": "Cv",
@@ -7857,6 +8061,10 @@
      "cover.cv": {
       "state": "unknown",
       "attributes": {
+       "open_tilt_position": 100,
+       "closed_tilt_positions": [
+        0
+       ],
        "is_closed": null,
        "assumed_state": true,
        "friendly_name": "Cv",
@@ -7963,6 +8171,10 @@
      "cover.cv": {
       "state": "unknown",
       "attributes": {
+       "open_tilt_position": 100,
+       "closed_tilt_positions": [
+        0
+       ],
        "is_closed": null,
        "assumed_state": true,
        "friendly_name": "Cv",
@@ -8060,6 +8272,10 @@
      "cover.cv": {
       "state": "open",
       "attributes": {
+       "open_tilt_position": 100,
+       "closed_tilt_positions": [
+        0
+       ],
        "is_closed": false,
        "current_position": 40,
        "assumed_state": true,
@@ -8157,6 +8373,10 @@
      "cover.cv": {
       "state": "open",
       "attributes": {
+       "open_tilt_position": 100,
+       "closed_tilt_positions": [
+        0
+       ],
        "is_closed": false,
        "current_position": 100,
        "assumed_state": true,
@@ -8254,6 +8474,10 @@
      "cover.cv": {
       "state": "closed",
       "attributes": {
+       "open_tilt_position": 100,
+       "closed_tilt_positions": [
+        0
+       ],
        "is_closed": true,
        "current_position": 0,
        "assumed_state": true,
@@ -8351,6 +8575,10 @@
      "cover.cv": {
       "state": "closed",
       "attributes": {
+       "open_tilt_position": 100,
+       "closed_tilt_positions": [
+        0
+       ],
        "is_closed": true,
        "current_position": 0,
        "assumed_state": true,
@@ -8449,6 +8677,10 @@
      "cover.cv": {
       "state": "closed",
       "attributes": {
+       "open_tilt_position": 100,
+       "closed_tilt_positions": [
+        0
+       ],
        "is_closed": true,
        "current_position": 0,
        "current_tilt_position": 100,
@@ -8547,6 +8779,10 @@
      "cover.cv": {
       "state": "closed",
       "attributes": {
+       "open_tilt_position": 100,
+       "closed_tilt_positions": [
+        0
+       ],
        "is_closed": true,
        "current_position": 0,
        "current_tilt_position": 100,
@@ -8646,6 +8882,10 @@
      "cover.cv": {
       "state": "closed",
       "attributes": {
+       "open_tilt_position": 100,
+       "closed_tilt_positions": [
+        0
+       ],
        "is_closed": true,
        "current_position": 0,
        "current_tilt_position": 100,
@@ -9521,6 +9761,10 @@
      "cover.tr_cover": {
       "state": "unknown",
       "attributes": {
+       "open_tilt_position": 100,
+       "closed_tilt_positions": [
+        0
+       ],
        "is_closed": null,
        "friendly_name": "Tr Cover",
        "supported_features": 247
@@ -9582,6 +9826,10 @@
      "cover.tr_cover": {
       "state": "unknown",
       "attributes": {
+       "open_tilt_position": 100,
+       "closed_tilt_positions": [
+        0
+       ],
        "is_closed": null,
        "friendly_name": "Tr Cover",
        "supported_features": 247
@@ -9647,6 +9895,10 @@
      "cover.tr_cover": {
       "state": "opening",
       "attributes": {
+       "open_tilt_position": 100,
+       "closed_tilt_positions": [
+        0
+       ],
        "is_closed": false,
        "current_position": 50.0,
        "current_tilt_position": 25.0,
@@ -9716,6 +9968,10 @@
      "cover.tr_cover": {
       "state": "opening",
       "attributes": {
+       "open_tilt_position": 100,
+       "closed_tilt_positions": [
+        0
+       ],
        "is_closed": false,
        "current_position": 50.0,
        "current_tilt_position": 25.0,
@@ -9786,6 +10042,10 @@
      "cover.tr_cover": {
       "state": "opening",
       "attributes": {
+       "open_tilt_position": 100,
+       "closed_tilt_positions": [
+        0
+       ],
        "is_closed": false,
        "current_position": 50.0,
        "current_tilt_position": 25.0,
@@ -9856,6 +10116,10 @@
      "cover.tr_cover": {
       "state": "opening",
       "attributes": {
+       "open_tilt_position": 100,
+       "closed_tilt_positions": [
+        0
+       ],
        "is_closed": false,
        "current_position": 50.0,
        "current_tilt_position": 25.0,

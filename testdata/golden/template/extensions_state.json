@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "ha_version": "2026.12.0.dev0",
+ "ha_version": "2026.12.0",
  "source": "tests/helpers/template/extensions/test_state.py",
  "fixtures": {
   "f1": {
@@ -680,6 +680,118 @@
    },
    "states": [
     {
+     "entity_id": "sensor.test",
+     "state": "first",
+     "attributes": {
+      "mode": "eco"
+     },
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000001",
+      "parent_id": null,
+      "user_id": null
+     }
+    }
+   ],
+   "registries": {}
+  },
+  "f13": {
+   "now": "2026-06-15T12:34:56.789012+00:00",
+   "time_frozen": true,
+   "default_time_zone": "US/Pacific",
+   "hass": true,
+   "config": {
+    "time_zone": "US/Pacific",
+    "latitude": {
+     "$t": "float",
+     "v": 32.87336
+    },
+    "longitude": {
+     "$t": "float",
+     "v": -117.22743
+    },
+    "elevation": 0,
+    "radius": 100,
+    "location_name": "test home",
+    "language": "en",
+    "country": null,
+    "currency": "EUR",
+    "internal_url": null,
+    "external_url": null,
+    "legacy_templates": false,
+    "unit_system_name": "metric",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "components": []
+   },
+   "states": [
+    {
+     "entity_id": "sensor.test",
+     "state": "second",
+     "attributes": {
+      "mode": "boost"
+     },
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000002",
+      "parent_id": null,
+      "user_id": null
+     }
+    }
+   ],
+   "registries": {}
+  },
+  "f14": {
+   "now": "2026-06-15T12:34:56.789012+00:00",
+   "time_frozen": true,
+   "default_time_zone": "US/Pacific",
+   "hass": true,
+   "config": {
+    "time_zone": "US/Pacific",
+    "latitude": {
+     "$t": "float",
+     "v": 32.87336
+    },
+    "longitude": {
+     "$t": "float",
+     "v": -117.22743
+    },
+    "elevation": 0,
+    "radius": 100,
+    "location_name": "test home",
+    "language": "en",
+    "country": null,
+    "currency": "EUR",
+    "internal_url": null,
+    "external_url": null,
+    "legacy_templates": false,
+    "unit_system_name": "metric",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "components": []
+   },
+   "states": [
+    {
      "entity_id": "climate.living_room",
      "state": "heat",
      "attributes": {
@@ -715,7 +827,7 @@
    ],
    "registries": {}
   },
-  "f13": {
+  "f15": {
    "now": "2026-06-15T12:34:56.789012+00:00",
    "time_frozen": true,
    "default_time_zone": "US/Pacific",
@@ -854,7 +966,7 @@
     ]
    }
   },
-  "f14": {
+  "f16": {
    "now": "2026-06-15T12:34:56.789012+00:00",
    "time_frozen": true,
    "default_time_zone": "US/Pacific",
@@ -921,7 +1033,7 @@
    ],
    "registries": {}
   },
-  "f15": {
+  "f17": {
    "now": "2026-06-15T12:34:56.789012+00:00",
    "time_frozen": true,
    "default_time_zone": "US/Pacific",
@@ -984,7 +1096,7 @@
    ],
    "registries": {}
   },
-  "f16": {
+  "f18": {
    "now": "2026-06-15T12:34:56.789012+00:00",
    "time_frozen": true,
    "default_time_zone": "US/Pacific",
@@ -1069,7 +1181,7 @@
    ],
    "registries": {}
   },
-  "f17": {
+  "f19": {
    "now": "2026-06-15T12:34:56.789012+00:00",
    "time_frozen": true,
    "default_time_zone": "US/Pacific",
@@ -1109,7 +1221,7 @@
    "states": [],
    "registries": {}
   },
-  "f18": {
+  "f20": {
    "now": "2026-06-15T12:34:56.789012+00:00",
    "time_frozen": true,
    "default_time_zone": "US/Pacific",
@@ -1172,7 +1284,7 @@
    ],
    "registries": {}
   },
-  "f19": {
+  "f21": {
    "now": "2026-06-15T12:34:56.789012+00:00",
    "time_frozen": true,
    "default_time_zone": "US/Pacific",
@@ -1228,7 +1340,7 @@
    ],
    "registries": {}
   },
-  "f20": {
+  "f22": {
    "now": "2026-06-15T12:34:56.789012+00:00",
    "time_frozen": true,
    "default_time_zone": "US/Pacific",
@@ -1291,7 +1403,7 @@
    ],
    "registries": {}
   },
-  "f21": {
+  "f23": {
    "now": "2026-06-15T12:34:56.789012+00:00",
    "time_frozen": true,
    "default_time_zone": "US/Pacific",
@@ -1354,7 +1466,7 @@
    ],
    "registries": {}
   },
-  "f22": {
+  "f24": {
    "now": "2026-06-15T12:34:56.789012+00:00",
    "time_frozen": true,
    "default_time_zone": "US/Pacific",
@@ -1439,7 +1551,7 @@
    ],
    "registries": {}
   },
-  "f23": {
+  "f25": {
    "now": "2026-06-15T12:34:56.789012+00:00",
    "time_frozen": true,
    "default_time_zone": "US/Pacific",
@@ -1524,7 +1636,7 @@
    ],
    "registries": {}
   },
-  "f24": {
+  "f26": {
    "now": "2026-06-15T12:34:56.789012+00:00",
    "time_frozen": true,
    "default_time_zone": "US/Pacific",
@@ -1635,7 +1747,7 @@
    },
    "registries": {}
   },
-  "f25": {
+  "f27": {
    "now": "2026-06-15T12:34:56.789012+00:00",
    "time_frozen": true,
    "default_time_zone": "US/Pacific",
@@ -1840,7 +1952,7 @@
    },
    "registries": {}
   },
-  "f26": {
+  "f28": {
    "now": "2026-06-15T12:34:56.789012+00:00",
    "time_frozen": true,
    "default_time_zone": "US/Pacific",
@@ -2164,7 +2276,7 @@
    },
    "registries": {}
   },
-  "f27": {
+  "f29": {
    "now": "2026-06-15T12:34:56.789012+00:00",
    "time_frozen": true,
    "default_time_zone": "US/Pacific",
@@ -2710,7 +2822,7 @@
    },
    "registries": {}
   },
-  "f28": {
+  "f30": {
    "now": "2026-06-15T12:34:56.789012+00:00",
    "time_frozen": true,
    "default_time_zone": "US/Pacific",
@@ -3275,7 +3387,7 @@
    },
    "registries": {}
   },
-  "f29": {
+  "f31": {
    "now": "2026-06-15T12:34:56.789012+00:00",
    "time_frozen": true,
    "default_time_zone": "US/Pacific",
@@ -3858,7 +3970,7 @@
    },
    "registries": {}
   },
-  "f30": {
+  "f32": {
    "now": "2026-06-15T12:34:56.789012+00:00",
    "time_frozen": true,
    "default_time_zone": "US/Pacific",
@@ -3965,7 +4077,7 @@
    ],
    "registries": {}
   },
-  "f31": {
+  "f33": {
    "now": "2026-06-15T12:34:56.789012+00:00",
    "time_frozen": true,
    "default_time_zone": "US/Pacific",
@@ -4028,7 +4140,7 @@
    ],
    "registries": {}
   },
-  "f32": {
+  "f34": {
    "now": "2026-06-15T12:34:56.789012+00:00",
    "time_frozen": true,
    "default_time_zone": "US/Pacific",
@@ -4088,7 +4200,7 @@
    ],
    "registries": {}
   },
-  "f33": {
+  "f35": {
    "now": "2026-06-15T12:34:56.789012+00:00",
    "time_frozen": true,
    "default_time_zone": "US/Pacific",
@@ -4144,7 +4256,7 @@
    ],
    "registries": {}
   },
-  "f34": {
+  "f36": {
    "now": "2026-06-15T12:34:56.789012+00:00",
    "time_frozen": true,
    "default_time_zone": "US/Pacific",
@@ -4213,7 +4325,7 @@
    ],
    "registries": {}
   },
-  "f35": {
+  "f37": {
    "now": "2026-06-15T12:34:56.789012+00:00",
    "time_frozen": true,
    "default_time_zone": "US/Pacific",
@@ -4294,7 +4406,7 @@
    ],
    "registries": {}
   },
-  "f36": {
+  "f38": {
    "now": "2026-06-15T12:34:56.789012+00:00",
    "time_frozen": true,
    "default_time_zone": "US/Pacific",
@@ -4493,7 +4605,7 @@
     }
    }
   },
-  "f37": {
+  "f39": {
    "now": "2026-06-15T12:34:56.789012+00:00",
    "time_frozen": true,
    "default_time_zone": "US/Pacific",
@@ -4692,7 +4804,7 @@
     }
    }
   },
-  "f38": {
+  "f40": {
    "now": "2026-06-15T12:34:56.789012+00:00",
    "time_frozen": true,
    "default_time_zone": "US/Pacific",
@@ -5930,6 +6042,572 @@
    }
   },
   {
+   "id": "test_translated_states_track_changes[state_translated_function]#1",
+   "test": "test_translated_states_track_changes[state_translated_function]",
+   "op": "render_to_info",
+   "template": "{{ state_translated('sensor.test') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f2",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [
+     "sensor.test"
+    ],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": "unknown",
+    "result_type": "str",
+    "rendered": "unknown"
+   }
+  },
+  {
+   "id": "test_translated_states_track_changes[state_translated_function]#2",
+   "test": "test_translated_states_track_changes[state_translated_function]",
+   "op": "render_to_info",
+   "template": "{{ state_translated('sensor.test') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f12",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [
+     "sensor.test"
+    ],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": "first",
+    "result_type": "str",
+    "rendered": "first"
+   }
+  },
+  {
+   "id": "test_translated_states_track_changes[state_translated_function]#3",
+   "test": "test_translated_states_track_changes[state_translated_function]",
+   "op": "render_to_info",
+   "template": "{{ state_translated('sensor.test') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f13",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [
+     "sensor.test"
+    ],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": "second",
+    "result_type": "str",
+    "rendered": "second"
+   }
+  },
+  {
+   "id": "test_translated_states_track_changes[state_translated_function]#4",
+   "test": "test_translated_states_track_changes[state_translated_function]",
+   "op": "render_to_info",
+   "template": "{{ state_translated('sensor.test') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f2",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [
+     "sensor.test"
+    ],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": "unknown",
+    "result_type": "str",
+    "rendered": "unknown"
+   }
+  },
+  {
+   "id": "test_translated_states_track_changes[state_translated_filter]#1",
+   "test": "test_translated_states_track_changes[state_translated_filter]",
+   "op": "render_to_info",
+   "template": "{{ 'sensor.test' | state_translated }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f2",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [
+     "sensor.test"
+    ],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": "unknown",
+    "result_type": "str",
+    "rendered": "unknown"
+   }
+  },
+  {
+   "id": "test_translated_states_track_changes[state_translated_filter]#2",
+   "test": "test_translated_states_track_changes[state_translated_filter]",
+   "op": "render_to_info",
+   "template": "{{ 'sensor.test' | state_translated }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f12",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [
+     "sensor.test"
+    ],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": "first",
+    "result_type": "str",
+    "rendered": "first"
+   }
+  },
+  {
+   "id": "test_translated_states_track_changes[state_translated_filter]#3",
+   "test": "test_translated_states_track_changes[state_translated_filter]",
+   "op": "render_to_info",
+   "template": "{{ 'sensor.test' | state_translated }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f13",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [
+     "sensor.test"
+    ],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": "second",
+    "result_type": "str",
+    "rendered": "second"
+   }
+  },
+  {
+   "id": "test_translated_states_track_changes[state_translated_filter]#4",
+   "test": "test_translated_states_track_changes[state_translated_filter]",
+   "op": "render_to_info",
+   "template": "{{ 'sensor.test' | state_translated }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f2",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [
+     "sensor.test"
+    ],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": "unknown",
+    "result_type": "str",
+    "rendered": "unknown"
+   }
+  },
+  {
+   "id": "test_translated_states_track_changes[state_attr_translated_function]#1",
+   "test": "test_translated_states_track_changes[state_attr_translated_function]",
+   "op": "render_to_info",
+   "template": "{{ state_attr_translated('sensor.test', 'mode') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f2",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [
+     "sensor.test"
+    ],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": null,
+    "result_type": "NoneType",
+    "rendered": "None"
+   }
+  },
+  {
+   "id": "test_translated_states_track_changes[state_attr_translated_function]#2",
+   "test": "test_translated_states_track_changes[state_attr_translated_function]",
+   "op": "render_to_info",
+   "template": "{{ state_attr_translated('sensor.test', 'mode') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f12",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [
+     "sensor.test"
+    ],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": "eco",
+    "result_type": "str",
+    "rendered": "eco"
+   }
+  },
+  {
+   "id": "test_translated_states_track_changes[state_attr_translated_function]#3",
+   "test": "test_translated_states_track_changes[state_attr_translated_function]",
+   "op": "render_to_info",
+   "template": "{{ state_attr_translated('sensor.test', 'mode') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f13",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [
+     "sensor.test"
+    ],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": "boost",
+    "result_type": "str",
+    "rendered": "boost"
+   }
+  },
+  {
+   "id": "test_translated_states_track_changes[state_attr_translated_function]#4",
+   "test": "test_translated_states_track_changes[state_attr_translated_function]",
+   "op": "render_to_info",
+   "template": "{{ state_attr_translated('sensor.test', 'mode') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f2",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [
+     "sensor.test"
+    ],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": null,
+    "result_type": "NoneType",
+    "rendered": "None"
+   }
+  },
+  {
+   "id": "test_translated_states_track_changes[state_attr_translated_filter]#1",
+   "test": "test_translated_states_track_changes[state_attr_translated_filter]",
+   "op": "render_to_info",
+   "template": "{{ 'sensor.test' | state_attr_translated('mode') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f2",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [
+     "sensor.test"
+    ],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": null,
+    "result_type": "NoneType",
+    "rendered": "None"
+   }
+  },
+  {
+   "id": "test_translated_states_track_changes[state_attr_translated_filter]#2",
+   "test": "test_translated_states_track_changes[state_attr_translated_filter]",
+   "op": "render_to_info",
+   "template": "{{ 'sensor.test' | state_attr_translated('mode') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f12",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [
+     "sensor.test"
+    ],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": "eco",
+    "result_type": "str",
+    "rendered": "eco"
+   }
+  },
+  {
+   "id": "test_translated_states_track_changes[state_attr_translated_filter]#3",
+   "test": "test_translated_states_track_changes[state_attr_translated_filter]",
+   "op": "render_to_info",
+   "template": "{{ 'sensor.test' | state_attr_translated('mode') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f13",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [
+     "sensor.test"
+    ],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": "boost",
+    "result_type": "str",
+    "rendered": "boost"
+   }
+  },
+  {
+   "id": "test_translated_states_track_changes[state_attr_translated_filter]#4",
+   "test": "test_translated_states_track_changes[state_attr_translated_filter]",
+   "op": "render_to_info",
+   "template": "{{ 'sensor.test' | state_attr_translated('mode') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f2",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [
+     "sensor.test"
+    ],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": null,
+    "result_type": "NoneType",
+    "rendered": "None"
+   }
+  },
+  {
+   "id": "test_translated_filters_limited[state_translated]#1",
+   "test": "test_translated_filters_limited[state_translated]",
+   "op": "render",
+   "template": "{{ 'sensor.test' | state_translated }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": true,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f12",
+   "outcome": {
+    "error": {
+     "class": "TemplateError",
+     "module": "homeassistant.exceptions",
+     "message": "TemplateError: Use of 'state_translated' is not supported in limited templates",
+     "cause": {
+      "class": "TemplateError",
+      "module": "homeassistant.exceptions",
+      "message": "Use of 'state_translated' is not supported in limited templates"
+     }
+    }
+   }
+  },
+  {
+   "id": "test_translated_filters_limited[state_attr_translated]#1",
+   "test": "test_translated_filters_limited[state_attr_translated]",
+   "op": "render",
+   "template": "{{ 'sensor.test' | state_attr_translated('mode') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": true,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f12",
+   "outcome": {
+    "error": {
+     "class": "TemplateError",
+     "module": "homeassistant.exceptions",
+     "message": "TemplateError: Use of 'state_attr_translated' is not supported in limited templates",
+     "cause": {
+      "class": "TemplateError",
+      "module": "homeassistant.exceptions",
+      "message": "Use of 'state_attr_translated' is not supported in limited templates"
+     }
+    }
+   }
+  },
+  {
    "id": "test_state_attr_translated#1",
    "test": "test_state_attr_translated",
    "op": "render",
@@ -5942,7 +6620,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f12",
+   "fixture": "f14",
    "outcome": {
     "result": "some_value",
     "result_type": "str",
@@ -5962,7 +6640,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f12",
+   "fixture": "f14",
    "outcome": {
     "result": 42,
     "result_type": "int",
@@ -5982,7 +6660,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f12",
+   "fixture": "f14",
    "outcome": {
     "result": true,
     "result_type": "bool",
@@ -6002,7 +6680,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f12",
+   "fixture": "f14",
    "outcome": {
     "result": null,
     "result_type": "NoneType",
@@ -6022,7 +6700,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f12",
+   "fixture": "f14",
    "outcome": {
     "error": {
      "class": "TemplateError",
@@ -6049,7 +6727,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f12",
+   "fixture": "f14",
    "outcome": {
     "result": null,
     "result_type": "NoneType",
@@ -6069,7 +6747,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f13",
+   "fixture": "f15",
    "hints": [
     "mock:translations"
    ],
@@ -6092,7 +6770,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f13",
+   "fixture": "f15",
    "hints": [
     "mock:translations"
    ],
@@ -6115,7 +6793,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f13",
+   "fixture": "f15",
    "hints": [
     "mock:translations"
    ],
@@ -6138,7 +6816,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f14",
+   "fixture": "f16",
    "outcome": {
     "result": true,
     "result_type": "bool",
@@ -6158,7 +6836,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f14",
+   "fixture": "f16",
    "outcome": {
     "result": false,
     "result_type": "bool",
@@ -6178,7 +6856,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f14",
+   "fixture": "f16",
    "outcome": {
     "result": false,
     "result_type": "bool",
@@ -6198,7 +6876,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f14",
+   "fixture": "f16",
    "outcome": {
     "result": "yes",
     "result_type": "str",
@@ -6218,7 +6896,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f15",
+   "fixture": "f17",
    "outcome": {
     "result": 187,
     "result_type": "int",
@@ -6238,7 +6916,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f16",
+   "fixture": "f18",
    "outcome": {
     "result": 187,
     "result_type": "int",
@@ -6258,7 +6936,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f17",
+   "fixture": "f19",
    "outcome": {
     "result": 187,
     "result_type": "int",
@@ -6278,7 +6956,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f17",
+   "fixture": "f19",
    "outcome": {
     "result": 187,
     "result_type": "int",
@@ -6298,7 +6976,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f18",
+   "fixture": "f20",
    "outcome": {
     "result": 187,
     "result_type": "int",
@@ -6318,7 +6996,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f18",
+   "fixture": "f20",
    "outcome": {
     "result": 187,
     "result_type": "int",
@@ -6338,7 +7016,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f19",
+   "fixture": "f21",
    "logs": [
     {
      "level": "WARNING",
@@ -6426,7 +7104,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f20",
+   "fixture": "f22",
    "logs": [
     {
      "level": "WARNING",
@@ -6453,7 +7131,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f16",
+   "fixture": "f18",
    "outcome": {
     "result": 187,
     "result_type": "int",
@@ -6473,7 +7151,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f21",
+   "fixture": "f23",
    "outcome": {
     "result": 187,
     "result_type": "int",
@@ -6493,7 +7171,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f22",
+   "fixture": "f24",
    "outcome": {
     "result": "test_domain.object",
     "result_type": "str",
@@ -6513,7 +7191,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f22",
+   "fixture": "f24",
    "outcome": {
     "result": "test_domain.object",
     "result_type": "str",
@@ -6533,7 +7211,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f23",
+   "fixture": "f25",
    "outcome": {
     "result": "test_domain_2.and_closer",
     "result_type": "str",
@@ -6553,7 +7231,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f23",
+   "fixture": "f25",
    "outcome": {
     "result": "test_domain_2.and_closer",
     "result_type": "str",
@@ -6736,7 +7414,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f24",
+   "fixture": "f26",
    "render_info": {
     "all_states": false,
     "all_states_lifecycle": false,
@@ -6769,7 +7447,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f24",
+   "fixture": "f26",
    "render_info": {
     "all_states": false,
     "all_states_lifecycle": false,
@@ -6808,7 +7486,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f24",
+   "fixture": "f26",
    "render_info": {
     "all_states": false,
     "all_states_lifecycle": false,
@@ -6841,7 +7519,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f24",
+   "fixture": "f26",
    "render_info": {
     "all_states": false,
     "all_states_lifecycle": false,
@@ -6874,7 +7552,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f25",
+   "fixture": "f27",
    "render_info": {
     "all_states": false,
     "all_states_lifecycle": false,
@@ -6912,7 +7590,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f26",
+   "fixture": "f28",
    "render_info": {
     "all_states": false,
     "all_states_lifecycle": false,
@@ -6946,7 +7624,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f27",
+   "fixture": "f29",
    "render_info": {
     "all_states": false,
     "all_states_lifecycle": false,
@@ -6978,7 +7656,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f28",
+   "fixture": "f30",
    "render_info": {
     "all_states": false,
     "all_states_lifecycle": false,
@@ -7011,7 +7689,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f29",
+   "fixture": "f31",
    "render_info": {
     "all_states": false,
     "all_states_lifecycle": false,
@@ -7045,7 +7723,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f30",
+   "fixture": "f32",
    "outcome": {
     "result": "test_domain.closest_zone",
     "result_type": "str",
@@ -7065,7 +7743,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f30",
+   "fixture": "f32",
    "outcome": {
     "result": "test_domain.closest_zone",
     "result_type": "str",
@@ -7087,7 +7765,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f30",
+   "fixture": "f32",
    "render_info": {
     "all_states": false,
     "all_states_lifecycle": false,
@@ -7130,7 +7808,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f30",
+   "fixture": "f32",
    "render_info": {
     "all_states": false,
     "all_states_lifecycle": false,
@@ -7171,7 +7849,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f30",
+   "fixture": "f32",
    "outcome": {
     "result": "test_domain.closest_zone",
     "result_type": "str",
@@ -7191,7 +7869,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f31",
+   "fixture": "f33",
    "logs": [
     {
      "level": "WARNING",
@@ -7218,7 +7896,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f31",
+   "fixture": "f33",
    "logs": [
     {
      "level": "WARNING",
@@ -7245,7 +7923,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f32",
+   "fixture": "f34",
    "logs": [
     {
      "level": "WARNING",
@@ -7272,7 +7950,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f31",
+   "fixture": "f33",
    "logs": [
     {
      "level": "WARNING",
@@ -7299,7 +7977,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f31",
+   "fixture": "f33",
    "logs": [
     {
      "level": "WARNING",
@@ -7421,7 +8099,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f33",
+   "fixture": "f35",
    "render_info": {
     "all_states": false,
     "all_states_lifecycle": false,
@@ -7456,7 +8134,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f33",
+   "fixture": "f35",
    "render_info": {
     "all_states": false,
     "all_states_lifecycle": false,
@@ -7491,7 +8169,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f33",
+   "fixture": "f35",
    "render_info": {
     "all_states": false,
     "all_states_lifecycle": false,
@@ -7561,7 +8239,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f34",
+   "fixture": "f36",
    "render_info": {
     "all_states": false,
     "all_states_lifecycle": false,
@@ -7598,7 +8276,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f35",
+   "fixture": "f37",
    "outcome": {
     "result": "23 beers",
     "result_type": "str",
@@ -7618,7 +8296,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f35",
+   "fixture": "f37",
    "outcome": {
     "result": "wow",
     "result_type": "str",
@@ -7638,7 +8316,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f35",
+   "fixture": "f37",
    "outcome": {
     "result": "23 beers wow",
     "result_type": "str",
@@ -7658,7 +8336,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f35",
+   "fixture": "f37",
    "logs": [
     {
      "level": "WARNING",
@@ -7685,7 +8363,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f36",
+   "fixture": "f38",
    "outcome": {
     "result": "23.00 beers",
     "result_type": "str",
@@ -7705,7 +8383,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f36",
+   "fixture": "f38",
    "outcome": {
     "result": "23 beers",
     "result_type": "str",
@@ -7725,7 +8403,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f36",
+   "fixture": "f38",
    "outcome": {
     "result": 23,
     "result_type": "int",
@@ -7745,7 +8423,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f36",
+   "fixture": "f38",
    "outcome": {
     "result": 23,
     "result_type": "int",
@@ -7765,7 +8443,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f36",
+   "fixture": "f38",
    "outcome": {
     "result": "23.00 beers",
     "result_type": "str",
@@ -7785,7 +8463,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f36",
+   "fixture": "f38",
    "outcome": {
     "result": "23 beers",
     "result_type": "str",
@@ -7805,7 +8483,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f36",
+   "fixture": "f38",
    "outcome": {
     "result": {
      "$t": "float",
@@ -7828,7 +8506,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f36",
+   "fixture": "f38",
    "outcome": {
     "result": 23,
     "result_type": "int",
@@ -7848,7 +8526,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f36",
+   "fixture": "f38",
    "outcome": {
     "result": {
      "$t": "float",
@@ -7871,7 +8549,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f36",
+   "fixture": "f38",
    "outcome": {
     "result": 0,
     "result_type": "int",
@@ -7891,7 +8569,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f37",
+   "fixture": "f39",
    "outcome": {
     "result": "23.02 beers",
     "result_type": "str",
@@ -7911,7 +8589,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f37",
+   "fixture": "f39",
    "outcome": {
     "result": "23.015 beers",
     "result_type": "str",
@@ -7931,7 +8609,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f37",
+   "fixture": "f39",
    "outcome": {
     "result": {
      "$t": "float",
@@ -7954,7 +8632,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f37",
+   "fixture": "f39",
    "outcome": {
     "result": {
      "$t": "float",
@@ -7977,7 +8655,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f37",
+   "fixture": "f39",
    "outcome": {
     "result": "23.02 beers",
     "result_type": "str",
@@ -7997,7 +8675,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f37",
+   "fixture": "f39",
    "outcome": {
     "result": "23.015 beers",
     "result_type": "str",
@@ -8017,7 +8695,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f37",
+   "fixture": "f39",
    "outcome": {
     "result": {
      "$t": "float",
@@ -8040,7 +8718,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f37",
+   "fixture": "f39",
    "outcome": {
     "result": {
      "$t": "float",
@@ -8063,7 +8741,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f38",
+   "fixture": "f40",
    "render_info": {
     "all_states": false,
     "all_states_lifecycle": false,
@@ -8096,7 +8774,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f38",
+   "fixture": "f40",
    "render_info": {
     "all_states": false,
     "all_states_lifecycle": false,
@@ -8129,7 +8807,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f38",
+   "fixture": "f40",
    "render_info": {
     "all_states": false,
     "all_states_lifecycle": false,

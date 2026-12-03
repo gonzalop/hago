@@ -18,7 +18,7 @@ import (
 const (
 	ConfigStorageKey   = "http"
 	configVersion      = 3
-	configMinorVersion = 1
+	configMinorVersion = 2
 
 	keyStable            = "stable"
 	keyPending           = "pending"
@@ -39,18 +39,19 @@ const (
 
 // Config keys (components/http/const.py).
 const (
-	ConfServerHost             = "server_host"
-	ConfServerPort             = "server_port"
-	ConfSSLCertificate         = "ssl_certificate"
-	ConfSSLPeerCertificate     = "ssl_peer_certificate"
-	ConfSSLKey                 = "ssl_key"
-	ConfCORSOrigins            = "cors_allowed_origins"
-	ConfUseXForwardedFor       = "use_x_forwarded_for"
-	ConfTrustedProxies         = "trusted_proxies"
-	ConfLoginAttemptsThreshold = "login_attempts_threshold"
-	ConfIPBanEnabled           = "ip_ban_enabled"
-	ConfSSLProfile             = "ssl_profile"
-	ConfUseXFrameOptions       = "use_x_frame_options"
+	ConfServerHost               = "server_host"
+	ConfServerPort               = "server_port"
+	ConfSSLCertificate           = "ssl_certificate"
+	ConfSSLPeerCertificate       = "ssl_peer_certificate"
+	ConfSSLPeerCertificateRemote = "ssl_peer_certificate_remote"
+	ConfSSLKey                   = "ssl_key"
+	ConfCORSOrigins              = "cors_allowed_origins"
+	ConfUseXForwardedFor         = "use_x_forwarded_for"
+	ConfTrustedProxies           = "trusted_proxies"
+	ConfLoginAttemptsThreshold   = "login_attempts_threshold"
+	ConfIPBanEnabled             = "ip_ban_enabled"
+	ConfSSLProfile               = "ssl_profile"
+	ConfUseXFrameOptions         = "use_x_frame_options"
 )
 
 // Defaults and environment (const.py, config.default_server_port).
@@ -140,6 +141,7 @@ func LoadConfigStore(h *core.Hass) (*ConfigStore, error) {
 	port := defaultServerPort(func(m string) { h.Log.Warn(m) })
 	s.def = pyval.DictOf(
 		ConfServerPort, port,
+		ConfSSLPeerCertificateRemote, false,
 		ConfCORSOrigins, pyval.NewList(DefaultCORS),
 		ConfLoginAttemptsThreshold, int64(NoLoginAttemptThreshold),
 		ConfIPBanEnabled, true,
@@ -399,18 +401,19 @@ func (s *ConfigStore) persist() error {
 // ServerConfig is a config slot parsed for the server.
 type ServerConfig struct {
 	// ServerHost are the bind addresses; nil binds all (0.0.0.0 and ::).
-	ServerHost             []string
-	ServerPort             int
-	SSLCertificate         string
-	SSLPeerCertificate     string
-	SSLKey                 string
-	CORSOrigins            []string
-	UseXForwardedFor       bool
-	TrustedProxies         []netip.Prefix
-	LoginAttemptsThreshold int
-	IPBanEnabled           bool
-	SSLProfile             string
-	UseXFrameOptions       bool
+	ServerHost               []string
+	ServerPort               int
+	SSLCertificate           string
+	SSLPeerCertificate       string
+	SSLPeerCertificateRemote bool
+	SSLKey                   string
+	CORSOrigins              []string
+	UseXForwardedFor         bool
+	TrustedProxies           []netip.Prefix
+	LoginAttemptsThreshold   int
+	IPBanEnabled             bool
+	SSLProfile               string
+	UseXFrameOptions         bool
 }
 
 // ParseServerConfig reads a config slot as stored.
@@ -449,6 +452,7 @@ func ParseServerConfig(c *pyval.Dict) (*ServerConfig, error) {
 	}
 	sc.ServerPort = int(p)
 	sc.SSLCertificate, sc.SSLPeerCertificate, sc.SSLKey = str(ConfSSLCertificate), str(ConfSSLPeerCertificate), str(ConfSSLKey)
+	sc.SSLPeerCertificateRemote = c.BoolOr(ConfSSLPeerCertificateRemote, false)
 	if sc.CORSOrigins, err = strs(ConfCORSOrigins); err != nil {
 		return nil, err
 	}
@@ -516,7 +520,7 @@ func migrateSSLProfile(cfg *pyval.Dict) {
 	_ = cfg.Set(ConfSSLProfile, profile)
 }
 
-// migrateStore is _HTTPStore._async_migrate_func (1.x / 2.x → 3.1).
+// migrateStore is _HTTPStore._async_migrate_func (1.x / 2.x / 3.1 → 3.2).
 func (s *ConfigStore) migrateStore(oldMajor, oldMinor int, oldData any) (any, error) {
 	d, ok := oldData.(*pyval.Dict)
 	if !ok {
@@ -568,6 +572,23 @@ func (s *ConfigStore) migrateStore(oldMajor, oldMinor int, oldData any) (any, er
 		if pend, ok := d.GetStr(keyPending); ok && pend != nil {
 			if pd, ok := pend.(*pyval.Dict); ok {
 				migrateSSLProfile(pd)
+			}
+		}
+	}
+	if oldMajor < 3 || (oldMajor == 3 && oldMinor < 2) {
+		setPeerRemote := func(slot *pyval.Dict) {
+			if slot != nil && !slot.HasStr(ConfSSLPeerCertificateRemote) {
+				_ = slot.Set(ConfSSLPeerCertificateRemote, false)
+			}
+		}
+		if st, ok := d.GetStr(keyStable); ok {
+			if sd, ok := st.(*pyval.Dict); ok {
+				setPeerRemote(sd)
+			}
+		}
+		if pend, ok := d.GetStr(keyPending); ok && pend != nil {
+			if pd, ok := pend.(*pyval.Dict); ok {
+				setPeerRemote(pd)
 			}
 		}
 	}

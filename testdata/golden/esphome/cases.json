@@ -476,11 +476,15 @@
       "cover.office_golden_node_blind",
       "open",
       {
+       "closed_tilt_positions": [
+        0
+       ],
        "current_position": 75,
        "current_tilt_position": 50,
        "device_class": "blind",
        "friendly_name": "Golden Node Blind",
        "is_closed": false,
+       "open_tilt_position": 100,
        "supported_features": 191
       }
      ],
@@ -1131,11 +1135,15 @@
       "cover.office_golden_node_blind",
       "open",
       {
+       "closed_tilt_positions": [
+        0
+       ],
        "current_position": 75,
        "current_tilt_position": 50,
        "device_class": "blind",
        "friendly_name": "Golden Node Blind",
        "is_closed": false,
+       "open_tilt_position": 100,
        "supported_features": 191
       }
      ],
@@ -1969,8 +1977,12 @@
       "cover.office_golden_node_blind",
       "unavailable",
       {
+       "closed_tilt_positions": [
+        0
+       ],
        "device_class": "blind",
        "friendly_name": "Golden Node Blind",
+       "open_tilt_position": 100,
        "supported_features": 191
       }
      ],
@@ -2552,11 +2564,15 @@
       "cover.office_golden_node_blind",
       "open",
       {
+       "closed_tilt_positions": [
+        0
+       ],
        "current_position": 75,
        "current_tilt_position": 50,
        "device_class": "blind",
        "friendly_name": "Golden Node Blind",
        "is_closed": false,
+       "open_tilt_position": 100,
        "supported_features": 191
       }
      ],

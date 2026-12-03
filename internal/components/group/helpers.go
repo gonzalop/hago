@@ -85,7 +85,9 @@ func SetupHelpers(m *entity.Manager, ce *configentries.Manager, ws *wsapi.API) *
 	for _, t := range helperTypes {
 		platforms[t] = h.setupPlatform
 	}
-	ce.Register(&configentries.Integration{Domain: Domain, Flow: h.flow.Flow(), Platforms: platforms,
+	fl := h.flow.Flow()
+	fl.MinorVersion = 2
+	ce.Register(&configentries.Integration{Domain: Domain, Flow: fl, Platforms: platforms,
 		Setup: func(ctx context.Context, e *configentries.Entry) error {
 			t := groupType(e.Options())
 			if !slices.Contains(helperTypes, t) {
@@ -95,6 +97,18 @@ func SetupHelpers(m *entity.Manager, ce *configentries.Manager, ws *wsapi.API) *
 		},
 		Unload: func(ctx context.Context, e *configentries.Entry) error {
 			ce.UnloadPlatforms(ctx, e, []string{groupType(e.Options())})
+			return nil
+		},
+		Migrate: func(_ context.Context, e *configentries.Entry) error {
+			if major, minor := e.Version(); major == 1 && minor < 2 {
+				o := e.Options().Copy()
+				if groupType(o) == sensor.Domain && !o.HasStr(confIgnoreNonNumeric) {
+					_ = o.Set(confIgnoreNonNumeric, true)
+				}
+				two := 2
+				_, err := ce.Update(e, configentries.Update{Options: o, MinorVersion: &two})
+				return err
+			}
 			return nil
 		},
 		Remove: func(_ context.Context, e *configentries.Entry) error { h.removeEntry(e); return nil },
@@ -253,13 +267,11 @@ func (h *Helpers) setupPlatform(ctx context.Context, e *configentries.Entry, p *
 		return err
 	}
 	uid := e.EntryID
-	return p.AddEntities(ctx, []entity.Entity{h.newEntity(groupType(o), &uid, e.Title(), ids, o, true)}, false, nil)
+	return p.AddEntities(ctx, []entity.Entity{h.newEntity(groupType(o), &uid, e.Title(), ids, o)}, false, nil)
 }
 
-// newEntity is the group entity of a type, from its options; ignore is
-// the default of ignore_non_numeric (true for entries, false for
-// previews).
-func (h *Helpers) newEntity(typ string, uid *string, name string, ids []string, o *pyval.Dict, ignore bool) previewEntity {
+// newEntity is the group entity of a type, from its options.
+func (h *Helpers) newEntity(typ string, uid *string, name string, ids []string, o *pyval.Dict) previewEntity {
 	hass := h.m.Hass()
 	all, _ := o.GetStr(confAll)
 	isAll := all == true
@@ -281,6 +293,7 @@ func (h *Helpers) newEntity(typ string, uid *string, name string, ids []string, 
 	case notify.Domain:
 		return newNotifyGroup(hass, uid, name, ids)
 	case sensor.Domain:
+		ignore := false
 		if v, ok := o.GetStr(confIgnoreNonNumeric); ok {
 			ignore = pyval.Truthy(v)
 		}
@@ -350,7 +363,7 @@ func (h *Helpers) startPreview(c *wsapi.Conn, msg *wsapi.Msg) error {
 		return errors.New("KeyError: " + pyval.Repr(typ))
 	}
 	ents, _ := validated.GetStr(confEntities)
-	pe := h.newEntity(typ, nil, name, pyval.Strings(ents), validated, false)
+	pe := h.newEntity(typ, nil, name, pyval.Strings(ents), validated)
 	pe.EntityBase().SetPreview(pe, entry, h.m.Registries().Entities)
 	c.SendResult(msg.ID, nil)
 	c.Subscribe(msg.ID, pe.Preview(func(state string, attrs *pyval.Dict) {

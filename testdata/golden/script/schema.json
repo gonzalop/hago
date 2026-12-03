@@ -1939,7 +1939,7 @@
    ]
   },
   "full": {
-   "error": "expected 'sunset' or 'sunrise' at '[0].options.after'"
+   "error": "expected 'sunset' or 'sunrise' at '[0].after'"
   }
  },
  {
@@ -2089,7 +2089,7 @@
    ]
   },
   "full": {
-   "error": "Entity ID nope is an invalid entity ID at '[0].options.entity_id'"
+   "error": "Entity ID nope is an invalid entity ID at '[0].entity_id'"
   }
  },
  {

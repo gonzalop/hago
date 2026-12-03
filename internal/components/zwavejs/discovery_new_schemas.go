@@ -777,6 +777,55 @@ var newDiscoverySchemas = []DiscoverySchema{
 	{
 		IsNew:       true,
 		Platform:    "sensor",
+		EntityClass: "NewZWaveNumericSensor",
+		EntityDescription: &EntityDescription{
+			Key:         "humidity_percentage",
+			DeviceClass: "humidity",
+			StateClass:  "measurement",
+			NativeUnit:  "%",
+		},
+		PrimaryValue: ValueDiscoverySchema{
+			CommandClass:           []client.CommandClass{client.CCSensorMultilevel},
+			Type:                   []string{"number"},
+			AllAvailableCCSpecific: []CCSpecificPair{{Key: "scale", Val: 0}},
+			AnyAvailableCCSpecific: []CCSpecificPair{{Key: "sensorType", Val: 5}},
+		},
+	},
+	{
+		IsNew:       true,
+		Platform:    "sensor",
+		EntityClass: "NewZWaveNumericSensor",
+		EntityDescription: &EntityDescription{
+			Key:         "illuminance_lux",
+			DeviceClass: "illuminance",
+			StateClass:  "measurement",
+			NativeUnit:  "lx",
+		},
+		PrimaryValue: ValueDiscoverySchema{
+			CommandClass:           []client.CommandClass{client.CCSensorMultilevel},
+			Type:                   []string{"number"},
+			AllAvailableCCSpecific: []CCSpecificPair{{Key: "scale", Val: 1}},
+			AnyAvailableCCSpecific: []CCSpecificPair{{Key: "sensorType", Val: 3}},
+		},
+	},
+	{
+		IsNew:       true,
+		Platform:    "sensor",
+		EntityClass: "NewZWaveNumericSensor",
+		EntityDescription: &EntityDescription{
+			Key:        "uv_index",
+			StateClass: "measurement",
+			NativeUnit: "UV index",
+		},
+		PrimaryValue: ValueDiscoverySchema{
+			CommandClass:           []client.CommandClass{client.CCSensorMultilevel},
+			Type:                   []string{"number"},
+			AllAvailableCCSpecific: []CCSpecificPair{{Key: "sensorType", Val: 27}, {Key: "scale", Val: 0}},
+		},
+	},
+	{
+		IsNew:       true,
+		Platform:    "sensor",
 		EntityClass: "NewZWaveMeterSensor",
 		EntityDescription: &EntityDescription{
 			Key:         "meter_current",

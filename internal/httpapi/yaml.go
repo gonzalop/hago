@@ -84,6 +84,7 @@ var httpStorageSchema = schema.NewDict(schema.PreventExtra,
 	schema.F(schema.Default(ConfServerPort, int64(ServerPort)), schema.Port),
 	schema.F(schema.Optional(ConfSSLCertificate), schema.IsFile),
 	schema.F(schema.Optional(ConfSSLPeerCertificate), schema.IsFile),
+	schema.F(schema.Default(ConfSSLPeerCertificateRemote, false), schema.Boolean),
 	schema.F(schema.Optional(ConfSSLKey), schema.IsFile),
 	schema.F(schema.Default(ConfCORSOrigins, pyval.NewList(DefaultCORS)), strList),
 	schema.F(schema.Optional(ConfUseXForwardedFor), schema.Boolean),
@@ -111,6 +112,14 @@ var StorageSchema schema.Validator = func(v any) (any, error) {
 			return nil, &schema.Invalid{
 				Msg:  "at least one trusted proxy is required to use X-Forwarded-For",
 				Path: []any{ConfTrustedProxies},
+			}
+		}
+	}
+	if remote, _ := d.GetStr(ConfSSLPeerCertificateRemote); remote == true {
+		if peer, ok := d.GetStr(ConfSSLPeerCertificate); !ok || peer == nil || peer == "" {
+			return nil, &schema.Invalid{
+				Msg:  "an SSL peer certificate is required to require it on remote access",
+				Path: []any{ConfSSLPeerCertificate},
 			}
 		}
 	}
@@ -169,6 +178,9 @@ func storageConfig(yaml *pyval.Dict) (*pyval.Dict, error) {
 			}
 		}
 		_ = out.Set(k, v)
+	}
+	if !out.HasStr(ConfSSLPeerCertificateRemote) {
+		_ = out.Set(ConfSSLPeerCertificateRemote, false)
 	}
 	return out, nil
 }

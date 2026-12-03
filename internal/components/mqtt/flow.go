@@ -10,6 +10,8 @@ import (
 	"crypto/tls"
 	"crypto/x509"
 	"encoding/pem"
+	"os"
+	"path/filepath"
 	"strings"
 	"unicode/utf8"
 
@@ -59,11 +61,14 @@ var (
 			"step", "any", "unit_of_measurement", "sec")), form.CoerceInt)),
 		form.F(schema.Required(setClientCert), boolSel),
 		form.F(schema.Optional("client_cert"), fileSel(".pem,.crt,.cer,.der,application/x-x509-user-cert")),
+		form.F(schema.Optional("client_cert_file"), textSel("text")),
 		form.Field{Key: schema.Optional("client_key"), Value: fileSel(".pem,.key,.der,.pk8,application/pkcs8"), Secret: true},
+		form.F(schema.Optional("client_key_file"), textSel("text")),
 		form.Field{Key: schema.Optional(clientKeyPassword), Value: textSel("password"), Secret: true},
 		form.F(schema.Required(setCACert), form.Sel("select", pyval.DictOf("options", pyval.NewList("off", "auto", "custom"),
 			"mode", "dropdown", "translation_key", setCACert))),
 		form.F(schema.Optional("certificate"), fileSel(".pem,.crt,.cer,.der,application/x-x509-ca-cert")),
+		form.F(schema.Optional("certificate_file"), textSel("text")),
 		form.F(schema.Optional("tls_insecure"), boolSel),
 		form.F(schema.RequiredDefault("transport", TransportTCP), form.Sel("select", pyval.DictOf("options", pyval.NewList(
 			pyval.DictOf("value", TransportTCP, "label", "TCP"), pyval.DictOf("value", TransportWebsockets, "label", "WebSocket")),
@@ -151,16 +156,19 @@ func entryDefaults(data *pyval.Dict) *pyval.Dict {
 		}
 	}
 	_, hasCert := other.GetStr("client_cert")
+	_, hasCertFile := other.GetStr("client_cert_file")
 	_, hasKey := other.GetStr("client_key")
-	_ = other.Set(setClientCert, hasCert && hasKey)
+	_, hasKeyFile := other.GetStr("client_key_file")
+	_ = other.Set(setClientCert, (hasCert || hasCertFile) && (hasKey || hasKeyFile))
 	other.Delete("client_cert")
 	other.Delete("client_key")
 	cert, hasCA := other.GetStr("certificate")
 	other.Delete("certificate")
+	_, hasCAFile := other.GetStr("certificate_file")
 	mode := "off"
 	if cert == "auto" {
 		mode = "auto"
-	} else if hasCA && cert != nil {
+	} else if (hasCA && cert != nil) || hasCAFile {
 		mode = "custom"
 	}
 	_ = other.Set(setCACert, mode)
@@ -238,8 +246,48 @@ func (f *configFlow) validate(current, in *pyval.Dict) (*pyval.Dict, string) {
 		k, v := other.At(i)
 		_ = data.Set(k, v)
 	}
-	for _, k := range []string{setCACert, setClientCert, "certificate", "client_cert", "client_key", clientKeyPassword} {
+	for _, k := range []string{setCACert, setClientCert, "certificate", "client_cert", "client_key", clientKeyPassword,
+		"certificate_file", "client_cert_file", "client_key_file"} {
 		data.Delete(k)
+	}
+	caMode, _ := get(setCACert).(string)
+	setClient := pyval.Truthy(get(setClientCert))
+	filePaths := map[string]string{}
+	for _, fp := range []struct {
+		key     string
+		enabled bool
+	}{
+		{"certificate_file", caMode == "custom"},
+		{"client_cert_file", setClient},
+		{"client_key_file", setClient},
+	} {
+		if fp.enabled {
+			if p, _ := get(fp.key).(string); p != "" {
+				filePaths[fp.key] = p
+			}
+		}
+	}
+	newCert, newKey := pyval.Truthy(get("client_cert")), pyval.Truthy(get("client_key"))
+	for _, pair := range [][2]string{{"certificate", "certificate_file"}, {"client_cert", "client_cert_file"}, {"client_key", "client_key_file"}} {
+		if pyval.Truthy(get(pair[0])) && filePaths[pair[1]] != "" {
+			return nil, "upload_and_file_path"
+		}
+	}
+	for _, p := range filePaths {
+		if !filepath.IsAbs(p) {
+			return nil, "file_path_not_absolute"
+		}
+	}
+	if filePaths["client_key_file"] != "" && pyval.Truthy(get(clientKeyPassword)) {
+		return nil, "client_key_password_with_file"
+	}
+	if newCert != newKey || (filePaths["client_cert_file"] != "") != (filePaths["client_key_file"] != "") {
+		return nil, "invalid_inclusion"
+	}
+	for _, k := range []string{"certificate_file", "client_cert_file", "client_key_file"} {
+		if p := filePaths[k]; p != "" {
+			_ = data.Set(k, p)
+		}
 	}
 	keep := func(k string) {
 		if current == nil {
@@ -249,15 +297,13 @@ func (f *configFlow) validate(current, in *pyval.Dict) (*pyval.Dict, string) {
 			_ = data.Set(k, v)
 		}
 	}
-	switch get(setCACert) {
+	switch caMode {
 	case "auto":
 		_ = data.Set("certificate", "auto")
 	case "custom":
-		keep("certificate")
-	}
-	newCert, newKey := pyval.Truthy(get("client_cert")), pyval.Truthy(get("client_key"))
-	if newCert != newKey {
-		return nil, "invalid_inclusion"
+		if filePaths["certificate_file"] == "" {
+			keep("certificate")
+		}
 	}
 	// shortcut: an unknown upload id is the field's error code; HA's
 	// ValueError is a 500.
@@ -285,20 +331,33 @@ func (f *configFlow) validate(current, in *pyval.Dict) (*pyval.Dict, string) {
 	if pyval.Truthy(get("certificate")) && !upload("certificate", false) {
 		return nil, "bad_certificate"
 	}
-	setClient := pyval.Truthy(get(setClientCert))
 	if newCert {
 		if !upload("client_cert", false) {
 			return nil, "bad_client_cert"
 		}
-	} else if setClient {
+	} else if filePaths["client_cert_file"] == "" && setClient {
 		keep("client_cert")
 	}
 	if newKey {
 		if !upload("client_key", true) {
 			return nil, "client_key_error"
 		}
-	} else if setClient {
+	} else if filePaths["client_key_file"] == "" && setClient {
 		keep("client_key")
+	}
+	if caMode == "custom" {
+		_, hasCA := data.GetStr("certificate")
+		_, hasCAFile := data.GetStr("certificate_file")
+		if !hasCA && !hasCAFile {
+			return nil, "ca_certificate_missing"
+		}
+	}
+	if setClient {
+		_, hasCC := data.GetStr("client_cert")
+		_, hasCCFile := data.GetStr("client_cert_file")
+		if !hasCC && !hasCCFile {
+			return nil, "client_certificate_missing"
+		}
 	}
 	if code := checkCertificateChain(data); code != "" {
 		return nil, code
@@ -407,7 +466,22 @@ func keyPEM(b []byte, password string) (string, bool) {
 
 // checkCertificateChain is check_certicate_chain on the entry data.
 func checkCertificateChain(d *pyval.Dict) string {
+	ca := getStr(d, "certificate", "")
+	if caFile := getStr(d, "certificate_file", ""); caFile != "" {
+		b, err := os.ReadFile(caFile)
+		if err != nil {
+			return "cannot_read_certificate_file"
+		}
+		ca = string(b)
+	}
 	cert, key := getStr(d, "client_cert", ""), getStr(d, "client_key", "")
+	if certFile := getStr(d, "client_cert_file", ""); certFile != "" {
+		b, err := os.ReadFile(certFile)
+		if err != nil {
+			return "cannot_read_client_cert_file"
+		}
+		cert = string(b)
+	}
 	if cert != "" {
 		blk, _ := pem.Decode([]byte(cert))
 		if blk == nil || blk.Type != "CERTIFICATE" {
@@ -417,6 +491,13 @@ func checkCertificateChain(d *pyval.Dict) string {
 			return "bad_client_cert"
 		}
 	}
+	if keyFile := getStr(d, "client_key_file", ""); keyFile != "" {
+		b, err := os.ReadFile(keyFile)
+		if err != nil {
+			return "cannot_read_client_key_file"
+		}
+		key = string(b)
+	}
 	if key != "" && !validKey([]byte(key)) {
 		return "client_key_error"
 	}
@@ -425,7 +506,7 @@ func checkCertificateChain(d *pyval.Dict) string {
 			return "bad_client_cert_key"
 		}
 	}
-	if ca := getStr(d, "certificate", ""); ca != "" && ca != "auto" {
+	if ca != "" && ca != "auto" {
 		if !x509.NewCertPool().AppendCertsFromPEM([]byte(ca)) {
 			return "bad_certificate"
 		}

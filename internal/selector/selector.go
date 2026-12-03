@@ -233,6 +233,7 @@ func init() {
 		f(opt("domain"), strList),
 		f(opt("device_class"), strList),
 		f(opt("supported_features"), schema.ListOf(schema.All(strList, supportedFeatures))),
+		f(opt("capabilities"), schema.KeyedBy(schema.Str, schema.ListOf(strList))),
 		f(opt("unit_of_measurement"), strList),
 	}
 	deviceFilter := schema.NewDict(schema.PreventExtra,

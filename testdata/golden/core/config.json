@@ -33,7 +33,7 @@
      "volume": "L",
      "wind_speed": "m/s"
     },
-    "version": "2026.12.0.dev0"
+    "version": "2026.12.0"
    }
   },
   {
@@ -69,7 +69,7 @@
      "volume": "L",
      "wind_speed": "m/s"
     },
-    "version": "2026.12.0.dev0"
+    "version": "2026.12.0"
    }
   },
   {
@@ -123,7 +123,7 @@
      "volume": "L",
      "wind_speed": "m/s"
     },
-    "version": "2026.12.0.dev0"
+    "version": "2026.12.0"
    }
   },
   {
@@ -166,7 +166,7 @@
      "volume": "L",
      "wind_speed": "m/s"
     },
-    "version": "2026.12.0.dev0"
+    "version": "2026.12.0"
    }
   },
   {
@@ -218,7 +218,7 @@
      "volume": "L",
      "wind_speed": "m/s"
     },
-    "version": "2026.12.0.dev0"
+    "version": "2026.12.0"
    }
   },
   {
@@ -261,7 +261,7 @@
      "volume": "L",
      "wind_speed": "m/s"
     },
-    "version": "2026.12.0.dev0"
+    "version": "2026.12.0"
    }
   },
   {
@@ -312,7 +312,7 @@
      "volume": "L",
      "wind_speed": "m/s"
     },
-    "version": "2026.12.0.dev0"
+    "version": "2026.12.0"
    }
   },
   {
@@ -355,7 +355,7 @@
      "volume": "L",
      "wind_speed": "m/s"
     },
-    "version": "2026.12.0.dev0"
+    "version": "2026.12.0"
    }
   },
   {
@@ -398,7 +398,7 @@
      "volume": "gal",
      "wind_speed": "mph"
     },
-    "version": "2026.12.0.dev0"
+    "version": "2026.12.0"
    }
   },
   {
@@ -441,7 +441,7 @@
      "volume": "L",
      "wind_speed": "m/s"
     },
-    "version": "2026.12.0.dev0"
+    "version": "2026.12.0"
    }
   },
   {
@@ -486,7 +486,7 @@
      "volume": "L",
      "wind_speed": "m/s"
     },
-    "version": "2026.12.0.dev0"
+    "version": "2026.12.0"
    }
   },
   {
@@ -531,7 +531,7 @@
      "volume": "L",
      "wind_speed": "m/s"
     },
-    "version": "2026.12.0.dev0"
+    "version": "2026.12.0"
    }
   },
   {
@@ -574,7 +574,7 @@
      "volume": "L",
      "wind_speed": "m/s"
     },
-    "version": "2026.12.0.dev0"
+    "version": "2026.12.0"
    }
   },
   {
@@ -613,7 +613,7 @@
      "volume": "L",
      "wind_speed": "m/s"
     },
-    "version": "2026.12.0.dev0"
+    "version": "2026.12.0"
    }
   },
   {
@@ -652,7 +652,7 @@
      "volume": "L",
      "wind_speed": "m/s"
     },
-    "version": "2026.12.0.dev0"
+    "version": "2026.12.0"
    }
   },
   {
@@ -778,7 +778,7 @@
      "volume": "gal",
      "wind_speed": "mph"
     },
-    "version": "2026.12.0.dev0"
+    "version": "2026.12.0"
    }
   },
   {
@@ -830,7 +830,7 @@
      "volume": "L",
      "wind_speed": "m/s"
     },
-    "version": "2026.12.0.dev0"
+    "version": "2026.12.0"
    }
   },
   {
@@ -878,7 +878,7 @@
      "volume": "L",
      "wind_speed": "m/s"
     },
-    "version": "2026.12.0.dev0"
+    "version": "2026.12.0"
    }
   },
   {
@@ -925,7 +925,7 @@
      "volume": "gal",
      "wind_speed": "mph"
     },
-    "version": "2026.12.0.dev0"
+    "version": "2026.12.0"
    }
   },
   {
@@ -969,7 +969,7 @@
      "volume": "L",
      "wind_speed": "m/s"
     },
-    "version": "2026.12.0.dev0"
+    "version": "2026.12.0"
    }
   }
  ]

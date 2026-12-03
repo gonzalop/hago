@@ -24,8 +24,10 @@ type Invalid struct {
 	// Candidates are the "did you mean" suggestions already in Msg.
 	Candidates []string
 	// Code is probatio's error code where config.py reads it.
-	Code   string
-	Errors []*Invalid
+	Code           string
+	TranslationKey string
+	Placeholders   map[string]any
+	Errors         []*Invalid
 }
 
 // Group is the path segment of an Exclusive or Inclusive group
@@ -65,7 +67,14 @@ func prepend(err error, prefix ...any) *Invalid {
 	iv := asInvalid(err)
 	var out []*Invalid
 	for _, l := range iv.leaves() {
-		out = append(out, &Invalid{Msg: l.Msg, Candidates: l.Candidates, Code: l.Code, Path: append(append([]any{}, prefix...), l.Path...)})
+		out = append(out, &Invalid{
+			Msg:            l.Msg,
+			Candidates:     l.Candidates,
+			Code:           l.Code,
+			TranslationKey: l.TranslationKey,
+			Placeholders:   l.Placeholders,
+			Path:           append(append([]any{}, prefix...), l.Path...),
+		})
 	}
 	return multiple(out)
 }
@@ -175,3 +184,51 @@ func Multiple(errs []*Invalid) *Invalid {
 
 // Leaves returns the individual errors of e.
 func (e *Invalid) Leaves() []*Invalid { return e.leaves() }
+
+// NestedGet walks data along path (dict keys, list/string indexes, and Group
+// segments) and returns the value at that path, or nil if unreachable.
+func NestedGet(data any, path []any) any {
+	for _, p := range path {
+		switch d := data.(type) {
+		case *pyval.Dict:
+			// A group is probatio's VirtualPathComponent: a str of the
+			// group's name (shown as <name>), looked up as such.
+			if g, isGroup := p.(Group); isGroup {
+				p = string(g)
+			}
+			v, ok := d.Get(p)
+			if !ok {
+				return nil
+			}
+			data = v
+		case *pyval.List:
+			i, ok := p.(int)
+			if i64, is64 := p.(int64); is64 {
+				i, ok = int(i64), true
+			}
+			if !ok || i < -len(d.Items) || i >= len(d.Items) {
+				return nil
+			}
+			if i < 0 {
+				i += len(d.Items)
+			}
+			data = d.Items[i]
+		case string:
+			i, ok := p.(int)
+			if i64, is64 := p.(int64); is64 {
+				i, ok = int(i64), true
+			}
+			rs := []rune(d)
+			if !ok || i < -len(rs) || i >= len(rs) {
+				return nil
+			}
+			if i < 0 {
+				i += len(rs)
+			}
+			data = string(rs[i])
+		default:
+			return nil
+		}
+	}
+	return data
+}

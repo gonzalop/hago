@@ -16,8 +16,8 @@
         "name": "Living Room",
         "picture": null,
         "temperature_entity_id": null,
-        "created_at": "2026-11-17T01:29:27.275599+00:00",
-        "modified_at": "2026-11-17T01:29:27.275663+00:00"
+        "created_at": "2026-12-03T04:51:32.636542+00:00",
+        "modified_at": "2026-12-03T04:51:32.636591+00:00"
       },
       {
         "aliases": [
@@ -32,8 +32,8 @@
         "name": "Kitchen",
         "picture": null,
         "temperature_entity_id": null,
-        "created_at": "2026-11-17T01:29:27.275631+00:00",
-        "modified_at": "2026-11-17T01:29:27.275697+00:00"
+        "created_at": "2026-12-03T04:51:32.636567+00:00",
+        "modified_at": "2026-12-03T04:51:32.636617+00:00"
       },
       {
         "aliases": [],
@@ -45,8 +45,8 @@
         "name": "Bedroom",
         "picture": null,
         "temperature_entity_id": null,
-        "created_at": "2026-11-17T01:29:27.275643+00:00",
-        "modified_at": "2026-11-17T01:29:27.275714+00:00"
+        "created_at": "2026-12-03T04:51:32.636576+00:00",
+        "modified_at": "2026-12-03T04:51:32.636629+00:00"
       },
       {
         "aliases": [],
@@ -61,8 +61,8 @@
         "name": "Office",
         "picture": null,
         "temperature_entity_id": null,
-        "created_at": "2026-11-17T01:29:27.275732+00:00",
-        "modified_at": "2026-11-17T01:29:27.275732+00:00"
+        "created_at": "2026-12-03T04:51:32.636642+00:00",
+        "modified_at": "2026-12-03T04:51:32.636642+00:00"
       }
     ]
   }

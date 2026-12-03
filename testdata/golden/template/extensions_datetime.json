@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "ha_version": "2026.12.0.dev0",
+ "ha_version": "2026.12.0",
  "source": "tests/helpers/template/extensions/test_datetime.py",
  "fixtures": {
   "f1": {
@@ -2051,6 +2051,206 @@
     "result": null,
     "result_type": "NoneType",
     "rendered": "None"
+   }
+  },
+  {
+   "id": "test_timestamp_out_of_range_default[timestamp_custom-nanoseconds]#1",
+   "test": "test_timestamp_out_of_range_default[timestamp_custom-nanoseconds]",
+   "op": "render",
+   "template": "{{ 1.7e+18 | timestamp_custom('%Y', default='fallback') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "fallback",
+    "result_type": "str",
+    "rendered": "fallback"
+   }
+  },
+  {
+   "id": "test_timestamp_out_of_range_default[timestamp_custom-overflow]#1",
+   "test": "test_timestamp_out_of_range_default[timestamp_custom-overflow]",
+   "op": "render",
+   "template": "{{ 1e+20 | timestamp_custom('%Y', default='fallback') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "fallback",
+    "result_type": "str",
+    "rendered": "fallback"
+   }
+  },
+  {
+   "id": "test_timestamp_out_of_range_default[timestamp_local-nanoseconds]#1",
+   "test": "test_timestamp_out_of_range_default[timestamp_local-nanoseconds]",
+   "op": "render",
+   "template": "{{ 1.7e+18 | timestamp_local(default='fallback') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "fallback",
+    "result_type": "str",
+    "rendered": "fallback"
+   }
+  },
+  {
+   "id": "test_timestamp_out_of_range_default[timestamp_local-overflow]#1",
+   "test": "test_timestamp_out_of_range_default[timestamp_local-overflow]",
+   "op": "render",
+   "template": "{{ 1e+20 | timestamp_local(default='fallback') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "fallback",
+    "result_type": "str",
+    "rendered": "fallback"
+   }
+  },
+  {
+   "id": "test_timestamp_out_of_range_default[timestamp_utc-nanoseconds]#1",
+   "test": "test_timestamp_out_of_range_default[timestamp_utc-nanoseconds]",
+   "op": "render",
+   "template": "{{ 1.7e+18 | timestamp_utc(default='fallback') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "fallback",
+    "result_type": "str",
+    "rendered": "fallback"
+   }
+  },
+  {
+   "id": "test_timestamp_out_of_range_default[timestamp_utc-overflow]#1",
+   "test": "test_timestamp_out_of_range_default[timestamp_utc-overflow]",
+   "op": "render",
+   "template": "{{ 1e+20 | timestamp_utc(default='fallback') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "fallback",
+    "result_type": "str",
+    "rendered": "fallback"
+   }
+  },
+  {
+   "id": "test_timestamp_out_of_range_default[as_datetime_function-nanoseconds]#1",
+   "test": "test_timestamp_out_of_range_default[as_datetime_function-nanoseconds]",
+   "op": "render",
+   "template": "{{ as_datetime(1.7e+18, default='fallback') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "fallback",
+    "result_type": "str",
+    "rendered": "fallback"
+   }
+  },
+  {
+   "id": "test_timestamp_out_of_range_default[as_datetime_function-overflow]#1",
+   "test": "test_timestamp_out_of_range_default[as_datetime_function-overflow]",
+   "op": "render",
+   "template": "{{ as_datetime(1e+20, default='fallback') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "fallback",
+    "result_type": "str",
+    "rendered": "fallback"
+   }
+  },
+  {
+   "id": "test_timestamp_out_of_range_default[as_datetime_filter_string-nanoseconds]#1",
+   "test": "test_timestamp_out_of_range_default[as_datetime_filter_string-nanoseconds]",
+   "op": "render",
+   "template": "{{ '1.7e+18' | as_datetime('fallback') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "fallback",
+    "result_type": "str",
+    "rendered": "fallback"
+   }
+  },
+  {
+   "id": "test_timestamp_out_of_range_default[as_datetime_filter_string-overflow]#1",
+   "test": "test_timestamp_out_of_range_default[as_datetime_filter_string-overflow]",
+   "op": "render",
+   "template": "{{ '1e+20' | as_datetime('fallback') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "fallback",
+    "result_type": "str",
+    "rendered": "fallback"
    }
   },
   {

@@ -6088,7 +6088,7 @@
      "description": null,
      "description_placeholders": null,
      "title": "Doors",
-     "minor_version": 1,
+     "minor_version": 2,
      "options": {
       "group_type": "binary_sensor",
       "name": "Doors",
@@ -7199,7 +7199,7 @@
      "description": null,
      "description_placeholders": null,
      "title": "Sw",
-     "minor_version": 1,
+     "minor_version": 2,
      "options": {
       "group_type": "switch",
       "name": "Sw",
@@ -7789,7 +7789,7 @@
      "description": null,
      "description_placeholders": null,
      "title": "Bt",
-     "minor_version": 1,
+     "minor_version": 2,
      "options": {
       "group_type": "button",
       "name": "Bt",
@@ -9257,7 +9257,7 @@
      "description": null,
      "description_placeholders": null,
      "title": "Lights",
-     "minor_version": 1,
+     "minor_version": 2,
      "options": {
       "group_type": "light",
       "name": "Lights",
@@ -12212,6 +12212,10 @@
      "type": "event",
      "event": {
       "attributes": {
+       "open_tilt_position": 100,
+       "closed_tilt_positions": [
+        0
+       ],
        "is_closed": false,
        "current_position": 30,
        "current_tilt_position": 40,
@@ -12280,6 +12284,10 @@
      "type": "event",
      "event": {
       "attributes": {
+       "open_tilt_position": 100,
+       "closed_tilt_positions": [
+        0
+       ],
        "is_closed": false,
        "current_position": 30,
        "current_tilt_position": 40,
@@ -12486,7 +12494,7 @@
      "description": null,
      "description_placeholders": null,
      "title": "Covers",
-     "minor_version": 1,
+     "minor_version": 2,
      "options": {
       "group_type": "cover",
       "name": "Covers",
@@ -12568,6 +12576,10 @@
      "cover.covers",
      "open",
      {
+      "open_tilt_position": 100,
+      "closed_tilt_positions": [
+       0
+      ],
       "is_closed": false,
       "current_position": 30,
       "current_tilt_position": 40,
@@ -12649,6 +12661,10 @@
      "cover.covers",
      "open",
      {
+      "open_tilt_position": 100,
+      "closed_tilt_positions": [
+       0
+      ],
       "is_closed": false,
       "current_position": 30,
       "current_tilt_position": 40,
@@ -12748,6 +12764,10 @@
      "cover.covers",
      "open",
      {
+      "open_tilt_position": 100,
+      "closed_tilt_positions": [
+       0
+      ],
       "is_closed": false,
       "current_position": 30,
       "current_tilt_position": 40,
@@ -12847,6 +12867,10 @@
      "cover.covers",
      "open",
      {
+      "open_tilt_position": 100,
+      "closed_tilt_positions": [
+       0
+      ],
       "is_closed": false,
       "current_position": 30,
       "current_tilt_position": 40,
@@ -12946,6 +12970,10 @@
      "cover.covers",
      "open",
      {
+      "open_tilt_position": 100,
+      "closed_tilt_positions": [
+       0
+      ],
       "is_closed": false,
       "current_position": 30,
       "current_tilt_position": 40,
@@ -13046,6 +13074,10 @@
      "cover.covers",
      "open",
      {
+      "open_tilt_position": 100,
+      "closed_tilt_positions": [
+       0
+      ],
       "is_closed": false,
       "current_position": 30,
       "current_tilt_position": 40,
@@ -13144,6 +13176,10 @@
      "cover.covers",
      "open",
      {
+      "open_tilt_position": 100,
+      "closed_tilt_positions": [
+       0
+      ],
       "is_closed": false,
       "current_position": 30,
       "current_tilt_position": 40,
@@ -13243,6 +13279,10 @@
      "cover.covers",
      "open",
      {
+      "open_tilt_position": 100,
+      "closed_tilt_positions": [
+       0
+      ],
       "is_closed": false,
       "current_position": 30,
       "current_tilt_position": 40,
@@ -13343,6 +13383,10 @@
      "cover.covers",
      "open",
      {
+      "open_tilt_position": 100,
+      "closed_tilt_positions": [
+       0
+      ],
       "is_closed": false,
       "current_position": 30,
       "current_tilt_position": 40,
@@ -13443,6 +13487,10 @@
      "cover.covers",
      "opening",
      {
+      "open_tilt_position": 100,
+      "closed_tilt_positions": [
+       0
+      ],
       "is_closed": true,
       "current_position": 35,
       "current_tilt_position": 40,
@@ -13526,6 +13574,10 @@
      "cover.covers",
      "opening",
      {
+      "open_tilt_position": 100,
+      "closed_tilt_positions": [
+       0
+      ],
       "is_closed": true,
       "current_position": 35,
       "current_tilt_position": 41,
@@ -13608,6 +13660,10 @@
      "cover.covers",
      "opening",
      {
+      "open_tilt_position": 100,
+      "closed_tilt_positions": [
+       0
+      ],
       "is_closed": true,
       "current_position": 35,
       "current_tilt_position": 41,
@@ -13708,6 +13764,10 @@
      "cover.covers",
      "closing",
      {
+      "open_tilt_position": 100,
+      "closed_tilt_positions": [
+       0
+      ],
       "is_closed": true,
       "current_position": 0,
       "current_tilt_position": 41,
@@ -13788,6 +13848,10 @@
      "cover.covers",
      "closed",
      {
+      "open_tilt_position": 100,
+      "closed_tilt_positions": [
+       0
+      ],
       "is_closed": true,
       "current_position": 0,
       "entity_id": [
@@ -13860,6 +13924,10 @@
      "cover.covers",
      "unknown",
      {
+      "open_tilt_position": 100,
+      "closed_tilt_positions": [
+       0
+      ],
       "is_closed": null,
       "entity_id": [
        "cover.c1",
@@ -14953,7 +15021,7 @@
      "description": null,
      "description_placeholders": null,
      "title": "Temp",
-     "minor_version": 1,
+     "minor_version": 2,
      "options": {
       "group_type": "sensor",
       "name": "Temp",
@@ -15045,16 +15113,14 @@
     ],
     [
      "sensor.temp",
-     "19.875",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "Temp"
      }
     ]
@@ -15230,16 +15296,14 @@
     ],
     [
      "sensor.temp",
-     "19.875",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "Temp"
      }
     ]
@@ -15401,16 +15465,14 @@
     ],
     [
      "sensor.temp",
-     "19.875",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "Temp"
      }
     ]
@@ -15450,7 +15512,7 @@
      "description": null,
      "description_placeholders": null,
      "title": "S last",
-     "minor_version": 1,
+     "minor_version": 2,
      "options": {
       "group_type": "sensor",
       "name": "S last",
@@ -15544,17 +15606,14 @@
     ],
     [
      "sensor.s_last",
-     "19.25",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "last_entity_id": "number.n1",
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "S last"
      }
     ],
@@ -15578,16 +15637,14 @@
     ],
     [
      "sensor.temp",
-     "19.875",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "Temp"
      }
     ]
@@ -15771,17 +15828,14 @@
     ],
     [
      "sensor.s_last",
-     "19.25",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "last_entity_id": "number.n1",
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "S last"
      }
     ],
@@ -15805,16 +15859,14 @@
     ],
     [
      "sensor.temp",
-     "19.875",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "Temp"
      }
     ]
@@ -15984,17 +16036,14 @@
     ],
     [
      "sensor.s_last",
-     "19.25",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "last_entity_id": "number.n1",
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "S last"
      }
     ],
@@ -16018,16 +16067,14 @@
     ],
     [
      "sensor.temp",
-     "19.875",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "Temp"
      }
     ]
@@ -16073,7 +16120,7 @@
      "description": null,
      "description_placeholders": null,
      "title": "S first_available",
-     "minor_version": 1,
+     "minor_version": 2,
      "options": {
       "group_type": "sensor",
       "name": "S first_available",
@@ -16187,33 +16234,27 @@
     ],
     [
      "sensor.s_first_available",
-     "20.5",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "first_available_entity_id": "sensor.t1",
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "S first_available"
      }
     ],
     [
      "sensor.s_last",
-     "19.25",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "last_entity_id": "number.n1",
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "S last"
      }
     ],
@@ -16237,16 +16278,14 @@
     ],
     [
      "sensor.temp",
-     "19.875",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "Temp"
      }
     ]
@@ -16456,33 +16495,27 @@
     ],
     [
      "sensor.s_first_available",
-     "20.5",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "first_available_entity_id": "sensor.t1",
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "S first_available"
      }
     ],
     [
      "sensor.s_last",
-     "19.25",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "last_entity_id": "number.n1",
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "S last"
      }
     ],
@@ -16506,16 +16539,14 @@
     ],
     [
      "sensor.temp",
-     "19.875",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "Temp"
      }
     ]
@@ -16711,33 +16742,27 @@
     ],
     [
      "sensor.s_first_available",
-     "20.5",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "first_available_entity_id": "sensor.t1",
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "S first_available"
      }
     ],
     [
      "sensor.s_last",
-     "19.25",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "last_entity_id": "number.n1",
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "S last"
      }
     ],
@@ -16761,16 +16786,14 @@
     ],
     [
      "sensor.temp",
-     "19.875",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "Temp"
      }
     ]
@@ -16822,7 +16845,7 @@
      "description": null,
      "description_placeholders": null,
      "title": "Sensor Group",
-     "minor_version": 1,
+     "minor_version": 2,
      "options": {
       "group_type": "sensor",
       "name": "Sensor Group",
@@ -16956,49 +16979,40 @@
     ],
     [
      "sensor.s_first_available",
-     "20.5",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "first_available_entity_id": "sensor.t1",
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "S first_available"
      }
     ],
     [
      "sensor.s_last",
-     "19.25",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "last_entity_id": "number.n1",
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "S last"
      }
     ],
     [
      "sensor.sensor_group_max",
-     "20.5",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "max_entity_id": "sensor.t1",
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "Sensor group max"
      }
     ],
@@ -17022,16 +17036,14 @@
     ],
     [
      "sensor.temp",
-     "19.875",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "Temp"
      }
     ]
@@ -17267,49 +17279,40 @@
     ],
     [
      "sensor.s_first_available",
-     "20.5",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "first_available_entity_id": "sensor.t1",
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "S first_available"
      }
     ],
     [
      "sensor.s_last",
-     "19.25",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "last_entity_id": "number.n1",
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "S last"
      }
     ],
     [
      "sensor.sensor_group_max",
-     "20.5",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "max_entity_id": "sensor.t1",
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "Sensor group max"
      }
     ],
@@ -17333,16 +17336,14 @@
     ],
     [
      "sensor.temp",
-     "19.875",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "Temp"
      }
     ]
@@ -17564,49 +17565,40 @@
     ],
     [
      "sensor.s_first_available",
-     "20.5",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "first_available_entity_id": "sensor.t1",
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "S first_available"
      }
     ],
     [
      "sensor.s_last",
-     "19.25",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "last_entity_id": "number.n1",
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "S last"
      }
     ],
     [
      "sensor.sensor_group_max",
-     "20.5",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "max_entity_id": "sensor.t1",
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "Sensor group max"
      }
     ],
@@ -17630,16 +17622,14 @@
     ],
     [
      "sensor.temp",
-     "19.875",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "Temp"
      }
     ]
@@ -17697,7 +17687,7 @@
      "description": null,
      "description_placeholders": null,
      "title": "S median",
-     "minor_version": 1,
+     "minor_version": 2,
      "options": {
       "group_type": "sensor",
       "name": "S median",
@@ -17851,64 +17841,53 @@
     ],
     [
      "sensor.s_first_available",
-     "20.5",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "first_available_entity_id": "sensor.t1",
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "S first_available"
      }
     ],
     [
      "sensor.s_last",
-     "19.25",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "last_entity_id": "number.n1",
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "S last"
      }
     ],
     [
      "sensor.s_median",
-     "19.875",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "S median"
      }
     ],
     [
      "sensor.sensor_group_max",
-     "20.5",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "max_entity_id": "sensor.t1",
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "Sensor group max"
      }
     ],
@@ -17932,16 +17911,14 @@
     ],
     [
      "sensor.temp",
-     "19.875",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "Temp"
      }
     ]
@@ -18203,64 +18180,53 @@
     ],
     [
      "sensor.s_first_available",
-     "20.5",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "first_available_entity_id": "sensor.t1",
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "S first_available"
      }
     ],
     [
      "sensor.s_last",
-     "19.25",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "last_entity_id": "number.n1",
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "S last"
      }
     ],
     [
      "sensor.s_median",
-     "19.875",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "S median"
      }
     ],
     [
      "sensor.sensor_group_max",
-     "20.5",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "max_entity_id": "sensor.t1",
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "Sensor group max"
      }
     ],
@@ -18284,16 +18250,14 @@
     ],
     [
      "sensor.temp",
-     "19.875",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "Temp"
      }
     ]
@@ -18541,64 +18505,53 @@
     ],
     [
      "sensor.s_first_available",
-     "20.5",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "first_available_entity_id": "sensor.t1",
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "S first_available"
      }
     ],
     [
      "sensor.s_last",
-     "19.25",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "last_entity_id": "number.n1",
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "S last"
      }
     ],
     [
      "sensor.s_median",
-     "19.875",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "S median"
      }
     ],
     [
      "sensor.sensor_group_max",
-     "20.5",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "max_entity_id": "sensor.t1",
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "Sensor group max"
      }
     ],
@@ -18622,16 +18575,14 @@
     ],
     [
      "sensor.temp",
-     "19.875",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "Temp"
      }
     ]
@@ -18695,7 +18646,7 @@
      "description": null,
      "description_placeholders": null,
      "title": "S min",
-     "minor_version": 1,
+     "minor_version": 2,
      "options": {
       "group_type": "sensor",
       "name": "S min",
@@ -18869,80 +18820,66 @@
     ],
     [
      "sensor.s_first_available",
-     "20.5",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "first_available_entity_id": "sensor.t1",
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "S first_available"
      }
     ],
     [
      "sensor.s_last",
-     "19.25",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "last_entity_id": "number.n1",
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "S last"
      }
     ],
     [
      "sensor.s_median",
-     "19.875",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "S median"
      }
     ],
     [
      "sensor.s_min",
-     "19.25",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "min_entity_id": "number.n1",
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "S min"
      }
     ],
     [
      "sensor.sensor_group_max",
-     "20.5",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "max_entity_id": "sensor.t1",
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "Sensor group max"
      }
     ],
@@ -18966,16 +18903,14 @@
     ],
     [
      "sensor.temp",
-     "19.875",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "Temp"
      }
     ]
@@ -19263,80 +19198,66 @@
     ],
     [
      "sensor.s_first_available",
-     "20.5",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "first_available_entity_id": "sensor.t1",
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "S first_available"
      }
     ],
     [
      "sensor.s_last",
-     "19.25",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "last_entity_id": "number.n1",
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "S last"
      }
     ],
     [
      "sensor.s_median",
-     "19.875",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "S median"
      }
     ],
     [
      "sensor.s_min",
-     "19.25",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "min_entity_id": "number.n1",
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "S min"
      }
     ],
     [
      "sensor.sensor_group_max",
-     "20.5",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "max_entity_id": "sensor.t1",
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "Sensor group max"
      }
     ],
@@ -19360,16 +19281,14 @@
     ],
     [
      "sensor.temp",
-     "19.875",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "Temp"
      }
     ]
@@ -19643,80 +19562,66 @@
     ],
     [
      "sensor.s_first_available",
-     "20.5",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "first_available_entity_id": "sensor.t1",
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "S first_available"
      }
     ],
     [
      "sensor.s_last",
-     "19.25",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "last_entity_id": "number.n1",
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "S last"
      }
     ],
     [
      "sensor.s_median",
-     "19.875",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "S median"
      }
     ],
     [
      "sensor.s_min",
-     "19.25",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "min_entity_id": "number.n1",
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "S min"
      }
     ],
     [
      "sensor.sensor_group_max",
-     "20.5",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "max_entity_id": "sensor.t1",
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "Sensor group max"
      }
     ],
@@ -19740,16 +19645,14 @@
     ],
     [
      "sensor.temp",
-     "19.875",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "Temp"
      }
     ]
@@ -19819,7 +19722,7 @@
      "description": null,
      "description_placeholders": null,
      "title": "S product",
-     "minor_version": 1,
+     "minor_version": 2,
      "options": {
       "group_type": "sensor",
       "name": "S product",
@@ -20013,95 +19916,79 @@
     ],
     [
      "sensor.s_first_available",
-     "20.5",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "first_available_entity_id": "sensor.t1",
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "S first_available"
      }
     ],
     [
      "sensor.s_last",
-     "19.25",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "last_entity_id": "number.n1",
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "S last"
      }
     ],
     [
      "sensor.s_median",
-     "19.875",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "S median"
      }
     ],
     [
      "sensor.s_min",
-     "19.25",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "min_entity_id": "number.n1",
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "S min"
      }
     ],
     [
      "sensor.s_product",
-     "394.625",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "S product"
      }
     ],
     [
      "sensor.sensor_group_max",
-     "20.5",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "max_entity_id": "sensor.t1",
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "Sensor group max"
      }
     ],
@@ -20125,16 +20012,14 @@
     ],
     [
      "sensor.temp",
-     "19.875",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "Temp"
      }
     ]
@@ -20448,95 +20333,79 @@
     ],
     [
      "sensor.s_first_available",
-     "20.5",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "first_available_entity_id": "sensor.t1",
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "S first_available"
      }
     ],
     [
      "sensor.s_last",
-     "19.25",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "last_entity_id": "number.n1",
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "S last"
      }
     ],
     [
      "sensor.s_median",
-     "19.875",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "S median"
      }
     ],
     [
      "sensor.s_min",
-     "19.25",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "min_entity_id": "number.n1",
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "S min"
      }
     ],
     [
      "sensor.s_product",
-     "394.625",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "S product"
      }
     ],
     [
      "sensor.sensor_group_max",
-     "20.5",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "max_entity_id": "sensor.t1",
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "Sensor group max"
      }
     ],
@@ -20560,16 +20429,14 @@
     ],
     [
      "sensor.temp",
-     "19.875",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "Temp"
      }
     ]
@@ -20869,95 +20736,79 @@
     ],
     [
      "sensor.s_first_available",
-     "20.5",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "first_available_entity_id": "sensor.t1",
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "S first_available"
      }
     ],
     [
      "sensor.s_last",
-     "19.25",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "last_entity_id": "number.n1",
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "S last"
      }
     ],
     [
      "sensor.s_median",
-     "19.875",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "S median"
      }
     ],
     [
      "sensor.s_min",
-     "19.25",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "min_entity_id": "number.n1",
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "S min"
      }
     ],
     [
      "sensor.s_product",
-     "394.625",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "S product"
      }
     ],
     [
      "sensor.sensor_group_max",
-     "20.5",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "max_entity_id": "sensor.t1",
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "Sensor group max"
      }
     ],
@@ -20981,16 +20832,14 @@
     ],
     [
      "sensor.temp",
-     "19.875",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "Temp"
      }
     ]
@@ -21066,7 +20915,7 @@
      "description": null,
      "description_placeholders": null,
      "title": "S range",
-     "minor_version": 1,
+     "minor_version": 2,
      "options": {
       "group_type": "sensor",
       "name": "S range",
@@ -21280,110 +21129,92 @@
     ],
     [
      "sensor.s_first_available",
-     "20.5",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "first_available_entity_id": "sensor.t1",
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "S first_available"
      }
     ],
     [
      "sensor.s_last",
-     "19.25",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "last_entity_id": "number.n1",
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "S last"
      }
     ],
     [
      "sensor.s_median",
-     "19.875",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "S median"
      }
     ],
     [
      "sensor.s_min",
-     "19.25",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "min_entity_id": "number.n1",
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "S min"
      }
     ],
     [
      "sensor.s_product",
-     "394.625",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "S product"
      }
     ],
     [
      "sensor.s_range",
-     "1.25",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "S range"
      }
     ],
     [
      "sensor.sensor_group_max",
-     "20.5",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "max_entity_id": "sensor.t1",
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "Sensor group max"
      }
     ],
@@ -21407,16 +21238,14 @@
     ],
     [
      "sensor.temp",
-     "19.875",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "Temp"
      }
     ]
@@ -21756,110 +21585,92 @@
     ],
     [
      "sensor.s_first_available",
-     "20.5",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "first_available_entity_id": "sensor.t1",
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "S first_available"
      }
     ],
     [
      "sensor.s_last",
-     "19.25",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "last_entity_id": "number.n1",
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "S last"
      }
     ],
     [
      "sensor.s_median",
-     "19.875",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "S median"
      }
     ],
     [
      "sensor.s_min",
-     "19.25",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "min_entity_id": "number.n1",
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "S min"
      }
     ],
     [
      "sensor.s_product",
-     "394.625",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "S product"
      }
     ],
     [
      "sensor.s_range",
-     "1.25",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "S range"
      }
     ],
     [
      "sensor.sensor_group_max",
-     "20.5",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "max_entity_id": "sensor.t1",
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "Sensor group max"
      }
     ],
@@ -21883,16 +21694,14 @@
     ],
     [
      "sensor.temp",
-     "19.875",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "Temp"
      }
     ]
@@ -22218,110 +22027,92 @@
     ],
     [
      "sensor.s_first_available",
-     "20.5",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "first_available_entity_id": "sensor.t1",
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "S first_available"
      }
     ],
     [
      "sensor.s_last",
-     "19.25",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "last_entity_id": "number.n1",
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "S last"
      }
     ],
     [
      "sensor.s_median",
-     "19.875",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "S median"
      }
     ],
     [
      "sensor.s_min",
-     "19.25",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "min_entity_id": "number.n1",
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "S min"
      }
     ],
     [
      "sensor.s_product",
-     "394.625",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "S product"
      }
     ],
     [
      "sensor.s_range",
-     "1.25",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "S range"
      }
     ],
     [
      "sensor.sensor_group_max",
-     "20.5",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "max_entity_id": "sensor.t1",
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "Sensor group max"
      }
     ],
@@ -22345,16 +22136,14 @@
     ],
     [
      "sensor.temp",
-     "19.875",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "Temp"
      }
     ]
@@ -22436,7 +22225,7 @@
      "description": null,
      "description_placeholders": null,
      "title": "S stdev",
-     "minor_version": 1,
+     "minor_version": 2,
      "options": {
       "group_type": "sensor",
       "name": "S stdev",
@@ -22670,125 +22459,105 @@
     ],
     [
      "sensor.s_first_available",
-     "20.5",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "first_available_entity_id": "sensor.t1",
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "S first_available"
      }
     ],
     [
      "sensor.s_last",
-     "19.25",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "last_entity_id": "number.n1",
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "S last"
      }
     ],
     [
      "sensor.s_median",
-     "19.875",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "S median"
      }
     ],
     [
      "sensor.s_min",
-     "19.25",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "min_entity_id": "number.n1",
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "S min"
      }
     ],
     [
      "sensor.s_product",
-     "394.625",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "S product"
      }
     ],
     [
      "sensor.s_range",
-     "1.25",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "S range"
      }
     ],
     [
      "sensor.s_stdev",
-     "0.883883476483184",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "S stdev"
      }
     ],
     [
      "sensor.sensor_group_max",
-     "20.5",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "max_entity_id": "sensor.t1",
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "Sensor group max"
      }
     ],
@@ -22812,16 +22581,14 @@
     ],
     [
      "sensor.temp",
-     "19.875",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "Temp"
      }
     ]
@@ -23187,125 +22954,105 @@
     ],
     [
      "sensor.s_first_available",
-     "20.5",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "first_available_entity_id": "sensor.t1",
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "S first_available"
      }
     ],
     [
      "sensor.s_last",
-     "19.25",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "last_entity_id": "number.n1",
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "S last"
      }
     ],
     [
      "sensor.s_median",
-     "19.875",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "S median"
      }
     ],
     [
      "sensor.s_min",
-     "19.25",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "min_entity_id": "number.n1",
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "S min"
      }
     ],
     [
      "sensor.s_product",
-     "394.625",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "S product"
      }
     ],
     [
      "sensor.s_range",
-     "1.25",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "S range"
      }
     ],
     [
      "sensor.s_stdev",
-     "0.883883476483184",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "S stdev"
      }
     ],
     [
      "sensor.sensor_group_max",
-     "20.5",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "max_entity_id": "sensor.t1",
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "Sensor group max"
      }
     ],
@@ -23329,16 +23076,14 @@
     ],
     [
      "sensor.temp",
-     "19.875",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "Temp"
      }
     ]
@@ -23690,125 +23435,105 @@
     ],
     [
      "sensor.s_first_available",
-     "20.5",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "first_available_entity_id": "sensor.t1",
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "S first_available"
      }
     ],
     [
      "sensor.s_last",
-     "19.25",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "last_entity_id": "number.n1",
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "S last"
      }
     ],
     [
      "sensor.s_median",
-     "19.875",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "S median"
      }
     ],
     [
      "sensor.s_min",
-     "19.25",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "min_entity_id": "number.n1",
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "S min"
      }
     ],
     [
      "sensor.s_product",
-     "394.625",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "S product"
      }
     ],
     [
      "sensor.s_range",
-     "1.25",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "S range"
      }
     ],
     [
      "sensor.s_stdev",
-     "0.883883476483184",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "S stdev"
      }
     ],
     [
      "sensor.sensor_group_max",
-     "20.5",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "max_entity_id": "sensor.t1",
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "Sensor group max"
      }
     ],
@@ -23832,16 +23557,14 @@
     ],
     [
      "sensor.temp",
-     "19.875",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "Temp"
      }
     ]
@@ -23929,7 +23652,7 @@
      "description": null,
      "description_placeholders": null,
      "title": "S sum",
-     "minor_version": 1,
+     "minor_version": 2,
      "options": {
       "group_type": "sensor",
       "name": "S sum",
@@ -24183,140 +23906,118 @@
     ],
     [
      "sensor.s_first_available",
-     "20.5",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "first_available_entity_id": "sensor.t1",
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "S first_available"
      }
     ],
     [
      "sensor.s_last",
-     "19.25",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "last_entity_id": "number.n1",
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "S last"
      }
     ],
     [
      "sensor.s_median",
-     "19.875",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "S median"
      }
     ],
     [
      "sensor.s_min",
-     "19.25",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "min_entity_id": "number.n1",
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "S min"
      }
     ],
     [
      "sensor.s_product",
-     "394.625",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "S product"
      }
     ],
     [
      "sensor.s_range",
-     "1.25",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "S range"
      }
     ],
     [
      "sensor.s_stdev",
-     "0.883883476483184",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "S stdev"
      }
     ],
     [
      "sensor.s_sum",
-     "39.75",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "S sum"
      }
     ],
     [
      "sensor.sensor_group_max",
-     "20.5",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "max_entity_id": "sensor.t1",
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "Sensor group max"
      }
     ],
@@ -24340,16 +24041,14 @@
     ],
     [
      "sensor.temp",
-     "19.875",
+     "unknown",
      {
-      "state_class": "measurement",
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "°C",
-      "device_class": "temperature",
+      "icon": "mdi:calculator",
       "friendly_name": "Temp"
      }
     ]
@@ -25712,7 +25411,7 @@
     ],
     [
      "sensor.s_first_available",
-     "20.5",
+     "unknown",
      {
       "state_class": "measurement",
       "entity_id": [
@@ -25720,14 +25419,13 @@
        "sensor.t2",
        "number.n1"
       ],
-      "first_available_entity_id": "sensor.t1",
       "icon": "mdi:calculator",
       "friendly_name": "S first_available"
      }
     ],
     [
      "sensor.s_last",
-     "21.75",
+     "unknown",
      {
       "state_class": "measurement",
       "entity_id": [
@@ -25735,14 +25433,13 @@
        "sensor.t2",
        "number.n1"
       ],
-      "last_entity_id": "number.n1",
       "icon": "mdi:calculator",
       "friendly_name": "S last"
      }
     ],
     [
      "sensor.s_median",
-     "21.75",
+     "unknown",
      {
       "state_class": "measurement",
       "entity_id": [
@@ -25756,7 +25453,7 @@
     ],
     [
      "sensor.s_min",
-     "20.5",
+     "unknown",
      {
       "state_class": "measurement",
       "entity_id": [
@@ -25764,14 +25461,13 @@
        "sensor.t2",
        "number.n1"
       ],
-      "min_entity_id": "sensor.t1",
       "icon": "mdi:calculator",
       "friendly_name": "S min"
      }
     ],
     [
      "sensor.s_product",
-     "30319.5",
+     "unknown",
      {
       "state_class": "measurement",
       "entity_id": [
@@ -25785,7 +25481,7 @@
     ],
     [
      "sensor.s_range",
-     "47.5",
+     "unknown",
      {
       "state_class": "measurement",
       "entity_id": [
@@ -25799,7 +25495,7 @@
     ],
     [
      "sensor.s_stdev",
-     "27.0705097846346",
+     "unknown",
      {
       "state_class": "measurement",
       "entity_id": [
@@ -25813,7 +25509,7 @@
     ],
     [
      "sensor.s_sum",
-     "110.25",
+     "unknown",
      {
       "state_class": "measurement",
       "entity_id": [
@@ -25827,7 +25523,7 @@
     ],
     [
      "sensor.sensor_group_max",
-     "68.0",
+     "unknown",
      {
       "state_class": "measurement",
       "entity_id": [
@@ -25835,7 +25531,6 @@
        "sensor.t2",
        "number.n1"
       ],
-      "max_entity_id": "sensor.t2",
       "icon": "mdi:calculator",
       "friendly_name": "Sensor group max"
      }
@@ -25860,7 +25555,7 @@
     ],
     [
      "sensor.temp",
-     "36.75",
+     "unknown",
      {
       "state_class": "measurement",
       "entity_id": [
@@ -26449,7 +26144,7 @@
     ],
     [
      "sensor.s_first_available",
-     "20.5",
+     "unknown",
      {
       "state_class": "measurement",
       "entity_id": [
@@ -26457,14 +26152,13 @@
        "sensor.t2",
        "number.n1"
       ],
-      "first_available_entity_id": "sensor.t1",
       "device_class": "temperature",
       "friendly_name": "S first_available"
      }
     ],
     [
      "sensor.s_last",
-     "21.75",
+     "unknown",
      {
       "state_class": "measurement",
       "entity_id": [
@@ -26472,14 +26166,13 @@
        "sensor.t2",
        "number.n1"
       ],
-      "last_entity_id": "number.n1",
       "device_class": "temperature",
       "friendly_name": "S last"
      }
     ],
     [
      "sensor.s_median",
-     "21.75",
+     "unknown",
      {
       "state_class": "measurement",
       "entity_id": [
@@ -26493,7 +26186,7 @@
     ],
     [
      "sensor.s_min",
-     "20.5",
+     "unknown",
      {
       "state_class": "measurement",
       "entity_id": [
@@ -26501,14 +26194,13 @@
        "sensor.t2",
        "number.n1"
       ],
-      "min_entity_id": "sensor.t1",
       "device_class": "temperature",
       "friendly_name": "S min"
      }
     ],
     [
      "sensor.s_product",
-     "30319.5",
+     "unknown",
      {
       "state_class": "measurement",
       "entity_id": [
@@ -26522,7 +26214,7 @@
     ],
     [
      "sensor.s_range",
-     "47.5",
+     "unknown",
      {
       "state_class": "measurement",
       "entity_id": [
@@ -26536,7 +26228,7 @@
     ],
     [
      "sensor.s_stdev",
-     "27.0705097846346",
+     "unknown",
      {
       "state_class": "measurement",
       "entity_id": [
@@ -26550,7 +26242,7 @@
     ],
     [
      "sensor.s_sum",
-     "110.25",
+     "unknown",
      {
       "state_class": "measurement",
       "entity_id": [
@@ -26564,7 +26256,7 @@
     ],
     [
      "sensor.sensor_group_max",
-     "68.0",
+     "unknown",
      {
       "state_class": "measurement",
       "entity_id": [
@@ -26572,7 +26264,6 @@
        "sensor.t2",
        "number.n1"
       ],
-      "max_entity_id": "sensor.t2",
       "device_class": "temperature",
       "friendly_name": "Sensor group max"
      }
@@ -26597,7 +26288,7 @@
     ],
     [
      "sensor.temp",
-     "36.75",
+     "unknown",
      {
       "state_class": "measurement",
       "entity_id": [
@@ -27660,35 +27351,33 @@
     ],
     [
      "sensor.s_first_available",
-     "1.0",
+     "unknown",
      {
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "first_available_entity_id": "sensor.t1",
       "icon": "mdi:calculator",
       "friendly_name": "S first_available"
      }
     ],
     [
      "sensor.s_last",
-     "1.0",
+     "unknown",
      {
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "last_entity_id": "sensor.t1",
       "icon": "mdi:calculator",
       "friendly_name": "S last"
      }
     ],
     [
      "sensor.s_median",
-     "21.75",
+     "unknown",
      {
       "entity_id": [
        "sensor.t1",
@@ -27701,21 +27390,20 @@
     ],
     [
      "sensor.s_min",
-     "1.0",
+     "unknown",
      {
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "min_entity_id": "sensor.t1",
       "icon": "mdi:calculator",
       "friendly_name": "S min"
      }
     ],
     [
      "sensor.s_product",
-     "1479.0",
+     "unknown",
      {
       "entity_id": [
        "sensor.t1",
@@ -27728,7 +27416,7 @@
     ],
     [
      "sensor.s_range",
-     "67.0",
+     "unknown",
      {
       "entity_id": [
        "sensor.t1",
@@ -27741,7 +27429,7 @@
     ],
     [
      "sensor.s_stdev",
-     "34.2992346853396",
+     "unknown",
      {
       "entity_id": [
        "sensor.t1",
@@ -27754,7 +27442,7 @@
     ],
     [
      "sensor.s_sum",
-     "90.75",
+     "unknown",
      {
       "entity_id": [
        "sensor.t1",
@@ -27767,14 +27455,13 @@
     ],
     [
      "sensor.sensor_group_max",
-     "68.0",
+     "unknown",
      {
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "max_entity_id": "sensor.t2",
       "icon": "mdi:calculator",
       "friendly_name": "Sensor group max"
      }
@@ -27797,7 +27484,7 @@
     ],
     [
      "sensor.temp",
-     "30.25",
+     "unknown",
      {
       "entity_id": [
        "sensor.t1",
@@ -28243,35 +27930,33 @@
     ],
     [
      "sensor.s_first_available",
-     "1.0",
+     "unknown",
      {
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "first_available_entity_id": "sensor.t1",
       "icon": "mdi:calculator",
       "friendly_name": "S first_available"
      }
     ],
     [
      "sensor.s_last",
-     "2.0",
+     "unknown",
      {
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "last_entity_id": "sensor.t2",
       "icon": "mdi:calculator",
       "friendly_name": "S last"
      }
     ],
     [
      "sensor.s_median",
-     "2.0",
+     "unknown",
      {
       "entity_id": [
        "sensor.t1",
@@ -28284,21 +27969,20 @@
     ],
     [
      "sensor.s_min",
-     "1.0",
+     "unknown",
      {
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "min_entity_id": "sensor.t1",
       "icon": "mdi:calculator",
       "friendly_name": "S min"
      }
     ],
     [
      "sensor.s_product",
-     "43.5",
+     "unknown",
      {
       "entity_id": [
        "sensor.t1",
@@ -28311,7 +27995,7 @@
     ],
     [
      "sensor.s_range",
-     "20.75",
+     "unknown",
      {
       "entity_id": [
        "sensor.t1",
@@ -28324,7 +28008,7 @@
     ],
     [
      "sensor.s_stdev",
-     "11.7020297384685",
+     "unknown",
      {
       "entity_id": [
        "sensor.t1",
@@ -28337,7 +28021,7 @@
     ],
     [
      "sensor.s_sum",
-     "24.75",
+     "unknown",
      {
       "entity_id": [
        "sensor.t1",
@@ -28350,14 +28034,13 @@
     ],
     [
      "sensor.sensor_group_max",
-     "21.75",
+     "unknown",
      {
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "max_entity_id": "number.n1",
       "icon": "mdi:calculator",
       "friendly_name": "Sensor group max"
      }
@@ -28378,7 +28061,7 @@
     ],
     [
      "sensor.temp",
-     "8.25",
+     "unknown",
      {
       "entity_id": [
        "sensor.t1",
@@ -28822,35 +28505,33 @@
     ],
     [
      "sensor.s_first_available",
-     "1.0",
+     "unknown",
      {
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "first_available_entity_id": "sensor.t1",
       "icon": "mdi:calculator",
       "friendly_name": "S first_available"
      }
     ],
     [
      "sensor.s_last",
-     "3.0",
+     "unknown",
      {
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "last_entity_id": "number.n1",
       "icon": "mdi:calculator",
       "friendly_name": "S last"
      }
     ],
     [
      "sensor.s_median",
-     "2.0",
+     "unknown",
      {
       "entity_id": [
        "sensor.t1",
@@ -28863,21 +28544,20 @@
     ],
     [
      "sensor.s_min",
-     "1.0",
+     "unknown",
      {
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "min_entity_id": "sensor.t1",
       "icon": "mdi:calculator",
       "friendly_name": "S min"
      }
     ],
     [
      "sensor.s_product",
-     "6.0",
+     "unknown",
      {
       "entity_id": [
        "sensor.t1",
@@ -28890,7 +28570,7 @@
     ],
     [
      "sensor.s_range",
-     "2.0",
+     "unknown",
      {
       "entity_id": [
        "sensor.t1",
@@ -28903,7 +28583,7 @@
     ],
     [
      "sensor.s_stdev",
-     "1.0",
+     "unknown",
      {
       "entity_id": [
        "sensor.t1",
@@ -28916,7 +28596,7 @@
     ],
     [
      "sensor.s_sum",
-     "6.0",
+     "unknown",
      {
       "entity_id": [
        "sensor.t1",
@@ -28929,14 +28609,13 @@
     ],
     [
      "sensor.sensor_group_max",
-     "3.0",
+     "unknown",
      {
       "entity_id": [
        "sensor.t1",
        "sensor.t2",
        "number.n1"
       ],
-      "max_entity_id": "number.n1",
       "icon": "mdi:calculator",
       "friendly_name": "Sensor group max"
      }
@@ -28957,7 +28636,7 @@
     ],
     [
      "sensor.temp",
-     "2.0",
+     "unknown",
      {
       "entity_id": [
        "sensor.t1",
@@ -29852,7 +29531,6 @@
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "W",
       "icon": "mdi:calculator",
       "friendly_name": "S first_available"
      }
@@ -29866,7 +29544,6 @@
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "W",
       "icon": "mdi:calculator",
       "friendly_name": "S last"
      }
@@ -29880,7 +29557,6 @@
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "W",
       "icon": "mdi:calculator",
       "friendly_name": "S median"
      }
@@ -29894,7 +29570,6 @@
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "W",
       "icon": "mdi:calculator",
       "friendly_name": "S min"
      }
@@ -29908,7 +29583,6 @@
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "W",
       "icon": "mdi:calculator",
       "friendly_name": "S product"
      }
@@ -29922,7 +29596,6 @@
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "W",
       "icon": "mdi:calculator",
       "friendly_name": "S range"
      }
@@ -29936,7 +29609,6 @@
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "W",
       "icon": "mdi:calculator",
       "friendly_name": "S stdev"
      }
@@ -29950,7 +29622,6 @@
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "W",
       "icon": "mdi:calculator",
       "friendly_name": "S sum"
      }
@@ -29964,7 +29635,6 @@
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "W",
       "icon": "mdi:calculator",
       "friendly_name": "Sensor group max"
      }
@@ -29992,7 +29662,6 @@
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "W",
       "icon": "mdi:calculator",
       "friendly_name": "Temp"
      }
@@ -30382,7 +30051,6 @@
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "W",
       "icon": "mdi:calculator",
       "friendly_name": "S first_available"
      }
@@ -30396,7 +30064,6 @@
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "W",
       "icon": "mdi:calculator",
       "friendly_name": "S last"
      }
@@ -30410,7 +30077,6 @@
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "W",
       "icon": "mdi:calculator",
       "friendly_name": "S median"
      }
@@ -30424,7 +30090,6 @@
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "W",
       "icon": "mdi:calculator",
       "friendly_name": "S min"
      }
@@ -30438,7 +30103,6 @@
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "W",
       "icon": "mdi:calculator",
       "friendly_name": "S product"
      }
@@ -30452,7 +30116,6 @@
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "W",
       "icon": "mdi:calculator",
       "friendly_name": "S range"
      }
@@ -30466,7 +30129,6 @@
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "W",
       "icon": "mdi:calculator",
       "friendly_name": "S stdev"
      }
@@ -30480,7 +30142,6 @@
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "W",
       "icon": "mdi:calculator",
       "friendly_name": "S sum"
      }
@@ -30494,7 +30155,6 @@
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "W",
       "icon": "mdi:calculator",
       "friendly_name": "Sensor group max"
      }
@@ -30522,7 +30182,6 @@
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "W",
       "icon": "mdi:calculator",
       "friendly_name": "Temp"
      }
@@ -30842,7 +30501,6 @@
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "W",
       "icon": "mdi:calculator",
       "friendly_name": "S first_available"
      }
@@ -30856,7 +30514,6 @@
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "W",
       "icon": "mdi:calculator",
       "friendly_name": "S last"
      }
@@ -30870,7 +30527,6 @@
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "W",
       "icon": "mdi:calculator",
       "friendly_name": "S median"
      }
@@ -30884,7 +30540,6 @@
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "W",
       "icon": "mdi:calculator",
       "friendly_name": "S min"
      }
@@ -30898,7 +30553,6 @@
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "W",
       "icon": "mdi:calculator",
       "friendly_name": "S product"
      }
@@ -30912,7 +30566,6 @@
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "W",
       "icon": "mdi:calculator",
       "friendly_name": "S range"
      }
@@ -30926,7 +30579,6 @@
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "W",
       "icon": "mdi:calculator",
       "friendly_name": "S stdev"
      }
@@ -30940,7 +30592,6 @@
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "W",
       "icon": "mdi:calculator",
       "friendly_name": "S sum"
      }
@@ -30954,7 +30605,6 @@
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "W",
       "icon": "mdi:calculator",
       "friendly_name": "Sensor group max"
      }
@@ -30982,7 +30632,6 @@
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "W",
       "icon": "mdi:calculator",
       "friendly_name": "Temp"
      }
@@ -31318,7 +30967,6 @@
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "W",
       "icon": "mdi:calculator",
       "friendly_name": "S first_available"
      }
@@ -31332,7 +30980,6 @@
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "W",
       "icon": "mdi:calculator",
       "friendly_name": "S last"
      }
@@ -31346,7 +30993,6 @@
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "W",
       "icon": "mdi:calculator",
       "friendly_name": "S median"
      }
@@ -31360,7 +31006,6 @@
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "W",
       "icon": "mdi:calculator",
       "friendly_name": "S min"
      }
@@ -31374,7 +31019,6 @@
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "W",
       "icon": "mdi:calculator",
       "friendly_name": "S product"
      }
@@ -31388,7 +31032,6 @@
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "W",
       "icon": "mdi:calculator",
       "friendly_name": "S range"
      }
@@ -31402,7 +31045,6 @@
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "W",
       "icon": "mdi:calculator",
       "friendly_name": "S stdev"
      }
@@ -31416,7 +31058,6 @@
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "W",
       "icon": "mdi:calculator",
       "friendly_name": "S sum"
      }
@@ -31430,7 +31071,6 @@
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "W",
       "icon": "mdi:calculator",
       "friendly_name": "Sensor group max"
      }
@@ -31761,7 +31401,6 @@
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "W",
       "icon": "mdi:calculator",
       "friendly_name": "S first_available"
      }
@@ -31775,7 +31414,6 @@
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "W",
       "icon": "mdi:calculator",
       "friendly_name": "S last"
      }
@@ -31789,7 +31427,6 @@
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "W",
       "icon": "mdi:calculator",
       "friendly_name": "S median"
      }
@@ -31803,7 +31440,6 @@
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "W",
       "icon": "mdi:calculator",
       "friendly_name": "S min"
      }
@@ -31817,7 +31453,6 @@
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "W",
       "icon": "mdi:calculator",
       "friendly_name": "S product"
      }
@@ -31831,7 +31466,6 @@
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "W",
       "icon": "mdi:calculator",
       "friendly_name": "S range"
      }
@@ -31845,7 +31479,6 @@
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "W",
       "icon": "mdi:calculator",
       "friendly_name": "S stdev"
      }
@@ -31859,7 +31492,6 @@
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "W",
       "icon": "mdi:calculator",
       "friendly_name": "S sum"
      }
@@ -31873,7 +31505,6 @@
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "W",
       "icon": "mdi:calculator",
       "friendly_name": "Sensor group max"
      }
@@ -32201,7 +31832,6 @@
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "W",
       "icon": "mdi:calculator",
       "friendly_name": "S first_available"
      }
@@ -32215,7 +31845,6 @@
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "W",
       "icon": "mdi:calculator",
       "friendly_name": "S last"
      }
@@ -32229,7 +31858,6 @@
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "W",
       "icon": "mdi:calculator",
       "friendly_name": "S median"
      }
@@ -32243,7 +31871,6 @@
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "W",
       "icon": "mdi:calculator",
       "friendly_name": "S min"
      }
@@ -32257,7 +31884,6 @@
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "W",
       "icon": "mdi:calculator",
       "friendly_name": "S product"
      }
@@ -32271,7 +31897,6 @@
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "W",
       "icon": "mdi:calculator",
       "friendly_name": "S range"
      }
@@ -32285,7 +31910,6 @@
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "W",
       "icon": "mdi:calculator",
       "friendly_name": "S stdev"
      }
@@ -32299,7 +31923,6 @@
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "W",
       "icon": "mdi:calculator",
       "friendly_name": "S sum"
      }
@@ -32313,7 +31936,6 @@
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "W",
       "icon": "mdi:calculator",
       "friendly_name": "Sensor group max"
      }
@@ -32639,7 +32261,6 @@
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "W",
       "icon": "mdi:calculator",
       "friendly_name": "S first_available"
      }
@@ -32653,7 +32274,6 @@
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "W",
       "icon": "mdi:calculator",
       "friendly_name": "S last"
      }
@@ -32667,7 +32287,6 @@
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "W",
       "icon": "mdi:calculator",
       "friendly_name": "S median"
      }
@@ -32681,7 +32300,6 @@
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "W",
       "icon": "mdi:calculator",
       "friendly_name": "S min"
      }
@@ -32695,7 +32313,6 @@
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "W",
       "icon": "mdi:calculator",
       "friendly_name": "S product"
      }
@@ -32709,7 +32326,6 @@
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "W",
       "icon": "mdi:calculator",
       "friendly_name": "S range"
      }
@@ -32723,7 +32339,6 @@
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "W",
       "icon": "mdi:calculator",
       "friendly_name": "S stdev"
      }
@@ -32737,7 +32352,6 @@
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "W",
       "icon": "mdi:calculator",
       "friendly_name": "S sum"
      }
@@ -32751,7 +32365,6 @@
        "sensor.t2",
        "number.n1"
       ],
-      "unit_of_measurement": "W",
       "icon": "mdi:calculator",
       "friendly_name": "Sensor group max"
      }
@@ -39868,7 +39481,7 @@
        "selector": {
         "template": {}
        },
-       "name": "temperature",
+       "name": "temperature_kelvin",
        "required": false,
        "optional": true
       },
@@ -44207,6 +43820,18 @@
         },
         {
          "selector": {
+          "text": {
+           "type": "text",
+           "multiline": false,
+           "multiple": false
+          }
+         },
+         "name": "client_cert_file",
+         "required": false,
+         "optional": true
+        },
+        {
+         "selector": {
           "file": {
            "accept": ".pem,.key,.der,.pk8,application/pkcs8"
           }
@@ -44215,6 +43840,18 @@
          "required": false,
          "optional": true,
          "secret": true
+        },
+        {
+         "selector": {
+          "text": {
+           "type": "text",
+           "multiline": false,
+           "multiple": false
+          }
+         },
+         "name": "client_key_file",
+         "required": false,
+         "optional": true
         },
         {
          "selector": {
@@ -44254,6 +43891,18 @@
           }
          },
          "name": "certificate",
+         "required": false,
+         "optional": true
+        },
+        {
+         "selector": {
+          "text": {
+           "type": "text",
+           "multiline": false,
+           "multiple": false
+          }
+         },
+         "name": "certificate_file",
          "required": false,
          "optional": true
         },
@@ -44495,6 +44144,18 @@
         },
         {
          "selector": {
+          "text": {
+           "type": "text",
+           "multiline": false,
+           "multiple": false
+          }
+         },
+         "name": "client_cert_file",
+         "required": false,
+         "optional": true
+        },
+        {
+         "selector": {
           "file": {
            "accept": ".pem,.key,.der,.pk8,application/pkcs8"
           }
@@ -44503,6 +44164,18 @@
          "required": false,
          "optional": true,
          "secret": true
+        },
+        {
+         "selector": {
+          "text": {
+           "type": "text",
+           "multiline": false,
+           "multiple": false
+          }
+         },
+         "name": "client_key_file",
+         "required": false,
+         "optional": true
         },
         {
          "selector": {
@@ -44545,6 +44218,18 @@
           }
          },
          "name": "certificate",
+         "required": false,
+         "optional": true
+        },
+        {
+         "selector": {
+          "text": {
+           "type": "text",
+           "multiline": false,
+           "multiple": false
+          }
+         },
+         "name": "certificate_file",
          "required": false,
          "optional": true
         },
@@ -44813,6 +44498,18 @@
         },
         {
          "selector": {
+          "text": {
+           "type": "text",
+           "multiline": false,
+           "multiple": false
+          }
+         },
+         "name": "client_cert_file",
+         "required": false,
+         "optional": true
+        },
+        {
+         "selector": {
           "file": {
            "accept": ".pem,.key,.der,.pk8,application/pkcs8"
           }
@@ -44821,6 +44518,18 @@
          "required": false,
          "optional": true,
          "secret": true
+        },
+        {
+         "selector": {
+          "text": {
+           "type": "text",
+           "multiline": false,
+           "multiple": false
+          }
+         },
+         "name": "client_key_file",
+         "required": false,
+         "optional": true
         },
         {
          "selector": {
@@ -44863,6 +44572,18 @@
           }
          },
          "name": "certificate",
+         "required": false,
+         "optional": true
+        },
+        {
+         "selector": {
+          "text": {
+           "type": "text",
+           "multiline": false,
+           "multiple": false
+          }
+         },
+         "name": "certificate_file",
          "required": false,
          "optional": true
         },
@@ -45128,6 +44849,18 @@
         },
         {
          "selector": {
+          "text": {
+           "type": "text",
+           "multiline": false,
+           "multiple": false
+          }
+         },
+         "name": "client_cert_file",
+         "required": false,
+         "optional": true
+        },
+        {
+         "selector": {
           "file": {
            "accept": ".pem,.key,.der,.pk8,application/pkcs8"
           }
@@ -45136,6 +44869,18 @@
          "required": false,
          "optional": true,
          "secret": true
+        },
+        {
+         "selector": {
+          "text": {
+           "type": "text",
+           "multiline": false,
+           "multiple": false
+          }
+         },
+         "name": "client_key_file",
+         "required": false,
+         "optional": true
         },
         {
          "selector": {
@@ -45181,6 +44926,18 @@
          "description": {
           "suggested_value": "{id3}"
          },
+         "required": false,
+         "optional": true
+        },
+        {
+         "selector": {
+          "text": {
+           "type": "text",
+           "multiline": false,
+           "multiple": false
+          }
+         },
+         "name": "certificate_file",
          "required": false,
          "optional": true
         },
@@ -45450,6 +45207,18 @@
         },
         {
          "selector": {
+          "text": {
+           "type": "text",
+           "multiline": false,
+           "multiple": false
+          }
+         },
+         "name": "client_cert_file",
+         "required": false,
+         "optional": true
+        },
+        {
+         "selector": {
           "file": {
            "accept": ".pem,.key,.der,.pk8,application/pkcs8"
           }
@@ -45461,6 +45230,18 @@
          "required": false,
          "optional": true,
          "secret": true
+        },
+        {
+         "selector": {
+          "text": {
+           "type": "text",
+           "multiline": false,
+           "multiple": false
+          }
+         },
+         "name": "client_key_file",
+         "required": false,
+         "optional": true
         },
         {
          "selector": {
@@ -45503,6 +45284,18 @@
           }
          },
          "name": "certificate",
+         "required": false,
+         "optional": true
+        },
+        {
+         "selector": {
+          "text": {
+           "type": "text",
+           "multiline": false,
+           "multiple": false
+          }
+         },
+         "name": "certificate_file",
          "required": false,
          "optional": true
         },
@@ -45743,6 +45536,18 @@
         },
         {
          "selector": {
+          "text": {
+           "type": "text",
+           "multiline": false,
+           "multiple": false
+          }
+         },
+         "name": "client_cert_file",
+         "required": false,
+         "optional": true
+        },
+        {
+         "selector": {
           "file": {
            "accept": ".pem,.key,.der,.pk8,application/pkcs8"
           }
@@ -45751,6 +45556,18 @@
          "required": false,
          "optional": true,
          "secret": true
+        },
+        {
+         "selector": {
+          "text": {
+           "type": "text",
+           "multiline": false,
+           "multiple": false
+          }
+         },
+         "name": "client_key_file",
+         "required": false,
+         "optional": true
         },
         {
          "selector": {
@@ -45793,6 +45610,18 @@
           }
          },
          "name": "certificate",
+         "required": false,
+         "optional": true
+        },
+        {
+         "selector": {
+          "text": {
+           "type": "text",
+           "multiline": false,
+           "multiple": false
+          }
+         },
+         "name": "certificate_file",
          "required": false,
          "optional": true
         },
@@ -46213,6 +46042,18 @@
         },
         {
          "selector": {
+          "text": {
+           "type": "text",
+           "multiline": false,
+           "multiple": false
+          }
+         },
+         "name": "client_cert_file",
+         "required": false,
+         "optional": true
+        },
+        {
+         "selector": {
           "file": {
            "accept": ".pem,.key,.der,.pk8,application/pkcs8"
           }
@@ -46221,6 +46062,18 @@
          "required": false,
          "optional": true,
          "secret": true
+        },
+        {
+         "selector": {
+          "text": {
+           "type": "text",
+           "multiline": false,
+           "multiple": false
+          }
+         },
+         "name": "client_key_file",
+         "required": false,
+         "optional": true
         },
         {
          "selector": {
@@ -46263,6 +46116,18 @@
           }
          },
          "name": "certificate",
+         "required": false,
+         "optional": true
+        },
+        {
+         "selector": {
+          "text": {
+           "type": "text",
+           "multiline": false,
+           "multiple": false
+          }
+         },
+         "name": "certificate_file",
          "required": false,
          "optional": true
         },

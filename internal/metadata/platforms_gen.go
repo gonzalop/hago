@@ -41,6 +41,7 @@ var EntityPlatforms = []string{
 	"switch",
 	"text",
 	"time",
+	"timer_list",
 	"todo",
 	"tts",
 	"update",

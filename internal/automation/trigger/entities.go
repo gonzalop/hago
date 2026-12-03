@@ -322,16 +322,41 @@ func buttonPressed() *class {
 		"input_button": {},
 		"event":        {DeviceClass: "button"},
 	})
-	t.validState = func(st *core.State) bool {
-		if st.Domain != "event" {
-			return true
+	t.options = func(e *Env) schema.Validator {
+		return e.entityOptions(true, f(schema.Default("press_count", int64(1)),
+			schema.All(schema.CoerceInt, schema.Range(schema.RangeOpts{Min: int64(1)}))))
+	}
+	t.configure = func(_ *Env, options *pyval.Dict) *entityTrigger {
+		pressCount := int64(1)
+		if v, ok := options.GetStr("press_count"); ok {
+			if n, ok := v.(int64); ok {
+				pressCount = n
+			}
 		}
-		pressed, ok := firstDeclaredEventType(eventTypesList(st), buttonPressedEventTypes)
-		if !ok {
-			return false
+		eventTypes := buttonPressedEventTypes
+		if pressCount != 1 {
+			eventTypes = []string{"multi_press"}
 		}
-		v, _ := st.Attributes.GetStr("event_type")
-		return pyval.Equal(v, pressed)
+		cp := *t
+		cp.validState = func(st *core.State) bool {
+			if st.Domain != "event" {
+				return pressCount == 1
+			}
+			pressed, ok := firstDeclaredEventType(eventTypesList(st), eventTypes)
+			if !ok {
+				return false
+			}
+			v, _ := st.Attributes.GetStr("event_type")
+			if !pyval.Equal(v, pressed) {
+				return false
+			}
+			if pressCount == 1 {
+				return true
+			}
+			pc, _ := st.Attributes.GetStr("press_count")
+			return pyval.Equal(pc, pressCount)
+		}
+		return &cp
 	}
 	return t.class()
 }

@@ -210,8 +210,8 @@ func (e *Timer) startLocked(duration time.Duration) string {
 	return event
 }
 
-// change is async_change. It checks the new remaining time against the
-// remaining time of the last start, as HA does.
+// change is async_change. Extending past the running duration grows
+// running to match, as HA does.
 func (e *Timer) change(duration time.Duration) error {
 	var err error
 	e.Mutate(func() {
@@ -224,10 +224,6 @@ func (e *Timer) change(duration time.Duration) error {
 			return
 		}
 		newRemaining := e.end.Add(duration).Sub(e.now())
-		if e.remaining != nil && *e.remaining != 0 && newRemaining > e.running {
-			fail("change_beyond_duration")
-			return
-		}
 		if e.remaining != nil && *e.remaining != 0 && *e.remaining+duration < 0 {
 			fail("change_negative_remaining")
 			return
@@ -236,6 +232,9 @@ func (e *Timer) change(duration time.Duration) error {
 		end := e.end.Add(duration)
 		e.end = &end
 		e.remaining = &newRemaining
+		if newRemaining > e.running {
+			e.running = newRemaining
+		}
 		e.arm()
 	})
 	if err != nil {

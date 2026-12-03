@@ -2892,6 +2892,185 @@
   ]
  },
  {
+  "test": "test_entity_selector_schema",
+  "type": "entity",
+  "config": {
+   "filter": [
+    {
+     "capabilities": {
+      "event_types": [
+       "single_press",
+       "press_start"
+      ]
+     }
+    }
+   ]
+  },
+  "serialized": {
+   "selector": {
+    "entity": {
+     "filter": [
+      {
+       "capabilities": {
+        "event_types": [
+         [
+          "single_press"
+         ],
+         [
+          "press_start"
+         ]
+        ]
+       }
+      }
+     ],
+     "multiple": false,
+     "reorder": false
+    }
+   }
+  },
+  "normalized": {
+   "entity": {
+    "filter": [
+     {
+      "capabilities": {
+       "event_types": [
+        [
+         "single_press"
+        ],
+        [
+         "press_start"
+        ]
+       ]
+      }
+     }
+    ],
+    "multiple": false,
+    "reorder": false
+   }
+  },
+  "valid": [
+   {
+    "value": "event.abc123",
+    "ok": "event.abc123"
+   },
+   {
+    "value": "blah.blah",
+    "ok": "blah.blah"
+   },
+   {
+    "value": "a266a680b608c32770e6c45bfe6b8411",
+    "ok": "a266a680b608c32770e6c45bfe6b8411"
+   }
+  ],
+  "invalid": [
+   {
+    "value": null,
+    "error": "Entity None is neither a valid entity ID nor a valid UUID at 'selection'"
+   }
+  ]
+ },
+ {
+  "test": "test_entity_selector_schema",
+  "type": "entity",
+  "config": {
+   "filter": [
+    {
+     "capabilities": {
+      "event_types": [
+       [
+        "long_press_start",
+        "long_press_end"
+       ]
+      ],
+      "hvac_modes": [
+       "heat",
+       [
+        "cool",
+        "dry"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  "serialized": {
+   "selector": {
+    "entity": {
+     "filter": [
+      {
+       "capabilities": {
+        "event_types": [
+         [
+          "long_press_start",
+          "long_press_end"
+         ]
+        ],
+        "hvac_modes": [
+         [
+          "heat"
+         ],
+         [
+          "cool",
+          "dry"
+         ]
+        ]
+       }
+      }
+     ],
+     "multiple": false,
+     "reorder": false
+    }
+   }
+  },
+  "normalized": {
+   "entity": {
+    "filter": [
+     {
+      "capabilities": {
+       "event_types": [
+        [
+         "long_press_start",
+         "long_press_end"
+        ]
+       ],
+       "hvac_modes": [
+        [
+         "heat"
+        ],
+        [
+         "cool",
+         "dry"
+        ]
+       ]
+      }
+     }
+    ],
+    "multiple": false,
+    "reorder": false
+   }
+  },
+  "valid": [
+   {
+    "value": "event.abc123",
+    "ok": "event.abc123"
+   },
+   {
+    "value": "blah.blah",
+    "ok": "blah.blah"
+   },
+   {
+    "value": "a266a680b608c32770e6c45bfe6b8411",
+    "ok": "a266a680b608c32770e6c45bfe6b8411"
+   }
+  ],
+  "invalid": [
+   {
+    "value": null,
+    "error": "Entity None is neither a valid entity ID nor a valid UUID at 'selection'"
+   }
+  ]
+ },
+ {
   "test": "test_entity_selector_schema_error",
   "type": "entity",
   "config": {
@@ -2993,6 +3172,62 @@
    ]
   },
   "config_error": "expected str at 'filter[0].unit_of_measurement[0]'"
+ },
+ {
+  "test": "test_entity_selector_schema_error",
+  "type": "entity",
+  "config": {
+   "capabilities": {
+    "event_types": [
+     "single_press"
+    ]
+   }
+  },
+  "config_error": "not a valid option at 'capabilities'"
+ },
+ {
+  "test": "test_entity_selector_schema_error",
+  "type": "entity",
+  "config": {
+   "filter": [
+    {
+     "capabilities": [
+      "single_press"
+     ]
+    }
+   ]
+  },
+  "config_error": "expected a mapping at 'filter[0].capabilities'"
+ },
+ {
+  "test": "test_entity_selector_schema_error",
+  "type": "entity",
+  "config": {
+   "filter": [
+    {
+     "capabilities": {
+      "event_types": "single_press"
+     }
+    }
+   ]
+  },
+  "config_error": "expected a list at 'filter[0].capabilities.event_types'"
+ },
+ {
+  "test": "test_entity_selector_schema_error",
+  "type": "entity",
+  "config": {
+   "filter": [
+    {
+     "capabilities": {
+      "event_types": [
+       42
+      ]
+     }
+    }
+   ]
+  },
+  "config_error": "expected str at 'filter[0].capabilities.event_types[0][0]'"
  },
  {
   "test": "test_entity_selector_schema_error",

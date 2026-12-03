@@ -400,8 +400,10 @@ func newSchemas(env *template.Env) *schemas {
 	for _, k := range []string{"set_effect", "set_hs", "set_level", "set_rgb", "set_rgbw", "set_rgbww", "set_temperature", "set_xy"} {
 		lightCommon = append(lightCommon, f(opt(k), act))
 	}
+	// shortcut: temperature_kelvin is accepted in schemas (config flow)
+	// but template.Light only evaluates temperature (mireds) at runtime.
 	for _, k := range []string{"effect_list", "effect", "hs", "level", "max_mireds", "min_mireds", "rgb", "rgbw", "rgbww",
-		"state", "supports_transition", "temperature", "xy"} {
+		"state", "supports_transition", "temperature", "temperature_kelvin", "xy"} {
 		lightCommon = append(lightCommon, f(opt(k), tpl))
 	}
 	lightGroup := inclusiveGroup("effect", "effect", "effect_list", "set_effect")

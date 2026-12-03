@@ -36292,12 +36292,13 @@
           "assumed_state": false,
           "discovery_suppressed": false,
           "additional_value_ids_to_watch": [],
-          "is_new": false,
-          "platform_hint": "numeric_sensor",
+          "is_new": true,
+          "entity_class": "NewZWaveNumericSensor",
+          "entity_description_key": "humidity_percentage",
           "entity_registry_enabled_default": true,
           "entity_category": "",
-          "numeric_sensor_key": "humidity",
-          "numeric_sensor_unit": "%"
+          "device_class": "humidity",
+          "native_unit": "%"
         },
         {
           "primary_value_id": "68-49-0-Voltage",
