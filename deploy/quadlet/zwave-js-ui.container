@@ -2,6 +2,9 @@
 Description=Z-Wave JS UI (zwave-js-server) for hago
 After=network-online.target
 Wants=network-online.target
+# Bring zwave-bridge back up whenever zwave-js-ui auto-restarts on failure
+# (zwave-bridge's BindsTo=/PartOf= only propagates stops/restarts, not recovery starts).
+Wants=zwave-bridge.service
 
 [Container]
 Image=docker.io/zwavejs/zwave-js-ui:latest
