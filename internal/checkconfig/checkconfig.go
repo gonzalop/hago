@@ -170,7 +170,7 @@ var emptySchema = map[string]bool{
 	"api": true, "auth": true, "backup": true, "blueprint": true, "brands": true, "config": true, "default_config": true,
 	"device_automation": true, "hardware": true, "map_tiles": true, "mobile_app": true, "network": true, "onboarding": true,
 	"persistent_notification": true, "repairs": true, "search": true, "ssdp": true, "sun": true, "system_health": true, "tag": true,
-	"trace": true, "webhook": true, "websocket_api": true, "zeroconf": true,
+	"thread": true, "trace": true, "webhook": true, "websocket_api": true, "zeroconf": true,
 }
 
 // frontendSchemas are the CONFIG_SCHEMAs of the frontend and of its

@@ -19,6 +19,9 @@ var defaultMatchers = map[string][]Matcher{
 	"_hap._tcp.local.": {
 		{Domain: "homekit_controller"},
 	},
+	"_meshcop._udp.local.": {
+		{Domain: "thread"},
+	},
 	"_zwave-js-server._tcp.local.": {
 		{Domain: "zwave_js"},
 	},

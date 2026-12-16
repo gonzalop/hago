@@ -88,6 +88,14 @@ func (s ServiceInfo) WSJSON() *pyval.Dict {
 	)
 }
 
+// InstanceName returns the unescaped DNS-SD service instance label
+// (e.g. "HomeAssistant OpenThreadBorderRouter #0BBF" from
+// "HomeAssistant\032OpenThreadBorderRouter\032#0BBF._meshcop._udp.local.").
+func (s ServiceInfo) InstanceName() string {
+	label, _ := splitInstance(s.Name)
+	return label
+}
+
 func (s ServiceInfo) equal(o ServiceInfo) bool {
 	return s.IPAddress == o.IPAddress &&
 		s.Port == o.Port &&
@@ -658,9 +666,9 @@ func decodeTXT(txt []string) map[string]string {
 	props := make(map[string]string, len(txt))
 	for _, s := range txt {
 		if k, v, ok := strings.Cut(s, "="); ok {
-			props[k] = v
+			props[unescape(k)] = unescape(v)
 		} else if s != "" {
-			props[s] = ""
+			props[unescape(s)] = ""
 		}
 	}
 	return props

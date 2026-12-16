@@ -97,6 +97,7 @@ import (
 	"github.com/gonzalop/hago/internal/components/tag"
 	"github.com/gonzalop/hago/internal/components/tasmota"
 	templatecomp "github.com/gonzalop/hago/internal/components/template"
+	"github.com/gonzalop/hago/internal/components/thread"
 	"github.com/gonzalop/hago/internal/components/threshold"
 	"github.com/gonzalop/hago/internal/components/timer"
 	"github.com/gonzalop/hago/internal/components/tod"
@@ -155,6 +156,8 @@ type Instance struct {
 	SelfUpdate *selfupdate.SelfUpdate
 	// Zeroconf is the zeroconf discovery integration (nil unless HTTP and configured/default_config).
 	Zeroconf *zeroconf.Zeroconf
+	// Thread is the thread integration (nil without HTTP).
+	Thread *thread.Thread
 	// SSDP is the ssdp discovery integration (nil unless HTTP and configured/default_config).
 	SSDP *ssdp.SSDP
 	// Recorder is the recorder (nil unless Options.Recorder and the
@@ -1142,7 +1145,7 @@ func Start(o Options) (*Instance, error) {
 			searchOpts.Groups = groups
 		}
 		search.Setup(searchOpts)
-		diagnostics.Setup(diagnostics.Options{
+		diag := diagnostics.Setup(diagnostics.Options{
 			Hass:          h,
 			Registries:    reg,
 			ConfigEntries: entries,
@@ -1405,6 +1408,23 @@ func Start(o Options) (*Instance, error) {
 			Zeroconf: in.Zeroconf,
 			Log:      o.Log,
 		})
+		threadAutoImport := false
+		if yamlCfg != nil {
+			_, threadAutoImport = yamlCfg.Data.GetStr(thread.Domain)
+		}
+		in.Thread = thread.Register(thread.Options{
+			Hass:          h,
+			ConfigEntries: entries,
+			WS:            in.WS,
+			Zeroconf:      in.Zeroconf,
+			Diagnostics:   diag,
+			Onboarding:    ob,
+			Log:           o.Log,
+			AutoImport:    threadAutoImport,
+		})
+		if threadAutoImport || len(entries.Entries(thread.Domain, false, false)) > 0 {
+			extra = append(extra, thread.Domain)
+		}
 		if o.UpdateCheck || o.UpdateApply {
 			var backupFn func(context.Context) error
 			if in.Backup != nil {

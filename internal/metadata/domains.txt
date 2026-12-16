@@ -126,6 +126,7 @@ generic_thermostat
 generic_hygrostat
 rest_command
 command_line
+thread
 
 # Purpose-specific trigger/condition domains
 battery

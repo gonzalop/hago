@@ -1,0 +1,20 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "Service is already configured"
+    },
+    "step": {
+      "confirm": {
+        "description": "Do you want to start setup?"
+      }
+    }
+  },
+  "exceptions": {
+    "invalid_dataset": {
+      "message": "Invalid dataset"
+    },
+    "preferred_extended_address_required": {
+      "message": "Must set preferred extended address with preferred border agent ID"
+    }
+  }
+}

@@ -416,3 +416,55 @@ func TestBrowserLookupHostFiltersLinkLocalIPv6(t *testing.T) {
 		t.Fatalf("lookupHost = %v, want [fd11:22::1 2001:db8::42]", got)
 	}
 }
+
+func TestDecodeBinaryTXTUnpacked(t *testing.T) {
+	// Simulate miekg/dns wire Pack/Unpack of binary _meshcop._udp.local. TXT
+	// records (RFC 1035 \DDD escapes for non-printable bytes).
+	orig := &dns.Msg{
+		Response: true,
+		Answer: []dns.RR{
+			&dns.PTR{
+				Hdr: dns.RR_Header{Name: "_meshcop._udp.local.", Rrtype: dns.TypePTR, Class: dns.ClassINET, Ttl: 120},
+				Ptr: `Google\032TV\032Streamer._meshcop._udp.local.`,
+			},
+			&dns.SRV{
+				Hdr:    dns.RR_Header{Name: `Google\032TV\032Streamer._meshcop._udp.local.`, Rrtype: dns.TypeSRV, Class: dns.ClassINET, Ttl: 120},
+				Port:   49191,
+				Target: "streamer.local.",
+			},
+			&dns.TXT{
+				Hdr: dns.RR_Header{Name: `Google\032TV\032Streamer._meshcop._udp.local.`, Rrtype: dns.TypeTXT, Class: dns.ClassINET, Ttl: 120},
+				Txt: []string{`xa=\246\169\155BZg\171\237`, `nn=Caf\195\169`},
+			},
+			&dns.A{
+				Hdr: dns.RR_Header{Name: "streamer.local.", Rrtype: dns.TypeA, Class: dns.ClassINET, Ttl: 120},
+				A:   net.IPv4(192, 168, 1, 50),
+			},
+		},
+	}
+	wire, err := orig.Pack()
+	if err != nil {
+		t.Fatalf("Pack: %v", err)
+	}
+	var unpacked dns.Msg
+	if err := unpacked.Unpack(wire); err != nil {
+		t.Fatalf("Unpack: %v", err)
+	}
+
+	b := newBrowser(nil, []string{"_meshcop._udp"})
+	b.handleMessage(&unpacked, time.Now())
+	svcs := b.services(time.Now())
+	if len(svcs) != 1 {
+		t.Fatalf("got %d services, want 1", len(svcs))
+	}
+	if got := svcs[0].InstanceName(); got != "Google TV Streamer" {
+		t.Fatalf("InstanceName = %q, want %q", got, "Google TV Streamer")
+	}
+	wantXA := "\xf6\xa9\x9bBZg\xab\xed"
+	if got := svcs[0].Properties["xa"]; got != wantXA {
+		t.Fatalf("xa = %x, want %x", []byte(got), []byte(wantXA))
+	}
+	if got := svcs[0].Properties["nn"]; got != "Café" {
+		t.Fatalf("nn = %q, want %q", got, "Café")
+	}
+}
