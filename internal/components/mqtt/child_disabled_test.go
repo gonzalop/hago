@@ -14,6 +14,7 @@ import (
 	"github.com/gonzalop/hago/internal/configentries"
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/entity"
+	"github.com/gonzalop/hago/internal/pyval"
 	"github.com/gonzalop/hago/internal/registry"
 	"github.com/gonzalop/hago/internal/template"
 )
@@ -409,4 +410,136 @@ func TestDeletedEntityRestoreReenableAndUnhide(t *testing.T) {
 	if en == nil || en.HiddenBy == nil || *en.HiddenBy != registry.EntityHiddenUser {
 		t.Fatalf("user-hidden flag not preserved on restore: %v", en)
 	}
+}
+
+func TestMQTT2026122Fixes(t *testing.T) {
+	t.Run("keep device while disabled entity remains", func(t *testing.T) {
+		_, mq, fake, reg := setupSensorDiscoveryTest(t)
+
+		enabledTopic := "homeassistant/sensor/keep_dev/en/config"
+		disabledTopic := "homeassistant/sensor/keep_dev/dis/config"
+		fake.Fire(enabledTopic, []byte(`{
+			"name": "Enabled Sensor",
+			"unique_id": "uid_keep_en",
+			"state_topic": "keep/en",
+			"device": {"identifiers": ["keep_dev_1"], "name": "Keep Dev"}
+		}`), 0, true)
+		fake.Fire(disabledTopic, []byte(`{
+			"name": "Disabled Sensor",
+			"unique_id": "uid_keep_dis",
+			"state_topic": "keep/dis",
+			"enabled_by_default": false,
+			"device": {"identifiers": ["keep_dev_1"], "name": "Keep Dev"}
+		}`), 0, true)
+		mq.Settle()
+
+		dev := reg.Devices.GetDeviceByIdentifier([2]string{Domain, "keep_dev_1"}, "mqtt_entry_1")
+		if dev == nil {
+			t.Fatal("device not created")
+		}
+
+		// Removing the only enabled entity must keep the device while the disabled entity exists.
+		fake.Fire(enabledTopic, []byte(""), 0, false)
+		mq.Settle()
+		if reg.Devices.Get(dev.ID) == nil {
+			t.Fatal("device was removed even though it still has a disabled entity")
+		}
+
+		// Removing the disabled entity cleans up the device.
+		fake.Fire(disabledTopic, []byte(""), 0, false)
+		mq.Settle()
+		if reg.Devices.Get(dev.ID) != nil {
+			t.Fatal("device was not removed after its last disabled entity was removed")
+		}
+	})
+
+	t.Run("untrack disabled entity deleted from registry", func(t *testing.T) {
+		_, mq, fake, reg := setupSensorDiscoveryTest(t)
+
+		topic1 := "homeassistant/sensor/del_dis/s1/config"
+		fake.Fire(topic1, []byte(`{
+			"name": "Disabled Sensor",
+			"unique_id": "uid_del_dis",
+			"state_topic": "del/s1",
+			"enabled_by_default": false
+		}`), 0, true)
+		mq.Settle()
+
+		entID := reg.Entities.GetEntityID("sensor", Domain, "uid_del_dis")
+		if entID == "" {
+			t.Fatal("disabled sensor not registered")
+		}
+		h := discoveryHash{"sensor", "del_dis s1"}
+		if mq.disc.getDisabled(h) == nil {
+			t.Fatal("expected disabled sensor to be tracked")
+		}
+
+		reg.Entities.Remove(entID)
+		mq.Settle()
+
+		if mq.disc.getDisabled(h) != nil {
+			t.Fatal("deleted disabled entity is still tracked in discovery.disabled")
+		}
+	})
+
+	t.Run("device discovery does not skip remaining components after queued update", func(t *testing.T) {
+		_, mq, fake, reg := setupSensorDiscoveryTest(t)
+
+		// Simulate an in-flight update for component c1 so c1 gets queued.
+		mq.disc.mu.Lock()
+		mq.disc.pending[discoveryHash{"sensor", "dev_q c1"}] = nil
+		mq.disc.mu.Unlock()
+
+		fake.Fire("homeassistant/device/dev_q/config", []byte(`{
+			"dev": {"ids": ["dev_q_1"], "name": "Queued Dev"},
+			"o": {"name": "testapp"},
+			"cmps": {
+				"c1": {"p": "sensor", "name": "C1", "unique_id": "uid_q_1", "state_topic": "q/1"},
+				"c2": {"p": "sensor", "name": "C2", "unique_id": "uid_q_2", "state_topic": "q/2"}
+			}
+		}`), 0, true)
+		mq.Settle()
+
+		if reg.Entities.GetEntityID("sensor", Domain, "uid_q_2") == "" {
+			t.Fatal("component c2 was skipped after c1 update was queued")
+		}
+	})
+
+	t.Run("debug discovery payload unchanged when update is rejected", func(t *testing.T) {
+		_, mq, fake, reg := setupSensorDiscoveryTest(t)
+
+		topic := "homeassistant/sensor/dbg_rej/s1/config"
+		fake.Fire(topic, []byte(`{
+			"name": "Good Sensor",
+			"unique_id": "uid_dbg_rej",
+			"state_topic": "dbg/good"
+		}`), 0, true)
+		mq.Settle()
+
+		entID := reg.Entities.GetEntityID("sensor", Domain, "uid_dbg_rej")
+		if entID == "" {
+			t.Fatal("sensor not registered")
+		}
+
+		// Invalid schema update (missing required state_topic) must be rejected without
+		// overwriting debug_info's stored discovery payload.
+		fake.Fire(topic, []byte(`{
+			"name": "Bad Sensor",
+			"unique_id": "uid_dbg_rej"
+		}`), 0, true)
+		mq.Settle()
+
+		mq.debug.mu.Lock()
+		info := mq.debug.entities[entID]
+		var gotName string
+		if info != nil {
+			if d, ok := info.discoveryPayload.(*pyval.Dict); ok {
+				gotName = d.Str("name")
+			}
+		}
+		mq.debug.mu.Unlock()
+		if gotName != "Good Sensor" {
+			t.Fatalf("debug discovery payload name = %q, want %q", gotName, "Good Sensor")
+		}
+	})
 }

@@ -175,17 +175,6 @@ func (d *discovery) disabledByRegistryKey(key registryKey) (discoveryHash, *disc
 	return h, de, true
 }
 
-func (d *discovery) isDeviceDiscoveredDisabled(key registryKey) bool {
-	d.mu.Lock()
-	defer d.mu.Unlock()
-	h, ok := d.disabledByKey[key]
-	if !ok {
-		return false
-	}
-	de := d.disabled[h]
-	return de != nil && de.payload.deviceDiscovery
-}
-
 func (d *discovery) setRegistryHook(h discoveryHash, unsub func()) {
 	d.mu.Lock()
 	old := d.registryHooks[h]
@@ -587,9 +576,7 @@ func (d *discovery) received(prefix string, e *configentries.Entry, msg Message)
 			d.pending[p.hash] = append(q, p)
 			d.mu.Unlock()
 			d.m.log.Debug(fmt.Sprintf("Component has already been discovered: %s %s, queuing update", c.component, id))
-			// HA returns here, the remaining components of a device
-			// payload are dropped.
-			return
+			continue
 		}
 		d.mu.Unlock()
 		d.process(p.hash, p, e)
@@ -725,7 +712,7 @@ func (d *discovery) cleanupDisabledEntity(h discoveryHash, de *discoveredDisable
 			if en.ConfigEntryID != nil {
 				devID := en.DeviceID
 				entryID := *en.ConfigEntryID
-				d.m.goTask(func() { cleanupDevice(d.m, devID, entryID, false) })
+				d.m.goTask(func() { cleanupDevice(d.m, devID, entryID) })
 			}
 		}
 	}

@@ -846,7 +846,7 @@ func (e *mqttEntity) registerDevice(spec *pyval.Dict, configEntryID string, sube
 	childDev, err := devices.GetOrCreateChild(configEntryID, cinfo)
 	if err != nil {
 		parentID := dev.ID
-		cleanupDevice(e.m, &parentID, configEntryID, true)
+		cleanupDevice(e.m, &parentID, configEntryID)
 		return nil, err
 	}
 	parentID := dev.ID
@@ -875,7 +875,7 @@ func (e *mqttEntity) DeviceInfo() *registry.DeviceInfo {
 }
 
 // cleanupDevice is async_cleanup_device_registry.
-func cleanupDevice(m *MQTT, deviceID *string, entryID string, includeDisabled bool) {
+func cleanupDevice(m *MQTT, deviceID *string, entryID string) {
 	if deviceID == nil {
 		return
 	}
@@ -884,15 +884,13 @@ func cleanupDevice(m *MQTT, deviceID *string, entryID string, includeDisabled bo
 	if d == nil || d.ConfigEntryID != entryID || len(reg.Devices.Children(d.ID)) > 0 {
 		return
 	}
-	for _, en := range reg.Entities.ForDevice(d.ID, true) {
-		if !en.Disabled() || includeDisabled || m.disc.isDeviceDiscoveredDisabled(registryKey{en.Domain(), en.Platform, en.UniqueID}) {
-			return
-		}
+	if len(reg.Entities.ForDevice(d.ID, true)) > 0 {
+		return
 	}
 	_ = reg.Devices.RemoveDevice(d.ID)
 	if d.ParentDeviceID != "" {
 		parentID := d.ParentDeviceID
-		cleanupDevice(m, &parentID, entryID, includeDisabled)
+		cleanupDevice(m, &parentID, entryID)
 	}
 }
 
@@ -940,6 +938,9 @@ func (e *mqttEntity) prepareToAdd() {
 					return
 				}
 				removedID, _ := ev.Data.GetStr("entity_id")
+				if h, _, ok := e.m.disc.disabledByRegistryKey(registryKey{regEntry.Domain(), Domain, regEntry.UniqueID}); ok {
+					e.m.disc.deleteDisabled(h)
+				}
 				e.m.goTask(func() {
 					removeEntityDiscoveryPayload(context.Background(), e.m, pyval.Str(removedID), disc, regEntry, hookMain)
 				})
@@ -960,7 +961,7 @@ func (e *mqttEntity) prepareToAdd() {
 				unused = prevDevID
 			}
 			if unused != nil {
-				e.m.goTask(func() { cleanupDevice(e.m, unused, entryID, true) })
+				e.m.goTask(func() { cleanupDevice(e.m, unused, entryID) })
 			}
 		}
 	})
@@ -985,7 +986,7 @@ func (e *mqttEntity) addedToHass() {
 	}
 	if prevDevID != nil {
 		if en := b.RegistryEntry(); en != nil && !pyval.PtrEqual(prevDevID, en.DeviceID) && en.ConfigEntryID != nil {
-			cleanupDevice(e.m, prevDevID, *en.ConfigEntryID, false)
+			cleanupDevice(e.m, prevDevID, *en.ConfigEntryID)
 		}
 	}
 	e.unsubConn = e.m.onConnection(func(bool) {
@@ -1071,15 +1072,15 @@ func removeEntityDiscoveryPayload(ctx context.Context, m *MQTT, entityID string,
 		m.log.Warn(fmt.Sprintf("Although entity %s was removed from Home Assistant, it will be added again when a new MQTT discovery "+
 			"config is received from %s on topic %s. To prevent this, disable the entity instead, or configure %s to no longer send this entity",
 			entityID, app, disc.topic, app))
-		cleanupDevice(m, entry.DeviceID, *entry.ConfigEntryID, false)
-		cleanupDevice(m, mainDevice, *entry.ConfigEntryID, false)
+		cleanupDevice(m, entry.DeviceID, *entry.ConfigEntryID)
+		cleanupDevice(m, mainDevice, *entry.ConfigEntryID)
 		return
 	}
 	if err := m.Publish(ctx, disc.topic, nil, 0, true, nil); err != nil {
 		m.log.Warn(err.Error())
 	}
 	if entry != nil && mainDevice != nil && !pyval.PtrEqual(mainDevice, entry.DeviceID) && entry.ConfigEntryID != nil {
-		cleanupDevice(m, mainDevice, *entry.ConfigEntryID, false)
+		cleanupDevice(m, mainDevice, *entry.ConfigEntryID)
 	}
 }
 
@@ -1135,7 +1136,6 @@ func (e *mqttEntity) discoveryCallback(p *discoveryPayload) {
 			action = func() { e.m.goTask(e.updateAndRemove) }
 		case !pyval.Equal(old, p.d):
 			e.m.log.Info("Updating component: " + b.EntityID())
-			e.m.debug.updateEntityDiscovery(b.EntityID(), p.d)
 			action = func() {
 				e.m.goTask(func() {
 					defer e.sendDone()
@@ -1169,7 +1169,7 @@ func (e *mqttEntity) updateAndRemove() {
 		if en := er.Get(b.EntityID()); en != nil {
 			er.Remove(b.EntityID())
 			if en.ConfigEntryID != nil {
-				cleanupDevice(e.m, en.DeviceID, *en.ConfigEntryID, false)
+				cleanupDevice(e.m, en.DeviceID, *en.ConfigEntryID)
 			}
 		} else {
 			entity.Remove(ctx, e.pe, true)
@@ -1201,7 +1201,10 @@ func (e *mqttEntity) discoveryUpdate(p *discoveryPayload) {
 	}
 	conf := out.(*pyval.Dict)
 	b := e.pe.EntityBase()
-	e.deviceInfoUpdate(conf)
+	if !e.deviceInfoUpdate(conf) {
+		return
+	}
+	e.m.debug.updateEntityDiscovery(b.EntityID(), p.d)
 	b.Mutate(func() {
 		e.conf = conf
 		e.pe.setupFromConfig(conf)
@@ -1216,10 +1219,11 @@ func (e *mqttEntity) discoveryUpdate(p *discoveryPayload) {
 	entity.WriteState(e.pe)
 }
 
-// deviceInfoUpdate is device_info_discovery_update.
-func (e *mqttEntity) deviceInfoUpdate(conf *pyval.Dict) {
+// deviceInfoUpdate is device_info_discovery_update. It returns false when
+// device registration fails and the update must be cancelled.
+func (e *mqttEntity) deviceInfoUpdate(conf *pyval.Dict) bool {
 	if e.entry == nil {
-		return
+		return true
 	}
 	b := e.pe.EntityBase()
 	var spec *pyval.Dict
@@ -1231,7 +1235,7 @@ func (e *mqttEntity) deviceInfoUpdate(conf *pyval.Dict) {
 	dev, err := e.registerDevice(spec, e.entry.EntryID, nil)
 	if err != nil {
 		e.m.log.Warn("Unable to register MQTT device: " + err.Error())
-		return
+		return false
 	}
 	var newID *string
 	if dev != nil {
@@ -1240,14 +1244,15 @@ func (e *mqttEntity) deviceInfoUpdate(conf *pyval.Dict) {
 	}
 	entry := b.RegistryEntry()
 	if entry == nil || pyval.PtrEqual(entry.DeviceID, newID) {
-		return
+		return true
 	}
 	old := entry.DeviceID
 	if _, err := e.m.o.Entities.Registries().Entities.UpdateEntity(b.EntityID(), registry.EntityUpdate{DeviceID: registry.Set(newID)}); err != nil {
 		e.m.log.Warn(err.Error())
-		return
+		return true
 	}
-	cleanupDevice(e.m, old, e.entry.EntryID, true)
+	cleanupDevice(e.m, old, e.entry.EntryID)
+	return true
 }
 
 // Helpers.

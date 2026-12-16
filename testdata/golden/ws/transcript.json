@@ -5,7 +5,7 @@
   {
    "name": "auth_no_token",
    "steps": [],
-   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.0\"}",
+   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.2\"}",
    "auth": {
     "send": "{\"type\":\"auth\"}",
     "recv": [
@@ -17,7 +17,7 @@
   {
    "name": "auth_wrong_type",
    "steps": [],
-   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.0\"}",
+   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.2\"}",
    "auth": {
     "send": "{\"type\":\"login\"}",
     "recv": [
@@ -29,7 +29,7 @@
   {
    "name": "auth_both",
    "steps": [],
-   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.0\"}",
+   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.2\"}",
    "auth": {
     "send": "{\"type\":\"auth\",\"access_token\":\"x\",\"api_password\":\"y\"}",
     "recv": [
@@ -41,7 +41,7 @@
   {
    "name": "auth_int_token",
    "steps": [],
-   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.0\"}",
+   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.2\"}",
    "auth": {
     "send": "{\"type\":\"auth\",\"access_token\":5}",
     "recv": [
@@ -53,7 +53,7 @@
   {
    "name": "auth_bad_json",
    "steps": [],
-   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.0\"}",
+   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.2\"}",
    "auth": {
     "send": "not json",
     "recv": [],
@@ -63,7 +63,7 @@
   {
    "name": "auth_list",
    "steps": [],
-   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.0\"}",
+   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.2\"}",
    "auth": {
     "send": "[]",
     "recv": [
@@ -75,7 +75,7 @@
   {
    "name": "auth_extra",
    "steps": [],
-   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.0\"}",
+   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.2\"}",
    "auth": {
     "send": "{\"type\":\"auth\",\"access_token\":\"{token}\",\"extra\":1}",
     "recv": [
@@ -87,7 +87,7 @@
   {
    "name": "auth_bad_token",
    "steps": [],
-   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.0\"}",
+   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.2\"}",
    "auth": {
     "send": "{\"type\":\"auth\",\"access_token\":\"nope\"}",
     "recv": [
@@ -246,10 +246,10 @@
      "closed": false
     }
    ],
-   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.0\"}",
+   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.2\"}",
    "auth": {
     "recv": [
-     "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.0\"}"
+     "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.2\"}"
     ]
    }
   },
@@ -373,7 +373,7 @@
      "send": "{\"id\": 2900, \"type\": \"get_config\"}",
      "barrier": 2901,
      "recv": [
-      "{\"id\":2900,\"type\":\"result\",\"success\":true,\"result\":{\"allowlist_external_dirs\":[\"{config}/www\",\"{config}/media\"],\"allowlist_external_urls\":[],\"components\":[...],\"config_dir\":\"{config}\",\"config_source\":\"storage\",\"country\":\"NL\",\"currency\":\"EUR\",\"debug\":false,\"elevation\":2,\"external_url\":null,\"internal_url\":null,\"language\":\"en\",\"latitude\":52.3731,\"location_name\":\"Hago Golden\",\"logging\":{\"log_file_disabled_reason\":null},\"longitude\":4.8922,\"radius\":150,\"recovery_mode\":false,\"safe_mode\":false,\"state\":\"RUNNING\",\"time_zone\":\"Europe/Amsterdam\",\"unit_system\":{\"length\":\"km\",\"accumulated_precipitation\":\"mm\",\"area\":\"m²\",\"mass\":\"g\",\"pressure\":\"Pa\",\"temperature\":\"°C\",\"volume\":\"L\",\"wind_speed\":\"m/s\"},\"version\":\"2026.12.0\",\"whitelist_external_dirs\":[\"{config}/www\",\"{config}/media\"]}}"
+      "{\"id\":2900,\"type\":\"result\",\"success\":true,\"result\":{\"allowlist_external_dirs\":[\"{config}/www\",\"{config}/media\"],\"allowlist_external_urls\":[],\"components\":[...],\"config_dir\":\"{config}\",\"config_source\":\"storage\",\"country\":\"NL\",\"currency\":\"EUR\",\"debug\":false,\"elevation\":2,\"external_url\":null,\"internal_url\":null,\"language\":\"en\",\"latitude\":52.3731,\"location_name\":\"Hago Golden\",\"logging\":{\"log_file_disabled_reason\":null},\"longitude\":4.8922,\"radius\":150,\"recovery_mode\":false,\"safe_mode\":false,\"state\":\"RUNNING\",\"time_zone\":\"Europe/Amsterdam\",\"unit_system\":{\"length\":\"km\",\"accumulated_precipitation\":\"mm\",\"area\":\"m²\",\"mass\":\"g\",\"pressure\":\"Pa\",\"temperature\":\"°C\",\"volume\":\"L\",\"wind_speed\":\"m/s\"},\"version\":\"2026.12.2\",\"whitelist_external_dirs\":[\"{config}/www\",\"{config}/media\"]}}"
      ],
      "closed": false
     },
@@ -846,7 +846,7 @@
      "send": "{\"id\": 7600, \"type\": \"auth/refresh_tokens\"}",
      "barrier": 7601,
      "recv": [
-      "{\"id\":7600,\"type\":\"result\",\"success\":true,\"result\":[{\"auth_provider_type\":null,\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"b37119187abc413d871be05912bf5c2d\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":null,\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{hex1}\",\"is_current\":true,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{hex2}\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{hex3}\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"}]}"
+      "{\"id\":7600,\"type\":\"result\",\"success\":true,\"result\":[{\"auth_provider_type\":null,\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"5481db3c6d2a4dd4be05f6a929c2f00f\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":null,\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{hex1}\",\"is_current\":true,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{hex2}\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{hex3}\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"}]}"
      ],
      "closed": false
     },
@@ -905,7 +905,7 @@
      "send": "{\"id\": 8300, \"type\": \"auth/refresh_tokens\"}",
      "barrier": 8301,
      "recv": [
-      "{\"id\":8300,\"type\":\"result\",\"success\":true,\"result\":[{\"auth_provider_type\":null,\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"b37119187abc413d871be05912bf5c2d\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":null,\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{hex1}\",\"is_current\":true,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{hex2}\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{hex3}\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"},{\"auth_provider_type\":null,\"client_icon\":null,\"client_id\":null,\"client_name\":\"hago\",\"created_at\":\"{time}\",\"expire_at\":null,\"id\":\"{hex4}\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":null,\"type\":\"long_lived_access_token\"}]}"
+      "{\"id\":8300,\"type\":\"result\",\"success\":true,\"result\":[{\"auth_provider_type\":null,\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"5481db3c6d2a4dd4be05f6a929c2f00f\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":null,\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{hex1}\",\"is_current\":true,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{hex2}\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{hex3}\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"},{\"auth_provider_type\":null,\"client_icon\":null,\"client_id\":null,\"client_name\":\"hago\",\"created_at\":\"{time}\",\"expire_at\":null,\"id\":\"{hex4}\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":null,\"type\":\"long_lived_access_token\"}]}"
      ],
      "closed": false
     },
@@ -937,7 +937,7 @@
      "send": "{\"id\": 8700, \"type\": \"auth/refresh_tokens\"}",
      "barrier": 8701,
      "recv": [
-      "{\"id\":8700,\"type\":\"result\",\"success\":true,\"result\":[{\"auth_provider_type\":null,\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"b37119187abc413d871be05912bf5c2d\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":null,\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{hex1}\",\"is_current\":true,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{hex2}\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{hex3}\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"}]}"
+      "{\"id\":8700,\"type\":\"result\",\"success\":true,\"result\":[{\"auth_provider_type\":null,\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"5481db3c6d2a4dd4be05f6a929c2f00f\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":null,\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{hex1}\",\"is_current\":true,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{hex2}\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{hex3}\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"}]}"
      ],
      "closed": false
     },
@@ -945,7 +945,7 @@
      "send": "{\"id\": 8800, \"type\": \"config/auth/list\"}",
      "barrier": 8801,
      "recv": [
-      "{\"id\":8800,\"type\":\"result\",\"success\":true,\"result\":[{\"id\":\"dca7f8f896b94f66a971cbcfaaf6633f\",\"username\":null,\"name\":\"Home Assistant Content\",\"is_owner\":false,\"is_active\":true,\"local_only\":false,\"system_generated\":true,\"group_ids\":[\"system-read-only\"],\"credentials\":[]},{\"id\":\"{owner_id}\",\"username\":\"owner\",\"name\":\"Golden Owner\",\"is_owner\":true,\"is_active\":true,\"local_only\":false,\"system_generated\":false,\"group_ids\":[\"system-admin\"],\"credentials\":[{\"type\":\"homeassistant\"}]}]}"
+      "{\"id\":8800,\"type\":\"result\",\"success\":true,\"result\":[{\"id\":\"038889fe0514453e933e8044dbb8e6ba\",\"username\":null,\"name\":\"Home Assistant Content\",\"is_owner\":false,\"is_active\":true,\"local_only\":false,\"system_generated\":true,\"group_ids\":[\"system-read-only\"],\"credentials\":[]},{\"id\":\"{owner_id}\",\"username\":\"owner\",\"name\":\"Golden Owner\",\"is_owner\":true,\"is_active\":true,\"local_only\":false,\"system_generated\":false,\"group_ids\":[\"system-admin\"],\"credentials\":[{\"type\":\"homeassistant\"}]}]}"
      ],
      "closed": false
     },
@@ -1084,7 +1084,7 @@
      "send": "{\"id\": 10500, \"type\": \"config/auth/list\"}",
      "barrier": 10501,
      "recv": [
-      "{\"id\":10500,\"type\":\"result\",\"success\":true,\"result\":[{\"id\":\"dca7f8f896b94f66a971cbcfaaf6633f\",\"username\":null,\"name\":\"Home Assistant Content\",\"is_owner\":false,\"is_active\":true,\"local_only\":false,\"system_generated\":true,\"group_ids\":[\"system-read-only\"],\"credentials\":[]},{\"id\":\"{owner_id}\",\"username\":\"owner\",\"name\":\"Golden Owner\",\"is_owner\":true,\"is_active\":true,\"local_only\":false,\"system_generated\":false,\"group_ids\":[\"system-admin\"],\"credentials\":[{\"type\":\"homeassistant\"}]},{\"id\":\"{kid}\",\"username\":\"kid\",\"name\":\"Kiddo\",\"is_owner\":false,\"is_active\":true,\"local_only\":true,\"system_generated\":false,\"group_ids\":[\"system-users\"],\"credentials\":[{\"type\":\"homeassistant\"}]}]}"
+      "{\"id\":10500,\"type\":\"result\",\"success\":true,\"result\":[{\"id\":\"038889fe0514453e933e8044dbb8e6ba\",\"username\":null,\"name\":\"Home Assistant Content\",\"is_owner\":false,\"is_active\":true,\"local_only\":false,\"system_generated\":true,\"group_ids\":[\"system-read-only\"],\"credentials\":[]},{\"id\":\"{owner_id}\",\"username\":\"owner\",\"name\":\"Golden Owner\",\"is_owner\":true,\"is_active\":true,\"local_only\":false,\"system_generated\":false,\"group_ids\":[\"system-admin\"],\"credentials\":[{\"type\":\"homeassistant\"}]},{\"id\":\"{kid}\",\"username\":\"kid\",\"name\":\"Kiddo\",\"is_owner\":false,\"is_active\":true,\"local_only\":true,\"system_generated\":false,\"group_ids\":[\"system-users\"],\"credentials\":[{\"type\":\"homeassistant\"}]}]}"
      ],
      "closed": false
     },
@@ -1096,10 +1096,10 @@
      "capture": "kidtoken"
     }
    ],
-   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.0\"}",
+   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.2\"}",
    "auth": {
     "recv": [
-     "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.0\"}"
+     "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.2\"}"
     ]
    }
   },
@@ -1203,10 +1203,10 @@
      "closed": false
     }
    ],
-   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.0\"}",
+   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.2\"}",
    "auth": {
     "recv": [
-     "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.0\"}"
+     "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.2\"}"
     ]
    }
   },
@@ -1233,7 +1233,7 @@
      "send": "{\"id\": 12000, \"type\": \"config/auth/list\"}",
      "barrier": 12001,
      "recv": [
-      "{\"id\":12000,\"type\":\"result\",\"success\":true,\"result\":[{\"id\":\"dca7f8f896b94f66a971cbcfaaf6633f\",\"username\":null,\"name\":\"Home Assistant Content\",\"is_owner\":false,\"is_active\":true,\"local_only\":false,\"system_generated\":true,\"group_ids\":[\"system-read-only\"],\"credentials\":[]},{\"id\":\"{owner_id}\",\"username\":\"owner\",\"name\":\"Golden Owner\",\"is_owner\":true,\"is_active\":true,\"local_only\":false,\"system_generated\":false,\"group_ids\":[\"system-admin\"],\"credentials\":[{\"type\":\"homeassistant\"}]},{\"id\":\"{kid}\",\"username\":\"kiddo\",\"name\":\"Kiddo\",\"is_owner\":false,\"is_active\":true,\"local_only\":true,\"system_generated\":false,\"group_ids\":[\"system-users\"],\"credentials\":[{\"type\":\"homeassistant\"}]}]}"
+      "{\"id\":12000,\"type\":\"result\",\"success\":true,\"result\":[{\"id\":\"038889fe0514453e933e8044dbb8e6ba\",\"username\":null,\"name\":\"Home Assistant Content\",\"is_owner\":false,\"is_active\":true,\"local_only\":false,\"system_generated\":true,\"group_ids\":[\"system-read-only\"],\"credentials\":[]},{\"id\":\"{owner_id}\",\"username\":\"owner\",\"name\":\"Golden Owner\",\"is_owner\":true,\"is_active\":true,\"local_only\":false,\"system_generated\":false,\"group_ids\":[\"system-admin\"],\"credentials\":[{\"type\":\"homeassistant\"}]},{\"id\":\"{kid}\",\"username\":\"kiddo\",\"name\":\"Kiddo\",\"is_owner\":false,\"is_active\":true,\"local_only\":true,\"system_generated\":false,\"group_ids\":[\"system-users\"],\"credentials\":[{\"type\":\"homeassistant\"}]}]}"
      ],
      "closed": false
     },
@@ -1257,15 +1257,15 @@
      "send": "{\"id\": 12300, \"type\": \"config/auth/list\"}",
      "barrier": 12301,
      "recv": [
-      "{\"id\":12300,\"type\":\"result\",\"success\":true,\"result\":[{\"id\":\"dca7f8f896b94f66a971cbcfaaf6633f\",\"username\":null,\"name\":\"Home Assistant Content\",\"is_owner\":false,\"is_active\":true,\"local_only\":false,\"system_generated\":true,\"group_ids\":[\"system-read-only\"],\"credentials\":[]},{\"id\":\"{owner_id}\",\"username\":\"owner\",\"name\":\"Golden Owner\",\"is_owner\":true,\"is_active\":true,\"local_only\":false,\"system_generated\":false,\"group_ids\":[\"system-admin\"],\"credentials\":[{\"type\":\"homeassistant\"}]}]}"
+      "{\"id\":12300,\"type\":\"result\",\"success\":true,\"result\":[{\"id\":\"038889fe0514453e933e8044dbb8e6ba\",\"username\":null,\"name\":\"Home Assistant Content\",\"is_owner\":false,\"is_active\":true,\"local_only\":false,\"system_generated\":true,\"group_ids\":[\"system-read-only\"],\"credentials\":[]},{\"id\":\"{owner_id}\",\"username\":\"owner\",\"name\":\"Golden Owner\",\"is_owner\":true,\"is_active\":true,\"local_only\":false,\"system_generated\":false,\"group_ids\":[\"system-admin\"],\"credentials\":[{\"type\":\"homeassistant\"}]}]}"
      ],
      "closed": false
     }
    ],
-   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.0\"}",
+   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.2\"}",
    "auth": {
     "recv": [
-     "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.0\"}"
+     "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.2\"}"
     ]
    }
   },
@@ -1276,7 +1276,7 @@
      "send": "{\"id\": 12500, \"type\": \"frontend/get_version\"}",
      "barrier": 12501,
      "recv": [
-      "{\"id\":12500,\"type\":\"result\",\"success\":true,\"result\":{\"version\":\"20261125.4\"}}"
+      "{\"id\":12500,\"type\":\"result\",\"success\":true,\"result\":{\"version\":\"20261125.5\"}}"
      ],
      "closed": false
     },
@@ -1747,10 +1747,10 @@
      "closed": false
     }
    ],
-   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.0\"}",
+   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.2\"}",
    "auth": {
     "recv": [
-     "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.0\"}"
+     "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.2\"}"
     ]
    }
   },
@@ -2321,10 +2321,10 @@
      "closed": false
     }
    ],
-   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.0\"}",
+   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.2\"}",
    "auth": {
     "recv": [
-     "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.0\"}"
+     "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.2\"}"
     ]
    }
   },
@@ -2513,10 +2513,10 @@
      "closed": false
     }
    ],
-   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.0\"}",
+   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.2\"}",
    "auth": {
     "recv": [
-     "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.0\"}"
+     "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.2\"}"
     ]
    }
   },
@@ -2767,10 +2767,10 @@
      "closed": false
     }
    ],
-   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.0\"}",
+   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.2\"}",
    "auth": {
     "recv": [
-     "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.0\"}"
+     "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.2\"}"
     ]
    }
   },
@@ -4486,10 +4486,10 @@
      "closed": false
     }
    ],
-   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.0\"}",
+   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.2\"}",
    "auth": {
     "recv": [
-     "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.0\"}"
+     "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.2\"}"
     ]
    }
   },
@@ -4643,7 +4643,7 @@
      "send": "{\"id\": 51500, \"type\": \"get_config\"}",
      "barrier": 51501,
      "recv": [
-      "{\"id\":51500,\"type\":\"result\",\"success\":true,\"result\":{\"allowlist_external_dirs\":[\"{config}/www\",\"{config}/media\"],\"allowlist_external_urls\":[],\"components\":[...],\"config_dir\":\"{config}\",\"config_source\":\"storage\",\"country\":\"NL\",\"currency\":\"EUR\",\"debug\":false,\"elevation\":7,\"external_url\":null,\"internal_url\":null,\"language\":\"en\",\"latitude\":52.3,\"location_name\":\"Hago Golden\",\"logging\":{\"log_file_disabled_reason\":null},\"longitude\":4.8922,\"radius\":150,\"recovery_mode\":false,\"safe_mode\":false,\"state\":\"RUNNING\",\"time_zone\":\"Europe/Amsterdam\",\"unit_system\":{\"length\":\"km\",\"accumulated_precipitation\":\"mm\",\"area\":\"m²\",\"mass\":\"g\",\"pressure\":\"Pa\",\"temperature\":\"°C\",\"volume\":\"L\",\"wind_speed\":\"m/s\"},\"version\":\"2026.12.0\",\"whitelist_external_dirs\":[\"{config}/www\",\"{config}/media\"]}}"
+      "{\"id\":51500,\"type\":\"result\",\"success\":true,\"result\":{\"allowlist_external_dirs\":[\"{config}/www\",\"{config}/media\"],\"allowlist_external_urls\":[],\"components\":[...],\"config_dir\":\"{config}\",\"config_source\":\"storage\",\"country\":\"NL\",\"currency\":\"EUR\",\"debug\":false,\"elevation\":7,\"external_url\":null,\"internal_url\":null,\"language\":\"en\",\"latitude\":52.3,\"location_name\":\"Hago Golden\",\"logging\":{\"log_file_disabled_reason\":null},\"longitude\":4.8922,\"radius\":150,\"recovery_mode\":false,\"safe_mode\":false,\"state\":\"RUNNING\",\"time_zone\":\"Europe/Amsterdam\",\"unit_system\":{\"length\":\"km\",\"accumulated_precipitation\":\"mm\",\"area\":\"m²\",\"mass\":\"g\",\"pressure\":\"Pa\",\"temperature\":\"°C\",\"volume\":\"L\",\"wind_speed\":\"m/s\"},\"version\":\"2026.12.2\",\"whitelist_external_dirs\":[\"{config}/www\",\"{config}/media\"]}}"
      ],
      "closed": false
     },
@@ -4763,10 +4763,10 @@
      "closed": false
     }
    ],
-   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.0\"}",
+   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.2\"}",
    "auth": {
     "recv": [
-     "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.0\"}"
+     "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.2\"}"
     ]
    }
   },
@@ -5051,10 +5051,10 @@
      "closed": false
     }
    ],
-   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.0\"}",
+   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.2\"}",
    "auth": {
     "recv": [
-     "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.0\"}"
+     "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.2\"}"
     ]
    }
   },
@@ -5105,10 +5105,10 @@
      "closed": false
     }
    ],
-   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.0\"}",
+   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.2\"}",
    "auth": {
     "recv": [
-     "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.0\"}"
+     "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.2\"}"
     ]
    }
   },
@@ -5301,10 +5301,10 @@
      "closed": false
     }
    ],
-   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.0\"}",
+   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.2\"}",
    "auth": {
     "recv": [
-     "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.0\"}"
+     "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.2\"}"
     ]
    }
   },
@@ -5611,10 +5611,10 @@
      "closed": false
     }
    ],
-   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.0\"}",
+   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.2\"}",
    "auth": {
     "recv": [
-     "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.0\"}"
+     "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.2\"}"
     ]
    }
   },
@@ -5738,7 +5738,7 @@
      "send": "{\"id\": 62100, \"type\": \"get_config\"}",
      "barrier": 62101,
      "recv": [
-      "{\"id\":62100,\"type\":\"result\",\"success\":true,\"result\":{\"allowlist_external_dirs\":[\"{config}/www\",\"{config}/media\"],\"allowlist_external_urls\":[],\"components\":[...],\"config_dir\":\"{config}\",\"config_source\":\"storage\",\"country\":\"ES\",\"currency\":\"USD\",\"debug\":false,\"elevation\":10,\"external_url\":\"https://ext.example.com/\",\"internal_url\":null,\"language\":\"es\",\"latitude\":40.5,\"location_name\":\"Moved\",\"logging\":{\"log_file_disabled_reason\":null},\"longitude\":4.8922,\"radius\":200,\"recovery_mode\":false,\"safe_mode\":false,\"state\":\"RUNNING\",\"time_zone\":\"Europe/Madrid\",\"unit_system\":{\"length\":\"mi\",\"accumulated_precipitation\":\"in\",\"area\":\"ft²\",\"mass\":\"lb\",\"pressure\":\"psi\",\"temperature\":\"°F\",\"volume\":\"gal\",\"wind_speed\":\"mph\"},\"version\":\"2026.12.0\",\"whitelist_external_dirs\":[\"{config}/www\",\"{config}/media\"]}}"
+      "{\"id\":62100,\"type\":\"result\",\"success\":true,\"result\":{\"allowlist_external_dirs\":[\"{config}/www\",\"{config}/media\"],\"allowlist_external_urls\":[],\"components\":[...],\"config_dir\":\"{config}\",\"config_source\":\"storage\",\"country\":\"ES\",\"currency\":\"USD\",\"debug\":false,\"elevation\":10,\"external_url\":\"https://ext.example.com/\",\"internal_url\":null,\"language\":\"es\",\"latitude\":40.5,\"location_name\":\"Moved\",\"logging\":{\"log_file_disabled_reason\":null},\"longitude\":4.8922,\"radius\":200,\"recovery_mode\":false,\"safe_mode\":false,\"state\":\"RUNNING\",\"time_zone\":\"Europe/Madrid\",\"unit_system\":{\"length\":\"mi\",\"accumulated_precipitation\":\"in\",\"area\":\"ft²\",\"mass\":\"lb\",\"pressure\":\"psi\",\"temperature\":\"°F\",\"volume\":\"gal\",\"wind_speed\":\"mph\"},\"version\":\"2026.12.2\",\"whitelist_external_dirs\":[\"{config}/www\",\"{config}/media\"]}}"
      ],
      "closed": false
     },
@@ -5784,10 +5784,10 @@
      "closed": false
     }
    ],
-   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.0\"}",
+   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.2\"}",
    "auth": {
     "recv": [
-     "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.0\"}"
+     "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.2\"}"
     ]
    }
   },
@@ -5838,7 +5838,7 @@
      "send": "{\"id\": 63100, \"type\": \"get_config\"}",
      "barrier": 63101,
      "recv": [
-      "{\"id\":63100,\"type\":\"result\",\"success\":true,\"result\":{\"allowlist_external_dirs\":[\"{config}/www\",\"{config}/media\"],\"allowlist_external_urls\":[],\"components\":[...],\"config_dir\":\"{config}\",\"config_source\":\"yaml\",\"country\":\"GB\",\"currency\":\"GBP\",\"debug\":false,\"elevation\":11,\"external_url\":null,\"internal_url\":null,\"language\":\"en-GB\",\"latitude\":51.5,\"location_name\":\"YAML Home\",\"logging\":{\"log_file_disabled_reason\":null},\"longitude\":-0.12,\"radius\":80,\"recovery_mode\":false,\"safe_mode\":false,\"state\":\"RUNNING\",\"time_zone\":\"Europe/Amsterdam\",\"unit_system\":{\"length\":\"mi\",\"accumulated_precipitation\":\"in\",\"area\":\"ft²\",\"mass\":\"lb\",\"pressure\":\"psi\",\"temperature\":\"°F\",\"volume\":\"gal\",\"wind_speed\":\"mph\"},\"version\":\"2026.12.0\",\"whitelist_external_dirs\":[\"{config}/www\",\"{config}/media\"]}}"
+      "{\"id\":63100,\"type\":\"result\",\"success\":true,\"result\":{\"allowlist_external_dirs\":[\"{config}/www\",\"{config}/media\"],\"allowlist_external_urls\":[],\"components\":[...],\"config_dir\":\"{config}\",\"config_source\":\"yaml\",\"country\":\"GB\",\"currency\":\"GBP\",\"debug\":false,\"elevation\":11,\"external_url\":null,\"internal_url\":null,\"language\":\"en-GB\",\"latitude\":51.5,\"location_name\":\"YAML Home\",\"logging\":{\"log_file_disabled_reason\":null},\"longitude\":-0.12,\"radius\":80,\"recovery_mode\":false,\"safe_mode\":false,\"state\":\"RUNNING\",\"time_zone\":\"Europe/Amsterdam\",\"unit_system\":{\"length\":\"mi\",\"accumulated_precipitation\":\"in\",\"area\":\"ft²\",\"mass\":\"lb\",\"pressure\":\"psi\",\"temperature\":\"°F\",\"volume\":\"gal\",\"wind_speed\":\"mph\"},\"version\":\"2026.12.2\",\"whitelist_external_dirs\":[\"{config}/www\",\"{config}/media\"]}}"
      ],
      "closed": false
     },
@@ -5897,7 +5897,7 @@
      "send": "{\"id\": 63600, \"type\": \"get_config\"}",
      "barrier": 63601,
      "recv": [
-      "{\"id\":63600,\"type\":\"result\",\"success\":true,\"result\":{\"allowlist_external_dirs\":[\"{config}/www\",\"{config}/media\"],\"allowlist_external_urls\":[],\"components\":[...],\"config_dir\":\"{config}\",\"config_source\":\"storage\",\"country\":\"NL\",\"currency\":\"EUR\",\"debug\":false,\"elevation\":2,\"external_url\":null,\"internal_url\":null,\"language\":\"en\",\"latitude\":52.3731,\"location_name\":\"Hago Golden\",\"logging\":{\"log_file_disabled_reason\":null},\"longitude\":4.8922,\"radius\":150,\"recovery_mode\":false,\"safe_mode\":false,\"state\":\"RUNNING\",\"time_zone\":\"Europe/Amsterdam\",\"unit_system\":{\"length\":\"km\",\"accumulated_precipitation\":\"mm\",\"area\":\"m²\",\"mass\":\"g\",\"pressure\":\"Pa\",\"temperature\":\"°C\",\"volume\":\"L\",\"wind_speed\":\"m/s\"},\"version\":\"2026.12.0\",\"whitelist_external_dirs\":[\"{config}/www\",\"{config}/media\"]}}"
+      "{\"id\":63600,\"type\":\"result\",\"success\":true,\"result\":{\"allowlist_external_dirs\":[\"{config}/www\",\"{config}/media\"],\"allowlist_external_urls\":[],\"components\":[...],\"config_dir\":\"{config}\",\"config_source\":\"storage\",\"country\":\"NL\",\"currency\":\"EUR\",\"debug\":false,\"elevation\":2,\"external_url\":null,\"internal_url\":null,\"language\":\"en\",\"latitude\":52.3731,\"location_name\":\"Hago Golden\",\"logging\":{\"log_file_disabled_reason\":null},\"longitude\":4.8922,\"radius\":150,\"recovery_mode\":false,\"safe_mode\":false,\"state\":\"RUNNING\",\"time_zone\":\"Europe/Amsterdam\",\"unit_system\":{\"length\":\"km\",\"accumulated_precipitation\":\"mm\",\"area\":\"m²\",\"mass\":\"g\",\"pressure\":\"Pa\",\"temperature\":\"°C\",\"volume\":\"L\",\"wind_speed\":\"m/s\"},\"version\":\"2026.12.2\",\"whitelist_external_dirs\":[\"{config}/www\",\"{config}/media\"]}}"
      ],
      "closed": false
     },
@@ -5920,10 +5920,10 @@
      "closed": false
     }
    ],
-   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.0\"}",
+   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.2\"}",
    "auth": {
     "recv": [
-     "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.0\"}"
+     "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.2\"}"
     ]
    }
   },
@@ -6123,10 +6123,10 @@
      "closed": false
     }
    ],
-   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.0\"}",
+   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.2\"}",
    "auth": {
     "recv": [
-     "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.0\"}"
+     "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.2\"}"
     ]
    }
   },
@@ -6140,7 +6140,7 @@
      },
      "barrier": 65901,
      "recv": [
-      "{\"id\":65900,\"type\":\"result\",\"success\":true,\"result\":[{\"auth_provider_type\":null,\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"b37119187abc413d871be05912bf5c2d\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":null,\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{hex1}\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{cur}\",\"is_current\":true,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{hex3}\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"}]}"
+      "{\"id\":65900,\"type\":\"result\",\"success\":true,\"result\":[{\"auth_provider_type\":null,\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"5481db3c6d2a4dd4be05f6a929c2f00f\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":null,\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{hex1}\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{cur}\",\"is_current\":true,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{hex3}\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"}]}"
      ],
      "closed": false
     },
@@ -6151,10 +6151,10 @@
      "closed": true
     }
    ],
-   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.0\"}",
+   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.2\"}",
    "auth": {
     "recv": [
-     "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.0\"}"
+     "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.2\"}"
     ]
    }
   },
@@ -6170,10 +6170,10 @@
      "closed": true
     }
    ],
-   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.0\"}",
+   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.2\"}",
    "auth": {
     "recv": [
-     "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.0\"}"
+     "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.2\"}"
     ]
    }
   }

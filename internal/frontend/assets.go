@@ -12,7 +12,7 @@ import (
 
 // Version is the pinned home-assistant-frontend release (the frontend
 // manifest's requirement at the pinned Home Assistant version).
-const Version = "20261125.4"
+const Version = "20261125.5"
 
 //go:embed all:dist
 var dist embed.FS

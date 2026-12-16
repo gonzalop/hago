@@ -535,3 +535,28 @@ func TestLoadAdjustsSupervisorSettings(t *testing.T) {
 		})
 	}
 }
+
+func TestBackupAppsLocalFolderAlias(t *testing.T) {
+	raw := []byte(`{
+		"slug": "abcd1234",
+		"name": "Supervisor Backup",
+		"date": "2026-12-10T00:00:00+00:00",
+		"folders": ["homeassistant", "apps/local", "share"],
+		"compressed": true,
+		"protected": false,
+		"type": "partial",
+		"version": 2
+	}`)
+	var meta ArchiveMeta
+	if err := json.Unmarshal(raw, &meta); err != nil {
+		t.Fatalf("json.Unmarshal: %v", err)
+	}
+	b, err := backupFromJSON(&meta, 1024)
+	if err != nil {
+		t.Fatalf("backupFromJSON: %v", err)
+	}
+	want := []Folder{FolderAddons, FolderShare}
+	if !slices.Equal(b.Folders, want) {
+		t.Fatalf("Folders = %v, want %v", b.Folders, want)
+	}
+}

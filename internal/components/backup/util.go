@@ -23,7 +23,7 @@ type ArchiveMeta struct {
 	Compressed    bool               `json:"compressed"`
 	Date          string             `json:"date"`
 	Extra         map[string]any     `json:"extra,omitempty"`
-	Folders       []string           `json:"folders,omitempty"`
+	Folders       []Folder           `json:"folders,omitempty"`
 	HomeAssistant *HomeAssistantMeta `json:"homeassistant,omitempty"`
 	Name          string             `json:"name"`
 	Protected     bool               `json:"protected"`
@@ -162,7 +162,7 @@ func backupFromJSON(meta *ArchiveMeta, size int64) (AgentBackup, error) {
 		if f == "homeassistant" {
 			continue
 		}
-		folders = append(folders, Folder(f))
+		folders = append(folders, f)
 	}
 	var haIncluded bool
 	var haVersion *string

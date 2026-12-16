@@ -4,6 +4,7 @@
 package backup
 
 import (
+	"encoding/json"
 	"errors"
 	"path"
 	"strings"
@@ -68,6 +69,20 @@ const (
 	// FolderMedia is the media folder.
 	FolderMedia Folder = "media"
 )
+
+// UnmarshalJSON maps newer Supervisor's "apps/local" folder name to FolderAddons.
+func (f *Folder) UnmarshalJSON(data []byte) error {
+	var s string
+	if err := json.Unmarshal(data, &s); err != nil {
+		return err
+	}
+	if s == "apps/local" {
+		*f = FolderAddons
+		return nil
+	}
+	*f = Folder(s)
+	return nil
+}
 
 // AddonInfo holds add-on metadata stored inside backup.json and .storage/backup.
 type AddonInfo struct {

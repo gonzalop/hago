@@ -50,7 +50,7 @@
    "response": {
     "status": 200,
     "Content-Type": "application/json",
-    "body": "{\"allowlist_external_dirs\":[\"{config}/www\",\"{config}/media\"],\"allowlist_external_urls\":[],\"components\":[...],\"config_dir\":\"{config}\",\"config_source\":\"storage\",\"country\":\"NL\",\"currency\":\"EUR\",\"debug\":false,\"elevation\":2,\"external_url\":null,\"internal_url\":null,\"language\":\"en\",\"latitude\":52.3731,\"location_name\":\"Hago Golden\",\"logging\":{\"log_file_disabled_reason\":null},\"longitude\":4.8922,\"radius\":150,\"recovery_mode\":false,\"safe_mode\":false,\"state\":\"RUNNING\",\"time_zone\":\"Europe/Amsterdam\",\"unit_system\":{\"length\":\"km\",\"accumulated_precipitation\":\"mm\",\"area\":\"m²\",\"mass\":\"g\",\"pressure\":\"Pa\",\"temperature\":\"°C\",\"volume\":\"L\",\"wind_speed\":\"m/s\"},\"version\":\"2026.12.0\",\"whitelist_external_dirs\":[\"{config}/www\",\"{config}/media\"]}"
+    "body": "{\"allowlist_external_dirs\":[\"{config}/www\",\"{config}/media\"],\"allowlist_external_urls\":[],\"components\":[...],\"config_dir\":\"{config}\",\"config_source\":\"storage\",\"country\":\"NL\",\"currency\":\"EUR\",\"debug\":false,\"elevation\":2,\"external_url\":null,\"internal_url\":null,\"language\":\"en\",\"latitude\":52.3731,\"location_name\":\"Hago Golden\",\"logging\":{\"log_file_disabled_reason\":null},\"longitude\":4.8922,\"radius\":150,\"recovery_mode\":false,\"safe_mode\":false,\"state\":\"RUNNING\",\"time_zone\":\"Europe/Amsterdam\",\"unit_system\":{\"length\":\"km\",\"accumulated_precipitation\":\"mm\",\"area\":\"m²\",\"mass\":\"g\",\"pressure\":\"Pa\",\"temperature\":\"°C\",\"volume\":\"L\",\"wind_speed\":\"m/s\"},\"version\":\"2026.12.2\",\"whitelist_external_dirs\":[\"{config}/www\",\"{config}/media\"]}"
    }
   },
   {
@@ -215,7 +215,7 @@
     "status": 201,
     "Content-Type": "application/json",
     "Location": "/api/states/light.x",
-    "body": "{\"entity_id\":\"light.x\",\"state\":\"on\",\"attributes\":{\"brightness\":5},\"last_changed\":\"{time}\",\"last_reported\":\"{time}\",\"last_updated\":\"{time}\",\"context\":{\"id\":\"{ulid1}\",\"parent_id\":null,\"user_id\":\"ffb4555b4c244cfab30302744c153425\"}}"
+    "body": "{\"entity_id\":\"light.x\",\"state\":\"on\",\"attributes\":{\"brightness\":5},\"last_changed\":\"{time}\",\"last_reported\":\"{time}\",\"last_updated\":\"{time}\",\"context\":{\"id\":\"{ulid1}\",\"parent_id\":null,\"user_id\":\"829ca5a747754161997b053c73824dd0\"}}"
    }
   },
   {
@@ -230,7 +230,7 @@
     "status": 200,
     "Content-Type": "application/json",
     "Location": "/api/states/light.x",
-    "body": "{\"entity_id\":\"light.x\",\"state\":\"on\",\"attributes\":{\"brightness\":5},\"last_changed\":\"{time}\",\"last_reported\":\"{time}\",\"last_updated\":\"{time}\",\"context\":{\"id\":\"{ulid1}\",\"parent_id\":null,\"user_id\":\"ffb4555b4c244cfab30302744c153425\"}}"
+    "body": "{\"entity_id\":\"light.x\",\"state\":\"on\",\"attributes\":{\"brightness\":5},\"last_changed\":\"{time}\",\"last_reported\":\"{time}\",\"last_updated\":\"{time}\",\"context\":{\"id\":\"{ulid1}\",\"parent_id\":null,\"user_id\":\"829ca5a747754161997b053c73824dd0\"}}"
    }
   },
   {
@@ -245,7 +245,7 @@
     "status": 201,
     "Content-Type": "application/json",
     "Location": "/api/states/Light.Y",
-    "body": "{\"entity_id\":\"light.y\",\"state\":\"off\",\"attributes\":{},\"last_changed\":\"{time}\",\"last_reported\":\"{time}\",\"last_updated\":\"{time}\",\"context\":{\"id\":\"{ulid2}\",\"parent_id\":null,\"user_id\":\"ffb4555b4c244cfab30302744c153425\"}}"
+    "body": "{\"entity_id\":\"light.y\",\"state\":\"off\",\"attributes\":{},\"last_changed\":\"{time}\",\"last_reported\":\"{time}\",\"last_updated\":\"{time}\",\"context\":{\"id\":\"{ulid2}\",\"parent_id\":null,\"user_id\":\"829ca5a747754161997b053c73824dd0\"}}"
    }
   },
   {
@@ -260,7 +260,7 @@
     "status": 200,
     "Content-Type": "application/json",
     "Location": "/api/states/light.x",
-    "body": "{\"entity_id\":\"light.x\",\"state\":\"on\",\"attributes\":{\"brightness\":5},\"last_changed\":\"{time}\",\"last_reported\":\"{time}\",\"last_updated\":\"{time}\",\"context\":{\"id\":\"{ulid3}\",\"parent_id\":null,\"user_id\":\"ffb4555b4c244cfab30302744c153425\"}}"
+    "body": "{\"entity_id\":\"light.x\",\"state\":\"on\",\"attributes\":{\"brightness\":5},\"last_changed\":\"{time}\",\"last_reported\":\"{time}\",\"last_updated\":\"{time}\",\"context\":{\"id\":\"{ulid3}\",\"parent_id\":null,\"user_id\":\"829ca5a747754161997b053c73824dd0\"}}"
    }
   },
   {
@@ -273,7 +273,7 @@
    "response": {
     "status": 200,
     "Content-Type": "application/json",
-    "body": "{\"entity_id\":\"light.x\",\"state\":\"on\",\"attributes\":{\"brightness\":5},\"last_changed\":\"{time}\",\"last_reported\":\"{time}\",\"last_updated\":\"{time}\",\"context\":{\"id\":\"{ulid3}\",\"parent_id\":null,\"user_id\":\"ffb4555b4c244cfab30302744c153425\"}}"
+    "body": "{\"entity_id\":\"light.x\",\"state\":\"on\",\"attributes\":{\"brightness\":5},\"last_changed\":\"{time}\",\"last_reported\":\"{time}\",\"last_updated\":\"{time}\",\"context\":{\"id\":\"{ulid3}\",\"parent_id\":null,\"user_id\":\"829ca5a747754161997b053c73824dd0\"}}"
    }
   },
   {
@@ -299,7 +299,7 @@
    "response": {
     "status": 200,
     "Content-Type": "application/json",
-    "body": "[{\"entity_id\":\"light.x\",\"state\":\"on\",\"attributes\":{\"brightness\":5},\"last_changed\":\"{time}\",\"last_reported\":\"{time}\",\"last_updated\":\"{time}\",\"context\":{\"id\":\"{ulid3}\",\"parent_id\":null,\"user_id\":\"ffb4555b4c244cfab30302744c153425\"}},{\"entity_id\":\"light.y\",\"state\":\"off\",\"attributes\":{},\"last_changed\":\"{time}\",\"last_reported\":\"{time}\",\"last_updated\":\"{time}\",\"context\":{\"id\":\"{ulid2}\",\"parent_id\":null,\"user_id\":\"ffb4555b4c244cfab30302744c153425\"}}]"
+    "body": "[{\"entity_id\":\"light.x\",\"state\":\"on\",\"attributes\":{\"brightness\":5},\"last_changed\":\"{time}\",\"last_reported\":\"{time}\",\"last_updated\":\"{time}\",\"context\":{\"id\":\"{ulid3}\",\"parent_id\":null,\"user_id\":\"829ca5a747754161997b053c73824dd0\"}},{\"entity_id\":\"light.y\",\"state\":\"off\",\"attributes\":{},\"last_changed\":\"{time}\",\"last_reported\":\"{time}\",\"last_updated\":\"{time}\",\"context\":{\"id\":\"{ulid2}\",\"parent_id\":null,\"user_id\":\"829ca5a747754161997b053c73824dd0\"}}]"
    }
   },
   {
@@ -312,7 +312,7 @@
    "response": {
     "status": 200,
     "Content-Type": "application/json",
-    "body": "[{\"entity_id\":\"light.x\",\"state\":\"on\",\"attributes\":{\"brightness\":5},\"last_changed\":\"{time}\",\"last_reported\":\"{time}\",\"last_updated\":\"{time}\",\"context\":{\"id\":\"{ulid3}\",\"parent_id\":null,\"user_id\":\"ffb4555b4c244cfab30302744c153425\"}},{\"entity_id\":\"light.y\",\"state\":\"off\",\"attributes\":{},\"last_changed\":\"{time}\",\"last_reported\":\"{time}\",\"last_updated\":\"{time}\",\"context\":{\"id\":\"{ulid2}\",\"parent_id\":null,\"user_id\":\"ffb4555b4c244cfab30302744c153425\"}}]"
+    "body": "[{\"entity_id\":\"light.x\",\"state\":\"on\",\"attributes\":{\"brightness\":5},\"last_changed\":\"{time}\",\"last_reported\":\"{time}\",\"last_updated\":\"{time}\",\"context\":{\"id\":\"{ulid3}\",\"parent_id\":null,\"user_id\":\"829ca5a747754161997b053c73824dd0\"}},{\"entity_id\":\"light.y\",\"state\":\"off\",\"attributes\":{},\"last_changed\":\"{time}\",\"last_reported\":\"{time}\",\"last_updated\":\"{time}\",\"context\":{\"id\":\"{ulid2}\",\"parent_id\":null,\"user_id\":\"829ca5a747754161997b053c73824dd0\"}}]"
    }
   },
   {
@@ -325,7 +325,7 @@
    "response": {
     "status": 200,
     "Content-Type": "application/json",
-    "body": "{\"entity_id\":\"light.x\",\"state\":\"on\",\"attributes\":{\"brightness\":5},\"last_changed\":\"{time}\",\"last_reported\":\"{time}\",\"last_updated\":\"{time}\",\"context\":{\"id\":\"{ulid3}\",\"parent_id\":null,\"user_id\":\"ffb4555b4c244cfab30302744c153425\"}}"
+    "body": "{\"entity_id\":\"light.x\",\"state\":\"on\",\"attributes\":{\"brightness\":5},\"last_changed\":\"{time}\",\"last_reported\":\"{time}\",\"last_updated\":\"{time}\",\"context\":{\"id\":\"{ulid3}\",\"parent_id\":null,\"user_id\":\"829ca5a747754161997b053c73824dd0\"}}"
    }
   },
   {
