@@ -38,19 +38,18 @@ type configFlow struct {
 	e  *ESPHome
 	cf *configentries.ConfigFlow
 
-	host             string
-	port             int
-	name             string
-	password         string
-	noiseRequired    bool
-	noisePSK         string
-	deviceInfo       *pb.DeviceInfoResponse
-	deviceName       string
-	deviceMAC        string
-	conflictEntry    *configentries.Entry
-	reauthEntry      *configentries.Entry
-	reconfigEntry    *configentries.Entry
-	connectedAddress string
+	host          string
+	port          int
+	name          string
+	password      string
+	noiseRequired bool
+	noisePSK      string
+	deviceInfo    *pb.DeviceInfoResponse
+	deviceName    string
+	deviceMAC     string
+	conflictEntry *configentries.Entry
+	reauthEntry   *configentries.Entry
+	reconfigEntry *configentries.Entry
 }
 
 func newConfigFlow(e *ESPHome, cf *configentries.ConfigFlow) *configFlow {
@@ -689,22 +688,13 @@ func (f *configFlow) abortWrongDevice(entry *configentries.Entry, expectedMAC, a
 	), nil)
 }
 
-func (f *configFlow) resolveAddress(host string, port int) string {
-	if f.e.o.Zeroconf != nil && (strings.HasSuffix(host, ".local") || strings.HasSuffix(host, ".local.")) {
-		if addrs := f.e.o.Zeroconf.LookupHost(host); len(addrs) > 0 {
-			return hostPort(addrs[0].String(), port)
-		}
-	}
-	return hostPort(host, port)
-}
-
 func (f *configFlow) fetchDeviceInfoRaw(host string, port int, noisePSK string) string {
 	ctx, cancel := context.WithTimeout(context.Background(), dialTimeout)
 	defer cancel()
 
-	addr := f.resolveAddress(host, port)
 	conn, err := api.Dial(ctx, api.Config{
-		Address:     addr,
+		Address:     hostPort(host, port),
+		Resolve:     func(context.Context) []string { return f.e.resolveAddresses(host, port) },
 		NoisePSK:    noisePSK,
 		Password:    f.password,
 		SkipAuth:    f.password == "",
@@ -722,7 +712,6 @@ func (f *configFlow) fetchDeviceInfoRaw(host string, port int, noisePSK string) 
 		return f.mapDialError(err)
 	}
 	f.deviceInfo = di
-	f.connectedAddress = addr
 	f.deviceMAC = FormatMAC(di.MacAddress)
 	f.deviceName = di.Name
 	title := di.FriendlyName
@@ -792,7 +781,8 @@ func (f *configFlow) tryLogin() string {
 		port = DefaultPort
 	}
 	conn, err := api.Dial(ctx, api.Config{
-		Address:     f.resolveAddress(f.host, port),
+		Address:     hostPort(f.host, port),
+		Resolve:     func(context.Context) []string { return f.e.resolveAddresses(f.host, port) },
 		NoisePSK:    f.noisePSK,
 		Password:    f.password,
 		ClientInfo:  ClientInfo,

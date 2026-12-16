@@ -34,6 +34,11 @@ type Version struct {
 type Config struct {
 	// Address is the host:port of the ESPHome device (default port 6053 if omitted).
 	Address string
+	// Resolve, if non-nil, is called on each Dial attempt to obtain candidate
+	// host:port addresses (e.g. fresh mDNS A/AAAA records). When it returns
+	// multiple addresses they are dialed concurrently and the first to connect wins.
+	// If it returns empty, Dial falls back to Address.
+	Resolve func(ctx context.Context) []string
 	// NoisePSK is the optional base64-encoded 32-byte Noise pre-shared key.
 	// When non-empty, Noise encryption is used; otherwise plaintext is used.
 	NoisePSK string
@@ -116,16 +121,24 @@ type Conn struct {
 // Dial connects to an ESPHome device and completes the transport + Hello handshake.
 func Dial(ctx context.Context, cfg Config) (*Conn, error) {
 	cfg = cfg.normalize()
-	addr := cfg.Address
-	if _, _, err := net.SplitHostPort(addr); err != nil {
-		addr = net.JoinHostPort(addr, "6053")
-	}
 
 	dialCtx, cancel := context.WithTimeout(ctx, cfg.DialTimeout)
 	defer cancel()
 
-	var d net.Dialer
-	raw, err := d.DialContext(dialCtx, "tcp", addr)
+	var addrs []string
+	if cfg.Resolve != nil {
+		addrs = cfg.Resolve(dialCtx)
+	}
+	if len(addrs) == 0 {
+		addrs = []string{cfg.Address}
+	}
+	for i, a := range addrs {
+		if _, _, err := net.SplitHostPort(a); err != nil {
+			addrs[i] = net.JoinHostPort(a, "6053")
+		}
+	}
+
+	raw, err := dialTCP(dialCtx, addrs)
 	if err != nil {
 		return nil, err
 	}
@@ -586,4 +599,51 @@ func (c *Conn) keepAliveLoop() {
 			}
 		}
 	}
+}
+
+// dialTCP dials addrs and returns the first established TCP connection.
+// When multiple candidates are provided (e.g. A + multiple AAAA records for
+// Thread/dual-stack devices), they are dialed concurrently and losing attempts
+// are cancelled and closed.
+func dialTCP(ctx context.Context, addrs []string) (net.Conn, error) {
+	var d net.Dialer
+	if len(addrs) == 1 {
+		return d.DialContext(ctx, "tcp", addrs[0])
+	}
+	dialCtx, cancel := context.WithCancel(ctx)
+	defer cancel()
+
+	type dialRes struct {
+		conn net.Conn
+		err  error
+	}
+	ch := make(chan dialRes, len(addrs))
+	for _, addr := range addrs {
+		go func(a string) {
+			c, err := d.DialContext(dialCtx, "tcp", a)
+			ch <- dialRes{conn: c, err: err}
+		}(addr)
+	}
+
+	var firstErr error
+	for i := range addrs {
+		res := <-ch
+		if res.err == nil {
+			cancel()
+			if rem := len(addrs) - 1 - i; rem > 0 {
+				go func() {
+					for range rem {
+						if r := <-ch; r.conn != nil {
+							_ = r.conn.Close()
+						}
+					}
+				}()
+			}
+			return res.conn, nil
+		}
+		if firstErr == nil {
+			firstErr = res.err
+		}
+	}
+	return nil, firstErr
 }

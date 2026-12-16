@@ -131,9 +131,6 @@ func (m *EntryManager) start() error {
 
 	addr := hostPort(host, port)
 	if m.e.o.Zeroconf != nil && isLocalHost(host) {
-		if addrs := m.e.o.Zeroconf.LookupHost(host); len(addrs) > 0 {
-			addr = hostPort(addrs[0].String(), port)
-		}
 		unsub := m.e.o.Zeroconf.WatchHost(host, func() {
 			m.mu.Lock()
 			rc := m.reconnect
@@ -150,6 +147,7 @@ func (m *EntryManager) start() error {
 	rc := api.StartReconnectClient(m.ctx, api.ReconnectOptions{
 		Config: api.Config{
 			Address:      addr,
+			Resolve:      func(context.Context) []string { return m.e.resolveAddresses(host, port) },
 			NoisePSK:     psk,
 			Password:     password,
 			ExpectedName: devName,

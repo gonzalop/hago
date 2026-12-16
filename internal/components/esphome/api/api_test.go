@@ -5,6 +5,7 @@ import (
 	"crypto/rand"
 	"encoding/base64"
 	"errors"
+	"net"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -443,4 +444,70 @@ func splitHostPort(addr string) (string, string, error) {
 		}
 	}
 	return "", "", errors.New("missing port")
+}
+
+func TestDialMultiAddressResolve(t *testing.T) {
+	dev := startFakeDevice(t, nil)
+
+	// Closed local port simulates an unreachable mesh-local/stale AAAA address
+	// alongside the reachable device address.
+	deadLn, err := net.Listen("tcp", "127.0.0.1:0")
+	if err != nil {
+		t.Fatal(err)
+	}
+	deadAddr := deadLn.Addr().String()
+	_ = deadLn.Close()
+
+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	defer cancel()
+
+	var attempts atomic.Int32
+	conn, err := Dial(ctx, Config{
+		Address: deadAddr,
+		Resolve: func(context.Context) []string {
+			attempts.Add(1)
+			return []string{deadAddr, dev.Addr()}
+		},
+	})
+	if err != nil {
+		t.Fatalf("Dial with multi-address Resolve failed: %v", err)
+	}
+	defer func() { _ = conn.Close() }()
+	if attempts.Load() != 1 {
+		t.Fatalf("Resolve called %d times, want 1", attempts.Load())
+	}
+
+	// ReconnectClient re-resolves on each attempt so a device whose address
+	// appears later (e.g. sleepy Thread node via mDNS) connects once resolved.
+	var resolved atomic.Bool
+	connected := make(chan struct{}, 1)
+	rc := StartReconnectClient(ctx, ReconnectOptions{
+		Config: Config{
+			Address: deadAddr,
+			Resolve: func(context.Context) []string {
+				if resolved.Load() {
+					return []string{dev.Addr()}
+				}
+				return []string{deadAddr}
+			},
+		},
+		MinBackoff: 10 * time.Millisecond,
+		MaxBackoff: 50 * time.Millisecond,
+		OnConnect: func(context.Context, *Conn) {
+			select {
+			case connected <- struct{}{}:
+			default:
+			}
+		},
+	})
+	defer func() { _ = rc.Close() }()
+
+	resolved.Store(true)
+	rc.TriggerReconnect()
+
+	select {
+	case <-connected:
+	case <-ctx.Done():
+		t.Fatal("timed out waiting for ReconnectClient to connect after Resolve update")
+	}
 }

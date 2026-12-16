@@ -385,3 +385,34 @@ func TestBuildLocalServiceBoundaries(t *testing.T) {
 		}
 	})
 }
+
+func TestBrowserLookupHostFiltersLinkLocalIPv6(t *testing.T) {
+	b := newBrowser(nil, []string{"_esphomelib._tcp"})
+	now := time.Now()
+	resp := &dns.Msg{
+		Response: true,
+		Answer: []dns.RR{
+			&dns.AAAA{
+				Hdr:  dns.RR_Header{Name: "thread-node.local.", Rrtype: dns.TypeAAAA, Class: dns.ClassINET, Ttl: 120},
+				AAAA: net.ParseIP("fe80::1234:5678"),
+			},
+			&dns.AAAA{
+				Hdr:  dns.RR_Header{Name: "thread-node.local.", Rrtype: dns.TypeAAAA, Class: dns.ClassINET, Ttl: 120},
+				AAAA: net.ParseIP("fd11:22::1"),
+			},
+			&dns.AAAA{
+				Hdr:  dns.RR_Header{Name: "thread-node.local.", Rrtype: dns.TypeAAAA, Class: dns.ClassINET, Ttl: 120},
+				AAAA: net.ParseIP("2001:db8::42"),
+			},
+		},
+	}
+	b.handleMessage(resp, now)
+
+	got := b.lookupHost("thread-node.local")
+	if len(got) != 2 {
+		t.Fatalf("lookupHost = %v, want 2 non-link-local IPv6 addresses", got)
+	}
+	if got[0] != netip.MustParseAddr("fd11:22::1") || got[1] != netip.MustParseAddr("2001:db8::42") {
+		t.Fatalf("lookupHost = %v, want [fd11:22::1 2001:db8::42]", got)
+	}
+}

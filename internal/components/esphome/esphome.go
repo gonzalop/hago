@@ -214,6 +214,7 @@ func (e *ESPHome) clearDynamicEncryptionKey(ctx context.Context, entry *configen
 	defer cancel()
 	conn, err := api.Dial(ctx, api.Config{
 		Address:    hostPort(host, port),
+		Resolve:    func(context.Context) []string { return e.resolveAddresses(host, port) },
 		NoisePSK:   psk,
 		ClientInfo: ClientInfo,
 		Logger:     e.log,
@@ -250,4 +251,19 @@ func (e *ESPHome) isEntryAvailable(entryID string) bool {
 	avail := rd.Available
 	rd.mu.RUnlock()
 	return avail
+}
+
+// resolveAddresses returns host:port candidates for host, expanding .local
+// hostnames via zeroconf when cached addresses are available.
+func (e *ESPHome) resolveAddresses(host string, port int) []string {
+	if e.o.Zeroconf != nil && isLocalHost(host) {
+		if ips := e.o.Zeroconf.LookupHost(host); len(ips) > 0 {
+			out := make([]string, 0, len(ips))
+			for _, ip := range ips {
+				out = append(out, hostPort(ip.String(), port))
+			}
+			return out
+		}
+	}
+	return []string{hostPort(host, port)}
 }

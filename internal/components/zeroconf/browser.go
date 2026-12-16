@@ -222,8 +222,16 @@ func (b *browser) lookupHost(hostname string) []netip.Addr {
 		return nil
 	}
 	out := make([]netip.Addr, 0, len(h.ipv4)+len(h.ipv6))
-	out = append(out, h.ipv4...)
-	out = append(out, h.ipv6...)
+	for _, ip := range h.ipv4 {
+		if !ip.IsLinkLocalUnicast() && !ip.IsUnspecified() {
+			out = append(out, ip)
+		}
+	}
+	for _, ip := range h.ipv6 {
+		if !ip.IsLinkLocalUnicast() && !ip.IsUnspecified() {
+			out = append(out, ip)
+		}
+	}
 	return out
 }
 
