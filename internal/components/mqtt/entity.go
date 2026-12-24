@@ -937,6 +937,9 @@ func (e *mqttEntity) prepareToAdd() {
 				if a, _ := ev.Data.GetStr("action"); a != "remove" {
 					return
 				}
+				if unsub := e.m.disc.popRegistryHook(disc.hash); unsub != nil {
+					unsub()
+				}
 				removedID, _ := ev.Data.GetStr("entity_id")
 				if h, _, ok := e.m.disc.disabledByRegistryKey(registryKey{regEntry.Domain(), Domain, regEntry.UniqueID}); ok {
 					e.m.disc.deleteDisabled(h)

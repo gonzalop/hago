@@ -474,11 +474,20 @@ func (s *Sensor) AddedToHass(ctx context.Context) error {
 				return strings.EqualFold(pyval.Str(id), tariffEnt)
 			}
 			unsub, _ := h.Bus.Listen(core.EventStateChanged, func(ev *core.Event) {
-				if v, ok := ev.Data.GetStr("new_state"); ok {
-					if st, ok := v.(*core.State); ok && st != nil {
-						s.changeStatus(st.State)
+				v, ok := ev.Data.GetStr("new_state")
+				if !ok {
+					return
+				}
+				newSt, ok := v.(*core.State)
+				if !ok || newSt == nil {
+					return
+				}
+				if ov, ok := ev.Data.GetStr("old_state"); ok {
+					if oldSt, ok := ov.(*core.State); ok && oldSt != nil && oldSt.State == newSt.State {
+						return
 					}
 				}
+				s.changeStatus(newSt.State)
 			}, filter)
 			s.mu.Lock()
 			s.unsubTariff = unsub

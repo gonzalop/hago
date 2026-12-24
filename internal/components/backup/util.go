@@ -353,9 +353,7 @@ func DecryptBackup(r io.Reader, w io.Writer, password string) error {
 			if err != nil {
 				return err
 			}
-			outHdr := *hdr
-			outHdr.Size = int64(len(updated))
-			outHdr.Format = tar.FormatPAX
+			outHdr := copyTarHeaderWithSize(hdr, int64(len(updated)))
 			if err := tw.WriteHeader(&outHdr); err != nil {
 				return err
 			}
@@ -386,9 +384,7 @@ func DecryptBackup(r io.Reader, w io.Writer, password string) error {
 		if stHdr.Version < 2 {
 			return ErrDecryptOnDownloadNotSupported
 		}
-		outHdr := *hdr
-		outHdr.Size = int64(stHdr.PlaintextSize)
-		outHdr.Format = tar.FormatPAX
+		outHdr := copyTarHeaderWithSize(hdr, int64(stHdr.PlaintextSize))
 		if err := tw.WriteHeader(&outHdr); err != nil {
 			return err
 		}
@@ -400,6 +396,23 @@ func DecryptBackup(r io.Reader, w io.Writer, password string) error {
 		}
 	}
 	return tw.Close()
+}
+
+// copyTarHeaderWithSize copies hdr with a new size, dropping any stale PAX
+// "size" record from >8 GiB members so the new size is written cleanly.
+func copyTarHeaderWithSize(hdr *tar.Header, size int64) tar.Header {
+	out := *hdr
+	out.Size = size
+	out.Format = tar.FormatPAX
+	if len(hdr.PAXRecords) > 0 {
+		out.PAXRecords = make(map[string]string, len(hdr.PAXRecords))
+		for k, v := range hdr.PAXRecords {
+			if k != "size" {
+				out.PAXRecords[k] = v
+			}
+		}
+	}
+	return out
 }
 
 // cleanSafeRel cleans a tar member path and verifies it is relative and does

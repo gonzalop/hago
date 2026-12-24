@@ -507,6 +507,11 @@ func (s *Sensor) calculateAreaTwoStates(elapsed, left, right *big.Rat) *big.Rat 
 }
 
 func (s *Sensor) updateIntegralLocked(area *big.Rat) {
+	if h := s.Hass(); h != nil && (h.State() == core.StateStopping || h.State() == core.StateFinalWrite) {
+		// Restore data was dumped at homeassistant_stop; later increments
+		// cannot be restored and would make the total step backwards.
+		return
+	}
 	prefixScale := UnitPrefixes[s.cfg.UnitPrefix]
 	if prefixScale == 0 {
 		prefixScale = 1

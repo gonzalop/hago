@@ -150,7 +150,7 @@ func TestPlatformsDifferentialGolden(t *testing.T) {
 				t.Errorf("%s (%s): missing attr %q (want %#v)", uid, eid, k, wantVal)
 				continue
 			}
-			if !goldenAttrEqual(k, gotVal, wantVal) {
+			if !reflect.DeepEqual(gotVal, wantVal) {
 				t.Errorf("%s (%s): attr %q = %#v, want %#v", uid, eid, k, gotVal, wantVal)
 			}
 		}
@@ -264,22 +264,6 @@ func normalizeVal(v any) any {
 	default:
 		return x
 	}
-}
-
-func goldenAttrEqual(key string, got, want any) bool {
-	if reflect.DeepEqual(got, want) {
-		return true
-	}
-	// HA's HomeKitLight.brightness returns `brightness * 255 / 100` as a float
-	// (e.g. 127.5), while hago stores int64 (128). Allow <= 0.5 rounding delta.
-	if key == "brightness" {
-		gf, ok1 := got.(float64)
-		wf, ok2 := want.(float64)
-		if ok1 && ok2 && math.Abs(gf-wf) <= 0.5 {
-			return true
-		}
-	}
-	return false
 }
 
 func hapWriteValueEqual(got, want any) bool {

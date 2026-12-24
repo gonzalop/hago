@@ -60,6 +60,7 @@ func TestIsExcluded(t *testing.T) {
 		"data/sub/.DS_Store",
 		"data/.HA_RESTORE",
 		"data/home-assistant_v2.db-shm",
+		"data/sub/home-assistant_v2.db-shm",
 		"data/tts/clip.mp3",
 		"data/.cache/font.ttf",
 		"data/OZW_Log.txt",
@@ -87,8 +88,38 @@ func TestIsExcluded(t *testing.T) {
 	if !IsExcluded("data/home-assistant_v2.db", false) {
 		t.Error("expected db excluded when includeDatabase=false")
 	}
+	if !IsExcluded("data/sub/home-assistant_v2.db", false) {
+		t.Error("expected subdir db excluded when includeDatabase=false")
+	}
 	if !IsExcluded("data/home-assistant_v2.db-wal", false) {
 		t.Error("expected db-wal excluded when includeDatabase=false")
+	}
+	if !IsExcluded("data/sub/home-assistant_v2.db-wal", false) {
+		t.Error("expected subdir db-wal excluded when includeDatabase=false")
+	}
+}
+
+func TestCopyTarHeaderWithSizeDropsPAXSize(t *testing.T) {
+	hdr := &tar.Header{
+		Name: "homeassistant.tar.gz",
+		Size: 9 << 30,
+		PAXRecords: map[string]string{
+			"size":  "9663676416",
+			"mtime": "1700000000.0",
+		},
+	}
+	out := copyTarHeaderWithSize(hdr, 1234)
+	if out.Size != 1234 {
+		t.Fatalf("Size = %d, want 1234", out.Size)
+	}
+	if _, ok := out.PAXRecords["size"]; ok {
+		t.Fatalf("expected PAX size record to be dropped, got %v", out.PAXRecords)
+	}
+	if out.PAXRecords["mtime"] != "1700000000.0" {
+		t.Fatalf("expected other PAX records preserved, got %v", out.PAXRecords)
+	}
+	if _, ok := hdr.PAXRecords["size"]; !ok {
+		t.Fatal("original header PAXRecords was mutated")
 	}
 }
 

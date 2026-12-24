@@ -1253,7 +1253,7 @@
     },
     "aa:bb:cc:dd:ee:01_1_10": {
       "attributes": {
-        "brightness": 127.5,
+        "brightness": 128,
         "color_mode": "hs",
         "color_temp_kelvin": null,
         "friendly_name": "Color Bulb",
@@ -1283,7 +1283,7 @@
     },
     "aa:bb:cc:dd:ee:01_2_10": {
       "attributes": {
-        "brightness": 255.0,
+        "brightness": 255,
         "color_mode": "color_temp",
         "color_temp_kelvin": 4000,
         "friendly_name": "Warm Bulb",

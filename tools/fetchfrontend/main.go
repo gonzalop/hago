@@ -32,8 +32,8 @@ import (
 
 // The wheel of frontend.Version and its sha256 from PyPI.
 const (
-	wheelURL    = "https://files.pythonhosted.org/packages/a6/70/37277fcbadee4b164d49c1a83879383539a7b324803469d402fa9b0bd6bf/home_assistant_frontend-20261125.5-py3-none-any.whl"
-	wheelSHA256 = "a926b04318d8a086a86892f6ca69b81e0d8cad70f2408ceeb3303be86b6d1b74"
+	wheelURL    = "https://files.pythonhosted.org/packages/4e/5e/d859c7d7085802fe73cc84ab5419a996368b1fb7ce9347545393df6576cb/home_assistant_frontend-20261125.7-py3-none-any.whl"
+	wheelSHA256 = "2b39eb9d0d38b666a9b793fc3943f9da1437c30af509e4e266cc5beb0c4760c5"
 )
 
 var pypiBaseURL = "https://pypi.org/pypi"

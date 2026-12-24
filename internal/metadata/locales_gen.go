@@ -298,6 +298,7 @@ var Languages = map[string]bool{
 	"lv":      true,
 	"mk":      true,
 	"ml":      true,
+	"ms":      true,
 	"nb":      true,
 	"nl":      true,
 	"nn":      true,

@@ -510,6 +510,7 @@ func (t *Thermostat) restoreState(_ context.Context) {
 	defer t.mu.Unlock()
 
 	if oldState != nil {
+		targetTempConfigured := t.targetTemp != nil
 		if t.targetTemp == nil {
 			var restored *float64
 			if extra := t.LastExtraData(); extra != nil {
@@ -536,6 +537,12 @@ func (t *Thermostat) restoreState(_ context.Context) {
 			if pm, ok := oldState.Attributes.Value(climate.AttrPresetMode).(string); ok {
 				if slices.Contains(t.AttrPresetModes, pm) {
 					t.presetMode = pm
+					if targetTempConfigured {
+						if temp, ok := t.cfg.Presets[pm]; ok {
+							v := temp
+							t.targetTemp = &v
+						}
+					}
 				}
 			}
 		}

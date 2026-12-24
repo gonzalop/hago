@@ -160,6 +160,12 @@ func GetHomeAndNodeIDFromDevice(dev *registry.DeviceEntry) (string, int, bool) {
 		if len(parts) < 2 {
 			continue
 		}
+		// Skip hardware identifiers ({manufacturer_id}:{product_type}:{product_id}):
+		// a device kept after a node replace only has that identifier, and its node
+		// ID now belongs to the replacement node.
+		if len(parts) > 2 && strings.Contains(parts[2], ":") {
+			continue
+		}
 		nodeID, err := strconv.Atoi(parts[1])
 		if err != nil {
 			continue

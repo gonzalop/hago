@@ -183,6 +183,13 @@ func TestHelpersParity(t *testing.T) {
 	if !ok || h != "3536101667" || n != 7 {
 		t.Fatalf("GetHomeAndNodeIDFromDevice = (%q, %d, %v)", h, n, ok)
 	}
+	// A device kept after a node replace only retains its hardware identifier
+	// and must not resolve to the replacement node.
+	if h, n, ok := GetHomeAndNodeIDFromDevice(&registry.DeviceEntry{
+		Identifiers: [][2]string{extID},
+	}); ok {
+		t.Fatalf("expected hardware-only identifier not to resolve, got (%q, %d)", h, n)
+	}
 }
 
 func TestConfigFlowManualAndReconfigure(t *testing.T) {

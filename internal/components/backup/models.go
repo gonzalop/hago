@@ -39,7 +39,8 @@ var ExcludeFromBackup = []string{
 	"**/__pycache__/*",
 	"**/.DS_Store",
 	".HA_RESTORE",
-	"*.db-shm",
+	// Reading a live -shm in this process drops SQLite's locks on it (SIGBUS).
+	"**/*.db-shm",
 	"*.log.*",
 	"*.log",
 	"backups/*.tar",
@@ -51,8 +52,8 @@ var ExcludeFromBackup = []string{
 
 // ExcludeDatabaseFromBackup matches upstream EXCLUDE_DATABASE_FROM_BACKUP.
 var ExcludeDatabaseFromBackup = []string{
-	"home-assistant_v2.db",
-	"home-assistant_v2.db-wal",
+	"**/home-assistant_v2.db",
+	"**/home-assistant_v2.db-wal",
 }
 
 // Folder identifies an optional backup folder (used in Supervisor backups and

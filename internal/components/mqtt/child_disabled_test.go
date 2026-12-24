@@ -542,4 +542,39 @@ func TestMQTT2026122Fixes(t *testing.T) {
 			t.Fatalf("debug discovery payload name = %q, want %q", gotName, "Good Sensor")
 		}
 	})
+
+	t.Run("removed disabled entity unsubscribes registry hook", func(t *testing.T) {
+		_, mq, fake, reg := setupSensorDiscoveryTest(t)
+
+		topic := "homeassistant/sensor/rm_hook/s1/config"
+		fake.Fire(topic, []byte(`{
+			"name": "Disabled Hook Sensor",
+			"unique_id": "uid_rm_hook",
+			"state_topic": "rm/hook",
+			"enabled_by_default": false
+		}`), 0, true)
+		mq.Settle()
+
+		entID := reg.Entities.GetEntityID("sensor", Domain, "uid_rm_hook")
+		if entID == "" {
+			t.Fatal("disabled sensor not registered")
+		}
+		h := discoveryHash{"sensor", "rm_hook s1"}
+		mq.disc.mu.Lock()
+		_, hasHook := mq.disc.registryHooks[h]
+		mq.disc.mu.Unlock()
+		if !hasHook {
+			t.Fatal("expected registry hook to be registered for disabled discovered entity")
+		}
+
+		reg.Entities.Remove(entID)
+		mq.Settle()
+
+		mq.disc.mu.Lock()
+		_, stillHasHook := mq.disc.registryHooks[h]
+		mq.disc.mu.Unlock()
+		if stillHasHook {
+			t.Fatal("expected registry hook to be unsubscribed after entity removal")
+		}
+	})
 }
