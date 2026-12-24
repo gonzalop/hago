@@ -6,8 +6,8 @@
 #   mkdir -p config  # podman and docker do not create bind mount sources
 #   podman run -v ./config:/config --network host hago
 
-ARG GO_VERSION=1.27.4
-ARG ALPINE_VERSION=3.24
+ARG GO_VERSION=1.27.5
+ARG ALPINE_VERSION=3.25
 
 FROM --platform=$BUILDPLATFORM golang:${GO_VERSION} AS build
 ARG TARGETOS TARGETARCH VERSION=dev BUILD_DATE=unknown
