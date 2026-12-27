@@ -7758,7 +7758,7 @@
       "d": "r",
       "id": 45,
       "type": "result",
-      "text": "{\"id\":45,\"type\":\"result\",\"success\":true,\"result\":{\"adapters\":[{\"name\":\"lo\",\"index\":1,\"enabled\":false,\"auto\":false,\"default\":false,\"ipv4\":[{\"address\":\"127.0.0.1\",\"network_prefix\":8}],\"ipv6\":[{\"address\":\"::1\",\"flowinfo\":0,\"scope_id\":0,\"network_prefix\":128}]},{\"name\":\"eth0\",\"index\":2,\"enabled\":true,\"auto\":true,\"default\":false,\"ipv4\":[{\"address\":\"192.0.2.2\",\"network_prefix\":24}],\"ipv6\":[{\"address\":\"fe80::1\",\"flowinfo\":0,\"scope_id\":2,\"network_prefix\":64}]}],\"configured_adapters\":[]}}"
+      "text": "{\"id\":45,\"type\":\"result\",\"success\":true,\"result\":{\"adapters\":[{\"name\":\"lo\",\"index\":1,\"enabled\":false,\"auto\":false,\"default\":false,\"ipv4\":[{\"address\":\"127.0.0.1\",\"network_prefix\":8}],\"ipv6\":[{\"address\":\"::1\",\"flowinfo\":0,\"scope_id\":0,\"network_prefix\":128}]},{\"name\":\"eth0\",\"index\":2,\"enabled\":true,\"auto\":true,\"default\":false,\"ipv4\":[{\"address\":\"192.0.2.2\",\"network_prefix\":24}],\"ipv6\":[{\"address\":\"fe80::a40c:cbff:feae:7c43\",\"flowinfo\":0,\"scope_id\":2,\"network_prefix\":64}]}],\"configured_adapters\":[]}}"
      }
     ]
    ]

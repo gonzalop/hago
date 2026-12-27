@@ -25,7 +25,7 @@ func TestSystemHealthConcurrentTimeoutAndFormatting(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	sh := Setup(h, cfg, ws)
+	sh := Setup(h, cfg, ws, "test")
 	sh.SetTimeout(50 * time.Millisecond)
 
 	// Two overlapping 25ms callbacks must run concurrently (~25ms total), while

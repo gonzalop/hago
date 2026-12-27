@@ -276,7 +276,7 @@ func replay(t *testing.T, gc goldenCase, want *pyval.Dict) {
 		case step.Set != nil:
 			_ = h.States.Set(step.Set[0], step.Set[1], nil, core.SetOptions{Context: hctx})
 		case step.Advance != 0:
-			clk.Advance(time.Duration(step.Advance * float64(time.Second)))
+			clk.Jump(time.Duration(step.Advance * float64(time.Second)))
 		case step.WS != nil:
 			mu.Lock()
 			raw := strings.ReplaceAll(string(step.WS), `"@run"`, `"`+lastRun+`"`)

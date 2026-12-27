@@ -481,11 +481,11 @@ func Start(o Options) (*Instance, error) {
 			Unregister: in.Webhooks.Unregister})
 		calendar.RegisterTrigger(triggers, m)
 		systemlog.Setup(h, logStore, in.WS, section(yamlCfg, o.Log, systemlog.Domain, systemlog.ConfigSchema))
-		health := systemhealth.Setup(h, cfg, in.WS)
 		hagoVer := o.HagoVersion
 		if hagoVer == "" {
 			hagoVer = "dev"
 		}
+		health := systemhealth.Setup(h, cfg, in.WS, hagoVer)
 		buildDate := o.BuildDate
 		if buildDate == "" {
 			buildDate = "unknown"

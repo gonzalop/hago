@@ -400,8 +400,8 @@ func (t *Traces) registerCommands(ws *wsapi.API) {
 	debug := func(typ string, fn func(key, runID string)) {
 		ws.Register(&wsapi.Command{Type: typ, Admin: true, Fields: []schema.Field{domainField, item, run},
 			Handler: func(c *wsapi.Conn, m *wsapi.Msg) error {
-				fn(keyOf(m), m.Str("run_id"))
 				c.SendResult(m.ID, nil)
+				fn(keyOf(m), m.Str("run_id"))
 				return nil
 			}})
 	}

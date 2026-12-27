@@ -150,17 +150,21 @@ func (s *SystemHealth) data(ctx context.Context) *pyval.Dict {
 }
 
 // Setup registers system_health/info and homeassistant's info.
-func Setup(h *core.Hass, cfg *coreconfig.Config, ws *wsapi.API) *SystemHealth {
+func Setup(h *core.Hass, cfg *coreconfig.Config, ws *wsapi.API, hagoVersion string) *SystemHealth {
 	s := &SystemHealth{
 		log:     h.Log.With("component", "system_health").Error,
 		timeout: InfoCallbackTimeout,
 		regs:    map[string]registration{},
 	}
+	if hagoVersion == "" {
+		hagoVersion = "dev"
+	}
+	installType := "hago (" + hagoVersion + ")"
 	s.Register("homeassistant", "", func() (*pyval.Dict, error) {
 		info := systeminfo.Info(cfg.TimeZone())
 		get := func(k string) any { v, _ := info.GetStr(k); return v }
 		return pyval.DictOf(
-			"version", "core-"+pyval.Str(get("version")), "installation_type", get("installation_type"),
+			"version", "core-"+pyval.Str(get("version")), "installation_type", installType,
 			"dev", get("dev"), "hassio", get("hassio"), "docker", get("docker"), "container_arch", get("container_arch"),
 			"user", get("user"), "virtualenv", get("virtualenv"), "python_version", get("python_version"),
 			"os_name", get("os_name"), "os_version", get("os_version"), "arch", get("arch"),

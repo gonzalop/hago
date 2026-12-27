@@ -1,0 +1,24 @@
+hago
+Copyright 2026 Gonzalo Paniagua Javier
+
+This product includes or builds with third-party software and assets:
+
+- Home Assistant Core (https://github.com/home-assistant/core)
+  Licensed under the Apache License, Version 2.0.
+  Integration metadata (manifests, service schemas, strings, and icons)
+  embedded under internal/metadata/ is extracted from Home Assistant Core.
+
+- Home Assistant Frontend (https://github.com/home-assistant/frontend)
+  Licensed under the Apache License, Version 2.0.
+  Unmodified frontend assets fetched at build time by tools/fetchfrontend
+  are embedded into the hago binary.
+
+- aioesphomeapi (https://github.com/esphome/aioesphomeapi)
+  Licensed under the MIT License.
+  Protobuf definitions in internal/components/esphome/api/proto/
+  (api.proto, api_options.proto) are sourced from aioesphomeapi.
+
+- text-unidecode (https://github.com/kmike/text-unidecode)
+  Dual-licensed under the Artistic License and GPL.
+  Transliteration table internal/slug/unidecode/data.bin; see
+  internal/slug/unidecode/LICENSE for full license text.

@@ -453,7 +453,7 @@ func (r *Recorder) newDialect() (dialect, string, error) {
 	case "mysql", "mariadb":
 		return newMySQL(u), "", nil
 	case "postgresql":
-		// shortcut: PostgreSQL comes later.
+		// shortcut: PostgreSQL is not supported yet.
 		r.log.Error("hago does not support PostgreSQL yet; use SQLite or MariaDB", "logger", loggerCore)
 		return nil, "", errUnsupported
 	}
@@ -470,8 +470,8 @@ func (r *Recorder) closeConnection() {
 }
 
 // validateSchema is the schema part of _run (migration.validate_db_schema):
-// hago only runs on a database at the pinned schema with its data
-// migrations done; anything else is left alone.
+// hago migrates schema versions 48..SchemaVersion automatically and requires
+// legacy data migrations to be finished; anything else is left alone.
 func (r *Recorder) validateSchema() bool {
 	current, err := currentSchemaVersion(r.ctx, r.db)
 	var initial *int

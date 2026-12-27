@@ -6,7 +6,6 @@ coverage.out
 coverage.html
 .venv/
 __pycache__/
-spikes/*/bin/
 
 # Fetched by tools/fetchfrontend; only the placeholder is tracked.
 /internal/frontend/dist/*

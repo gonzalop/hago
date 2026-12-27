@@ -54,7 +54,12 @@ func TestSunIntegrationBootstrap(t *testing.T) {
 	defer in.Stop(context.Background())
 
 	deadline := time.Now().Add(2 * time.Second)
-	for len(in.ConfigEntries.Entries(suncomp.Domain, false, false)) == 0 && time.Now().Before(deadline) {
+	for time.Now().Before(deadline) {
+		if len(in.ConfigEntries.Entries(suncomp.Domain, false, false)) == 1 &&
+			in.Hass.States.Get(suncomp.EntityID) != nil &&
+			in.Hass.States.Get("sensor.sun_next_rising") != nil {
+			break
+		}
 		time.Sleep(10 * time.Millisecond)
 	}
 	if len(in.ConfigEntries.Entries(suncomp.Domain, false, false)) != 1 {

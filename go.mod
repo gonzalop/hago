@@ -6,7 +6,7 @@ require (
 	github.com/coder/websocket v1.8.17
 	github.com/dlclark/regexp2/v2 v2.16.0
 	github.com/go-sql-driver/mysql v1.11.0
-	github.com/gonzalop/mq v0.13.0
+	github.com/gonzalop/mq v0.14.0
 	github.com/miekg/dns v1.1.74
 	go.yaml.in/yaml/v4 v4.0.0
 	golang.org/x/crypto v0.62.0

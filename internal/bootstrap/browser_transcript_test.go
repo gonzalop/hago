@@ -111,7 +111,7 @@ func browserComparable(typ, text string) string {
 		data, _ := ev["data"].(map[string]any)
 		ha, _ := data["homeassistant"].(map[string]any)
 		info, _ := ha["info"].(map[string]any)
-		for _, k := range []string{"version", "dev", "virtualenv", "python_version", "os_version"} {
+		for _, k := range []string{"version", "installation_type", "dev", "user", "virtualenv", "python_version", "os_version"} {
 			if _, ok := info[k]; ok {
 				info[k] = "{" + k + "}"
 			}

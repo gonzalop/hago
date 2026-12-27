@@ -1,6 +1,6 @@
 # Podman Quadlets for hago
 
-Rootless Podman Quadlet units for running `hago` (`alpine:3.24` container image)
+Rootless Podman Quadlet units for running `hago` (`alpine:3.25` container image)
 with optional companion containers for Z-Wave JS UI, MariaDB, Mosquitto, and a
 Home Assistant Core sidecar.
 
