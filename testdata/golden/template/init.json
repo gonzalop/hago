@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "ha_version": "2026.12.0",
+ "ha_version": "2026.12.4",
  "source": "tests/helpers/template/test_init.py",
  "fixtures": {
   "f1": {
@@ -3913,9 +3913,9 @@
    "fixture": "f2",
    "value": "{\"items\": 1}",
    "outcome": {
-    "result": "<built-in method items of dict object at 0x7fa95eff2540>",
+    "result": "<built-in method items of dict object at 0x7fd37efbf240>",
     "result_type": "str",
-    "rendered": "<built-in method items of dict object at 0x7fa95eff2540>"
+    "rendered": "<built-in method items of dict object at 0x7fd37efbf240>"
    }
   },
   {
@@ -3931,9 +3931,9 @@
    "fixture": "f2",
    "value": "{\"a\": {\"items\": 1}}",
    "outcome": {
-    "result": "<built-in method items of dict object at 0x7fa95f220600>",
+    "result": "<built-in method items of dict object at 0x7fd37ee1b380>",
     "result_type": "str",
-    "rendered": "<built-in method items of dict object at 0x7fa95f220600>"
+    "rendered": "<built-in method items of dict object at 0x7fd37ee1b380>"
    }
   },
   {

@@ -2,7 +2,7 @@
 
 `hago` is a reimplementation of [Home Assistant Core](https://www.home-assistant.io/) in Go. It ships as a single static binary or a small Alpine container image, embeds the unmodified upstream Home Assistant Frontend, reads existing Home Assistant configuration directories (`configuration.yaml`, `.storage/*`, Jinja2 templates, SQLite/MariaDB recorder databases), and speaks Home Assistant's WebSocket, REST, and Auth APIs.
 
-`hago` tracks the latest Home Assistant release (currently **2026.12.3**, pinned in [`compat/HA_VERSION`](compat/HA_VERSION)) and is kept in parity as new releases come out. Behavior is verified against real Home Assistant Core via differential golden tests.
+`hago` tracks the latest Home Assistant release (currently **2026.12.4**, pinned in [`compat/HA_VERSION`](compat/HA_VERSION)) and is kept in parity as new releases come out. Behavior is verified against real Home Assistant Core via differential golden tests.
 
 Because it is compiled Go with no Python runtime, `hago` starts quickly and uses a fraction of the resources—in real-world use, restarts take a couple of seconds with integrations back up within a few more, CPU usage drops dramatically (for example, from ~20% down to under 2%, often below 1%), and memory stays under ~150 MB.
 

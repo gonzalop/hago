@@ -24,13 +24,13 @@
       "d": "r",
       "id": null,
       "type": "auth_required",
-      "text": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.3\"}"
+      "text": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.4\"}"
      },
      {
       "d": "r",
       "id": null,
       "type": "auth_ok",
-      "text": "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.3\"}"
+      "text": "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.4\"}"
      },
      {
       "d": "s",
@@ -324,7 +324,7 @@
       "d": "r",
       "id": 14,
       "type": "result",
-      "text": "{\"id\":14,\"type\":\"result\",\"success\":true,\"result\":{\"allowlist_external_dirs\":[\"{config}/www\",\"{config}/media\"],\"allowlist_external_urls\":[],\"components\":[...],\"config_dir\":\"{config}\",\"config_source\":\"default\",\"country\":null,\"currency\":\"EUR\",\"debug\":false,\"elevation\":0,\"external_url\":null,\"internal_url\":null,\"language\":\"en\",\"latitude\":0,\"location_name\":\"Home\",\"logging\":{\"log_file_disabled_reason\":null},\"longitude\":0,\"radius\":100,\"recovery_mode\":false,\"safe_mode\":false,\"state\":\"RUNNING\",\"time_zone\":\"UTC\",\"unit_system\":{\"length\":\"km\",\"accumulated_precipitation\":\"mm\",\"area\":\"m²\",\"mass\":\"g\",\"pressure\":\"Pa\",\"temperature\":\"°C\",\"volume\":\"L\",\"wind_speed\":\"m/s\"},\"version\":\"2026.12.3\",\"whitelist_external_dirs\":[\"{config}/www\",\"{config}/media\"]}}"
+      "text": "{\"id\":14,\"type\":\"result\",\"success\":true,\"result\":{\"allowlist_external_dirs\":[\"{config}/www\",\"{config}/media\"],\"allowlist_external_urls\":[],\"components\":[...],\"config_dir\":\"{config}\",\"config_source\":\"default\",\"country\":null,\"currency\":\"EUR\",\"debug\":false,\"elevation\":0,\"external_url\":null,\"internal_url\":null,\"language\":\"en\",\"latitude\":0,\"location_name\":\"Home\",\"logging\":{\"log_file_disabled_reason\":null},\"longitude\":0,\"radius\":100,\"recovery_mode\":false,\"safe_mode\":false,\"state\":\"RUNNING\",\"time_zone\":\"UTC\",\"unit_system\":{\"length\":\"km\",\"accumulated_precipitation\":\"mm\",\"area\":\"m²\",\"mass\":\"g\",\"pressure\":\"Pa\",\"temperature\":\"°C\",\"volume\":\"L\",\"wind_speed\":\"m/s\"},\"version\":\"2026.12.4\",\"whitelist_external_dirs\":[\"{config}/www\",\"{config}/media\"]}}"
      },
      {
       "d": "r",
@@ -679,13 +679,13 @@
       "d": "r",
       "id": null,
       "type": "auth_required",
-      "text": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.3\"}"
+      "text": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.4\"}"
      },
      {
       "d": "r",
       "id": null,
       "type": "auth_ok",
-      "text": "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.3\"}"
+      "text": "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.4\"}"
      },
      {
       "d": "s",
@@ -967,7 +967,7 @@
       "d": "r",
       "id": 14,
       "type": "result",
-      "text": "{\"id\":14,\"type\":\"result\",\"success\":true,\"result\":{\"allowlist_external_dirs\":[\"{config}/www\",\"{config}/media\"],\"allowlist_external_urls\":[],\"components\":[...],\"config_dir\":\"{config}\",\"config_source\":\"default\",\"country\":null,\"currency\":\"EUR\",\"debug\":false,\"elevation\":0,\"external_url\":null,\"internal_url\":null,\"language\":\"en\",\"latitude\":0,\"location_name\":\"Home\",\"logging\":{\"log_file_disabled_reason\":null},\"longitude\":0,\"radius\":100,\"recovery_mode\":false,\"safe_mode\":false,\"state\":\"RUNNING\",\"time_zone\":\"UTC\",\"unit_system\":{\"length\":\"km\",\"accumulated_precipitation\":\"mm\",\"area\":\"m²\",\"mass\":\"g\",\"pressure\":\"Pa\",\"temperature\":\"°C\",\"volume\":\"L\",\"wind_speed\":\"m/s\"},\"version\":\"2026.12.3\",\"whitelist_external_dirs\":[\"{config}/www\",\"{config}/media\"]}}"
+      "text": "{\"id\":14,\"type\":\"result\",\"success\":true,\"result\":{\"allowlist_external_dirs\":[\"{config}/www\",\"{config}/media\"],\"allowlist_external_urls\":[],\"components\":[...],\"config_dir\":\"{config}\",\"config_source\":\"default\",\"country\":null,\"currency\":\"EUR\",\"debug\":false,\"elevation\":0,\"external_url\":null,\"internal_url\":null,\"language\":\"en\",\"latitude\":0,\"location_name\":\"Home\",\"logging\":{\"log_file_disabled_reason\":null},\"longitude\":0,\"radius\":100,\"recovery_mode\":false,\"safe_mode\":false,\"state\":\"RUNNING\",\"time_zone\":\"UTC\",\"unit_system\":{\"length\":\"km\",\"accumulated_precipitation\":\"mm\",\"area\":\"m²\",\"mass\":\"g\",\"pressure\":\"Pa\",\"temperature\":\"°C\",\"volume\":\"L\",\"wind_speed\":\"m/s\"},\"version\":\"2026.12.4\",\"whitelist_external_dirs\":[\"{config}/www\",\"{config}/media\"]}}"
      },
      {
       "d": "r",
@@ -1286,13 +1286,13 @@
       "d": "r",
       "id": null,
       "type": "auth_required",
-      "text": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.3\"}"
+      "text": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.4\"}"
      },
      {
       "d": "r",
       "id": null,
       "type": "auth_ok",
-      "text": "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.3\"}"
+      "text": "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.4\"}"
      },
      {
       "d": "s",
@@ -1574,7 +1574,7 @@
       "d": "r",
       "id": 14,
       "type": "result",
-      "text": "{\"id\":14,\"type\":\"result\",\"success\":true,\"result\":{\"allowlist_external_dirs\":[\"{config}/www\",\"{config}/media\"],\"allowlist_external_urls\":[],\"components\":[...],\"config_dir\":\"{config}\",\"config_source\":\"default\",\"country\":null,\"currency\":\"EUR\",\"debug\":false,\"elevation\":0,\"external_url\":null,\"internal_url\":null,\"language\":\"en\",\"latitude\":0,\"location_name\":\"Home\",\"logging\":{\"log_file_disabled_reason\":null},\"longitude\":0,\"radius\":100,\"recovery_mode\":false,\"safe_mode\":false,\"state\":\"RUNNING\",\"time_zone\":\"UTC\",\"unit_system\":{\"length\":\"km\",\"accumulated_precipitation\":\"mm\",\"area\":\"m²\",\"mass\":\"g\",\"pressure\":\"Pa\",\"temperature\":\"°C\",\"volume\":\"L\",\"wind_speed\":\"m/s\"},\"version\":\"2026.12.3\",\"whitelist_external_dirs\":[\"{config}/www\",\"{config}/media\"]}}"
+      "text": "{\"id\":14,\"type\":\"result\",\"success\":true,\"result\":{\"allowlist_external_dirs\":[\"{config}/www\",\"{config}/media\"],\"allowlist_external_urls\":[],\"components\":[...],\"config_dir\":\"{config}\",\"config_source\":\"default\",\"country\":null,\"currency\":\"EUR\",\"debug\":false,\"elevation\":0,\"external_url\":null,\"internal_url\":null,\"language\":\"en\",\"latitude\":0,\"location_name\":\"Home\",\"logging\":{\"log_file_disabled_reason\":null},\"longitude\":0,\"radius\":100,\"recovery_mode\":false,\"safe_mode\":false,\"state\":\"RUNNING\",\"time_zone\":\"UTC\",\"unit_system\":{\"length\":\"km\",\"accumulated_precipitation\":\"mm\",\"area\":\"m²\",\"mass\":\"g\",\"pressure\":\"Pa\",\"temperature\":\"°C\",\"volume\":\"L\",\"wind_speed\":\"m/s\"},\"version\":\"2026.12.4\",\"whitelist_external_dirs\":[\"{config}/www\",\"{config}/media\"]}}"
      },
      {
       "d": "r",
@@ -1809,13 +1809,13 @@
       "d": "r",
       "id": null,
       "type": "auth_required",
-      "text": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.3\"}"
+      "text": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.4\"}"
      },
      {
       "d": "r",
       "id": null,
       "type": "auth_ok",
-      "text": "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.3\"}"
+      "text": "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.4\"}"
      },
      {
       "d": "s",
@@ -2097,7 +2097,7 @@
       "d": "r",
       "id": 14,
       "type": "result",
-      "text": "{\"id\":14,\"type\":\"result\",\"success\":true,\"result\":{\"allowlist_external_dirs\":[\"{config}/www\",\"{config}/media\"],\"allowlist_external_urls\":[],\"components\":[...],\"config_dir\":\"{config}\",\"config_source\":\"default\",\"country\":null,\"currency\":\"EUR\",\"debug\":false,\"elevation\":0,\"external_url\":null,\"internal_url\":null,\"language\":\"en\",\"latitude\":0,\"location_name\":\"Home\",\"logging\":{\"log_file_disabled_reason\":null},\"longitude\":0,\"radius\":100,\"recovery_mode\":false,\"safe_mode\":false,\"state\":\"RUNNING\",\"time_zone\":\"UTC\",\"unit_system\":{\"length\":\"km\",\"accumulated_precipitation\":\"mm\",\"area\":\"m²\",\"mass\":\"g\",\"pressure\":\"Pa\",\"temperature\":\"°C\",\"volume\":\"L\",\"wind_speed\":\"m/s\"},\"version\":\"2026.12.3\",\"whitelist_external_dirs\":[\"{config}/www\",\"{config}/media\"]}}"
+      "text": "{\"id\":14,\"type\":\"result\",\"success\":true,\"result\":{\"allowlist_external_dirs\":[\"{config}/www\",\"{config}/media\"],\"allowlist_external_urls\":[],\"components\":[...],\"config_dir\":\"{config}\",\"config_source\":\"default\",\"country\":null,\"currency\":\"EUR\",\"debug\":false,\"elevation\":0,\"external_url\":null,\"internal_url\":null,\"language\":\"en\",\"latitude\":0,\"location_name\":\"Home\",\"logging\":{\"log_file_disabled_reason\":null},\"longitude\":0,\"radius\":100,\"recovery_mode\":false,\"safe_mode\":false,\"state\":\"RUNNING\",\"time_zone\":\"UTC\",\"unit_system\":{\"length\":\"km\",\"accumulated_precipitation\":\"mm\",\"area\":\"m²\",\"mass\":\"g\",\"pressure\":\"Pa\",\"temperature\":\"°C\",\"volume\":\"L\",\"wind_speed\":\"m/s\"},\"version\":\"2026.12.4\",\"whitelist_external_dirs\":[\"{config}/www\",\"{config}/media\"]}}"
      },
      {
       "d": "r",
@@ -2368,13 +2368,13 @@
       "d": "r",
       "id": null,
       "type": "auth_required",
-      "text": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.3\"}"
+      "text": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.4\"}"
      },
      {
       "d": "r",
       "id": null,
       "type": "auth_ok",
-      "text": "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.3\"}"
+      "text": "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.4\"}"
      },
      {
       "d": "s",
@@ -2656,7 +2656,7 @@
       "d": "r",
       "id": 14,
       "type": "result",
-      "text": "{\"id\":14,\"type\":\"result\",\"success\":true,\"result\":{\"allowlist_external_dirs\":[\"{config}/www\",\"{config}/media\"],\"allowlist_external_urls\":[],\"components\":[...],\"config_dir\":\"{config}\",\"config_source\":\"default\",\"country\":null,\"currency\":\"EUR\",\"debug\":false,\"elevation\":0,\"external_url\":null,\"internal_url\":null,\"language\":\"en\",\"latitude\":0,\"location_name\":\"Home\",\"logging\":{\"log_file_disabled_reason\":null},\"longitude\":0,\"radius\":100,\"recovery_mode\":false,\"safe_mode\":false,\"state\":\"RUNNING\",\"time_zone\":\"UTC\",\"unit_system\":{\"length\":\"km\",\"accumulated_precipitation\":\"mm\",\"area\":\"m²\",\"mass\":\"g\",\"pressure\":\"Pa\",\"temperature\":\"°C\",\"volume\":\"L\",\"wind_speed\":\"m/s\"},\"version\":\"2026.12.3\",\"whitelist_external_dirs\":[\"{config}/www\",\"{config}/media\"]}}"
+      "text": "{\"id\":14,\"type\":\"result\",\"success\":true,\"result\":{\"allowlist_external_dirs\":[\"{config}/www\",\"{config}/media\"],\"allowlist_external_urls\":[],\"components\":[...],\"config_dir\":\"{config}\",\"config_source\":\"default\",\"country\":null,\"currency\":\"EUR\",\"debug\":false,\"elevation\":0,\"external_url\":null,\"internal_url\":null,\"language\":\"en\",\"latitude\":0,\"location_name\":\"Home\",\"logging\":{\"log_file_disabled_reason\":null},\"longitude\":0,\"radius\":100,\"recovery_mode\":false,\"safe_mode\":false,\"state\":\"RUNNING\",\"time_zone\":\"UTC\",\"unit_system\":{\"length\":\"km\",\"accumulated_precipitation\":\"mm\",\"area\":\"m²\",\"mass\":\"g\",\"pressure\":\"Pa\",\"temperature\":\"°C\",\"volume\":\"L\",\"wind_speed\":\"m/s\"},\"version\":\"2026.12.4\",\"whitelist_external_dirs\":[\"{config}/www\",\"{config}/media\"]}}"
      },
      {
       "d": "r",
@@ -2915,13 +2915,13 @@
       "d": "r",
       "id": null,
       "type": "auth_required",
-      "text": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.3\"}"
+      "text": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.4\"}"
      },
      {
       "d": "r",
       "id": null,
       "type": "auth_ok",
-      "text": "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.3\"}"
+      "text": "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.4\"}"
      },
      {
       "d": "s",
@@ -3203,7 +3203,7 @@
       "d": "r",
       "id": 14,
       "type": "result",
-      "text": "{\"id\":14,\"type\":\"result\",\"success\":true,\"result\":{\"allowlist_external_dirs\":[\"{config}/www\",\"{config}/media\"],\"allowlist_external_urls\":[],\"components\":[...],\"config_dir\":\"{config}\",\"config_source\":\"default\",\"country\":null,\"currency\":\"EUR\",\"debug\":false,\"elevation\":0,\"external_url\":null,\"internal_url\":null,\"language\":\"en\",\"latitude\":0,\"location_name\":\"Home\",\"logging\":{\"log_file_disabled_reason\":null},\"longitude\":0,\"radius\":100,\"recovery_mode\":false,\"safe_mode\":false,\"state\":\"RUNNING\",\"time_zone\":\"UTC\",\"unit_system\":{\"length\":\"km\",\"accumulated_precipitation\":\"mm\",\"area\":\"m²\",\"mass\":\"g\",\"pressure\":\"Pa\",\"temperature\":\"°C\",\"volume\":\"L\",\"wind_speed\":\"m/s\"},\"version\":\"2026.12.3\",\"whitelist_external_dirs\":[\"{config}/www\",\"{config}/media\"]}}"
+      "text": "{\"id\":14,\"type\":\"result\",\"success\":true,\"result\":{\"allowlist_external_dirs\":[\"{config}/www\",\"{config}/media\"],\"allowlist_external_urls\":[],\"components\":[...],\"config_dir\":\"{config}\",\"config_source\":\"default\",\"country\":null,\"currency\":\"EUR\",\"debug\":false,\"elevation\":0,\"external_url\":null,\"internal_url\":null,\"language\":\"en\",\"latitude\":0,\"location_name\":\"Home\",\"logging\":{\"log_file_disabled_reason\":null},\"longitude\":0,\"radius\":100,\"recovery_mode\":false,\"safe_mode\":false,\"state\":\"RUNNING\",\"time_zone\":\"UTC\",\"unit_system\":{\"length\":\"km\",\"accumulated_precipitation\":\"mm\",\"area\":\"m²\",\"mass\":\"g\",\"pressure\":\"Pa\",\"temperature\":\"°C\",\"volume\":\"L\",\"wind_speed\":\"m/s\"},\"version\":\"2026.12.4\",\"whitelist_external_dirs\":[\"{config}/www\",\"{config}/media\"]}}"
      },
      {
       "d": "r",
@@ -3546,13 +3546,13 @@
       "d": "r",
       "id": null,
       "type": "auth_required",
-      "text": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.3\"}"
+      "text": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.4\"}"
      },
      {
       "d": "r",
       "id": null,
       "type": "auth_ok",
-      "text": "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.3\"}"
+      "text": "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.4\"}"
      },
      {
       "d": "s",
@@ -3834,7 +3834,7 @@
       "d": "r",
       "id": 14,
       "type": "result",
-      "text": "{\"id\":14,\"type\":\"result\",\"success\":true,\"result\":{\"allowlist_external_dirs\":[\"{config}/www\",\"{config}/media\"],\"allowlist_external_urls\":[],\"components\":[...],\"config_dir\":\"{config}\",\"config_source\":\"default\",\"country\":null,\"currency\":\"EUR\",\"debug\":false,\"elevation\":0,\"external_url\":null,\"internal_url\":null,\"language\":\"en\",\"latitude\":0,\"location_name\":\"Home\",\"logging\":{\"log_file_disabled_reason\":null},\"longitude\":0,\"radius\":100,\"recovery_mode\":false,\"safe_mode\":false,\"state\":\"RUNNING\",\"time_zone\":\"UTC\",\"unit_system\":{\"length\":\"km\",\"accumulated_precipitation\":\"mm\",\"area\":\"m²\",\"mass\":\"g\",\"pressure\":\"Pa\",\"temperature\":\"°C\",\"volume\":\"L\",\"wind_speed\":\"m/s\"},\"version\":\"2026.12.3\",\"whitelist_external_dirs\":[\"{config}/www\",\"{config}/media\"]}}"
+      "text": "{\"id\":14,\"type\":\"result\",\"success\":true,\"result\":{\"allowlist_external_dirs\":[\"{config}/www\",\"{config}/media\"],\"allowlist_external_urls\":[],\"components\":[...],\"config_dir\":\"{config}\",\"config_source\":\"default\",\"country\":null,\"currency\":\"EUR\",\"debug\":false,\"elevation\":0,\"external_url\":null,\"internal_url\":null,\"language\":\"en\",\"latitude\":0,\"location_name\":\"Home\",\"logging\":{\"log_file_disabled_reason\":null},\"longitude\":0,\"radius\":100,\"recovery_mode\":false,\"safe_mode\":false,\"state\":\"RUNNING\",\"time_zone\":\"UTC\",\"unit_system\":{\"length\":\"km\",\"accumulated_precipitation\":\"mm\",\"area\":\"m²\",\"mass\":\"g\",\"pressure\":\"Pa\",\"temperature\":\"°C\",\"volume\":\"L\",\"wind_speed\":\"m/s\"},\"version\":\"2026.12.4\",\"whitelist_external_dirs\":[\"{config}/www\",\"{config}/media\"]}}"
      },
      {
       "d": "r",
@@ -4189,13 +4189,13 @@
       "d": "r",
       "id": null,
       "type": "auth_required",
-      "text": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.3\"}"
+      "text": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.4\"}"
      },
      {
       "d": "r",
       "id": null,
       "type": "auth_ok",
-      "text": "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.3\"}"
+      "text": "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.4\"}"
      },
      {
       "d": "s",
@@ -4477,7 +4477,7 @@
       "d": "r",
       "id": 14,
       "type": "result",
-      "text": "{\"id\":14,\"type\":\"result\",\"success\":true,\"result\":{\"allowlist_external_dirs\":[\"{config}/www\",\"{config}/media\"],\"allowlist_external_urls\":[],\"components\":[...],\"config_dir\":\"{config}\",\"config_source\":\"default\",\"country\":null,\"currency\":\"EUR\",\"debug\":false,\"elevation\":0,\"external_url\":null,\"internal_url\":null,\"language\":\"en\",\"latitude\":0,\"location_name\":\"Home\",\"logging\":{\"log_file_disabled_reason\":null},\"longitude\":0,\"radius\":100,\"recovery_mode\":false,\"safe_mode\":false,\"state\":\"RUNNING\",\"time_zone\":\"UTC\",\"unit_system\":{\"length\":\"km\",\"accumulated_precipitation\":\"mm\",\"area\":\"m²\",\"mass\":\"g\",\"pressure\":\"Pa\",\"temperature\":\"°C\",\"volume\":\"L\",\"wind_speed\":\"m/s\"},\"version\":\"2026.12.3\",\"whitelist_external_dirs\":[\"{config}/www\",\"{config}/media\"]}}"
+      "text": "{\"id\":14,\"type\":\"result\",\"success\":true,\"result\":{\"allowlist_external_dirs\":[\"{config}/www\",\"{config}/media\"],\"allowlist_external_urls\":[],\"components\":[...],\"config_dir\":\"{config}\",\"config_source\":\"default\",\"country\":null,\"currency\":\"EUR\",\"debug\":false,\"elevation\":0,\"external_url\":null,\"internal_url\":null,\"language\":\"en\",\"latitude\":0,\"location_name\":\"Home\",\"logging\":{\"log_file_disabled_reason\":null},\"longitude\":0,\"radius\":100,\"recovery_mode\":false,\"safe_mode\":false,\"state\":\"RUNNING\",\"time_zone\":\"UTC\",\"unit_system\":{\"length\":\"km\",\"accumulated_precipitation\":\"mm\",\"area\":\"m²\",\"mass\":\"g\",\"pressure\":\"Pa\",\"temperature\":\"°C\",\"volume\":\"L\",\"wind_speed\":\"m/s\"},\"version\":\"2026.12.4\",\"whitelist_external_dirs\":[\"{config}/www\",\"{config}/media\"]}}"
      },
      {
       "d": "r",
@@ -4760,13 +4760,13 @@
       "d": "r",
       "id": null,
       "type": "auth_required",
-      "text": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.3\"}"
+      "text": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.4\"}"
      },
      {
       "d": "r",
       "id": null,
       "type": "auth_ok",
-      "text": "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.3\"}"
+      "text": "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.4\"}"
      },
      {
       "d": "s",
@@ -5048,7 +5048,7 @@
       "d": "r",
       "id": 14,
       "type": "result",
-      "text": "{\"id\":14,\"type\":\"result\",\"success\":true,\"result\":{\"allowlist_external_dirs\":[\"{config}/www\",\"{config}/media\"],\"allowlist_external_urls\":[],\"components\":[...],\"config_dir\":\"{config}\",\"config_source\":\"default\",\"country\":null,\"currency\":\"EUR\",\"debug\":false,\"elevation\":0,\"external_url\":null,\"internal_url\":null,\"language\":\"en\",\"latitude\":0,\"location_name\":\"Home\",\"logging\":{\"log_file_disabled_reason\":null},\"longitude\":0,\"radius\":100,\"recovery_mode\":false,\"safe_mode\":false,\"state\":\"RUNNING\",\"time_zone\":\"UTC\",\"unit_system\":{\"length\":\"km\",\"accumulated_precipitation\":\"mm\",\"area\":\"m²\",\"mass\":\"g\",\"pressure\":\"Pa\",\"temperature\":\"°C\",\"volume\":\"L\",\"wind_speed\":\"m/s\"},\"version\":\"2026.12.3\",\"whitelist_external_dirs\":[\"{config}/www\",\"{config}/media\"]}}"
+      "text": "{\"id\":14,\"type\":\"result\",\"success\":true,\"result\":{\"allowlist_external_dirs\":[\"{config}/www\",\"{config}/media\"],\"allowlist_external_urls\":[],\"components\":[...],\"config_dir\":\"{config}\",\"config_source\":\"default\",\"country\":null,\"currency\":\"EUR\",\"debug\":false,\"elevation\":0,\"external_url\":null,\"internal_url\":null,\"language\":\"en\",\"latitude\":0,\"location_name\":\"Home\",\"logging\":{\"log_file_disabled_reason\":null},\"longitude\":0,\"radius\":100,\"recovery_mode\":false,\"safe_mode\":false,\"state\":\"RUNNING\",\"time_zone\":\"UTC\",\"unit_system\":{\"length\":\"km\",\"accumulated_precipitation\":\"mm\",\"area\":\"m²\",\"mass\":\"g\",\"pressure\":\"Pa\",\"temperature\":\"°C\",\"volume\":\"L\",\"wind_speed\":\"m/s\"},\"version\":\"2026.12.4\",\"whitelist_external_dirs\":[\"{config}/www\",\"{config}/media\"]}}"
      },
      {
       "d": "r",
@@ -5433,13 +5433,13 @@
       "d": "r",
       "id": null,
       "type": "auth_required",
-      "text": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.3\"}"
+      "text": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.4\"}"
      },
      {
       "d": "r",
       "id": null,
       "type": "auth_ok",
-      "text": "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.3\"}"
+      "text": "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.4\"}"
      },
      {
       "d": "s",
@@ -5721,7 +5721,7 @@
       "d": "r",
       "id": 14,
       "type": "result",
-      "text": "{\"id\":14,\"type\":\"result\",\"success\":true,\"result\":{\"allowlist_external_dirs\":[\"{config}/www\",\"{config}/media\"],\"allowlist_external_urls\":[],\"components\":[...],\"config_dir\":\"{config}\",\"config_source\":\"default\",\"country\":null,\"currency\":\"EUR\",\"debug\":false,\"elevation\":0,\"external_url\":null,\"internal_url\":null,\"language\":\"en\",\"latitude\":0,\"location_name\":\"Home\",\"logging\":{\"log_file_disabled_reason\":null},\"longitude\":0,\"radius\":100,\"recovery_mode\":false,\"safe_mode\":false,\"state\":\"RUNNING\",\"time_zone\":\"UTC\",\"unit_system\":{\"length\":\"km\",\"accumulated_precipitation\":\"mm\",\"area\":\"m²\",\"mass\":\"g\",\"pressure\":\"Pa\",\"temperature\":\"°C\",\"volume\":\"L\",\"wind_speed\":\"m/s\"},\"version\":\"2026.12.3\",\"whitelist_external_dirs\":[\"{config}/www\",\"{config}/media\"]}}"
+      "text": "{\"id\":14,\"type\":\"result\",\"success\":true,\"result\":{\"allowlist_external_dirs\":[\"{config}/www\",\"{config}/media\"],\"allowlist_external_urls\":[],\"components\":[...],\"config_dir\":\"{config}\",\"config_source\":\"default\",\"country\":null,\"currency\":\"EUR\",\"debug\":false,\"elevation\":0,\"external_url\":null,\"internal_url\":null,\"language\":\"en\",\"latitude\":0,\"location_name\":\"Home\",\"logging\":{\"log_file_disabled_reason\":null},\"longitude\":0,\"radius\":100,\"recovery_mode\":false,\"safe_mode\":false,\"state\":\"RUNNING\",\"time_zone\":\"UTC\",\"unit_system\":{\"length\":\"km\",\"accumulated_precipitation\":\"mm\",\"area\":\"m²\",\"mass\":\"g\",\"pressure\":\"Pa\",\"temperature\":\"°C\",\"volume\":\"L\",\"wind_speed\":\"m/s\"},\"version\":\"2026.12.4\",\"whitelist_external_dirs\":[\"{config}/www\",\"{config}/media\"]}}"
      },
      {
       "d": "r",
@@ -5992,13 +5992,13 @@
       "d": "r",
       "id": null,
       "type": "auth_required",
-      "text": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.3\"}"
+      "text": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.4\"}"
      },
      {
       "d": "r",
       "id": null,
       "type": "auth_ok",
-      "text": "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.3\"}"
+      "text": "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.4\"}"
      },
      {
       "d": "s",
@@ -6280,7 +6280,7 @@
       "d": "r",
       "id": 14,
       "type": "result",
-      "text": "{\"id\":14,\"type\":\"result\",\"success\":true,\"result\":{\"allowlist_external_dirs\":[\"{config}/www\",\"{config}/media\"],\"allowlist_external_urls\":[],\"components\":[...],\"config_dir\":\"{config}\",\"config_source\":\"default\",\"country\":null,\"currency\":\"EUR\",\"debug\":false,\"elevation\":0,\"external_url\":null,\"internal_url\":null,\"language\":\"en\",\"latitude\":0,\"location_name\":\"Home\",\"logging\":{\"log_file_disabled_reason\":null},\"longitude\":0,\"radius\":100,\"recovery_mode\":false,\"safe_mode\":false,\"state\":\"RUNNING\",\"time_zone\":\"UTC\",\"unit_system\":{\"length\":\"km\",\"accumulated_precipitation\":\"mm\",\"area\":\"m²\",\"mass\":\"g\",\"pressure\":\"Pa\",\"temperature\":\"°C\",\"volume\":\"L\",\"wind_speed\":\"m/s\"},\"version\":\"2026.12.3\",\"whitelist_external_dirs\":[\"{config}/www\",\"{config}/media\"]}}"
+      "text": "{\"id\":14,\"type\":\"result\",\"success\":true,\"result\":{\"allowlist_external_dirs\":[\"{config}/www\",\"{config}/media\"],\"allowlist_external_urls\":[],\"components\":[...],\"config_dir\":\"{config}\",\"config_source\":\"default\",\"country\":null,\"currency\":\"EUR\",\"debug\":false,\"elevation\":0,\"external_url\":null,\"internal_url\":null,\"language\":\"en\",\"latitude\":0,\"location_name\":\"Home\",\"logging\":{\"log_file_disabled_reason\":null},\"longitude\":0,\"radius\":100,\"recovery_mode\":false,\"safe_mode\":false,\"state\":\"RUNNING\",\"time_zone\":\"UTC\",\"unit_system\":{\"length\":\"km\",\"accumulated_precipitation\":\"mm\",\"area\":\"m²\",\"mass\":\"g\",\"pressure\":\"Pa\",\"temperature\":\"°C\",\"volume\":\"L\",\"wind_speed\":\"m/s\"},\"version\":\"2026.12.4\",\"whitelist_external_dirs\":[\"{config}/www\",\"{config}/media\"]}}"
      },
      {
       "d": "r",
@@ -6587,13 +6587,13 @@
       "d": "r",
       "id": null,
       "type": "auth_required",
-      "text": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.3\"}"
+      "text": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.4\"}"
      },
      {
       "d": "r",
       "id": null,
       "type": "auth_ok",
-      "text": "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.3\"}"
+      "text": "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.4\"}"
      },
      {
       "d": "s",
@@ -6875,7 +6875,7 @@
       "d": "r",
       "id": 14,
       "type": "result",
-      "text": "{\"id\":14,\"type\":\"result\",\"success\":true,\"result\":{\"allowlist_external_dirs\":[\"{config}/www\",\"{config}/media\"],\"allowlist_external_urls\":[],\"components\":[...],\"config_dir\":\"{config}\",\"config_source\":\"default\",\"country\":null,\"currency\":\"EUR\",\"debug\":false,\"elevation\":0,\"external_url\":null,\"internal_url\":null,\"language\":\"en\",\"latitude\":0,\"location_name\":\"Home\",\"logging\":{\"log_file_disabled_reason\":null},\"longitude\":0,\"radius\":100,\"recovery_mode\":false,\"safe_mode\":false,\"state\":\"RUNNING\",\"time_zone\":\"UTC\",\"unit_system\":{\"length\":\"km\",\"accumulated_precipitation\":\"mm\",\"area\":\"m²\",\"mass\":\"g\",\"pressure\":\"Pa\",\"temperature\":\"°C\",\"volume\":\"L\",\"wind_speed\":\"m/s\"},\"version\":\"2026.12.3\",\"whitelist_external_dirs\":[\"{config}/www\",\"{config}/media\"]}}"
+      "text": "{\"id\":14,\"type\":\"result\",\"success\":true,\"result\":{\"allowlist_external_dirs\":[\"{config}/www\",\"{config}/media\"],\"allowlist_external_urls\":[],\"components\":[...],\"config_dir\":\"{config}\",\"config_source\":\"default\",\"country\":null,\"currency\":\"EUR\",\"debug\":false,\"elevation\":0,\"external_url\":null,\"internal_url\":null,\"language\":\"en\",\"latitude\":0,\"location_name\":\"Home\",\"logging\":{\"log_file_disabled_reason\":null},\"longitude\":0,\"radius\":100,\"recovery_mode\":false,\"safe_mode\":false,\"state\":\"RUNNING\",\"time_zone\":\"UTC\",\"unit_system\":{\"length\":\"km\",\"accumulated_precipitation\":\"mm\",\"area\":\"m²\",\"mass\":\"g\",\"pressure\":\"Pa\",\"temperature\":\"°C\",\"volume\":\"L\",\"wind_speed\":\"m/s\"},\"version\":\"2026.12.4\",\"whitelist_external_dirs\":[\"{config}/www\",\"{config}/media\"]}}"
      },
      {
       "d": "r",
@@ -7170,13 +7170,13 @@
       "d": "r",
       "id": null,
       "type": "auth_required",
-      "text": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.3\"}"
+      "text": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.4\"}"
      },
      {
       "d": "r",
       "id": null,
       "type": "auth_ok",
-      "text": "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.3\"}"
+      "text": "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.4\"}"
      },
      {
       "d": "s",
@@ -7458,7 +7458,7 @@
       "d": "r",
       "id": 14,
       "type": "result",
-      "text": "{\"id\":14,\"type\":\"result\",\"success\":true,\"result\":{\"allowlist_external_dirs\":[\"{config}/www\",\"{config}/media\"],\"allowlist_external_urls\":[],\"components\":[...],\"config_dir\":\"{config}\",\"config_source\":\"default\",\"country\":null,\"currency\":\"EUR\",\"debug\":false,\"elevation\":0,\"external_url\":null,\"internal_url\":null,\"language\":\"en\",\"latitude\":0,\"location_name\":\"Home\",\"logging\":{\"log_file_disabled_reason\":null},\"longitude\":0,\"radius\":100,\"recovery_mode\":false,\"safe_mode\":false,\"state\":\"RUNNING\",\"time_zone\":\"UTC\",\"unit_system\":{\"length\":\"km\",\"accumulated_precipitation\":\"mm\",\"area\":\"m²\",\"mass\":\"g\",\"pressure\":\"Pa\",\"temperature\":\"°C\",\"volume\":\"L\",\"wind_speed\":\"m/s\"},\"version\":\"2026.12.3\",\"whitelist_external_dirs\":[\"{config}/www\",\"{config}/media\"]}}"
+      "text": "{\"id\":14,\"type\":\"result\",\"success\":true,\"result\":{\"allowlist_external_dirs\":[\"{config}/www\",\"{config}/media\"],\"allowlist_external_urls\":[],\"components\":[...],\"config_dir\":\"{config}\",\"config_source\":\"default\",\"country\":null,\"currency\":\"EUR\",\"debug\":false,\"elevation\":0,\"external_url\":null,\"internal_url\":null,\"language\":\"en\",\"latitude\":0,\"location_name\":\"Home\",\"logging\":{\"log_file_disabled_reason\":null},\"longitude\":0,\"radius\":100,\"recovery_mode\":false,\"safe_mode\":false,\"state\":\"RUNNING\",\"time_zone\":\"UTC\",\"unit_system\":{\"length\":\"km\",\"accumulated_precipitation\":\"mm\",\"area\":\"m²\",\"mass\":\"g\",\"pressure\":\"Pa\",\"temperature\":\"°C\",\"volume\":\"L\",\"wind_speed\":\"m/s\"},\"version\":\"2026.12.4\",\"whitelist_external_dirs\":[\"{config}/www\",\"{config}/media\"]}}"
      },
      {
       "d": "r",
@@ -7777,13 +7777,13 @@
       "d": "r",
       "id": null,
       "type": "auth_required",
-      "text": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.3\"}"
+      "text": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.4\"}"
      },
      {
       "d": "r",
       "id": null,
       "type": "auth_ok",
-      "text": "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.3\"}"
+      "text": "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.4\"}"
      },
      {
       "d": "s",
@@ -8065,7 +8065,7 @@
       "d": "r",
       "id": 14,
       "type": "result",
-      "text": "{\"id\":14,\"type\":\"result\",\"success\":true,\"result\":{\"allowlist_external_dirs\":[\"{config}/www\",\"{config}/media\"],\"allowlist_external_urls\":[],\"components\":[...],\"config_dir\":\"{config}\",\"config_source\":\"default\",\"country\":null,\"currency\":\"EUR\",\"debug\":false,\"elevation\":0,\"external_url\":null,\"internal_url\":null,\"language\":\"en\",\"latitude\":0,\"location_name\":\"Home\",\"logging\":{\"log_file_disabled_reason\":null},\"longitude\":0,\"radius\":100,\"recovery_mode\":false,\"safe_mode\":false,\"state\":\"RUNNING\",\"time_zone\":\"UTC\",\"unit_system\":{\"length\":\"km\",\"accumulated_precipitation\":\"mm\",\"area\":\"m²\",\"mass\":\"g\",\"pressure\":\"Pa\",\"temperature\":\"°C\",\"volume\":\"L\",\"wind_speed\":\"m/s\"},\"version\":\"2026.12.3\",\"whitelist_external_dirs\":[\"{config}/www\",\"{config}/media\"]}}"
+      "text": "{\"id\":14,\"type\":\"result\",\"success\":true,\"result\":{\"allowlist_external_dirs\":[\"{config}/www\",\"{config}/media\"],\"allowlist_external_urls\":[],\"components\":[...],\"config_dir\":\"{config}\",\"config_source\":\"default\",\"country\":null,\"currency\":\"EUR\",\"debug\":false,\"elevation\":0,\"external_url\":null,\"internal_url\":null,\"language\":\"en\",\"latitude\":0,\"location_name\":\"Home\",\"logging\":{\"log_file_disabled_reason\":null},\"longitude\":0,\"radius\":100,\"recovery_mode\":false,\"safe_mode\":false,\"state\":\"RUNNING\",\"time_zone\":\"UTC\",\"unit_system\":{\"length\":\"km\",\"accumulated_precipitation\":\"mm\",\"area\":\"m²\",\"mass\":\"g\",\"pressure\":\"Pa\",\"temperature\":\"°C\",\"volume\":\"L\",\"wind_speed\":\"m/s\"},\"version\":\"2026.12.4\",\"whitelist_external_dirs\":[\"{config}/www\",\"{config}/media\"]}}"
      },
      {
       "d": "r",
@@ -8336,13 +8336,13 @@
       "d": "r",
       "id": null,
       "type": "auth_required",
-      "text": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.3\"}"
+      "text": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.4\"}"
      },
      {
       "d": "r",
       "id": null,
       "type": "auth_ok",
-      "text": "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.3\"}"
+      "text": "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.4\"}"
      },
      {
       "d": "s",
@@ -8624,7 +8624,7 @@
       "d": "r",
       "id": 14,
       "type": "result",
-      "text": "{\"id\":14,\"type\":\"result\",\"success\":true,\"result\":{\"allowlist_external_dirs\":[\"{config}/www\",\"{config}/media\"],\"allowlist_external_urls\":[],\"components\":[...],\"config_dir\":\"{config}\",\"config_source\":\"default\",\"country\":null,\"currency\":\"EUR\",\"debug\":false,\"elevation\":0,\"external_url\":null,\"internal_url\":null,\"language\":\"en\",\"latitude\":0,\"location_name\":\"Home\",\"logging\":{\"log_file_disabled_reason\":null},\"longitude\":0,\"radius\":100,\"recovery_mode\":false,\"safe_mode\":false,\"state\":\"RUNNING\",\"time_zone\":\"UTC\",\"unit_system\":{\"length\":\"km\",\"accumulated_precipitation\":\"mm\",\"area\":\"m²\",\"mass\":\"g\",\"pressure\":\"Pa\",\"temperature\":\"°C\",\"volume\":\"L\",\"wind_speed\":\"m/s\"},\"version\":\"2026.12.3\",\"whitelist_external_dirs\":[\"{config}/www\",\"{config}/media\"]}}"
+      "text": "{\"id\":14,\"type\":\"result\",\"success\":true,\"result\":{\"allowlist_external_dirs\":[\"{config}/www\",\"{config}/media\"],\"allowlist_external_urls\":[],\"components\":[...],\"config_dir\":\"{config}\",\"config_source\":\"default\",\"country\":null,\"currency\":\"EUR\",\"debug\":false,\"elevation\":0,\"external_url\":null,\"internal_url\":null,\"language\":\"en\",\"latitude\":0,\"location_name\":\"Home\",\"logging\":{\"log_file_disabled_reason\":null},\"longitude\":0,\"radius\":100,\"recovery_mode\":false,\"safe_mode\":false,\"state\":\"RUNNING\",\"time_zone\":\"UTC\",\"unit_system\":{\"length\":\"km\",\"accumulated_precipitation\":\"mm\",\"area\":\"m²\",\"mass\":\"g\",\"pressure\":\"Pa\",\"temperature\":\"°C\",\"volume\":\"L\",\"wind_speed\":\"m/s\"},\"version\":\"2026.12.4\",\"whitelist_external_dirs\":[\"{config}/www\",\"{config}/media\"]}}"
      },
      {
       "d": "r",
@@ -8895,13 +8895,13 @@
       "d": "r",
       "id": null,
       "type": "auth_required",
-      "text": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.3\"}"
+      "text": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.4\"}"
      },
      {
       "d": "r",
       "id": null,
       "type": "auth_ok",
-      "text": "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.3\"}"
+      "text": "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.4\"}"
      },
      {
       "d": "s",
@@ -9183,7 +9183,7 @@
       "d": "r",
       "id": 14,
       "type": "result",
-      "text": "{\"id\":14,\"type\":\"result\",\"success\":true,\"result\":{\"allowlist_external_dirs\":[\"{config}/www\",\"{config}/media\"],\"allowlist_external_urls\":[],\"components\":[...],\"config_dir\":\"{config}\",\"config_source\":\"default\",\"country\":null,\"currency\":\"EUR\",\"debug\":false,\"elevation\":0,\"external_url\":null,\"internal_url\":null,\"language\":\"en\",\"latitude\":0,\"location_name\":\"Home\",\"logging\":{\"log_file_disabled_reason\":null},\"longitude\":0,\"radius\":100,\"recovery_mode\":false,\"safe_mode\":false,\"state\":\"RUNNING\",\"time_zone\":\"UTC\",\"unit_system\":{\"length\":\"km\",\"accumulated_precipitation\":\"mm\",\"area\":\"m²\",\"mass\":\"g\",\"pressure\":\"Pa\",\"temperature\":\"°C\",\"volume\":\"L\",\"wind_speed\":\"m/s\"},\"version\":\"2026.12.3\",\"whitelist_external_dirs\":[\"{config}/www\",\"{config}/media\"]}}"
+      "text": "{\"id\":14,\"type\":\"result\",\"success\":true,\"result\":{\"allowlist_external_dirs\":[\"{config}/www\",\"{config}/media\"],\"allowlist_external_urls\":[],\"components\":[...],\"config_dir\":\"{config}\",\"config_source\":\"default\",\"country\":null,\"currency\":\"EUR\",\"debug\":false,\"elevation\":0,\"external_url\":null,\"internal_url\":null,\"language\":\"en\",\"latitude\":0,\"location_name\":\"Home\",\"logging\":{\"log_file_disabled_reason\":null},\"longitude\":0,\"radius\":100,\"recovery_mode\":false,\"safe_mode\":false,\"state\":\"RUNNING\",\"time_zone\":\"UTC\",\"unit_system\":{\"length\":\"km\",\"accumulated_precipitation\":\"mm\",\"area\":\"m²\",\"mass\":\"g\",\"pressure\":\"Pa\",\"temperature\":\"°C\",\"volume\":\"L\",\"wind_speed\":\"m/s\"},\"version\":\"2026.12.4\",\"whitelist_external_dirs\":[\"{config}/www\",\"{config}/media\"]}}"
      },
      {
       "d": "r",
@@ -9466,13 +9466,13 @@
       "d": "r",
       "id": null,
       "type": "auth_required",
-      "text": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.3\"}"
+      "text": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.4\"}"
      },
      {
       "d": "r",
       "id": null,
       "type": "auth_ok",
-      "text": "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.3\"}"
+      "text": "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.4\"}"
      },
      {
       "d": "s",
@@ -9754,7 +9754,7 @@
       "d": "r",
       "id": 14,
       "type": "result",
-      "text": "{\"id\":14,\"type\":\"result\",\"success\":true,\"result\":{\"allowlist_external_dirs\":[\"{config}/www\",\"{config}/media\"],\"allowlist_external_urls\":[],\"components\":[...],\"config_dir\":\"{config}\",\"config_source\":\"default\",\"country\":null,\"currency\":\"EUR\",\"debug\":false,\"elevation\":0,\"external_url\":null,\"internal_url\":null,\"language\":\"en\",\"latitude\":0,\"location_name\":\"Home\",\"logging\":{\"log_file_disabled_reason\":null},\"longitude\":0,\"radius\":100,\"recovery_mode\":false,\"safe_mode\":false,\"state\":\"RUNNING\",\"time_zone\":\"UTC\",\"unit_system\":{\"length\":\"km\",\"accumulated_precipitation\":\"mm\",\"area\":\"m²\",\"mass\":\"g\",\"pressure\":\"Pa\",\"temperature\":\"°C\",\"volume\":\"L\",\"wind_speed\":\"m/s\"},\"version\":\"2026.12.3\",\"whitelist_external_dirs\":[\"{config}/www\",\"{config}/media\"]}}"
+      "text": "{\"id\":14,\"type\":\"result\",\"success\":true,\"result\":{\"allowlist_external_dirs\":[\"{config}/www\",\"{config}/media\"],\"allowlist_external_urls\":[],\"components\":[...],\"config_dir\":\"{config}\",\"config_source\":\"default\",\"country\":null,\"currency\":\"EUR\",\"debug\":false,\"elevation\":0,\"external_url\":null,\"internal_url\":null,\"language\":\"en\",\"latitude\":0,\"location_name\":\"Home\",\"logging\":{\"log_file_disabled_reason\":null},\"longitude\":0,\"radius\":100,\"recovery_mode\":false,\"safe_mode\":false,\"state\":\"RUNNING\",\"time_zone\":\"UTC\",\"unit_system\":{\"length\":\"km\",\"accumulated_precipitation\":\"mm\",\"area\":\"m²\",\"mass\":\"g\",\"pressure\":\"Pa\",\"temperature\":\"°C\",\"volume\":\"L\",\"wind_speed\":\"m/s\"},\"version\":\"2026.12.4\",\"whitelist_external_dirs\":[\"{config}/www\",\"{config}/media\"]}}"
      },
      {
       "d": "r",
@@ -10012,7 +10012,7 @@
       "d": "r",
       "id": 41,
       "type": "event",
-      "text": "{\"id\":41,\"type\":\"event\",\"event\":{\"type\":\"initial\",\"data\":{\"homeassistant\":{\"info\":{\"version\":\"core-2026.12.3\",\"installation_type\":\"Home Assistant Core\",\"dev\":false,\"hassio\":false,\"docker\":false,\"container_arch\":null,\"user\":\"{user}\",\"virtualenv\":true,\"python_version\":\"3.14.11\",\"os_name\":\"Linux\",\"os_version\":\"{os_version}\",\"arch\":\"x86_64\",\"timezone\":\"UTC\",\"config_dir\":\"{config}\"}},\"lovelace\":{\"info\":{\"dashboards\":2,\"resources\":0,\"views\":0,\"mode\":\"storage\"},\"manage_url\":\"/config/lovelace\"},\"network\":{\"info\":{\"adapters\":\"lo (disabled), eth0 (enabled, auto)\",\"ipv4_addresses\":\"lo (127.0.0.1/8), eth0 (192.0.2.2/24)\",\"ipv6_addresses\":\"lo (::1/128), eth0 (fe80::1/64)\",\"announce_addresses\":\"192.0.2.2, fe80::1\"},\"manage_url\":\"/config/network\"}}}}"
+      "text": "{\"id\":41,\"type\":\"event\",\"event\":{\"type\":\"initial\",\"data\":{\"homeassistant\":{\"info\":{\"version\":\"core-2026.12.4\",\"installation_type\":\"Home Assistant Core\",\"dev\":false,\"hassio\":false,\"docker\":false,\"container_arch\":null,\"user\":\"{user}\",\"virtualenv\":true,\"python_version\":\"3.14.11\",\"os_name\":\"Linux\",\"os_version\":\"{os_version}\",\"arch\":\"x86_64\",\"timezone\":\"UTC\",\"config_dir\":\"{config}\"}},\"lovelace\":{\"info\":{\"dashboards\":2,\"resources\":0,\"views\":0,\"mode\":\"storage\"},\"manage_url\":\"/config/lovelace\"},\"network\":{\"info\":{\"adapters\":\"lo (disabled), eth0 (enabled, auto)\",\"ipv4_addresses\":\"lo (127.0.0.1/8), eth0 (192.0.2.2/24)\",\"ipv6_addresses\":\"lo (::1/128), eth0 (fe80::1/64)\",\"announce_addresses\":\"192.0.2.2, fe80::1\"},\"manage_url\":\"/config/network\"}}}}"
      },
      {
       "d": "r",
@@ -10049,13 +10049,13 @@
       "d": "r",
       "id": null,
       "type": "auth_required",
-      "text": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.3\"}"
+      "text": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.4\"}"
      },
      {
       "d": "r",
       "id": null,
       "type": "auth_ok",
-      "text": "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.3\"}"
+      "text": "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.4\"}"
      },
      {
       "d": "s",
@@ -10337,7 +10337,7 @@
       "d": "r",
       "id": 14,
       "type": "result",
-      "text": "{\"id\":14,\"type\":\"result\",\"success\":true,\"result\":{\"allowlist_external_dirs\":[\"{config}/www\",\"{config}/media\"],\"allowlist_external_urls\":[],\"components\":[...],\"config_dir\":\"{config}\",\"config_source\":\"default\",\"country\":null,\"currency\":\"EUR\",\"debug\":false,\"elevation\":0,\"external_url\":null,\"internal_url\":null,\"language\":\"en\",\"latitude\":0,\"location_name\":\"Home\",\"logging\":{\"log_file_disabled_reason\":null},\"longitude\":0,\"radius\":100,\"recovery_mode\":false,\"safe_mode\":false,\"state\":\"RUNNING\",\"time_zone\":\"UTC\",\"unit_system\":{\"length\":\"km\",\"accumulated_precipitation\":\"mm\",\"area\":\"m²\",\"mass\":\"g\",\"pressure\":\"Pa\",\"temperature\":\"°C\",\"volume\":\"L\",\"wind_speed\":\"m/s\"},\"version\":\"2026.12.3\",\"whitelist_external_dirs\":[\"{config}/www\",\"{config}/media\"]}}"
+      "text": "{\"id\":14,\"type\":\"result\",\"success\":true,\"result\":{\"allowlist_external_dirs\":[\"{config}/www\",\"{config}/media\"],\"allowlist_external_urls\":[],\"components\":[...],\"config_dir\":\"{config}\",\"config_source\":\"default\",\"country\":null,\"currency\":\"EUR\",\"debug\":false,\"elevation\":0,\"external_url\":null,\"internal_url\":null,\"language\":\"en\",\"latitude\":0,\"location_name\":\"Home\",\"logging\":{\"log_file_disabled_reason\":null},\"longitude\":0,\"radius\":100,\"recovery_mode\":false,\"safe_mode\":false,\"state\":\"RUNNING\",\"time_zone\":\"UTC\",\"unit_system\":{\"length\":\"km\",\"accumulated_precipitation\":\"mm\",\"area\":\"m²\",\"mass\":\"g\",\"pressure\":\"Pa\",\"temperature\":\"°C\",\"volume\":\"L\",\"wind_speed\":\"m/s\"},\"version\":\"2026.12.4\",\"whitelist_external_dirs\":[\"{config}/www\",\"{config}/media\"]}}"
      },
      {
       "d": "r",
