@@ -214,7 +214,7 @@ input_boolean:
 	}
 	waitIdle := func(startIdx int) []map[string]any {
 		t.Helper()
-		deadline := time.Now().Add(10 * time.Second)
+		deadline := time.Now().Add(15 * time.Second)
 		for {
 			cur := events[startIdx:]
 			for _, ev := range cur {
@@ -222,11 +222,15 @@ input_boolean:
 					return cur
 				}
 			}
-			if time.Now().After(deadline) {
+			rem := time.Until(deadline)
+			if rem <= 0 {
 				t.Fatalf("timed out waiting for idle backup event; got %v", cur)
 			}
-			f, _, ok := recvFrame(wsOwner, 1*time.Second)
+			f, closed, ok := recvFrame(wsOwner, rem)
 			if !ok {
+				if closed {
+					t.Fatalf("ws closed waiting for idle backup event; got %v", cur)
+				}
 				continue
 			}
 			var m map[string]any

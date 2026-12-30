@@ -240,7 +240,9 @@ func (e *ESPHome) clearDynamicEncryptionKey(ctx context.Context, entry *configen
 	_ = e.encKeys.RemoveKey(uid)
 }
 
-func (e *ESPHome) isEntryAvailable(entryID string) bool {
+// IsEntryAvailable reports whether the config entry currently has an active
+// connection to its ESPHome node.
+func (e *ESPHome) IsEntryAvailable(entryID string) bool {
 	e.mu.Lock()
 	rd := e.data[entryID]
 	e.mu.Unlock()

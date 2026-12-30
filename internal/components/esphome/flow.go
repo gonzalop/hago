@@ -257,7 +257,7 @@ func (f *configFlow) validateMACAbortConfigured(formattedMAC, host string, port 
 	if cfgHost == host && (port == 0 || cfgPort == port) {
 		return &flow.AbortFlow{Reason: "already_configured"}
 	}
-	if st, _ := entry.State(); st == configentries.Loaded && f.e.isEntryAvailable(entry.EntryID) {
+	if st, _ := entry.State(); st == configentries.Loaded && f.e.IsEntryAvailable(entry.EntryID) {
 		return &flow.AbortFlow{Reason: "already_configured"}
 	}
 	cfgPSK := entry.Data().Str(ConfNoisePSK)

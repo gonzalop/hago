@@ -478,18 +478,22 @@ func replayESPHomeFlowsGolden(t *testing.T, wantFlows map[string]json.RawMessage
 			"properties", pyval.DictOf("mac", "aabbcc000004", "friendly_name", "ZC Plain"),
 		))
 		_, s1 := espFlowHTTP(t, base, token, "POST", "flow/"+s0["flow_id"].(string), map[string]any{})
-		// Close zcPlain1 and settle availability to false (mirroring unreachable old IP)
-		// before announcing the new IP, matching HA's already_configured_updates flow.
+		// Close zcPlain1 and wait until the entry's runtime availability drops to
+		// false (mirroring unreachable old IP) before announcing the new IP,
+		// matching HA's already_configured_updates flow.
 		zcPlain1.close()
-		deadline := time.Now().Add(3 * time.Second)
-		for time.Now().Before(deadline) {
-			if st := in.Hass.States.Get("binary_sensor.zc_plain_status"); st == nil {
-				// No entities on zcPlain1; check config entry runtime availability via small delay after drop.
-				break
+		if resMap, ok := s1["result"].(map[string]any); ok {
+			if entryID, _ := resMap["entry_id"].(string); entryID != "" && in.ESPHome != nil {
+				deadline := time.Now().Add(5 * time.Second)
+				for time.Now().Before(deadline) && in.ESPHome.IsEntryAvailable(entryID) {
+					zcPlain1.dropConnections()
+					time.Sleep(10 * time.Millisecond)
+				}
+				if in.ESPHome.IsEntryAvailable(entryID) {
+					t.Fatalf("zcPlain1 entry %s stayed available after close", entryID)
+				}
 			}
-			time.Sleep(10 * time.Millisecond)
 		}
-		time.Sleep(100 * time.Millisecond)
 		h2, p2 := zcPlain2.hostPort()
 		s2 := startInternalFlow(pyval.DictOf("source", "zeroconf"), pyval.DictOf(
 			"host", h2, "port", int64(p2), "hostname", "zcplain.local.",
