@@ -106,11 +106,12 @@ func startEnergyHelperInstance(t *testing.T, tz string, baseTime time.Time, yaml
 	}
 	clk := core.NewManualClock(baseTime)
 	in, err := Start(Options{
-		ConfigDir: dir,
-		HTTP:      true,
-		Clock:     clk,
-		Timers:    clk,
-		Offline:   true,
+		ConfigDir:  dir,
+		HTTP:       true,
+		HTTPListen: "127.0.0.1:0",
+		Clock:      clk,
+		Timers:     clk,
+		Offline:    true,
 	})
 	if err != nil {
 		t.Fatalf("Start: %v", err)
@@ -120,6 +121,7 @@ func startEnergyHelperInstance(t *testing.T, tz string, baseTime time.Time, yaml
 }
 
 func TestEnergyHelpersGolden(t *testing.T) {
+	t.Parallel()
 	raw, err := os.ReadFile(filepath.Join("..", "..", "testdata", "golden", "energy_helpers", "cases.json"))
 	if err != nil {
 		t.Fatalf("read golden: %v", err)
@@ -421,6 +423,7 @@ utility_meter:
 }
 
 func TestEnergyHelpersConfigFlowsAndCheckConfig(t *testing.T) {
+	t.Parallel()
 	baseTime := time.Date(2026, 6, 15, 10, 0, 0, 0, time.UTC)
 	in, clk := startEnergyHelperInstance(t, "UTC", baseTime, "")
 
@@ -536,6 +539,7 @@ utility_meter:
 }
 
 func TestEnergyHelpersTimersAndOptionsFlow(t *testing.T) {
+	t.Parallel()
 	baseTime := time.Date(2026, 6, 15, 23, 50, 0, 0, time.UTC)
 	in, clk := startEnergyHelperInstance(t, "UTC", baseTime, `
 sensor:
@@ -600,6 +604,7 @@ utility_meter:
 }
 
 func TestEnergyHelpersRestoreAndReload(t *testing.T) {
+	t.Parallel()
 	baseTime := time.Date(2026, 6, 15, 10, 0, 0, 0, time.UTC)
 	dir := t.TempDir()
 	cfgPath := filepath.Join(dir, "configuration.yaml")
@@ -633,7 +638,7 @@ utility_meter:
 	}
 
 	clk := core.NewManualClock(baseTime)
-	in, err := Start(Options{ConfigDir: dir, HTTP: true, Clock: clk, Timers: clk, Offline: true})
+	in, err := Start(Options{ConfigDir: dir, HTTP: true, HTTPListen: "127.0.0.1:0", Clock: clk, Timers: clk, Offline: true})
 	if err != nil {
 		t.Fatalf("Start 1: %v", err)
 	}
@@ -673,7 +678,7 @@ utility_meter:
 
 	// Second boot on same config dir must restore integral, derivative, tariff select, and meter totals.
 	clk2 := core.NewManualClock(baseTime.Add(3700 * time.Second))
-	in2, err := Start(Options{ConfigDir: dir, HTTP: true, Clock: clk2, Timers: clk2, Offline: true})
+	in2, err := Start(Options{ConfigDir: dir, HTTP: true, HTTPListen: "127.0.0.1:0", Clock: clk2, Timers: clk2, Offline: true})
 	if err != nil {
 		t.Fatalf("Start 2: %v", err)
 	}

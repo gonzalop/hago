@@ -159,6 +159,7 @@ func toPyvalMap(m map[string]any) *pyval.Dict {
 }
 
 func TestVirtualDeviceHelpersGolden(t *testing.T) {
+	t.Parallel()
 	path := filepath.Join("..", "..", "testdata", "golden", "virtual_device_helpers", "cases.json")
 	raw, err := os.ReadFile(path)
 	if err != nil {
@@ -200,11 +201,12 @@ func TestVirtualDeviceHelpersGolden(t *testing.T) {
 
 			fc := core.NewManualClock(baseTime)
 			in, err := Start(Options{
-				ConfigDir: dir,
-				HTTP:      true,
-				Offline:   true,
-				Clock:     fc,
-				Timers:    fc,
+				ConfigDir:  dir,
+				HTTP:       true,
+				HTTPListen: "127.0.0.1:0",
+				Offline:    true,
+				Clock:      fc,
+				Timers:     fc,
 			})
 			if err != nil {
 				t.Fatalf("Start: %v", err)
@@ -279,11 +281,12 @@ func TestVirtualDeviceHelpersGolden(t *testing.T) {
 }
 
 func TestSwitchAsXFlowHideOptionsAndRemove(t *testing.T) {
+	t.Parallel()
 	dir := t.TempDir()
 	if err := os.WriteFile(filepath.Join(dir, "configuration.yaml"), []byte("{}\n"), 0o600); err != nil {
 		t.Fatal(err)
 	}
-	in, err := Start(Options{ConfigDir: dir, HTTP: true, Offline: true})
+	in, err := Start(Options{ConfigDir: dir, HTTP: true, HTTPListen: "127.0.0.1:0", Offline: true})
 	if err != nil {
 		t.Fatalf("Start: %v", err)
 	}
@@ -365,6 +368,7 @@ func TestSwitchAsXFlowHideOptionsAndRemove(t *testing.T) {
 }
 
 func TestGenericThermostatFlowValidationAndReload(t *testing.T) {
+	t.Parallel()
 	dir := t.TempDir()
 	cfgPath := filepath.Join(dir, "configuration.yaml")
 	yaml1 := `climate:
@@ -378,7 +382,7 @@ func TestGenericThermostatFlowValidationAndReload(t *testing.T) {
 	if err := os.WriteFile(cfgPath, []byte(yaml1), 0o600); err != nil {
 		t.Fatal(err)
 	}
-	in, err := Start(Options{ConfigDir: dir, HTTP: true, Offline: true})
+	in, err := Start(Options{ConfigDir: dir, HTTP: true, HTTPListen: "127.0.0.1:0", Offline: true})
 	if err != nil {
 		t.Fatalf("Start: %v", err)
 	}
@@ -467,6 +471,7 @@ func TestGenericThermostatFlowValidationAndReload(t *testing.T) {
 }
 
 func TestGenericHygrostatFlowAndCheckConfig(t *testing.T) {
+	t.Parallel()
 	dir := t.TempDir()
 	yamlCfg := `generic_hygrostat:
   - name: Bath Fan
@@ -483,7 +488,7 @@ func TestGenericHygrostatFlowAndCheckConfig(t *testing.T) {
 		t.Fatalf("checkconfig errors: %+v", res.Errors)
 	}
 
-	in, err := Start(Options{ConfigDir: dir, HTTP: true, Offline: true})
+	in, err := Start(Options{ConfigDir: dir, HTTP: true, HTTPListen: "127.0.0.1:0", Offline: true})
 	if err != nil {
 		t.Fatalf("Start: %v", err)
 	}
@@ -553,6 +558,7 @@ func TestGenericHygrostatFlowAndCheckConfig(t *testing.T) {
 }
 
 func TestGenericThermostatOptionsTimersAndRestore(t *testing.T) {
+	t.Parallel()
 	dir := t.TempDir()
 	yamlCfg := `climate:
   - platform: generic_thermostat
@@ -569,7 +575,7 @@ func TestGenericThermostatOptionsTimersAndRestore(t *testing.T) {
 	}
 	baseTime := time.Date(2026, 6, 15, 12, 0, 0, 0, time.UTC)
 	clk := core.NewManualClock(baseTime)
-	in, err := Start(Options{ConfigDir: dir, HTTP: true, Offline: true, Clock: clk, Timers: clk})
+	in, err := Start(Options{ConfigDir: dir, HTTP: true, HTTPListen: "127.0.0.1:0", Offline: true, Clock: clk, Timers: clk})
 	if err != nil {
 		t.Fatalf("Start: %v", err)
 	}
@@ -685,7 +691,7 @@ func TestGenericThermostatOptionsTimersAndRestore(t *testing.T) {
 	in.Stop(context.Background())
 	stopped = true
 
-	in2, err := Start(Options{ConfigDir: dir, HTTP: true, Offline: true, Clock: clk, Timers: clk})
+	in2, err := Start(Options{ConfigDir: dir, HTTP: true, HTTPListen: "127.0.0.1:0", Offline: true, Clock: clk, Timers: clk})
 	if err != nil {
 		t.Fatalf("Start #2: %v", err)
 	}
@@ -699,6 +705,7 @@ func TestGenericThermostatOptionsTimersAndRestore(t *testing.T) {
 }
 
 func TestGenericHygrostatStaleAndRestore(t *testing.T) {
+	t.Parallel()
 	dir := t.TempDir()
 	yamlCfg := `generic_hygrostat:
   - name: Stale Hygro
@@ -714,7 +721,7 @@ func TestGenericHygrostatStaleAndRestore(t *testing.T) {
 	}
 	baseTime := time.Date(2026, 6, 15, 12, 0, 0, 0, time.UTC)
 	clk := core.NewManualClock(baseTime)
-	in, err := Start(Options{ConfigDir: dir, HTTP: true, Offline: true, Clock: clk, Timers: clk})
+	in, err := Start(Options{ConfigDir: dir, HTTP: true, HTTPListen: "127.0.0.1:0", Offline: true, Clock: clk, Timers: clk})
 	if err != nil {
 		t.Fatalf("Start: %v", err)
 	}
@@ -745,7 +752,7 @@ func TestGenericHygrostatStaleAndRestore(t *testing.T) {
 	in.Stop(context.Background())
 	stopped = true
 
-	in2, err := Start(Options{ConfigDir: dir, HTTP: true, Offline: true, Clock: clk, Timers: clk})
+	in2, err := Start(Options{ConfigDir: dir, HTTP: true, HTTPListen: "127.0.0.1:0", Offline: true, Clock: clk, Timers: clk})
 	if err != nil {
 		t.Fatalf("Start #2: %v", err)
 	}

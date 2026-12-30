@@ -12,6 +12,7 @@ import (
 // creates sets it up (its component and template.reload), as HA's flow
 // start does.
 func TestTemplateHelperSetsUpTemplate(t *testing.T) {
+	t.Parallel()
 	d, base := httpInstance(t, wsStorageKeys, "")
 	in := d.in
 	if in.Config.Components().Has("template") || in.Hass.Services.Has("template", "reload") {

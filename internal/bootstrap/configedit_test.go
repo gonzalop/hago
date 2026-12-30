@@ -18,6 +18,7 @@ import (
 // The views' replies and files are compared with HA in
 // internal/components/automation's golden (editor case).
 func TestConfigEditorAPI(t *testing.T) {
+	t.Parallel()
 	d, base := httpInstance(t, wsStorageKeys, "automation: !include automations.yaml\nscript: !include scripts.yaml\n",
 		func(dir string) {
 			for name, content := range map[string]string{"automations.yaml": "[]\n", "scripts.yaml": "{}\n"} {

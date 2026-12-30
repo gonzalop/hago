@@ -14,6 +14,7 @@ import (
 )
 
 func TestRestBootstrapAndCheckConfig(t *testing.T) {
+	t.Parallel()
 	var swOn atomic.Bool
 	var notified atomic.Bool
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -82,7 +83,7 @@ notify:
 		t.Fatalf("checkconfig errors=%v warnings=%v", res.Errors, res.Warnings)
 	}
 
-	in, err := Start(Options{ConfigDir: dir, HTTP: true})
+	in, err := Start(Options{ConfigDir: dir, HTTP: true, HTTPListen: "127.0.0.1:0"})
 	if err != nil {
 		t.Fatalf("Start: %v", err)
 	}

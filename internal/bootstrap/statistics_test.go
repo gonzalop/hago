@@ -10,6 +10,7 @@ import (
 )
 
 func TestStatisticsAndMQTTCheckConfigBootstrap(t *testing.T) {
+	t.Parallel()
 	yamlCfg := `
 recorder:
   commit_interval: 0
@@ -34,7 +35,7 @@ sensor:
 		t.Fatalf("checkconfig errors=%v warnings=%v", res.Errors, res.Warnings)
 	}
 
-	in, err := Start(Options{ConfigDir: dir, HTTP: true, Recorder: true, Offline: true})
+	in, err := Start(Options{ConfigDir: dir, HTTP: true, HTTPListen: "127.0.0.1:0", Recorder: true, Offline: true})
 	if err != nil {
 		t.Fatalf("Start: %v", err)
 	}
@@ -52,7 +53,7 @@ sensor:
 	// Flush recorder and restart to verify history preload.
 	in.Stop(context.Background())
 
-	in2, err := Start(Options{ConfigDir: dir, HTTP: true, Recorder: true, Offline: true})
+	in2, err := Start(Options{ConfigDir: dir, HTTP: true, HTTPListen: "127.0.0.1:0", Recorder: true, Offline: true})
 	if err != nil {
 		t.Fatalf("Start 2: %v", err)
 	}

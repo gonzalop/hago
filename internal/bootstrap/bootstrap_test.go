@@ -15,6 +15,7 @@ import (
 )
 
 func TestStartStop(t *testing.T) {
+	t.Parallel()
 	dir := filepath.Join(t.TempDir(), "config")
 	log := slog.New(slog.NewTextHandler(io.Discard, nil))
 
@@ -78,6 +79,7 @@ func TestStartStop(t *testing.T) {
 }
 
 func TestCountryIssueOnFreshDir(t *testing.T) {
+	t.Parallel()
 	in, err := Start(Options{ConfigDir: t.TempDir(), Log: slog.New(slog.NewTextHandler(io.Discard, nil))})
 	if err != nil {
 		t.Fatal(err)
@@ -91,6 +93,7 @@ func TestCountryIssueOnFreshDir(t *testing.T) {
 // A dir hago refuses (here an unsupported newer core.config major version)
 // keeps its .HA_VERSION.
 func TestRefusedDirNotStamped(t *testing.T) {
+	t.Parallel()
 	dir := t.TempDir()
 	if err := os.MkdirAll(filepath.Join(dir, storage.Dir), 0o755); err != nil {
 		t.Fatal(err)
@@ -114,6 +117,7 @@ func TestRefusedDirNotStamped(t *testing.T) {
 // cannot show counter's, which has no reload service); a helper whose
 // section is invalid is not set up.
 func TestYAMLHelpers(t *testing.T) {
+	t.Parallel()
 	d, _ := httpInstance(t, nil, "counter:\n  y_count:\n    initial: 5\n    step: 2\n  y_plain:\n"+
 		"input_number:\n  bad:\n    min: 5\n    max: 1\n")
 	in := d.in

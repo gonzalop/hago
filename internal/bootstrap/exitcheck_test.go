@@ -53,6 +53,7 @@ var exitCopySkip = regexp.MustCompile(`^(\.ssh|\.cache|deps|tts|www)$|\.bin$|\.l
 // rendered as the template dev tool does. HAGO_EXITCHECK=<dir>:<result
 // json> checks another config dir (tools/golden/exitcheck.sh).
 func TestExitCheck(t *testing.T) {
+	t.Parallel()
 	src, golden := "../../testdata/exitcheck/config", "../../testdata/golden/exitcheck/result.json"
 	if v := os.Getenv("HAGO_EXITCHECK"); v != "" {
 		src, golden, _ = strings.Cut(v, ":")

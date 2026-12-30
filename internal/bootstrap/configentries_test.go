@@ -20,6 +20,7 @@ import (
 // shortcut: compared with HA by hand; a transcript against HA needs
 // entries both sides set up, which come with the flows (stage 4b).
 func TestConfigEntriesAPI(t *testing.T) {
+	t.Parallel()
 	_, base := httpInstance(t, append(wsStorageKeys, "core.config_entries"), "")
 	token := wsLogin(t, base, "https://hago.test/", "owner", "hago-golden-password")
 	ctx := context.Background()

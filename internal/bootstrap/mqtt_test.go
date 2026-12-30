@@ -54,6 +54,7 @@ func mqttCall(in *Instance, service string, data *pyval.Dict) error {
 // migrates to 2.1, the protocol 5 migration issue is raised, the services
 // are there and publish reports the missing connection.
 func TestMQTTEntryOffline(t *testing.T) {
+	t.Parallel()
 	port := closedPort(t)
 	d, _ := httpInstance(t, wsStorageKeys, "mqtt:\n  - sensor:\n      - name: x\n        state_topic: a\n",
 		mqttEntry(1, 1, map[string]any{"broker": "127.0.0.1", "port": port, "discovery": true,
@@ -96,6 +97,7 @@ func TestMQTTEntryOffline(t *testing.T) {
 
 // TestMQTTYAMLWithoutEntry raises yaml_setup_without_active_setup.
 func TestMQTTYAMLWithoutEntry(t *testing.T) {
+	t.Parallel()
 	d, _ := httpInstance(t, wsStorageKeys, "mqtt:\n  sensor:\n    - name: x\n      state_topic: a\n")
 	if d.in.Registries.Issues.Get("mqtt", "yaml_setup_without_active_setup") == nil {
 		t.Error("no yaml_setup_without_active_setup issue")
@@ -268,6 +270,7 @@ func TestMQTTBroker(t *testing.T) {
 
 // TestFileUpload posts, reads and deletes /api/file_upload files.
 func TestFileUpload(t *testing.T) {
+	t.Parallel()
 	_, base := httpInstance(t, wsStorageKeys, "")
 	token := wsLogin(t, base, "https://hago.test/", "owner", "hago-golden-password")
 	do := func(method, ctype string, body io.Reader) (int, string) {

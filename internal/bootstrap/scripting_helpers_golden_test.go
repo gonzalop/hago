@@ -89,6 +89,7 @@ func startScriptingTestServer(t *testing.T) *httptest.Server {
 }
 
 func TestScriptingHelpersGolden(t *testing.T) {
+	t.Parallel()
 	raw, err := os.ReadFile(filepath.Join("..", "..", "testdata", "golden", "scripting_helpers", "cases.json"))
 	if err != nil {
 		t.Fatalf("read golden: %v", err)
@@ -123,9 +124,10 @@ func TestScriptingHelpersGolden(t *testing.T) {
 			}
 
 			inst, err := Start(Options{
-				ConfigDir: cfgDir,
-				HTTP:      true,
-				Offline:   false,
+				ConfigDir:  cfgDir,
+				HTTP:       true,
+				HTTPListen: "127.0.0.1:0",
+				Offline:    false,
 			})
 			if err != nil {
 				t.Fatalf("bootstrap.Start: %v", err)
@@ -235,6 +237,7 @@ func jsonRoundTripAny(t *testing.T, v any) any {
 }
 
 func TestRestCommandReloadDigestAndErrors(t *testing.T) {
+	t.Parallel()
 	var hits atomic.Int32
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		hits.Add(1)
@@ -316,7 +319,7 @@ rest_command:
 		t.Fatalf("expected checkconfig warning/error for colon in username")
 	}
 
-	inst, err := Start(Options{ConfigDir: cfgDir, HTTP: true, Offline: false})
+	inst, err := Start(Options{ConfigDir: cfgDir, HTTP: true, HTTPListen: "127.0.0.1:0", Offline: false})
 	if err != nil {
 		t.Fatalf("Start: %v", err)
 	}
@@ -375,7 +378,7 @@ rest_command:
 	// Offline mode makes 0 HTTP requests.
 	inst.Stop(context.Background())
 	before := hits.Load()
-	offInst, err := Start(Options{ConfigDir: cfgDir, HTTP: true, Offline: true})
+	offInst, err := Start(Options{ConfigDir: cfgDir, HTTP: true, HTTPListen: "127.0.0.1:0", Offline: true})
 	if err != nil {
 		t.Fatalf("Start offline: %v", err)
 	}
@@ -389,6 +392,7 @@ rest_command:
 }
 
 func TestCommandLineReloadCheckConfigAndOffline(t *testing.T) {
+	t.Parallel()
 	cfgDir := t.TempDir()
 	cfgPath := filepath.Join(cfgDir, "configuration.yaml")
 	marker := filepath.Join(cfgDir, "ran.txt")
@@ -430,7 +434,7 @@ command_line:
 	if err := os.WriteFile(filepath.Join(offDir, "configuration.yaml"), []byte(fmt.Sprintf("command_line:\n  - sensor:\n      name: Off\n      command: \"touch %s && printf ok\"\n", marker)), 0o600); err != nil {
 		t.Fatal(err)
 	}
-	offInst, err := Start(Options{ConfigDir: offDir, HTTP: true, Offline: true})
+	offInst, err := Start(Options{ConfigDir: offDir, HTTP: true, HTTPListen: "127.0.0.1:0", Offline: true})
 	if err != nil {
 		t.Fatalf("Start offline: %v", err)
 	}
@@ -440,7 +444,7 @@ command_line:
 	}
 
 	// Live reload via command_line.reload.
-	inst, err := Start(Options{ConfigDir: cfgDir, HTTP: true, Offline: false})
+	inst, err := Start(Options{ConfigDir: cfgDir, HTTP: true, HTTPListen: "127.0.0.1:0", Offline: false})
 	if err != nil {
 		t.Fatalf("Start: %v", err)
 	}

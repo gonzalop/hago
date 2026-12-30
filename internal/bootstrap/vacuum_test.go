@@ -18,6 +18,7 @@ type testSegVacuum struct {
 func (v *testSegVacuum) Segments(context.Context) ([]vacuum.Segment, error) { return v.segs, nil }
 
 func TestVacuumWS(t *testing.T) {
+	t.Parallel()
 	cc := newCameraClient(t, "vacuum:\n")
 	c := cc.in.Entities.Component(vacuum.Domain)
 
@@ -52,6 +53,7 @@ func TestVacuumWS(t *testing.T) {
 }
 
 func TestMQTTVacuumSegments(t *testing.T) {
+	t.Parallel()
 	in, fake, _, _ := startMQTT(t, "", nil)
 	fire := func(topic, payload string) {
 		fake.Fire(topic, []byte(payload), 0, false)

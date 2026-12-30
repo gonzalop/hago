@@ -12,6 +12,7 @@ import (
 // ...) raises the "Invalid config" notification, as HA's recovery mode
 // does, and hago still serves with the stored or default config.
 func TestInvalidAlwaysOnSectionNotified(t *testing.T) {
+	t.Parallel()
 	d, base := httpInstance(t, wsStorageKeys, "http:\n  server_port: nope\nlogger:\n  default: loud\n")
 	resp, err := http.Get(base + "/api/")
 	if err != nil {

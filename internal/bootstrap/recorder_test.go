@@ -43,6 +43,7 @@ func recorderRuns(t *testing.T, path string) (runs, ended int) {
 // TestRecorderSetup: default_config sets the recorder up on the default
 // database; it records states, and the run ends at shutdown (final write).
 func TestRecorderSetup(t *testing.T) {
+	t.Parallel()
 	dir := recorderConfigDir(t, "default_config:\n")
 	logs := &exitLogs{}
 	in, err := Start(Options{ConfigDir: dir, HTTP: true, Recorder: true, Log: slog.New(logs)})
@@ -92,6 +93,7 @@ func TestRecorderSetup(t *testing.T) {
 // TestRecorderSetupFails: a database newer than the pinned schema fails
 // the recorder's setup as in HA; the instance still starts.
 func TestRecorderSetupFails(t *testing.T) {
+	t.Parallel()
 	path := filepath.Join(t.TempDir(), "r.db")
 	dir := recorderConfigDir(t, "history:\nlogbook:\nrecorder:\n  db_url: sqlite:///"+path+"\n")
 	logs := &exitLogs{}

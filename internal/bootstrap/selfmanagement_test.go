@@ -104,6 +104,7 @@ func dialAndAuthWS(t *testing.T, baseURL, token string) *websocket.Conn {
 }
 
 func TestStage9eHardwareAndSystemHealth(t *testing.T) {
+	t.Parallel()
 	in, base := startStage9eInstance(t, "default_config:\n", func(o *Options) {
 		o.Recorder = true
 		o.HagoVersion = "v0.9.0"
@@ -184,6 +185,7 @@ func TestStage9eHardwareAndSystemHealth(t *testing.T) {
 }
 
 func TestStage9eSelfUpdateOptIn(t *testing.T) {
+	t.Parallel()
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
 		_ = json.NewEncoder(w).Encode(map[string]any{
 			"tag_name": "v0.2.0",

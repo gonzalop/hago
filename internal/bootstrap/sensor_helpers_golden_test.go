@@ -81,11 +81,12 @@ func startSensorHelperInstance(t *testing.T, dir string, yamlCfg string, baseTim
 	}
 	clk := core.NewManualClock(baseTime)
 	in, err := Start(Options{
-		ConfigDir: dir,
-		HTTP:      true,
-		Offline:   true,
-		Clock:     clk,
-		Timers:    clk,
+		ConfigDir:  dir,
+		HTTP:       true,
+		HTTPListen: "127.0.0.1:0",
+		Offline:    true,
+		Clock:      clk,
+		Timers:     clk,
 	})
 	if err != nil {
 		t.Fatalf("Start: %v", err)
@@ -181,6 +182,7 @@ func baseHeaderYAML(g sensorHelpersGolden) string {
 }
 
 func TestSensorHelpersGoldenMinMax(t *testing.T) {
+	t.Parallel()
 	g := loadSensorHelpersGolden(t)
 	baseTime, err := time.Parse(time.RFC3339, g.BaseTime)
 	if err != nil {
@@ -271,6 +273,7 @@ sensor:
 }
 
 func TestSensorHelpersGoldenThreshold(t *testing.T) {
+	t.Parallel()
 	g := loadSensorHelpersGolden(t)
 	baseTime, err := time.Parse(time.RFC3339, g.BaseTime)
 	if err != nil {
@@ -312,6 +315,7 @@ binary_sensor:
 }
 
 func TestSensorHelpersGoldenTrend(t *testing.T) {
+	t.Parallel()
 	g := loadSensorHelpersGolden(t)
 	baseTime, err := time.Parse(time.RFC3339, g.BaseTime)
 	if err != nil {
@@ -376,6 +380,7 @@ binary_sensor:
 }
 
 func TestSensorHelpersGoldenFilter(t *testing.T) {
+	t.Parallel()
 	g := loadSensorHelpersGolden(t)
 	baseTime, err := time.Parse(time.RFC3339, g.BaseTime)
 	if err != nil {
@@ -443,6 +448,7 @@ sensor:
 }
 
 func TestSensorHelpersGoldenTod(t *testing.T) {
+	t.Parallel()
 	g := loadSensorHelpersGolden(t)
 
 	yamlCfg := baseHeaderYAML(g) + `
@@ -493,6 +499,7 @@ binary_sensor:
 }
 
 func TestSensorHelpersConfigFlows(t *testing.T) {
+	t.Parallel()
 	baseTime := time.Date(2026, 6, 15, 19, 0, 0, 0, time.UTC) // 12:00 PDT
 	yamlCfg := "homeassistant:\n  time_zone: America/Los_Angeles\n"
 	in, clk := startSensorHelperInstance(t, t.TempDir(), yamlCfg, baseTime)
@@ -672,6 +679,7 @@ func TestSensorHelpersConfigFlows(t *testing.T) {
 }
 
 func TestSensorHelpersRestoreAndReload(t *testing.T) {
+	t.Parallel()
 	dir := t.TempDir()
 	baseTime := time.Date(2026, 6, 15, 15, 0, 0, 0, time.UTC)
 	yamlCfg := `
@@ -696,11 +704,12 @@ sensor:
 	}
 	clk1 := core.NewManualClock(baseTime)
 	in1, err := Start(Options{
-		ConfigDir: dir,
-		HTTP:      true,
-		Offline:   true,
-		Clock:     clk1,
-		Timers:    clk1,
+		ConfigDir:  dir,
+		HTTP:       true,
+		HTTPListen: "127.0.0.1:0",
+		Offline:    true,
+		Clock:      clk1,
+		Timers:     clk1,
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -728,11 +737,12 @@ sensor:
 
 	clk2 := core.NewManualClock(baseTime.Add(time.Minute))
 	in2, err := Start(Options{
-		ConfigDir: dir,
-		HTTP:      true,
-		Offline:   true,
-		Clock:     clk2,
-		Timers:    clk2,
+		ConfigDir:  dir,
+		HTTP:       true,
+		HTTPListen: "127.0.0.1:0",
+		Offline:    true,
+		Clock:      clk2,
+		Timers:     clk2,
 	})
 	if err != nil {
 		t.Fatal(err)

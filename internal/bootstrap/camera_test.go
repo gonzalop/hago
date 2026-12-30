@@ -95,6 +95,7 @@ func wsErr(m map[string]any) string {
 // TestCameraNotSetUp: without the camera component the views and
 // commands do not exist.
 func TestCameraNotSetUp(t *testing.T) {
+	t.Parallel()
 	cc := newCameraClient(t, "")
 	if code, _, _ := cc.get("/api/camera_proxy/camera.cam", cc.bearer...); code != 404 {
 		t.Errorf("view: %d", code)
@@ -109,6 +110,7 @@ func TestCameraNotSetUp(t *testing.T) {
 // TestCameraAPI covers the camera views (access tokens, auth, errors, the
 // MJPEG stream) and websocket commands.
 func TestCameraAPI(t *testing.T) {
+	t.Parallel()
 	cc := newCameraClient(t, "camera:\n")
 	in, get, cmd, bearer, base := cc.in, cc.get, cc.cmd, cc.bearer, cc.base
 	ctx := context.Background()

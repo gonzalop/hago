@@ -25,6 +25,7 @@ func (e *testImage) Image(context.Context) ([]byte, error) {
 }
 
 func TestImageNotSetUp(t *testing.T) {
+	t.Parallel()
 	cc := newCameraClient(t, "")
 	if code, _, _ := cc.get("/api/image_proxy/image.pic", cc.bearer...); code != 404 {
 		t.Errorf("view: %d", code)
@@ -32,6 +33,7 @@ func TestImageNotSetUp(t *testing.T) {
 }
 
 func TestImageAPI(t *testing.T) {
+	t.Parallel()
 	d, base := httpInstance(t, wsStorageKeys, "image:\n")
 	token := wsLogin(t, base, "https://hago.test/", "owner", "hago-golden-password")
 	bearer := []string{"Authorization", "Bearer " + token}

@@ -24,6 +24,7 @@ func dictGet(t *testing.T, d *pyval.Dict, k string) any {
 }
 
 func TestAutomationAndTargetWSCommands(t *testing.T) {
+	t.Parallel()
 	dir := t.TempDir()
 	cfg := fmt.Sprintf("http:\n  server_host: 127.0.0.1\n  server_port: %d\n", freePort(t))
 	if err := os.WriteFile(filepath.Join(dir, "configuration.yaml"), []byte(cfg), 0o644); err != nil {
