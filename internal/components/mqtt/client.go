@@ -165,9 +165,9 @@ type Client struct {
 	maxQoS    map[string]byte
 	pending   map[string]byte // topics to subscribe, with their QoS
 	unsubs    map[string]bool // topics to unsubscribe
-	subIDs    map[string]int  // wildcard filter subscription identifiers
-	freeIDs   []int
-	nextID    int
+	subIDs    map[string]uint32 // wildcard filter subscription identifiers
+	freeIDs   []uint32
+	nextID    uint32
 	sub       *debouncer
 	unsub     *debouncer
 
@@ -206,7 +206,7 @@ func New(conf Config, o ClientOptions) *Client {
 		maxQoS:            map[string]byte{},
 		pending:           map[string]byte{},
 		unsubs:            map[string]bool{},
-		subIDs:            map[string]int{},
+		subIDs:            map[string]uint32{},
 		nextID:            2,
 		onState:           map[int]func(bool){},
 		onDone:            map[int]func([]TopicQoS){},
@@ -331,7 +331,7 @@ func (c *Client) Subscribe(topic string, qos byte, cb func(Message)) (unsubscrib
 	return func() { once.Do(func() { c.remove(s) }) }
 }
 
-func (c *Client) newID() int {
+func (c *Client) newID() uint32 {
 	if n := len(c.freeIDs); n > 0 {
 		id := c.freeIDs[n-1]
 		c.freeIDs = c.freeIDs[:n-1]
@@ -535,7 +535,7 @@ func isAuthError(err error) bool {
 	if errors.Is(err, mq.ErrBadUsernameOrPassword) || errors.Is(err, mq.ErrNotAuthorized) {
 		return true
 	}
-	if me, ok := errors.AsType[*mq.MqttError](err); ok {
+	if me, ok := errors.AsType[*mq.Error](err); ok {
 		switch me.ReasonCode {
 		case 0x18, 0x19, 0x86, 0x87, 0x8C:
 			return true
@@ -853,7 +853,7 @@ func (c *Client) performSubscriptions() {
 	order = append(order, simple...)
 	clear(c.pending)
 	ids := c.ids
-	subIDs := make([]int, len(order))
+	subIDs := make([]uint32, len(order))
 	for i, t := range order[:nwild] {
 		subIDs[i] = c.subIDs[t.Topic]
 	}
@@ -863,7 +863,7 @@ func (c *Client) performSubscriptions() {
 	for i, t := range order {
 		var opts []mq.SubscribeOption
 		if ids {
-			id := 1
+			var id uint32 = 1
 			if i < nwild {
 				id = subIDs[i]
 			}
@@ -935,7 +935,7 @@ func (c *Client) performUnsubscribes() {
 // handler is the mq handler for a filter: mq matches the topic, this hands
 // the message to the filter's current subscribers.
 func (c *Client) handler(topic string) mq.MessageHandler {
-	return func(_ *mq.Client, m mq.Message) { c.deliver(topic, m) }
+	return func(_ context.Context, _ *mq.Client, m mq.Message) { c.deliver(topic, m) }
 }
 
 // deliver is HA's _async_mqtt_on_message for one filter.
@@ -947,7 +947,7 @@ func (c *Client) deliver(filterTopic string, m mq.Message) {
 		return
 	}
 	if c.ids && m.Properties != nil && len(m.Properties.SubscriptionIdentifier) > 0 {
-		id := 1
+		var id uint32 = 1
 		if f.wildcard {
 			id = c.subIDs[filterTopic]
 		}

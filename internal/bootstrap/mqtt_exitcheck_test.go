@@ -907,7 +907,7 @@ func startSimZ2MResponder(t *testing.T, brokerAddr, prefix string) *simZ2MRespon
 	lampState := map[string]any{"state": "ON", "brightness": 180, "color_mode": "color_temp", "color_temp": 4000, "effect": "okay", "linkquality": 132}
 	trvState := map[string]any{"local_temperature": 20.5, "current_heating_setpoint": 21.5, "system_mode": "heat", "preset": "manual", "local_temperature_calibration": -0.5, "window_detection": "OFF"}
 
-	h := func(_ *mq.Client, msg mq.Message) {
+	h := func(_ context.Context, _ *mq.Client, msg mq.Message) {
 		rel := strings.TrimPrefix(msg.Topic, prefix)
 		pay := string(msg.Payload)
 		r.mu.Lock()

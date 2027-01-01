@@ -296,7 +296,7 @@ func TestBirthAndWill(t *testing.T) {
 	pre := prefix()
 	p := peer(t, host, port)
 	got := make(chan string, 10)
-	tok := p.Subscribe(context.Background(), pre+"status", 1, func(_ *mq.Client, m mq.Message) { got <- string(m.Payload) })
+	tok := p.Subscribe(context.Background(), pre+"status", 1, func(_ context.Context, _ *mq.Client, m mq.Message) { got <- string(m.Payload) })
 	if err := tok.Wait(context.Background()); err != nil {
 		t.Fatal(err)
 	}
@@ -367,9 +367,9 @@ func TestIsAuthError(t *testing.T) {
 		{errors.New("dial tcp: refused"), false},
 		{mq.ErrBadUsernameOrPassword, true},
 		{mq.ErrNotAuthorized, true},
-		{&mq.MqttError{ReasonCode: 0x86}, true},
-		{&mq.MqttError{ReasonCode: 0x8C}, true},
-		{&mq.MqttError{ReasonCode: 0x88}, false}, // server unavailable
+		{&mq.Error{ReasonCode: 0x86}, true},
+		{&mq.Error{ReasonCode: 0x8C}, true},
+		{&mq.Error{ReasonCode: 0x88}, false}, // server unavailable
 	} {
 		if got := isAuthError(tc.err); got != tc.want {
 			t.Errorf("isAuthError(%v) = %v", tc.err, got)
